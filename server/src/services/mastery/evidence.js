@@ -17,10 +17,16 @@
 //    (ADAPTIVE.learnPerQuestion) also applies between two answers on the same skill once the first
 //    answer's feedback was shown; that feedback also makes the question "seen" right away
 //  - Phase 3: each evidence item carries its question's difficulty level (difficulty-aware BKT)
+//  - Phase 4: a hinted second attempt (kind 'retry') is NOT independent of the first attempt and was
+//    helped by a hint: weight × WEIGHTS.retry and read with a raised guess (hinted: true, bkt.js)
+//  - Phase 4: a probing follow-up (kind 'followup') counts only if FOLLOWUP_AFFECTS_MASTERY=true, then
+//    weight × WEIGHTS.followUp; a 'missing' follow-up names the area, so it is also read as hinted
+//  - Phase 4: no learning step right before a retry or a follow-up (they come before any feedback)
 // ASSUMPTION: answers within one interview are independent evidence (documented in CLAUDE.md).
 import { canonicalSkill } from '../skillNames.js';
 import { PRIORS, WEIGHTS } from '../../config/mastery.js';
 import { ADAPTIVE } from '../../config/adaptive.js';
+import { followUpAffectsMastery } from '../../config/followups.js';
 
 const time = (d) => (d ? new Date(d).getTime() : null);
 
@@ -30,7 +36,7 @@ const time = (d) => (d ? new Date(d).getTime() : null);
  * @param isNearDuplicate (textA, textB) => boolean
  * @returns Map canonicalSkill -> { name, evidence: [{ score, weight, weightParts, session, learnBefore, … }] }
  */
-export function buildEvidence({ sessions, answers, isNearDuplicate = () => false }) {
+export function buildEvidence({ sessions, answers, isNearDuplicate = () => false, followUpsCount = followUpAffectsMastery() }) {
   const ordered = [...sessions].sort((a, b) => time(a.createdAt) - time(b.createdAt));
   const answersBySession = new Map();
   for (const a of answers) {
@@ -49,6 +55,8 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
     for (const a of sAnswers) {
       const q = s.questions.find((x) => x.index === a.questionIndex);
       if (!q || !a.evaluation || a.status === 'not_reached' || q.category === 'hr') continue;
+      const kind = q.kind || 'main';
+      if (kind === 'followup' && !followUpsCount) continue; // scored and shown, but no mastery evidence yet
       const skills = [...new Set((q.skills || []).map(canonicalSkill).filter(Boolean))];
       if (!skills.length) continue;
 
@@ -59,8 +67,11 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
         share: skills.length > 1 ? WEIGHTS.multiSkillShare : 1,
         skipped: a.status === 'skipped' ? WEIGHTS.skipped : 1,
         repeat: repeat ? WEIGHTS.nearDuplicate : 1,
+        // Phase 4: correlated with the main answer just before it
+        dependent: kind === 'retry' ? WEIGHTS.retry : kind === 'followup' ? WEIGHTS.followUp : 1,
       };
-      const weight = parts.confidence * parts.share * parts.skipped * parts.repeat;
+      const weight = parts.confidence * parts.share * parts.skipped * parts.repeat * parts.dependent;
+      const hinted = kind === 'retry' || (kind === 'followup' && q.followUp?.purpose === 'missing');
       const score = a.status === 'skipped' ? 0 : a.score ?? 0;
 
       for (const skill of skills) {
@@ -68,7 +79,9 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
         const prev = lastSessionOfSkill.get(skill);
         const prevAnswer = lastAnswerOfSkill.get(skill);
         let learnBefore = false;
-        if (prev && String(prev._id) !== String(s._id)) {
+        if (kind !== 'main') {
+          // retry / follow-up: asked straight after the main answer, before any feedback -> no learning
+        } else if (prev && String(prev._id) !== String(s._id)) {
           learnBefore = !!prev.resultsViewedAt && time(prev.resultsViewedAt) < time(s.createdAt);
         } else if (prevAnswer && prevAnswer.feedbackShownAt && time(prevAnswer.feedbackShownAt) < askedAt) {
           learnBefore = ADAPTIVE.learnPerQuestion; // practice: feedback seen between the two answers
@@ -84,6 +97,8 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
           weightParts: parts,
           learnBefore,
           level: q.difficulty,
+          kind,
+          hinted,
           at: a.shownAt || s.createdAt,
         });
         lastSessionOfSkill.set(skill, s);

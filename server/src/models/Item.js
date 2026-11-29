@@ -35,6 +35,20 @@ const itemSchema = new mongoose.Schema(
     },
     active: { type: Boolean, default: true }, // false = failed the check; never asked
 
+    // Phase 4: one hint per key point (stored inside reference.keyPoints[i].hint, server-only) and how
+    // the hints were checked for leaks (a hint must point towards the key point without stating it)
+    hints: {
+      type: {
+        source: String, // 'writer' (written with the item, b2) | 'backfill' (added later, h1)
+        promptVersion: String,
+        model: String,
+        modelVersion: String,
+        check: { model: String, modelVersion: String, promptVersion: String, leaked: Number, rewritten: Number, dropped: Number, codeFlagged: Number },
+        at: Date,
+      },
+      default: undefined,
+    },
+
     // answer statistics (raw sums so they can be combined; difficulty estimation later)
     stats: {
       n: { type: Number, default: 0 },

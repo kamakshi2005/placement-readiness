@@ -37,16 +37,18 @@ function MasteryBars({ adaptive }) {
   );
 }
 
-// ---------------- live question ----------------
+// ---------------- live question (main question, follow-up, or second attempt) ----------------
 function LiveQuestion({ id, payload, onUpdate }) {
-  const { question, total, adaptive } = payload;
-  const [text, setText] = useState('');
+  const { question, adaptive } = payload;
+  const kind = question.kind || 'main';
+  // a second attempt starts from the first answer, so the student can improve it
+  const [text, setText] = useState(kind === 'retry' ? question.firstAnswer || '' : '');
   const [left, setLeft] = useState(payload.remainingSec);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const deadline = useRef(Date.now() + payload.remainingSec * 1000);
   const sentRef = useRef(false);
-  const waited = useBusyTimer(sending && !!adaptive);
+  const waited = useBusyTimer(sending);
 
   const send = useCallback(
     async (action) => {
@@ -87,13 +89,25 @@ function LiveQuestion({ id, payload, onUpdate }) {
   }, []);
 
   const low = left <= 30;
-  const max = adaptive ? adaptive.maxQuestions : total;
+  const max = question.mainTotal;
+  const heading =
+    kind === 'followup'
+      ? `Follow-up to question ${question.number}`
+      : kind === 'retry'
+        ? `Second attempt · question ${question.number}`
+        : `Question ${question.number} of ${adaptive ? `up to ${max}` : max}`;
+  // what the wait after submitting is for (fixed interviews: a follow-up may be written, ≤ 15 s)
+  const busyText = !adaptive
+    ? 'The interviewer is thinking…'
+    : adaptive.goal === 'assess'
+      ? 'Scoring your answer; the interviewer may ask a follow-up…'
+      : 'Scoring your answer and choosing the next question…';
+  const done = Math.max(0, question.number - (kind === 'main' ? 1 : 0));
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between text-sm">
         <span className="text-slate-500">
-          Question {question.index + 1} of {adaptive ? `up to ${max}` : total} ·{' '}
-          <span className="font-medium text-slate-700">{adaptive ? question.skill : CATEGORY_LABEL[question.category]}</span>
+          {heading} · <span className="font-medium text-slate-700">{adaptive ? question.skill : CATEGORY_LABEL[question.category]}</span>
         </span>
         <span
           className={`tabular-nums rounded px-2 py-0.5 font-medium ${low ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'}`}
@@ -103,10 +117,18 @@ function LiveQuestion({ id, payload, onUpdate }) {
         </span>
       </div>
       <div className="mt-2 h-1 overflow-hidden rounded bg-slate-100">
-        <div className="h-full rounded bg-slate-700" style={{ width: `${(question.index / max) * 100}%` }} />
+        <div className="h-full rounded bg-slate-700" style={{ width: `${(done / max) * 100}%` }} />
       </div>
 
-      <p className="mt-5 whitespace-pre-line text-lg text-slate-900">{question.text}</p>
+      {kind === 'followup' && question.quote && (
+        <p className="mt-5 border-l-2 border-slate-300 pl-3 text-sm italic text-slate-500">You wrote: “{question.quote}”</p>
+      )}
+      <p className={`${kind === 'followup' && question.quote ? 'mt-2' : 'mt-5'} whitespace-pre-line text-lg text-slate-900`}>{question.text}</p>
+      {kind === 'retry' && question.hint && (
+        <p className="mt-3 rounded-md bg-sky-50 px-3 py-2 text-sm text-sky-900">
+          <span className="font-medium">Hint:</span> {question.hint}
+        </p>
+      )}
       {question.reason && (
         <p className="mt-2 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
           <span className="font-medium">Why this question?</span> {question.reason}
@@ -120,7 +142,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
         rows={8}
         maxLength={5000}
         autoFocus
-        placeholder="Type your answer here…"
+        placeholder={kind === 'retry' ? 'Improve or rewrite your first answer…' : 'Type your answer here…'}
         className="mt-4 w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500"
       />
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
@@ -131,7 +153,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
           disabled={sending || !text.trim()}
           className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
         >
-          {sending ? (adaptive ? 'Scoring…' : 'Saving…') : !adaptive && question.index + 1 === total ? 'Submit and finish' : 'Submit answer'}
+          {sending ? (adaptive ? 'Scoring…' : 'Saving…') : 'Submit answer'}
         </button>
         <button
           onClick={() => window.confirm('Skip this question? It will be scored as 0 and you cannot come back to it.') && send('skip')}
@@ -140,9 +162,9 @@ function LiveQuestion({ id, payload, onUpdate }) {
         >
           Skip
         </button>
-        {sending && adaptive ? (
+        {sending ? (
           <span className="text-xs text-slate-500" role="status" aria-live="polite">
-            Scoring your answer and choosing the next question… {waited}s (usually 5–20 s; longer if new questions are written)
+            {busyText} {waited}s{adaptive ? ' (usually 5–20 s; longer if new questions are written)' : ''}
           </span>
         ) : (
           <span className="text-xs text-slate-500">When the timer ends, what you have typed is submitted automatically.</span>
@@ -152,27 +174,94 @@ function LiveQuestion({ id, payload, onUpdate }) {
   );
 }
 
-// ---------------- practice: feedback right after each answer ----------------
+// ---------------- practice: hint + second attempt offer (score only, no feedback yet) ----------------
+function RetryOffer({ id, offer, onUpdate }) {
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  async function choose(accept) {
+    setBusy(accept ? 'retry' : 'feedback');
+    setError('');
+    try {
+      onUpdate(await api(`/interviews/${id}/retry`, { method: 'POST', body: { accept } }));
+    } catch (err) {
+      if (err.status === 409 && err.data?.current) return onUpdate(err.data.current);
+      setBusy('');
+      setError(err.message);
+    }
+  }
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+        {offer.skill} · {offer.level}
+      </p>
+      <p className="mt-2 text-slate-900">{offer.questionText}</p>
+      <p className="mt-4 text-lg text-slate-900">
+        Score <b>{offer.score}</b>
+        {offer.scoreMin != null && offer.scoreMax != null && offer.scoreMax > offer.scoreMin && (
+          <span className="text-sm text-slate-500">
+            {' '}
+            (range {offer.scoreMin}–{offer.scoreMax})
+          </span>
+        )}
+      </p>
+      <p className="mt-1 text-sm text-slate-600">
+        Try once more with a hint, or see the full feedback now? The feedback shows the key points and the model answer, so it comes after your second attempt.
+      </p>
+      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button
+          onClick={() => choose(true)}
+          disabled={!!busy}
+          autoFocus
+          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+        >
+          {busy === 'retry' ? 'Preparing…' : 'Try again with a hint'}
+        </button>
+        <button
+          onClick={() => choose(false)}
+          disabled={!!busy}
+          className="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+        >
+          {busy === 'feedback' ? 'Loading…' : 'See the feedback'}
+        </button>
+      </div>
+      <p className="mt-3 text-xs text-slate-500">A hinted second attempt counts as weaker evidence of mastery than an unaided answer.</p>
+    </div>
+  );
+}
+
+// ---------------- practice: feedback right after each answer (both attempts after a retry) ----------------
 function PracticeFeedback({ id, result, next, onNext }) {
-  const it = {
-    index: result.questionIndex,
+  const cards = (result.cards || []).map((c) => ({
+    index: c.questionIndex,
+    kind: c.kind,
     category: 'technical',
-    text: result.questionText,
-    skills: result.questionSkill ? [result.questionSkill] : [],
+    text: c.questionText,
+    skills: c.questionSkill ? [c.questionSkill] : [],
     skillSource: 'adaptive',
-    difficulty: result.questionLevel,
-    selection: { reason: result.questionReason },
-    answer: { text: result.answerText, status: result.answerStatus, referenceShown: false },
-    evaluation: result.evaluation,
-  };
+    difficulty: c.questionLevel,
+    selection: { reason: c.questionReason },
+    hint: c.hint,
+    answer: { text: c.answerText, status: c.answerStatus, referenceShown: false },
+    evaluation: c.evaluation,
+  }));
+  const [first, second] = cards;
   const changes = (result.masteryChange || []).filter((m) => Math.abs(m.after - m.before) >= 0.005);
   const done = next.status !== 'in_progress';
   return (
     <div className="space-y-3">
-      <AnswerCard sessionId={id} it={it} />
+      {second?.evaluation && first?.evaluation && (
+        <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm">
+          With the hint your score went from <b>{first.evaluation.score}</b> to <b>{second.evaluation.score}</b>. The second attempt counts as weaker evidence of
+          mastery than an unaided answer, so mastery moves less than the score alone suggests.
+        </p>
+      )}
+      {cards.map((it) => (
+        <AnswerCard key={it.index} sessionId={id} it={it} />
+      ))}
       {changes.length > 0 && (
         <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Mastery change</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Mastery change{second ? ' (both attempts)' : ''}</p>
           <ul className="mt-1">
             {changes.map((m) => (
               <li key={m.skill} className="tabular-nums text-slate-700">
@@ -205,12 +294,14 @@ export default function Interview() {
   const navigate = useNavigate();
   const [live, setLive] = useState(null); // payload from /current while in progress
   const [feedback, setFeedback] = useState(null); // practice: { result, next } shown before the next question
+  const [offer, setOffer] = useState(null); // practice: hint + second attempt on offer
   const [summary, setSummary] = useState(null);
   const [error, setError] = useState('');
 
   const showSummary = useCallback(async () => {
     setLive(null);
     setFeedback(null);
+    setOffer(null);
     const { interview } = await api(`/interviews/${id}`);
     setSummary(interview);
     window.scrollTo(0, 0);
@@ -219,7 +310,12 @@ export default function Interview() {
   const proceed = useCallback(
     (payload) => {
       setFeedback(null);
-      if (payload.status === 'in_progress') {
+      setOffer(null);
+      if (payload.status === 'in_progress' && payload.retryOffer) {
+        setLive(null);
+        setOffer(payload.retryOffer);
+        window.scrollTo(0, 0);
+      } else if (payload.status === 'in_progress') {
         setLive(payload);
         window.scrollTo(0, 0);
       } else showSummary();
@@ -229,9 +325,10 @@ export default function Interview() {
 
   const handleUpdate = useCallback(
     (payload) => {
-      // practice: show the scored answer first, then continue on "Next question"
-      if (payload.lastResult?.evaluation) {
+      // practice: show the scored answer(s) first, then continue on "Next question"
+      if (payload.lastResult?.cards?.length) {
         setLive(null);
+        setOffer(null);
         setFeedback({ result: payload.lastResult, next: payload });
         window.scrollTo(0, 0);
         return;
@@ -269,6 +366,16 @@ export default function Interview() {
       <div className="space-y-3">
         <PracticeFeedback id={id} result={feedback.result} next={feedback.next} onNext={() => proceed(feedback.next)} />
         <MasteryBars adaptive={feedback.next.adaptive} />
+      </div>
+    );
+  }
+  if (offer) {
+    return (
+      <div className="space-y-3">
+        <RetryOffer id={id} offer={offer} onUpdate={handleUpdate} />
+        <div className="flex justify-end text-xs text-slate-500">
+          <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
+        </div>
       </div>
     );
   }

@@ -6,14 +6,16 @@ import Answer from '../../models/Answer.js';
 import { generateJSON } from '../llm.js';
 import { isMultiPart } from '../questionGenerator.js';
 import { BANK, DIFFICULTY_RUBRIC, LEVELS } from '../../config/adaptive.js';
+import { HINT_CHECK_RULES, hintLines, hintVerdictSchema, applyHintVerdicts } from '../followups/hints.js';
 
 const rubricText = LEVELS.map((l) => `- ${l}: ${DIFFICULTY_RUBRIC[l]}`).join('\n');
 
-const keyPointsWithIds = (points) =>
+/** Key points with ids; hints[i] (b2) belongs to keyPoints[i] */
+export const keyPointsWithIds = (points, hints = []) =>
   (points || [])
-    .map((k) => String(k).trim())
-    .filter(Boolean)
-    .map((text, i) => ({ id: `k${i + 1}`, text }));
+    .map((k, i) => ({ text: String(k).trim(), hint: String(hints[i] || '').trim() }))
+    .filter((k) => k.text)
+    .map((k, i) => ({ id: `k${i + 1}`, text: k.text, ...(k.hint && { hint: k.hint }) }));
 
 /**
  * Write one item per requested (skill, level) for up to BANK.skillsPerBatch skills — ONE flash call.
@@ -32,7 +34,11 @@ Rules:
 - Exactly ONE question, ending with a single "?". Never join two questions with "and"/"or". Under 45 words.
 - Answerable in writing in plain sentences. Do NOT ask the candidate to write code.
 - referenceAnswer: what a strong fresher would say (80-150 words), correct and complete.
-- keyPoints: 3-5 short points a good answer must cover.
+- keyPoints: 3-5 short points a good answer must cover, the MOST IMPORTANT FIRST.
+- hints: one hint per key point, same order (max 25 words each), shown to a student who missed that point
+  before a second attempt: make them think in the right direction WITHOUT stating the point, its answer or
+  the specific term/fact it is about. Good: "Think about what happens to the session when the server restarts."
+  Bad (gives it away): "Sessions are lost on restart unless you store them in Redis."
 
 Skills (use these exact ids) and the levels needed:
 ${skills
@@ -56,8 +62,9 @@ ${skills
               question: { type: 'STRING' },
               referenceAnswer: { type: 'STRING' },
               keyPoints: { type: 'ARRAY', items: { type: 'STRING' } },
+              hints: { type: 'ARRAY', items: { type: 'STRING' } },
             },
-            required: ['skill', 'level', 'question', 'referenceAnswer', 'keyPoints'],
+            required: ['skill', 'level', 'question', 'referenceAnswer', 'keyPoints', 'hints'],
           },
         },
       },
@@ -77,7 +84,7 @@ ${skills
       name: wanted.get(it.skill).name,
       level: it.level,
       text: it.question.trim(),
-      reference: { answer: String(it.referenceAnswer || '').trim(), keyPoints: keyPointsWithIds(it.keyPoints) },
+      reference: { answer: String(it.referenceAnswer || '').trim(), keyPoints: keyPointsWithIds(it.keyPoints, it.hints) },
       promptVersion: BANK.promptVersion,
       rubricVersion: BANK.rubricVersion,
       model: meta.model,
@@ -120,7 +127,7 @@ export function judgeQuality(item, verdict, meta = {}) {
   };
 }
 
-/** One lite call checks a whole batch of new items. */
+/** One lite call checks a whole batch of new items (question, level, reference AND hint leaks). */
 export async function checkItems(items) {
   const { data, meta } = await generateJSON({
     task: 'item_check',
@@ -131,9 +138,10 @@ export async function checkItems(items) {
 ${rubricText}
 3. referenceCorrect: is the reference answer technically correct AND does it actually answer the question?
 4. note: one short sentence explaining any problem (empty if none).
-Judge the level from what the question asks, not from any label.
+5. hints: ${HINT_CHECK_RULES}
+Judge the level from what the question asks, not from any label. A leaking hint does not fail the question.
 
-${items.map((it, i) => `${i}. Skill: ${it.name}\nQuestion: ${it.text}\nReference answer: ${it.reference.answer}`).join('\n\n')}`,
+${items.map((it, i) => `${i}. Skill: ${it.name}\nQuestion: ${it.text}\nReference answer: ${it.reference.answer}\nHints:\n${hintLines(it) || '   (none)'}`).join('\n\n')}`,
     schema: {
       type: 'OBJECT',
       properties: {
@@ -147,8 +155,9 @@ ${items.map((it, i) => `${i}. Skill: ${it.name}\nQuestion: ${it.text}\nReference
               level: { type: 'STRING', enum: LEVELS },
               referenceCorrect: { type: 'BOOLEAN' },
               note: { type: 'STRING' },
+              hints: hintVerdictSchema,
             },
-            required: ['index', 'singleQuestion', 'level', 'referenceCorrect', 'note'],
+            required: ['index', 'singleQuestion', 'level', 'referenceCorrect', 'note', 'hints'],
           },
         },
       },
@@ -157,8 +166,24 @@ ${items.map((it, i) => `${i}. Skill: ${it.name}\nQuestion: ${it.text}\nReference
   });
   const byIndex = new Map((data.verdicts || []).map((v) => [v.index, v]));
   return items.map((it, i) => {
-    const quality = judgeQuality(it, byIndex.get(i), meta);
-    return { ...it, quality, active: quality.passed };
+    const verdict = byIndex.get(i);
+    const quality = judgeQuality(it, verdict, meta);
+    // hints: leaking ones are rewritten by the checker (if the rewrite passes the code check) or dropped
+    const { keyPoints, stats } = applyHintVerdicts(it.reference.keyPoints, verdict?.hints);
+    return {
+      ...it,
+      reference: { ...it.reference, keyPoints },
+      hints: {
+        source: 'writer',
+        promptVersion: BANK.promptVersion,
+        model: it.model,
+        modelVersion: it.modelVersion,
+        check: { model: meta.model, modelVersion: meta.modelVersion, promptVersion: BANK.checkPromptVersion, ...stats },
+        at: new Date(),
+      },
+      quality,
+      active: quality.passed,
+    };
   });
 }
 

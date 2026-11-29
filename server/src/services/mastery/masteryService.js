@@ -9,6 +9,7 @@ import { cosine } from '../matcher.js';
 import { normalizeText } from '../../utils/normalizeText.js';
 import { buildEvidence, priorFor } from './evidence.js';
 import { traceSkill, masteryRange } from './bkt.js';
+import { HINT, followUpAffectsMastery } from '../../config/followups.js';
 import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, STATUS_BANDS, NEAR_DUPLICATE_COSINE, RANGE } from '../../config/mastery.js';
 
 export function statusFor(p) {
@@ -38,12 +39,13 @@ export async function recomputeMastery(userId) {
   const [sessions, answers, analyses] = await Promise.all([
     // ALL sessions, including the one in progress: adaptive sessions score each answer immediately.
     // (Fixed interviews in progress have no scored answers yet, and only scored answers count.)
-    InterviewSession.find({ user: userId }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text questions.difficulty').lean(),
+    InterviewSession.find({ user: userId }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text questions.difficulty questions.kind questions.followUp.purpose').lean(),
     Answer.find({ user: userId, evaluation: { $exists: true } }).lean(),
     Analysis.find({ user: userId }).select('createdAt results.jdSkill results.canonical results.status').lean(),
   ]);
 
-  const isNearDuplicate = await duplicateChecker(sessions.flatMap((s) => s.questions.map((q) => q.text)));
+  // retries repeat their main question's text on purpose: they are discounted by their own rule
+  const isNearDuplicate = await duplicateChecker(sessions.flatMap((s) => s.questions.filter((q) => q.kind !== 'retry').map((q) => q.text)));
   const bySkill = buildEvidence({ sessions, answers, isNearDuplicate });
 
   const docs = [];
@@ -65,7 +67,7 @@ export async function recomputeMastery(userId) {
       answers: evidence.length,
       uncertainAnswers: evidence.filter((e) => e.weightParts.confidence < 0.9).length,
       evidence: cont.steps,
-      params: { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE: { draws: RANGE.draws, percentiles: RANGE.percentiles } },
+      params: { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE: { draws: RANGE.draws, percentiles: RANGE.percentiles }, HINT, followUpsCount: followUpAffectsMastery() },
     });
   }
 

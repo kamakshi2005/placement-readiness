@@ -45,6 +45,12 @@ const answerSchema = new mongoose.Schema(
     itemId: { type: mongoose.Schema.Types.ObjectId, ref: 'Item', index: true },
     feedbackShownAt: Date, // practice: score + key points shown right after answering
 
+    // Phase 4: main = a planned / selected question; followup = a probing follow-up on the main answer
+    // at parentIndex; retry = a hinted second attempt at the main question at parentIndex (practice)
+    kind: { type: String, enum: ['main', 'followup', 'retry'], default: 'main' },
+    parentIndex: Number,
+    hinted: Boolean, // the student saw a hint before answering (retry)
+
     // The student has seen the model answer for this question. Later phases discount repeat
     // questions whose answer the student already saw.
     referenceShown: { type: Boolean, default: false },

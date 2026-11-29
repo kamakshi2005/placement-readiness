@@ -1,7 +1,8 @@
 # Phase 4 plan: follow-up questions
 
-Status: **awaiting approval** (2026-11-29). Approving this plan also approves the defaults in
-section 9; anything listed there can be changed before the build starts.
+Status: **approved 2026-11-29 and implemented** (see CLAUDE.md "Phase 4" and the Decision log for the additions and
+deviations: 15 s time-box, hint-leak check, follow-ups count towards the limits, FOLLOWUP_AFFECTS_MASTERY,
+follow-ups/retries stored as questions of their own, hinted guess capped at 0.40).
 
 ## 1. Goal (in plain words)
 Today every question stands alone: the student answers and the interview moves on. Phase 4 adds

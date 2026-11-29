@@ -15,6 +15,7 @@
 import { fitCurve, curveDensity } from '../../utils/beta.js';
 import { PARAMS, CURVES, RANGE } from '../../config/mastery.js';
 import { LEVEL_PARAMS } from '../../config/adaptive.js';
+import { HINT } from '../../config/followups.js';
 
 const curveCache = new Map();
 
@@ -65,7 +66,10 @@ export function traceSkill(prior, evidence, { params = PARAMS, model = 'continuo
     // learnBefore: true = the between-interview rate; a number = that rate (practice: per question)
     if (ev.learnBefore) p = learnStep(p, typeof ev.learnBefore === 'number' ? ev.learnBefore : params.learn);
     const pBefore = p;
-    if (ev.weight > 0) p = bayesUpdate(p, likelihoods(ev.score, levelParams(ev.level, params, curves), model, curves), ev.weight);
+    if (ev.weight > 0) {
+      const lp = levelParams(ev.level, params, curves);
+      p = bayesUpdate(p, likelihoods(ev.score, ev.hinted ? hintedParams(lp) : lp, model, curves), ev.weight);
+    }
     steps.push({ ...ev, pBefore, pAfter: p });
   }
   return { p, steps };
@@ -85,6 +89,20 @@ export function levelParams(level, params = PARAMS, curves = CURVES) {
   const guess = Math.min(0.5, Math.max(curves.eps * (1 - curves.cut) + 0.01, lv.guess * (params.guess / PARAMS.guess)));
   const slip = Math.min(0.45, Math.max(curves.eps * curves.cut + 0.01, lv.slip * (params.slip / PARAMS.slip)));
   return { ...params, guess: r2(guess), slip: r2(slip) };
+}
+
+/**
+ * Phase 4: an answer given after a hint (practice retry, or a follow-up that names the missing area).
+ * The hint makes a good score more likely even WITHOUT mastery, so guess rises:
+ *   guess_hint = guess + HINT.guessShare·(1 − guess), capped at HINT.maxGuess (0.40)
+ * Cap: at guess 0.40 the not-mastered curve is flat (Beta(1, 1)); a higher guess would need a curve that
+ * rises towards 100, and then a higher score could count as WEAKER evidence. A guess that is already
+ * above the cap (range draws for easy questions) is kept, never lowered. Slip is unchanged.
+ * Result: easy 0.35 → 0.40, medium 0.20 → 0.40, hard 0.08 → 0.31.
+ */
+export function hintedParams(params) {
+  const raised = Math.min(HINT.maxGuess, params.guess + HINT.guessShare * (1 - params.guess));
+  return { ...params, guess: Math.round(Math.max(params.guess, raised) * 100) / 100 };
 }
 
 // ---------------- uncertainty range (parameter uncertainty) ----------------

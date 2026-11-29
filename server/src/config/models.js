@@ -19,6 +19,10 @@ export const TASK_MODELS = {
   eval: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'], // validation-script helpers (test answers)
   // Phase 3: one-time quality check of new item-bank questions (writing them uses `questions`)
   item_check: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'],
+  // Phase 4: probing follow-ups mid-interview, and hints for older bank items (checked by item_check,
+  // i.e. a DIFFERENT model than the one that wrote them)
+  probe: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+  hint: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
 };
 
 export const EMBED_MODEL = process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-001';

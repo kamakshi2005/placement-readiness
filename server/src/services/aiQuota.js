@@ -90,8 +90,15 @@ export async function acquireSlot(model) {
   const { rpm, concurrency } = limitsFor(model);
   if (!pace.has(model)) pace.set(model, { active: 0, starts: [] });
   const p = pace.get(model);
+  const startedWaiting = Date.now();
+  let warned = false;
   for (;;) {
     const now = Date.now();
+    // a long wait for a slot means calls in flight are stuck (or slots leaked): make it visible
+    if (!warned && now - startedWaiting > 90000) {
+      warned = true;
+      console.warn(`[ai] ${model}: waited ${Math.round((now - startedWaiting) / 1000)} s for a request slot (${p.active}/${concurrency} in flight, ${p.starts.length}/${rpm} this minute)`);
+    }
     while (p.starts.length && now - p.starts[0] >= 60000) p.starts.shift();
     if (p.active < concurrency && p.starts.length < rpm) {
       p.active++;

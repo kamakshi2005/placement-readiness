@@ -10,6 +10,10 @@ import { evaluateAnswer } from '../scoring/evaluateSession.js';
 import { selectNext, needsStudyFirst } from './selection.js';
 import { pickItem, addItemsForSkills, recordItemAnswer, writeItems, checkItems } from './itemBank.js';
 import Item from '../../models/Item.js';
+import AnswerEvaluation from '../../models/AnswerEvaluation.js';
+import { probeAllowed, writeProbe, followUpQuestion } from '../followups/probe.js';
+import { ensureHints, chooseHint } from '../followups/hints.js';
+import { RETRY } from '../../config/followups.js';
 
 /** The student has used every active item of this (skill, level): write + check fresh ones for all levels */
 async function writeFreshItem(pick) {
@@ -76,8 +80,9 @@ export async function appendNext(sessionId, analyses) {
   const answeredCount = new Map();
   for (const q of session.questions) {
     const k = q.canonicalSkills[0];
-    asked.set(k, (asked.get(k) || 0) + 1);
-    if (answeredIdx.has(q.index)) answeredCount.set(k, (answeredCount.get(k) || 0) + 1);
+    asked.set(k, (asked.get(k) || 0) + 1); // follow-ups and retries count towards the per-skill cap
+    // "study first" counts main questions only: a retry is the same question, not a new attempt at the skill
+    if (answeredIdx.has(q.index) && (q.kind || 'main') === 'main') answeredCount.set(k, (answeredCount.get(k) || 0) + 1);
   }
   const stopped = [...(ad.stopped || [])];
   for (const t of ad.targets) {
@@ -215,36 +220,170 @@ export function advanceAdaptive(sessionId, analyses) {
 async function doAdvance(sessionId, analyses) {
   const session = await InterviewSession.findById(sessionId).select('+questions.reference').lean();
   const unscored = await Answer.find({ session: sessionId, evaluation: { $exists: false } }).sort({ questionIndex: 1 });
-  const before = new Map(session.adaptive.targets.map((t) => [t.skill, null]));
-  const preDocs = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p').lean();
-  preDocs.forEach((d) => before.set(d.skill, d.p));
+  const before = await storedMastery(session);
 
-  let lastEvaluation = null;
-  let lastAnswer = null;
+  let last = null; // { answer, evaluation, question } of the last answer scored now
   for (const a of unscored) {
     const q = session.questions[a.questionIndex];
-    lastEvaluation = await evaluateAnswer(a, q);
-    lastAnswer = a;
-    if (q.itemId && a.status !== 'not_reached') await recordItemAnswer(q.itemId, lastEvaluation.score);
-    const feedback = session.adaptive.goal === 'practice' ? { feedbackShownAt: new Date() } : {};
-    await Answer.updateOne({ _id: a._id }, { $set: { itemId: q.itemId, ...feedback } });
+    const evaluation = await evaluateAnswer(a, q);
+    last = { answer: a, evaluation, question: q };
+    // item statistics: unaided main answers only (a hinted retry would make the item look easier)
+    if (q.itemId && (q.kind || 'main') === 'main' && a.status !== 'not_reached') await recordItemAnswer(q.itemId, evaluation.score);
+    await Answer.updateOne({ _id: a._id }, { $set: { itemId: q.itemId } });
   }
   await InterviewSession.updateOne(
     { _id: sessionId },
     { $set: { 'scoring.done': await Answer.countDocuments({ session: sessionId, evaluation: { $exists: true } }), 'scoring.total': session.questions.length } }
   );
 
-  const next = await appendNext(sessionId, analyses);
-  // mastery after (appendNext recomputed it)
-  const postDocs = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p').lean();
-  const after = new Map(postDocs.map((d) => [d.skill, d.p]));
-  // For the skill just answered: "before" = P right before this answer, i.e. AFTER the learning step
-  // from feedback seen since the last answer; "beforeLearning" = the stored value before that step
-  // (so "2 % → 3 % after a weak answer" is shown as "7 % after learning → 3 %").
-  const postFull = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill evidence').lean();
+  // Phase 4, practice: a weak first attempt may get ONE hint + a second attempt (no feedback yet: the key
+  // points would give the second attempt away)
+  if (last && session.adaptive.goal === 'practice') {
+    const offer = await retryOffer(session, last);
+    if (offer) {
+      await InterviewSession.updateOne({ _id: sessionId }, { $set: { 'adaptive.pendingRetry': { ...offer, offeredAt: new Date() } } });
+      return { retryOffered: true, cards: [], masteryChange: [], ended: null };
+    }
+  }
+
+  // Phase 4, assessment: maybe a probing follow-up on what the student just wrote (time-boxed)
+  if (last && session.adaptive.goal === 'assess') {
+    const allowed = probeAllowed({ question: last.question, answer: last.answer, questions: session.questions });
+    if (allowed.ok) {
+      const evaluation = last.evaluation.toObject ? last.evaluation.toObject() : last.evaluation;
+      const r = await writeProbe({ question: last.question, answer: last.answer.text, evaluation });
+      const log = { parentIndex: last.question.index, asked: !!r.followUp, reason: r.skipped, rejected: r.rejected, ms: r.followUp?.ms ?? r.ms, at: new Date() };
+      if (r.followUp) {
+        const fq = {
+          ...followUpQuestion(last.question, r.followUp, session.questions.length),
+          // neutral live reason: the purpose ("an area you did not cover") would give feedback mid-assessment
+          selection: { goal: 'assess', reason: 'A follow-up on what you wrote in your previous answer.' },
+        };
+        await InterviewSession.updateOne({ _id: sessionId, 'questions.index': { $ne: fq.index } }, { $push: { questions: fq, followUpLog: log } });
+        await recomputeMastery(session.user);
+        return finishStep(session, [], before, analyses, { appended: fq });
+      }
+      await InterviewSession.updateOne({ _id: sessionId }, { $push: { followUpLog: log } });
+    }
+  }
+
+  // feedback cards: a retry is shown together with its first attempt
+  const cards = [];
+  if (last) {
+    if (last.question.kind === 'retry') cards.push(await answerWithEvaluation(sessionId, last.question.parentIndex));
+    cards.push({ answer: last.answer, evaluation: last.evaluation });
+  }
+  return finishStep(session, cards, before, analyses);
+}
+
+/** Stored mastery per target skill (before this step) */
+async function storedMastery(session) {
+  const before = new Map(session.adaptive.targets.map((t) => [t.skill, null]));
+  const docs = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p').lean();
+  docs.forEach((d) => before.set(d.skill, d.p));
+  return before;
+}
+
+async function answerWithEvaluation(sessionId, questionIndex) {
+  const answer = await Answer.findOne({ session: sessionId, questionIndex });
+  const evaluation = answer?.evaluation ? await AnswerEvaluation.findById(answer.evaluation).select('-runs.raw').lean() : null;
+  return { answer, evaluation };
+}
+
+/**
+ * Practice: should this scored answer get a hint + second attempt? (Phase 4 defaults)
+ * Only a MAIN bank question on a skill that was < 50 % before the answer, scored < 60, with text, while the
+ * session and skill limits leave room (the retry counts towards them), and only if a checked hint exists for
+ * a key point the answer missed (older items get their hints back-filled first, time-boxed).
+ */
+export function retryEligible({ question, answer, evaluation, questions, maxQuestions }) {
+  if ((question.kind || 'main') !== 'main' || !question.itemId) return false;
+  if (!['answered', 'timed_out'].includes(answer.status) || !(answer.text || '').trim()) return false;
+  if (!(evaluation.score < RETRY.belowScore)) return false;
+  if (!(question.selection?.pBefore < RETRY.belowP)) return false;
+  if (questions.length >= maxQuestions) return false;
+  const skill = question.canonicalSkills?.[0];
+  return questions.filter((q) => q.canonicalSkills?.[0] === skill).length < ADAPTIVE.maxPerSkill;
+}
+
+async function retryOffer(session, last) {
+  if (!retryEligible({ ...last, questions: session.questions, maxQuestions: session.adaptive.maxQuestions })) return null;
+  let keyPoints;
+  try {
+    keyPoints = await ensureHints(last.question.itemId, { deadlineMs: RETRY.deadlineMs });
+  } catch (e) {
+    console.warn('[retry] hints unavailable:', e.message);
+    return null;
+  }
+  const hint = chooseHint(keyPoints, last.evaluation.keyPoints);
+  if (!hint) return null;
+  return { parentIndex: last.question.index, keyPointId: hint.keyPointId, hint: hint.text, hintSource: 'item' };
+}
+
+/**
+ * Practice: the student answered the retry offer.
+ * accept -> append the retry question (same question, same key points, the hint; counts towards the limits)
+ *           and return null (the caller serves it);
+ * decline -> feedback for the first attempt now, then the next question; returns the step result.
+ */
+export async function resolveRetry(sessionId, accept, analyses) {
+  const session = await InterviewSession.findById(sessionId).select('+questions.reference').lean();
+  const pr = session.adaptive?.pendingRetry;
+  if (!pr) return null;
+  if (accept) {
+    const parent = session.questions[pr.parentIndex];
+    const retry = {
+      index: session.questions.length,
+      kind: 'retry',
+      parentIndex: parent.index,
+      category: parent.category,
+      skills: parent.skills,
+      canonicalSkills: parent.canonicalSkills,
+      skillSource: parent.skillSource,
+      difficulty: parent.difficulty,
+      timeLimitSec: RETRY.timeLimitSec,
+      text: parent.text,
+      reference: parent.reference,
+      itemId: parent.itemId,
+      hint: { keyPointId: pr.keyPointId, text: pr.hint, source: pr.hintSource },
+      selection: {
+        goal: 'practice',
+        reason: 'Second attempt at the same question, with a hint. Your first answer is shown below: improve or rewrite it. A hinted answer counts as weaker evidence of mastery than an unaided one.',
+        pBefore: parent.selection?.pBefore,
+      },
+    };
+    await InterviewSession.updateOne(
+      { _id: sessionId, 'adaptive.pendingRetry': { $exists: true }, 'questions.index': { $ne: retry.index } },
+      { $push: { questions: retry }, $unset: { 'adaptive.pendingRetry': 1 } }
+    );
+    return null;
+  }
+  await InterviewSession.updateOne({ _id: sessionId }, { $unset: { 'adaptive.pendingRetry': 1 } });
+  const before = await storedMastery(session);
+  return finishStep(session, [await answerWithEvaluation(sessionId, pr.parentIndex)], before, analyses);
+}
+
+/**
+ * Show feedback (practice), append the next question (unless one was just appended) or end the session,
+ * and report the mastery change.
+ */
+async function finishStep(session, cards, before, analyses, { appended } = {}) {
+  const sessionId = session._id;
+  // practice: feedback is shown NOW (this is what makes the questions "seen" and allows learning)
+  if (session.adaptive.goal === 'practice' && cards.length) {
+    await Answer.updateMany({ _id: { $in: cards.map((c) => c.answer._id) }, feedbackShownAt: { $exists: false } }, { $set: { feedbackShownAt: new Date() } });
+  }
+  const next = appended ? { appended } : await appendNext(sessionId, analyses);
+
+  // mastery after (appendNext recomputed it). For the skill just answered: "before" = P right before this
+  // answer (for a retry: before its FIRST attempt), i.e. AFTER the learning step from feedback seen since the
+  // last answer; "beforeLearning" = the stored value before that step ("7 % after learning → 3 %").
+  const post = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p evidence').lean();
+  const after = new Map(post.map((d) => [d.skill, d.p]));
+  const firstCard = cards[0]?.answer;
   const stepOf = new Map();
-  for (const d of postFull) {
-    const step = lastAnswer && d.evidence.find((e) => String(e.answer) === String(lastAnswer._id));
+  for (const d of post) {
+    const step = firstCard && d.evidence.find((e) => String(e.answer) === String(firstCard._id));
     if (step) stepOf.set(d.skill, step);
   }
   const masteryChange = session.adaptive.targets.map((t) => {
@@ -265,10 +404,5 @@ async function doAdvance(sessionId, analyses) {
       { $set: { status: 'completed', completedAt: new Date(), 'adaptive.endReason': next.ended, 'scoring.status': 'done', 'scoring.finishedAt': new Date() } }
     );
   }
-  return {
-    evaluation: lastEvaluation,
-    answer: lastAnswer,
-    masteryChange,
-    ended: next.ended || null,
-  };
+  return { cards, masteryChange, ended: next.ended || null };
 }

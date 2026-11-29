@@ -33,6 +33,24 @@ const questionSchema = new mongoose.Schema(
       type: { goal: String, reason: String, infoGain: Number, predictedSuccess: Number, pBefore: Number },
       default: undefined,
     },
+    // Phase 4: follow-ups and retries are questions of their own, inserted right after their main
+    // question (parentIndex), so the timer / refresh / scoring logic works for them unchanged
+    kind: { type: String, enum: ['main', 'followup', 'retry'], default: 'main' },
+    parentIndex: Number,
+    // probing follow-up: why it was asked and which words of the student's answer it refers to
+    followUp: {
+      type: {
+        purpose: String, // clarify | deepen | challenge | missing
+        quote: { start: Number, end: Number, text: String, matchType: String },
+        model: String,
+        modelVersion: String,
+        promptVersion: String,
+        ms: Number, // how long writing it took
+      },
+      default: undefined,
+    },
+    // retry: the hint shown (points to a key point the first attempt missed, without stating it)
+    hint: { type: { keyPointId: String, text: String, source: String }, default: undefined },
   },
   { _id: false }
 );
@@ -65,6 +83,8 @@ const interviewSessionSchema = new mongoose.Schema(
         targets: [{ _id: false, skill: String, name: String, importance: String, pStart: Number }],
         stopped: [{ _id: false, skill: String, name: String, reason: String }], // "study first" etc.
         endReason: String,
+        // Phase 4 (practice): a hint + second attempt is on offer for the answer at parentIndex
+        pendingRetry: { type: { parentIndex: Number, keyPointId: String, hint: String, hintSource: String, offeredAt: Date }, default: undefined },
       },
       default: undefined,
     },
@@ -83,6 +103,10 @@ const interviewSessionSchema = new mongoose.Schema(
     // (incl. missing ones), which already reveals the gist of the model answers — later
     // phases should treat repeat questions after this date as "seen", like referenceShown.
     resultsViewedAt: Date,
+
+    // Phase 4: every follow-up attempt (asked, or why not, and how long writing it took)
+    // (rejected = a follow-up the code checks refused, kept for review; never shown to the student)
+    followUpLog: [{ _id: false, parentIndex: Number, asked: Boolean, reason: String, rejected: { purpose: String, text: String }, ms: Number, at: Date }],
 
     config: {
       genModel: String, // requested model for question writing

@@ -9,14 +9,35 @@ import { modelInfo } from '../services/llm.js';
 import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import { normalizeKeyPoints } from '../services/questionGenerator.js';
 import { queueSessionScoring } from '../services/scoring/evaluateSession.js';
-import { startAdaptive, advanceAdaptive } from '../services/adaptive/adaptiveSession.js';
+import { startAdaptive, advanceAdaptive, resolveRetry } from '../services/adaptive/adaptiveSession.js';
 import SkillMastery from '../models/SkillMastery.js';
+import { probeAllowed, writeProbe, followUpQuestion } from '../services/followups/probe.js';
+import { withSessionLock } from '../services/sessionLock.js';
+import { followUpAffectsMastery } from '../config/followups.js';
 
 const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
 // What the student may see of a question DURING the interview: no skills, no difficulty,
 // and never the reference answer (so the test isn't given away).
-const liveQuestion = (q) => ({ index: q.index, category: q.category, text: q.text, timeLimitSec: q.timeLimitSec });
+const liveQuestion = (q) => ({
+  index: q.index,
+  category: q.category,
+  text: q.text,
+  timeLimitSec: q.timeLimitSec,
+  kind: q.kind || 'main',
+  ...(q.kind === 'followup' && { quote: q.followUp?.quote?.text }), // "You wrote: …"
+  ...(q.kind === 'retry' && { hint: q.hint?.text }),
+});
+
+/** Numbering that ignores follow-ups/retries: "Question 3 of 8", "Follow-up to question 3" */
+function numbering(session, q) {
+  // adaptive: follow-ups and retries count towards the 10-question limit, so they are numbered too
+  if (session.mode === 'adaptive') return { number: q.index + 1, mainTotal: session.adaptive?.maxQuestions };
+  const mains = session.questions.filter((x) => (x.kind || 'main') === 'main');
+  const mainIdx = (x) => mains.findIndex((m) => m.index === x.index);
+  const anchor = (q.kind || 'main') === 'main' ? q : session.questions[q.parentIndex];
+  return { number: mainIdx(anchor) + 1, mainTotal: mains.length };
+}
 
 /** The analyses fields the mastery priors need */
 const userAnalyses = (userId) => Analysis.find({ user: userId }).select('createdAt results.jdSkill results.canonical results.status').lean();
@@ -81,6 +102,12 @@ async function loadOwnSession(req) {
  * answer, and the session only advances if it is still on `idx`.
  */
 async function recordAnswer(session, idx, { text, status }) {
+  await saveAnswer(session, idx, { text, status });
+  await advanceSession(session, idx);
+}
+
+/** Save the Answer document for question `idx` (does not move the session on) */
+async function saveAnswer(session, idx, { text, status }) {
   const q = session.questions[idx];
   const now = new Date();
   try {
@@ -105,12 +132,19 @@ async function recordAnswer(session, idx, { text, status }) {
       timeTakenSec: q.shownAt && status !== 'not_reached' ? Math.round((now - q.shownAt) / 1000) : undefined,
       timeLimitSec: q.timeLimitSec,
       itemId: q.itemId,
+      kind: q.kind || 'main',
+      parentIndex: q.parentIndex,
+      ...(q.kind === 'retry' && { hinted: true }),
     });
   } catch (e) {
     // Answer already saved (e.g. crash between the two writes last time) -> just advance
     if (e.code !== 11000) throw e;
   }
+}
 
+/** Move the session past question `idx` (completes a fixed interview after its last question) */
+async function advanceSession(session, idx) {
+  const now = new Date();
   // adaptive sessions keep appending questions, so they are ended by the engine, not here
   const last = session.mode !== 'adaptive' && idx === session.questions.length - 1;
   const update = last
@@ -128,6 +162,36 @@ async function recordAnswer(session, idx, { text, status }) {
 }
 
 /**
+ * Fixed interviews (Phase 4): after a main answer, maybe write a probing follow-up (time-boxed) and
+ * insert it right after that question. Later questions are not answered yet, so renumbering them is
+ * safe; the whole array is replaced in ONE conditional update (loaded WITH reference answers).
+ * Every attempt is logged on the session (asked or why not, and how long it took).
+ * @returns true if a follow-up was inserted
+ */
+async function maybeInsertFollowUp(session, idx, { text, status }) {
+  const q = session.questions[idx];
+  const allowed = probeAllowed({ question: q, answer: { text, status }, questions: session.questions });
+  if (!allowed.ok) return false;
+  const full = await InterviewSession.findById(session._id).select('+questions.reference').lean();
+  const result = await writeProbe({ question: full.questions[idx], answer: text });
+  const log = { parentIndex: q.index, asked: !!result.followUp, reason: result.skipped, rejected: result.rejected, ms: result.followUp?.ms ?? result.ms, at: new Date() };
+  if (!result.followUp) {
+    await InterviewSession.updateOne({ _id: session._id }, { $push: { followUpLog: log } });
+    return false;
+  }
+  const questions = [
+    ...full.questions.slice(0, idx + 1),
+    followUpQuestion(full.questions[idx], result.followUp, idx + 1),
+    ...full.questions.slice(idx + 1).map((x) => ({ ...x, index: x.index + 1, ...(x.parentIndex != null && x.parentIndex > idx && { parentIndex: x.parentIndex + 1 }) })),
+  ];
+  const res = await InterviewSession.updateOne(
+    { _id: session._id, currentIndex: idx, status: 'in_progress', questions: { $size: full.questions.length } },
+    { $set: { questions }, $push: { followUpLog: log } }
+  );
+  return res.modifiedCount === 1;
+}
+
+/**
  * Return the current question, starting its timer on first view. If the student was away
  * longer than the time limit (+ grace), the question is recorded as timed out and the next
  * one is served — so refreshing or leaving the page never resets or pauses the timer.
@@ -135,6 +199,10 @@ async function recordAnswer(session, idx, { text, status }) {
 async function currentPayload(session) {
   let lastResult = null; // adaptive: the answer just scored + mastery change
   while (session.status === 'in_progress') {
+    // Practice (Phase 4): a hint + second attempt is on offer -> wait for the student's choice
+    if (session.mode === 'adaptive' && session.adaptive?.pendingRetry && session.currentIndex >= session.questions.length) {
+      return { status: 'in_progress', total: session.questions.length, retryOffer: await retryOfferView(session), ...(await adaptiveExtras(session, lastResult)) };
+    }
     // Adaptive: the current question was answered -> score it now and append the next one (or end)
     if (session.mode === 'adaptive' && session.currentIndex >= session.questions.length) {
       lastResult = await advanceAdaptive(session._id, await userAnalyses(session.user));
@@ -157,10 +225,18 @@ async function currentPayload(session) {
       await recordAnswer(session, idx, { text: '', status: 'timed_out' });
       continue;
     }
+    // retry: show the first attempt again next to the hint
+    const firstAnswer =
+      q.kind === 'retry' ? (await Answer.findOne({ session: session._id, questionIndex: q.parentIndex }).select('text').lean())?.text : undefined;
     return {
       status: 'in_progress',
       total: session.questions.length,
-      question: { ...liveQuestion(q), ...(session.mode === 'adaptive' && { reason: q.selection?.reason, skill: q.skills[0] }) },
+      question: {
+        ...liveQuestion(q),
+        ...numbering(session, q),
+        ...(firstAnswer != null && { firstAnswer }),
+        ...(session.mode === 'adaptive' && { reason: q.selection?.reason, skill: q.skills[0] }),
+      },
       remainingSec: Math.max(0, Math.round(q.timeLimitSec - elapsed)),
       ...(await adaptiveExtras(session, lastResult)),
     };
@@ -172,25 +248,50 @@ async function currentPayload(session) {
 async function adaptiveExtras(session, lastResult) {
   if (session.mode !== 'adaptive') return {};
   const out = { adaptive: await adaptiveView(session) };
-  if (lastResult) {
+  // practice shows feedback right away (assessment gives none until the end); a retry offer shows
+  // no feedback yet: the key points would give the second attempt away
+  if (lastResult && !lastResult.retryOffered) {
     out.lastResult = {
       masteryChange: lastResult.masteryChange,
       ended: lastResult.ended,
-      // assessment mode gives no feedback until the end; practice shows it right away
-      ...(session.adaptive.goal === 'practice' &&
-        lastResult.answer && {
-          answerText: lastResult.answer.text,
-          answerStatus: lastResult.answer.status,
-          questionIndex: lastResult.answer.questionIndex,
-          questionText: session.questions[lastResult.answer.questionIndex]?.text,
-          questionSkill: session.questions[lastResult.answer.questionIndex]?.skills?.[0],
-          questionLevel: session.questions[lastResult.answer.questionIndex]?.difficulty,
-          questionReason: session.questions[lastResult.answer.questionIndex]?.selection?.reason,
-          evaluation: evaluationView(lastResult.evaluation?.toObject ? lastResult.evaluation.toObject() : lastResult.evaluation),
-        }),
+      ...(session.adaptive.goal === 'practice' && lastResult.cards?.length && { cards: lastResult.cards.map((c) => feedbackCard(session, c)) }),
     };
   }
   return out;
+}
+
+/** One practice feedback card: the question, the answer and its evaluation (first attempt, or retry) */
+function feedbackCard(session, { answer, evaluation }) {
+  const q = session.questions[answer.questionIndex];
+  return {
+    questionIndex: answer.questionIndex,
+    kind: q?.kind || 'main',
+    questionText: q?.text,
+    questionSkill: q?.skills?.[0],
+    questionLevel: q?.difficulty,
+    questionReason: q?.selection?.reason,
+    hint: q?.hint?.text,
+    answerText: answer.text,
+    answerStatus: answer.status,
+    evaluation: evaluationView(evaluation?.toObject ? evaluation.toObject() : evaluation),
+  };
+}
+
+/** Practice: what the student sees when a hint + second attempt is offered (score only, no feedback yet) */
+async function retryOfferView(session) {
+  const pr = session.adaptive.pendingRetry;
+  const q = session.questions[pr.parentIndex];
+  const a = await Answer.findOne({ session: session._id, questionIndex: pr.parentIndex }).select('text score scoreMin scoreMax').lean();
+  return {
+    parentIndex: pr.parentIndex,
+    questionText: q.text,
+    skill: q.skills?.[0],
+    level: q.difficulty,
+    answerText: a?.text,
+    score: a?.score,
+    scoreMin: a?.scoreMin,
+    scoreMax: a?.scoreMax,
+  };
 }
 
 // POST /api/interviews  { analysisId, mode?, preset? }
@@ -287,33 +388,69 @@ export async function startInterview(req, res) {
 
 // GET /api/interviews/:id/current
 export async function getCurrent(req, res) {
-  const session = await loadOwnSession(req);
-  res.json(await currentPayload(session));
+  const first = await loadOwnSession(req);
+  // same lock as submitting: a refresh while a follow-up is being written waits for it
+  res.json(await withSessionLock(first._id, async () => currentPayload(await InterviewSession.findById(first._id))));
 }
 
 // POST /api/interviews/:id/answer  { index, text, action: 'submit' | 'skip' | 'timeout' }
 export async function submitAnswer(req, res) {
-  const session = await loadOwnSession(req);
-  if (!session.user.equals(req.user._id)) throw httpError(403, 'Only the student can answer their interview');
-  if (session.status !== 'in_progress') throw httpError(409, 'This interview is already finished');
+  const first = await loadOwnSession(req);
+  if (!first.user.equals(req.user._id)) throw httpError(403, 'Only the student can answer their interview');
 
-  const idx = Number(req.body.index);
-  if (idx !== session.currentIndex) {
-    // stale tab or double click: tell the client where the interview really is
-    return res.status(409).json({ message: 'That question was already answered', current: await currentPayload(session) });
-  }
+  // one request at a time per session: writing a follow-up can take up to 15 s after the answer is saved
+  const out = await withSessionLock(first._id, async () => {
+    let session = await InterviewSession.findById(first._id);
+    if (session.status !== 'in_progress') throw httpError(409, 'This interview is already finished');
 
-  const q = session.questions[idx];
-  const text = String(req.body.text ?? '');
-  const elapsed = q.shownAt ? (Date.now() - q.shownAt) / 1000 : 0;
+    const idx = Number(req.body.index);
+    if (idx !== session.currentIndex || idx >= session.questions.length) {
+      // stale tab or double click: tell the client where the interview really is
+      return { stale: true, current: await currentPayload(session) };
+    }
 
-  let status;
-  if (req.body.action === 'skip') status = 'skipped';
-  else if (req.body.action === 'timeout' || elapsed > q.timeLimitSec + GRACE_SEC) status = 'timed_out';
-  else status = text.trim() ? 'answered' : 'skipped';
+    const q = session.questions[idx];
+    const text = String(req.body.text ?? '');
+    const elapsed = q.shownAt ? (Date.now() - q.shownAt) / 1000 : 0;
 
-  await recordAnswer(session, idx, { text, status });
-  res.json({ recorded: status, ...(await currentPayload(session)) });
+    let status;
+    if (req.body.action === 'skip') status = 'skipped';
+    else if (req.body.action === 'timeout' || elapsed > q.timeLimitSec + GRACE_SEC) status = 'timed_out';
+    else status = text.trim() ? 'answered' : 'skipped';
+
+    await saveAnswer(session, idx, { text, status });
+    // Phase 4, fixed interviews: maybe a probing follow-up right after this question (assessment
+    // sessions do this in the adaptive engine, after scoring the answer)
+    if (session.mode !== 'adaptive' && (await maybeInsertFollowUp(session, idx, { text, status }))) {
+      session = await InterviewSession.findById(session._id);
+    }
+    await advanceSession(session, idx);
+    return { recorded: status, ...(await currentPayload(session)) };
+  });
+  if (out.stale) return res.status(409).json({ message: 'That question was already answered', current: out.current });
+  res.json(out);
+}
+
+// POST /api/interviews/:id/retry  { accept: true | false } — practice: take the hint + second attempt, or
+// see the feedback for the first attempt
+export async function answerRetryOffer(req, res) {
+  const first = await loadOwnSession(req);
+  if (!first.user.equals(req.user._id)) throw httpError(403, 'Only the student can answer their interview');
+  const out = await withSessionLock(first._id, async () => {
+    const session = await InterviewSession.findById(first._id);
+    if (session.status !== 'in_progress' || !session.adaptive?.pendingRetry) return { stale: true, current: await currentPayload(session) };
+    const lastResult = await resolveRetry(session._id, !!req.body.accept, await userAnalyses(session.user));
+    const fresh = await InterviewSession.findById(session._id);
+    return lastResult ? { ...(await currentPayloadAfter(fresh, lastResult)) } : await currentPayload(fresh);
+  });
+  if (out.stale) return res.status(409).json({ message: 'That offer was already answered', current: out.current });
+  res.json(out);
+}
+
+/** currentPayload, carrying the feedback of a declined retry offer */
+async function currentPayloadAfter(session, lastResult) {
+  const payload = await currentPayload(session);
+  return { ...payload, ...(await adaptiveExtras(session, lastResult)) };
 }
 
 // POST /api/interviews/:id/abandon — remaining questions are stored as "not_reached"
@@ -333,12 +470,16 @@ export async function abandonInterview(req, res) {
           difficulty: session.questions[i].difficulty, phase: session.phase, mode: session.mode,
           studyGroup: session.studyGroup, attemptNumber: session.attemptNumber, text: '',
           status: 'not_reached', shownAt: session.questions[i].shownAt, timeLimitSec: session.questions[i].timeLimitSec,
+          kind: session.questions[i].kind || 'main', parentIndex: session.questions[i].parentIndex,
         },
       },
       { upsert: true }
     );
   }
-  const upd = await InterviewSession.updateOne({ _id: session._id, status: 'in_progress' }, { $set: { status: 'abandoned', completedAt: new Date() } });
+  const upd = await InterviewSession.updateOne(
+    { _id: session._id, status: 'in_progress' },
+    { $set: { status: 'abandoned', completedAt: new Date() }, $unset: { 'adaptive.pendingRetry': 1 } }
+  );
   if (upd.modifiedCount) queueSessionScoring(session._id); // answered questions still get scored
   res.json({ status: 'abandoned' });
 }
@@ -359,6 +500,11 @@ export async function getResults(req, res) {
     const e = a?.evaluation ? evals.get(String(a.evaluation)) : null;
     return {
       index: q.index,
+      kind: q.kind || 'main',
+      parentIndex: q.parentIndex,
+      // follow-up: why we asked it (purpose + the student's own words); retry: the hint shown
+      ...(q.kind === 'followup' && { followUp: { purpose: q.followUp?.purpose, quote: q.followUp?.quote?.text } }),
+      ...(q.kind === 'retry' && { hint: q.hint?.text }),
       category: q.category,
       text: q.text,
       skills: q.skills,
@@ -370,10 +516,11 @@ export async function getResults(req, res) {
     };
   });
 
-  // Per-skill summary: average score of the scored answers that tested each skill
+  // Per-skill summary + overall: average score of the scored MAIN answers (follow-ups and hinted retries are
+  // shown with their own scores, but are not independent questions, so they don't enter the averages)
   const skills = new Map();
   for (const it of items) {
-    if (!it.evaluation) continue;
+    if (!it.evaluation || it.kind !== 'main') continue;
     for (const s of it.skills) {
       const row = skills.get(s) || { skill: s, scores: [], uncertain: false };
       row.scores.push(it.evaluation.score);
@@ -381,12 +528,13 @@ export async function getResults(req, res) {
       skills.set(s, row);
     }
   }
-  const scored = items.filter((it) => it.evaluation);
+  const scored = items.filter((it) => it.evaluation && it.kind === 'main');
   if (scored.length && session.user.equals(req.user._id) && !session.resultsViewedAt) {
     await InterviewSession.updateOne({ _id: session._id, resultsViewedAt: { $exists: false } }, { $set: { resultsViewedAt: new Date() } });
   }
   res.json({
     adaptive: await adaptiveView(session),
+    followUpsAffectMastery: followUpAffectsMastery(),
     scoring: { status: session.scoring?.status || 'none', total: session.scoring?.total, done: session.scoring?.done, error: session.scoring?.error },
     overall: scored.length ? Math.round(scored.reduce((t, it) => t + it.evaluation.score, 0) / scored.length) : null,
     items,
@@ -468,7 +616,7 @@ export async function getInterview(req, res) {
       questions: session.questions.map((q) => {
         const a = byIdx.get(q.index);
         return {
-          index: q.index, category: q.category, text: q.text, skills: q.skills, skillSource: q.skillSource,
+          index: q.index, kind: q.kind || 'main', parentIndex: q.parentIndex, category: q.category, text: q.text, skills: q.skills, skillSource: q.skillSource,
           difficulty: q.difficulty, timeLimitSec: q.timeLimitSec,
           answer: a ? { text: a.text, status: a.status, timeTakenSec: a.timeTakenSec } : null,
         };

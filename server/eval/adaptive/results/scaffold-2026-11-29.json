@@ -1,0 +1,129 @@
+{
+  "settings": {
+    "N": 20000,
+    "QUESTIONS": 6,
+    "RETRY": {
+      "belowP": 0.5,
+      "belowScore": 60,
+      "timeLimitSec": 120,
+      "deadlineMs": 15000
+    },
+    "WEIGHTS": {
+      "multiSkillShare": 0.5,
+      "skipped": 0.5,
+      "nearDuplicate": 0.5,
+      "retry": 0.5,
+      "followUp": 0.5
+    }
+  },
+  "scenarios": [
+    {
+      "id": "H0",
+      "name": "hint is useless (lift 0)",
+      "lift": 0,
+      "practice": {
+        "mainQuestions": 109736,
+        "predictedFirstSuccess": 0.4365032548424767,
+        "successWithoutScaffolding": 0.4444849456878326,
+        "successWithScaffolding": 0.6377852300065612,
+        "weakSkillQuestions": 97810,
+        "weakSuccessWithout": 0.4113076372559043,
+        "weakSuccessWith": 0.6281770780083836,
+        "retriesOffered": 57580,
+        "retrySuccess": 0.3683918027092741
+      },
+      "mastery": {
+        "discounted": {
+          "brier": 0.017586125813893898,
+          "accuracy": 0.97595,
+          "falseMastery": 0.003804819437954743,
+          "notYetMasteredAfter6": 0.16975493126120741
+        },
+        "unaided": {
+          "brier": 0.015498412737874528,
+          "accuracy": 0.97895,
+          "falseMastery": 0.003871570656164475,
+          "notYetMasteredAfter6": 0.16158597330145447
+        },
+        "ignored": {
+          "brier": 0.02086135782553813,
+          "accuracy": 0.973,
+          "falseMastery": 0.003804819437954743,
+          "notYetMasteredAfter6": 0.18131101813110181
+        }
+      }
+    },
+    {
+      "id": "H1",
+      "name": "hint helps as the model assumes (lift 0.25)",
+      "lift": 0.25,
+      "practice": {
+        "mainQuestions": 109797,
+        "predictedFirstSuccess": 0.43925152183333266,
+        "successWithoutScaffolding": 0.4453127134621164,
+        "successWithScaffolding": 0.7062396968951793,
+        "weakSkillQuestions": 97642,
+        "weakSuccessWithout": 0.41238401507547984,
+        "weakSuccessWith": 0.7057925892546241,
+        "retriesOffered": 57376,
+        "retrySuccess": 0.49932027328499723
+      },
+      "mastery": {
+        "discounted": {
+          "brier": 0.018613661175163963,
+          "accuracy": 0.9754,
+          "falseMastery": 0.004657351962741184,
+          "notYetMasteredAfter6": 0.1601609657947686
+        },
+        "unaided": {
+          "brier": 0.019964262195420152,
+          "accuracy": 0.97285,
+          "falseMastery": 0.004657351962741184,
+          "notYetMasteredAfter6": 0.15211267605633802
+        },
+        "ignored": {
+          "brier": 0.02076056981822874,
+          "accuracy": 0.97265,
+          "falseMastery": 0.004657351962741184,
+          "notYetMasteredAfter6": 0.17686116700201207
+        }
+      }
+    },
+    {
+      "id": "H2",
+      "name": "hint helps a lot (lift 0.6: model under-discounts)",
+      "lift": 0.6,
+      "practice": {
+        "mainQuestions": 109812,
+        "predictedFirstSuccess": 0.44246349647885297,
+        "successWithoutScaffolding": 0.4447692419771974,
+        "successWithScaffolding": 0.801724765963647,
+        "weakSkillQuestions": 97658,
+        "weakSuccessWithout": 0.4125110078027402,
+        "weakSuccessWith": 0.8138913350672756,
+        "retriesOffered": 57373,
+        "retrySuccess": 0.6832133581998501
+      },
+      "mastery": {
+        "discounted": {
+          "brier": 0.018263512909691887,
+          "accuracy": 0.9754,
+          "falseMastery": 0.0027229859865843128,
+          "notYetMasteredAfter6": 0.1606311956301841
+        },
+        "unaided": {
+          "brier": 0.028540177241579277,
+          "accuracy": 0.9598,
+          "falseMastery": 0.0034535432024971773,
+          "notYetMasteredAfter6": 0.15355047541978556
+        },
+        "ignored": {
+          "brier": 0.018821482834853107,
+          "accuracy": 0.97495,
+          "falseMastery": 0.002590157401872883,
+          "notYetMasteredAfter6": 0.17560186121788388
+        }
+      }
+    }
+  ]
+}

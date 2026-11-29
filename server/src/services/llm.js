@@ -57,23 +57,45 @@ export function classifyError(e) {
   };
 }
 
-/** One model, with retries for short-lived problems. Throws a classified error otherwise. */
-export async function callModel(model, request) {
+const deadlineError = () => Object.assign(new Error('time-box reached'), { kind: 'deadline', status: 504 });
+
+/**
+ * One model, with retries for short-lived problems. Throws a classified error otherwise.
+ * @param deadline optional absolute time (ms): never wait or retry past it (Phase 4 time-box)
+ */
+export async function callModel(model, request, { deadline } = {}) {
   const remaining = await remainingToday(model);
   if (remaining <= 0) throw Object.assign(new Error(`${model}: daily limit used up`), { kind: 'daily' });
 
   const delays = [2000, 6000];
   for (let attempt = 0; ; attempt++) {
+    if (deadline && Date.now() >= deadline) throw deadlineError();
     const release = await acquireSlot(model);
-    // cancel a request that hangs (the SDK has no default timeout)
+    // cancel a request that hangs (the SDK has no default timeout), or that runs past the time-box
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), limitsFor(model).timeoutMs);
+    const cutAt = deadline ? Math.min(limitsFor(model).timeoutMs, deadline - Date.now()) : limitsFor(model).timeoutMs;
+    const timer = setTimeout(() => ctrl.abort(), Math.max(1, cutAt));
+    // Hard stop 1 s later even if the SDK ignores the abort signal: observed once (Phase 4 testing), a
+    // request on a lite model stayed pending for 930 s after its abort and stalled an interview answer
+    let hardTimer;
+    const hardStop = new Promise((_, reject) => {
+      hardTimer = setTimeout(() => {
+        ctrl.abort();
+        reject(new Error('no response (hard timeout)'));
+      }, Math.max(1, cutAt) + 1000);
+    });
     try {
-      const res = await request(model, ctrl.signal);
+      const pending = request(model, ctrl.signal);
+      pending.catch(() => {}); // if the hard stop wins, a late rejection must not crash the process
+      const res = await Promise.race([pending, hardStop]);
       await countRequest(model);
       return res;
     } catch (e) {
       const timedOut = ctrl.signal.aborted;
+      if (timedOut && deadline && Date.now() >= deadline - 5) {
+        await countRequest(model); // the request was sent, so it counts
+        throw deadlineError();
+      }
       const c = timedOut ? { status: 504, overloaded: true } : classifyError(e);
       if (timedOut || c.status === 429 || c.overloaded) {
         console.log(`[ai] ${model}: ${timedOut ? `no response after ${limitsFor(model).timeoutMs / 1000} s` : c.daily ? 'daily limit' : c.perMinute ? 'per-minute limit' : `HTTP ${c.status}`} (attempt ${attempt + 1})`);
@@ -85,29 +107,32 @@ export async function callModel(model, request) {
       }
       // per-minute limit: wait as long as Google asks (max 60 s); overload: short backoff
       if ((c.perMinute || c.overloaded) && attempt < delays.length) {
-        await sleep(c.perMinute ? Math.min(c.retryAfterMs ?? 20000, 60000) : delays[attempt]);
+        const wait = c.perMinute ? Math.min(c.retryAfterMs ?? 20000, 60000) : delays[attempt];
+        if (deadline && Date.now() + wait >= deadline) throw deadlineError(); // no time left for a retry
+        await sleep(wait);
         continue;
       }
       if (c.perMinute || c.overloaded) throw Object.assign(new Error(`${model}: ${c.perMinute ? 'rate limited' : 'overloaded'}`), { kind: 'busy' });
       throw Object.assign(new Error(`AI service error (${model}): ${e.message}`), { kind: 'fatal', status: 502 });
     } finally {
       clearTimeout(timer);
+      clearTimeout(hardTimer);
       release();
     }
   }
 }
 
 /** Try each model of the task in order; return { res, model, fallbackFrom } */
-async function withFallback(task, request) {
+async function withFallback(task, request, deadline) {
   const models = modelsForTask(task);
   const problems = [];
   for (const model of models) {
     try {
-      const res = await callModel(model, request);
+      const res = await callModel(model, request, { deadline });
       if (model !== models[0]) console.log(`[ai] ${task}: answered by fallback ${model} (${problems.join('; ')})`);
       return { res, model, fallbackFrom: model !== models[0] ? models[0] : undefined };
     } catch (e) {
-      if (e.kind === 'fatal') throw e;
+      if (e.kind === 'fatal' || e.kind === 'deadline') throw e;
       problems.push(e.message);
     }
   }
@@ -125,9 +150,10 @@ async function withFallback(task, request) {
 /**
  * Ask the model for JSON that follows `schema` (Gemini structured output).
  * temperature 0 = least random, but NOT fully deterministic — callers cache results.
+ * @param deadlineMs optional time-box for the WHOLE call incl. retries and fallbacks (throws kind 'deadline')
  * @returns {{ data, meta: { task, model, modelVersion, fallbackFrom?, replayed? } }}
  */
-export async function generateJSON({ task, prompt, schema, temperature = 0 }) {
+export async function generateJSON({ task, prompt, schema, temperature = 0, deadlineMs }) {
   if (!task) throw new Error('generateJSON needs a task (see config/models.js)');
   const mode = llmMode();
   const key = fixtureKey('generate', { task, prompt, schema, temperature });
@@ -136,12 +162,14 @@ export async function generateJSON({ task, prompt, schema, temperature = 0 }) {
     return { data: r.data, meta: { ...r.meta, replayed: true } };
   }
 
+  const deadline = deadlineMs ? Date.now() + deadlineMs : undefined;
   const { res, model, fallbackFrom } = await withFallback(task, (m, signal) =>
     getClient().models.generateContent({
       model: m,
       contents: prompt,
       config: { temperature, responseMimeType: 'application/json', responseSchema: schema, abortSignal: signal },
-    })
+    }),
+    deadline
   );
   let data;
   try {

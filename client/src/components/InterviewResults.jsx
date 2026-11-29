@@ -128,14 +128,49 @@ function ModelAnswer({ sessionId, index, alreadyShown }) {
   );
 }
 
+// Phase 4: why a follow-up was asked (shown after the interview, not during it)
+export const PURPOSE_TEXT = {
+  clarify: 'to clarify something you wrote',
+  deepen: 'to go one step deeper into something you wrote',
+  challenge: 'to check a statement you made',
+  missing: 'about an important area your answer did not mention',
+};
+
+/** Phase 4 note under a follow-up / retry: what it means for averages and mastery */
+function DependentNote({ it, followUpsAffectMastery }) {
+  if (it.kind === 'retry') {
+    return (
+      <p className="mt-1 text-xs text-slate-500">
+        A second attempt after a hint: not part of the averages, and it counts as weaker evidence of mastery than an unaided answer (half weight, and a good score
+        is expected more often with a hint).
+      </p>
+    );
+  }
+  if (it.kind === 'followup') {
+    return (
+      <p className="mt-1 text-xs text-slate-500">
+        A follow-up is not part of the averages.{' '}
+        {it.category === 'hr'
+          ? 'HR answers never affect skill mastery.'
+          : followUpsAffectMastery
+            ? 'It counts towards skill mastery at half weight (it is not independent of your answer before it).'
+            : 'For now it does not change your skill mastery (follow-ups are still being reviewed).'}
+      </p>
+    );
+  }
+  return null;
+}
+
 // exported: practice mode shows the same card right after each answer
-export function AnswerCard({ sessionId, it }) {
+export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = false }) {
   const e = it.evaluation;
+  const kind = it.kind || 'main';
+  const title = kind === 'followup' ? 'Follow-up' : kind === 'retry' ? 'Second attempt, with a hint' : `Q${number ?? it.index + 1}`;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className={`rounded-xl border bg-white p-5 shadow-sm ${kind === 'main' ? 'border-slate-200' : 'ml-4 border-slate-200 border-l-4 border-l-slate-400 sm:ml-8'}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="font-medium text-slate-700">
-          Q{it.index + 1} · {CATEGORY_LABEL[it.category]}
+          {title} · {CATEGORY_LABEL[it.category]}
         </span>
         <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{it.difficulty}</span>
         <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{SOURCE_LABEL[it.skillSource]}</span>
@@ -144,7 +179,20 @@ export function AnswerCard({ sessionId, it }) {
         ))}
       </div>
       <p className="mt-2 text-slate-900">{it.text}</p>
-      {it.selection?.reason && <p className="mt-1 text-xs text-slate-500">Why this question: {it.selection.reason}</p>}
+      {kind === 'followup' && it.followUp ? (
+        <p className="mt-1 text-xs text-slate-500">
+          Why we asked this: {PURPOSE_TEXT[it.followUp.purpose] || 'a follow-up on your answer'}
+          {it.followUp.quote && <>, about your words “{it.followUp.quote}”</>}.
+        </p>
+      ) : (
+        kind === 'main' && it.selection?.reason && <p className="mt-1 text-xs text-slate-500">Why this question: {it.selection.reason}</p>
+      )}
+      {kind === 'retry' && it.hint && (
+        <p className="mt-1 rounded-md bg-sky-50 px-3 py-1.5 text-xs text-sky-900">
+          <span className="font-medium">Hint shown:</span> {it.hint}
+        </p>
+      )}
+      <DependentNote it={{ ...it, kind }} followUpsAffectMastery={followUpsAffectMastery} />
 
       <div className="mt-3 flex flex-wrap items-baseline gap-3">
         {e ? <ScoreText e={e} /> : <span className="text-sm text-slate-400">Scoring…</span>}
@@ -230,7 +278,7 @@ export function AnswerCard({ sessionId, it }) {
         </div>
       )}
 
-      {e && <ModelAnswer sessionId={sessionId} index={it.index} alreadyShown={it.answer?.referenceShown} />}
+      {e && kind !== 'retry' && <ModelAnswer sessionId={sessionId} index={it.index} alreadyShown={it.answer?.referenceShown} />}
     </div>
   );
 }
@@ -318,7 +366,9 @@ export default function InterviewResults({ interview }) {
         <p className="mt-1 text-sm text-slate-500">
           Attempt {interview.attemptNumber} ·{' '}
           {interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
-          {interview.total} questions
+          {data.items.filter((it) => (it.kind || 'main') === 'main').length} questions
+          {data.items.some((it) => it.kind === 'followup') && ` + ${data.items.filter((it) => it.kind === 'followup').length} follow-up(s)`}
+          {data.items.some((it) => it.kind === 'retry') && ` + ${data.items.filter((it) => it.kind === 'retry').length} second attempt(s)`}
         </p>
 
         {data.adaptive && <AdaptiveSummary a={data.adaptive} />}
@@ -385,9 +435,19 @@ export default function InterviewResults({ interview }) {
         )}
       </div>
 
-      {data.items.map((it) => (
-        <AnswerCard key={it.index} sessionId={interview._id} it={it} />
-      ))}
+      {/* follow-ups and retries are nested under their main question */}
+      {data.items
+        .filter((it) => (it.kind || 'main') === 'main')
+        .map((it, n) => (
+          <div key={it.index} className="space-y-2">
+            <AnswerCard sessionId={interview._id} it={it} number={n + 1} />
+            {data.items
+              .filter((x) => x.kind && x.kind !== 'main' && x.parentIndex === it.index)
+              .map((x) => (
+                <AnswerCard key={x.index} sessionId={interview._id} it={x} followUpsAffectMastery={data.followUpsAffectMastery} />
+              ))}
+          </div>
+        ))}
     </div>
   );
 }

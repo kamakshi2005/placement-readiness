@@ -30,6 +30,9 @@ export const WEIGHTS = {
   multiSkillShare: 0.5, // each skill of a 2-skill (project) question
   skipped: 0.5, // a skipped answer counts as score 0 at half weight
   nearDuplicate: 0.5, // repeat of a question the student had already seen (results / model answer)
+  // Phase 4: answers that are not independent of the main answer just before them
+  retry: 0.5, // hinted second attempt at the same question (also read with a raised guess, see HINT)
+  followUp: 0.5, // probing follow-up on the same question (only if FOLLOWUP_AFFECTS_MASTERY=true)
 };
 
 // Near-duplicate question detection: questions that share a skill AND have the same normalised
