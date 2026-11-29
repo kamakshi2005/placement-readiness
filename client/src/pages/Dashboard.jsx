@@ -52,7 +52,7 @@ export default function Dashboard() {
                       Attempt {iv.attemptNumber} · {iv.jdTitle || 'Untitled job'}
                     </p>
                     <p className="text-xs text-slate-500">
-                      {new Date(iv.createdAt).toLocaleDateString()} · {iv.phase} · {iv.mode === 'gap' ? 'gap-focused' : iv.mode} ·{' '}
+                      {new Date(iv.createdAt).toLocaleDateString()} · {iv.mode === 'adaptive' ? `adaptive ${iv.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : `${iv.phase} · ${iv.mode === 'gap' ? 'gap-focused' : iv.mode}`} ·{' '}
                       {iv.total} questions
                     </p>
                   </div>

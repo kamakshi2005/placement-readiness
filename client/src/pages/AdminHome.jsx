@@ -6,11 +6,15 @@ import { api } from '../lib/api.js';
 // not linked anymore — its code and API are kept but not built on.)
 export default function AdminHome() {
   const [usage, setUsage] = useState(null);
+  const [items, setItems] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     api('/admin/ai-usage')
       .then(setUsage)
+      .catch((e) => setError(e.message));
+    api('/admin/item-stats')
+      .then(setItems)
       .catch((e) => setError(e.message));
   }, []);
 
@@ -26,6 +30,48 @@ export default function AdminHome() {
         )}
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
+      {items && (
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="font-semibold text-slate-900">Item bank by difficulty</h2>
+          <p className="mt-1 text-xs text-slate-500">
+            If the difficulty labels mean something, the mean score should fall from easy to medium to hard.
+          </p>
+          <table className="mt-3 text-sm">
+            <thead>
+              <tr className="text-left text-xs text-slate-500">
+                <th className="pr-6 font-medium">Level</th>
+                <th className="pr-6 font-medium">Items (active)</th>
+                <th className="pr-6 font-medium">Answers</th>
+                <th className="font-medium">Mean score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.levels.map((l) => (
+                <tr key={l.level}>
+                  <td className="pr-6 text-slate-800">{l.level}</td>
+                  <td className="pr-6 tabular-nums text-slate-700">
+                    {l.items} ({l.active})
+                  </td>
+                  <td className="pr-6 tabular-nums text-slate-700">{l.answers}</td>
+                  <td className="tabular-nums text-slate-800">{l.meanScore == null ? '–' : Math.round(l.meanScore)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {items.recentFailures.length > 0 && (
+            <>
+              <p className="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">Recent items that failed the quality check</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-xs text-slate-600">
+                {items.recentFailures.map((f, i) => (
+                  <li key={i}>
+                    {f.skill} ({f.level}): {f.notes}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
       {usage && (
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="overflow-x-auto">

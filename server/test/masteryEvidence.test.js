@@ -99,3 +99,43 @@ test('a near-identical question on a DIFFERENT skill is not treated as a repeat'
   });
   assert.equal(ev.get('git').evidence[0].weightParts.repeat, 1);
 });
+
+test('Phase 3: evidence carries the difficulty level; practice feedback gives per-question learning', async () => {
+  const { ADAPTIVE } = await import('../src/config/adaptive.js');
+  const qL = (index, skills, difficulty, text) => ({ index, skills, text: text || `q${index}`, category: 'technical', difficulty });
+  const ev = buildEvidence({
+    sessions: [session('p1', 0, null, [qL(0, ['Docker'], 'easy'), qL(1, ['Git'], 'medium'), qL(2, ['Docker'], 'hard')])],
+    answers: [
+      ans('p1', 0, 40, { shownAt: t(1), feedbackShownAt: t(3) }),
+      ans('p1', 1, 70, { shownAt: t(4), feedbackShownAt: t(6) }),
+      ans('p1', 2, 85, { shownAt: t(7), feedbackShownAt: t(9) }),
+    ],
+  });
+  const d = ev.get('docker').evidence;
+  assert.deepEqual(d.map((e) => e.level), ['easy', 'hard']);
+  assert.deepEqual(d.map((e) => e.learnBefore), [false, ADAPTIVE.learnPerQuestion]);
+});
+
+test('Phase 3: without shown feedback (assessment) there is no learning inside the session', () => {
+  const ev = buildEvidence({
+    sessions: [session('a1', 0, null, [q(0, ['Docker']), q(1, ['Git']), q(2, ['Docker'])])],
+    answers: [ans('a1', 0, 40, { shownAt: t(1) }), ans('a1', 1, 70, { shownAt: t(4) }), ans('a1', 2, 85, { shownAt: t(7) })],
+  });
+  assert.deepEqual(ev.get('docker').evidence.map((e) => e.learnBefore), [false, false]);
+});
+
+test('regression: a SkillMastery snapshot accepts practice evidence (numeric learnBefore, level)', async () => {
+  const { default: SkillMastery } = await import('../src/models/SkillMastery.js');
+  const doc = new SkillMastery({
+    user: '6b0000000000000000000000',
+    skill: 'docker',
+    p: 0.5,
+    evidence: [
+      { score: 80, weight: 1, learnBefore: false, level: 'easy' },
+      { score: 90, weight: 1, learnBefore: 0.05, level: 'hard' },
+      { score: 70, weight: 1, learnBefore: true },
+    ],
+  });
+  assert.equal(doc.validateSync(), undefined);
+  assert.deepEqual(doc.evidence.map((e) => e.learnBefore), [false, 0.05, true]);
+});

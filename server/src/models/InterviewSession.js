@@ -10,7 +10,7 @@ const questionSchema = new mongoose.Schema(
     canonicalSkills: [String], // normalized names, used to group scores per skill
     // why these skills were chosen: a gap (missing/partial), a resume claim (matched),
     // general mode, the student's projects, or HR
-    skillSource: { type: String, enum: ['missing', 'partial', 'matched', 'general', 'resume', 'hr'], required: true },
+    skillSource: { type: String, enum: ['missing', 'partial', 'matched', 'general', 'resume', 'hr', 'adaptive'], required: true },
     difficulty: { type: String, enum: ['easy', 'medium', 'hard'], required: true },
     timeLimitSec: { type: Number, required: true },
     text: { type: String, required: true },
@@ -27,6 +27,12 @@ const questionSchema = new mongoose.Schema(
       select: false,
     },
     shownAt: Date, // set the first time the server sends this question (timer start)
+    // Phase 3 (adaptive sessions): the bank item and WHY it was chosen
+    itemId: { type: mongoose.Schema.Types.ObjectId, ref: 'Item' },
+    selection: {
+      type: { goal: String, reason: String, infoGain: Number, predictedSuccess: Number, pBefore: Number },
+      default: undefined,
+    },
   },
   { _id: false }
 );
@@ -40,7 +46,7 @@ const interviewSessionSchema = new mongoose.Schema(
     phase: { type: String, enum: ['baseline', 'practice', 'posttest'], required: true },
     // gap = weighted towards JD gaps, general = JD skills picked evenly,
     // targeted / retest = Module 5
-    mode: { type: String, enum: ['gap', 'general', 'targeted', 'retest'], required: true },
+    mode: { type: String, enum: ['gap', 'general', 'targeted', 'retest', 'adaptive'], required: true },
     studyGroup: { type: String, enum: ['A', 'B', null], default: null }, // snapshot at start
     preset: { type: String, required: true },
     counts: { technical: Number, project: Number, hr: Number },
@@ -50,6 +56,18 @@ const interviewSessionSchema = new mongoose.Schema(
     currentIndex: { type: Number, default: 0 },
     questions: [questionSchema],
     completedAt: Date,
+
+    // Phase 3: adaptive sessions (questions are appended one at a time)
+    adaptive: {
+      type: {
+        goal: { type: String, enum: ['practice', 'assess'] },
+        maxQuestions: Number,
+        targets: [{ _id: false, skill: String, name: String, importance: String, pStart: Number }],
+        stopped: [{ _id: false, skill: String, name: String, reason: String }], // "study first" etc.
+        endReason: String,
+      },
+      default: undefined,
+    },
 
     // Background scoring progress (Phase 1). none -> pending -> running -> done | failed,
     // or waiting_quota (not enough daily AI quota; retried every 15 min / after the reset)

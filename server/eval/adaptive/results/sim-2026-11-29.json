@@ -1,0 +1,326 @@
+{
+  "settings": {
+    "N": 2000,
+    "BUDGET": 20,
+    "K": 5,
+    "STATUSES": [
+      "missing",
+      "partial",
+      "matched",
+      "missing",
+      "partial"
+    ],
+    "DECIDED": {
+      "hi": 0.95,
+      "lo": 0.05
+    }
+  },
+  "results": [
+    {
+      "id": "A",
+      "name": "labels and curves correct",
+      "policies": {
+        "infogain": {
+          "at5": {
+            "accuracy": 0.9031999999999883,
+            "brier": 0.08182264833485708,
+            "decided": 0.250099999999995,
+            "wrongDecided": 0.007699999999999989
+          },
+          "at10": {
+            "accuracy": 0.9634999999999947,
+            "brier": 0.030957602719503503,
+            "decided": 0.7839999999999925,
+            "wrongDecided": 0.012799999999999973
+          },
+          "at20": {
+            "accuracy": 0.9761999999999963,
+            "brier": 0.01851710982919938,
+            "decided": 0.9120999999999887,
+            "wrongDecided": 0.00719999999999999
+          },
+          "allDecidedWithinBudget": 0.738,
+          "questionsToAllDecidedMedian": 10,
+          "finalWrongDecisionRate": 0.007893871286043196
+        },
+        "roundrobin": {
+          "at5": {
+            "accuracy": 0.883999999999987,
+            "brier": 0.08880519571871284,
+            "decided": 0.3178999999999973,
+            "wrongDecided": 0.006599999999999992
+          },
+          "at10": {
+            "accuracy": 0.9339999999999912,
+            "brier": 0.04924201404126344,
+            "decided": 0.6824999999999913,
+            "wrongDecided": 0.007699999999999989
+          },
+          "at20": {
+            "accuracy": 0.9788999999999969,
+            "brier": 0.016172719919172487,
+            "decided": 0.8946999999999871,
+            "wrongDecided": 0.0030000000000000014
+          },
+          "allDecidedWithinBudget": 0.653,
+          "questionsToAllDecidedMedian": 14,
+          "finalWrongDecisionRate": 0.003353079244439477
+        },
+        "random": {
+          "at5": {
+            "accuracy": 0.8264999999999849,
+            "brier": 0.11962673725596693,
+            "decided": 0.2916999999999969,
+            "wrongDecided": 0.004100000000000001
+          },
+          "at10": {
+            "accuracy": 0.8955999999999869,
+            "brier": 0.07585496678757059,
+            "decided": 0.5136,
+            "wrongDecided": 0.004600000000000001
+          },
+          "at20": {
+            "accuracy": 0.9548999999999941,
+            "brier": 0.03378494279278844,
+            "decided": 0.7776999999999838,
+            "wrongDecided": 0.003800000000000002
+          },
+          "allDecidedWithinBudget": 0.281,
+          "questionsToAllDecidedMedian": 16,
+          "finalWrongDecisionRate": 0.004886202906004886
+        }
+      }
+    },
+    {
+      "id": "L+",
+      "name": "labels one level too easy (true question is harder)",
+      "policies": {
+        "infogain": {
+          "at5": {
+            "accuracy": 0.8571999999999871,
+            "brier": 0.11672828371008687,
+            "decided": 0.24639999999999562,
+            "wrongDecided": 0.010899999999999977
+          },
+          "at10": {
+            "accuracy": 0.907999999999989,
+            "brier": 0.07614136951535455,
+            "decided": 0.8020999999999934,
+            "wrongDecided": 0.03810000000000024
+          },
+          "at20": {
+            "accuracy": 0.9202999999999898,
+            "brier": 0.06179801395671331,
+            "decided": 0.8916999999999878,
+            "wrongDecided": 0.027900000000000102
+          },
+          "allDecidedWithinBudget": 0.658,
+          "questionsToAllDecidedMedian": 9,
+          "finalWrongDecisionRate": 0.03128854996074913
+        },
+        "roundrobin": {
+          "at5": {
+            "accuracy": 0.8307999999999849,
+            "brier": 0.12282263363453927,
+            "decided": 0.37459999999999644,
+            "wrongDecided": 0.015199999999999962
+          },
+          "at10": {
+            "accuracy": 0.8623999999999853,
+            "brier": 0.09988010078310491,
+            "decided": 0.7031999999999878,
+            "wrongDecided": 0.025800000000000083
+          },
+          "at20": {
+            "accuracy": 0.9065999999999892,
+            "brier": 0.07151917361195684,
+            "decided": 0.8203999999999848,
+            "wrongDecided": 0.026600000000000096
+          },
+          "allDecidedWithinBudget": 0.4675,
+          "questionsToAllDecidedMedian": 13,
+          "finalWrongDecisionRate": 0.032423208191126277
+        },
+        "random": {
+          "at5": {
+            "accuracy": 0.8243999999999841,
+            "brier": 0.12186966432037818,
+            "decided": 0.30869999999999687,
+            "wrongDecided": 0.005899999999999995
+          },
+          "at10": {
+            "accuracy": 0.8843999999999873,
+            "brier": 0.0835711466798558,
+            "decided": 0.5424,
+            "wrongDecided": 0.00849999999999999
+          },
+          "at20": {
+            "accuracy": 0.9434999999999918,
+            "brier": 0.04236544458474129,
+            "decided": 0.7869999999999843,
+            "wrongDecided": 0.00809999999999999
+          },
+          "allDecidedWithinBudget": 0.318,
+          "questionsToAllDecidedMedian": 16,
+          "finalWrongDecisionRate": 0.010292249047013978
+        }
+      }
+    },
+    {
+      "id": "L-",
+      "name": "labels one level too hard (true question is easier)",
+      "policies": {
+        "infogain": {
+          "at5": {
+            "accuracy": 0.8637999999999851,
+            "brier": 0.11227410028610144,
+            "decided": 0.2063999999999961,
+            "wrongDecided": 0.012699999999999973
+          },
+          "at10": {
+            "accuracy": 0.90959999999999,
+            "brier": 0.07573293391872371,
+            "decided": 0.6692999999999942,
+            "wrongDecided": 0.03150000000000017
+          },
+          "at20": {
+            "accuracy": 0.92069999999999,
+            "brier": 0.06398422706906759,
+            "decided": 0.8103999999999839,
+            "wrongDecided": 0.033800000000000184
+          },
+          "allDecidedWithinBudget": 0.5305,
+          "questionsToAllDecidedMedian": 10,
+          "finalWrongDecisionRate": 0.04170779861796644
+        },
+        "roundrobin": {
+          "at5": {
+            "accuracy": 0.8238999999999856,
+            "brier": 0.1259762927894005,
+            "decided": 0.26169999999999455,
+            "wrongDecided": 0.008199999999999987
+          },
+          "at10": {
+            "accuracy": 0.8755999999999867,
+            "brier": 0.08909736083112497,
+            "decided": 0.5588999999999975,
+            "wrongDecided": 0.015099999999999966
+          },
+          "at20": {
+            "accuracy": 0.9320999999999907,
+            "brier": 0.05132733655073184,
+            "decided": 0.773699999999984,
+            "wrongDecided": 0.012599999999999972
+          },
+          "allDecidedWithinBudget": 0.3535,
+          "questionsToAllDecidedMedian": 15,
+          "finalWrongDecisionRate": 0.016285381930981
+        },
+        "random": {
+          "at5": {
+            "accuracy": 0.8098999999999834,
+            "brier": 0.13421293529995112,
+            "decided": 0.2476999999999942,
+            "wrongDecided": 0.006499999999999993
+          },
+          "at10": {
+            "accuracy": 0.8615999999999864,
+            "brier": 0.09898808936418618,
+            "decided": 0.447800000000001,
+            "wrongDecided": 0.010599999999999977
+          },
+          "at20": {
+            "accuracy": 0.9194999999999898,
+            "brier": 0.05934682508858702,
+            "decided": 0.7014999999999886,
+            "wrongDecided": 0.01089999999999998
+          },
+          "allDecidedWithinBudget": 0.182,
+          "questionsToAllDecidedMedian": 17,
+          "finalWrongDecisionRate": 0.015538132573057733
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "noisier students (guess +0.10, slip +0.05 at every level)",
+      "policies": {
+        "infogain": {
+          "at5": {
+            "accuracy": 0.8460999999999853,
+            "brier": 0.12424788347610548,
+            "decided": 0.17839999999999745,
+            "wrongDecided": 0.01039999999999998
+          },
+          "at10": {
+            "accuracy": 0.901899999999989,
+            "brier": 0.08123879011257974,
+            "decided": 0.6395999999999961,
+            "wrongDecided": 0.03210000000000015
+          },
+          "at20": {
+            "accuracy": 0.9227999999999908,
+            "brier": 0.06112482862684249,
+            "decided": 0.807399999999986,
+            "wrongDecided": 0.027700000000000113
+          },
+          "allDecidedWithinBudget": 0.492,
+          "questionsToAllDecidedMedian": 10,
+          "finalWrongDecisionRate": 0.03430765419866237
+        },
+        "roundrobin": {
+          "at5": {
+            "accuracy": 0.808799999999984,
+            "brier": 0.13512220657510374,
+            "decided": 0.27169999999999533,
+            "wrongDecided": 0.010999999999999977
+          },
+          "at10": {
+            "accuracy": 0.8624999999999852,
+            "brier": 0.10007735776708784,
+            "decided": 0.5431999999999985,
+            "wrongDecided": 0.01819999999999998
+          },
+          "at20": {
+            "accuracy": 0.92509999999999,
+            "brier": 0.056067993170494906,
+            "decided": 0.7645999999999854,
+            "wrongDecided": 0.014999999999999963
+          },
+          "allDecidedWithinBudget": 0.345,
+          "questionsToAllDecidedMedian": 16,
+          "finalWrongDecisionRate": 0.019618100967826315
+        },
+        "random": {
+          "at5": {
+            "accuracy": 0.7776999999999858,
+            "brier": 0.15383611877957695,
+            "decided": 0.2250999999999949,
+            "wrongDecided": 0.007999999999999988
+          },
+          "at10": {
+            "accuracy": 0.8242999999999856,
+            "brier": 0.12370659544093882,
+            "decided": 0.40200000000000014,
+            "wrongDecided": 0.012699999999999972
+          },
+          "at20": {
+            "accuracy": 0.8951999999999876,
+            "brier": 0.07817464593762756,
+            "decided": 0.6378999999999923,
+            "wrongDecided": 0.01319999999999997
+          },
+          "allDecidedWithinBudget": 0.112,
+          "questionsToAllDecidedMedian": 17,
+          "finalWrongDecisionRate": 0.020692898573444113
+        }
+      }
+    }
+  ],
+  "practice": {
+    "questions": 8896,
+    "observedSuccess": 0.47425809352517984,
+    "meanPredictedSuccess": 0.46613646931408215,
+    "target": 0.7
+  }
+}

@@ -1,6 +1,6 @@
 # Phase 3 plan: adaptive engine
 
-Status: **awaiting approval** (2026-11-28). Approving this plan also approves the defaults in
+Status: **approved 2026-11-29 and implemented** (see CLAUDE.md "Phase 3" and the Decision log for overrides). Approving this plan also approved the defaults in
 section 10; anything listed there can be changed before the build starts.
 
 ## 1. Goal (in plain words)

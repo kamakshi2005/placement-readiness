@@ -9,6 +9,7 @@ const SOURCE_LABEL = {
   general: 'general',
   resume: 'your projects',
   hr: 'HR',
+  adaptive: 'chosen adaptively',
 };
 const STATUS_LABEL = { answered: 'answered', skipped: 'skipped', timed_out: 'time ran out', not_reached: 'not reached' };
 const KP_STYLE = { covered: 'text-green-700', partial: 'text-amber-700', missing: 'text-red-700' };
@@ -127,7 +128,8 @@ function ModelAnswer({ sessionId, index, alreadyShown }) {
   );
 }
 
-function AnswerCard({ sessionId, it }) {
+// exported: practice mode shows the same card right after each answer
+export function AnswerCard({ sessionId, it }) {
   const e = it.evaluation;
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -142,6 +144,7 @@ function AnswerCard({ sessionId, it }) {
         ))}
       </div>
       <p className="mt-2 text-slate-900">{it.text}</p>
+      {it.selection?.reason && <p className="mt-1 text-xs text-slate-500">Why this question: {it.selection.reason}</p>}
 
       <div className="mt-3 flex flex-wrap items-baseline gap-3">
         {e ? <ScoreText e={e} /> : <span className="text-sm text-slate-400">Scoring…</span>}
@@ -232,6 +235,49 @@ function AnswerCard({ sessionId, it }) {
   );
 }
 
+const pctTxt = (x) => `${Math.round(x * 100)}%`;
+
+/** Adaptive sessions: mastery of each target skill at the start vs now, and "study first" notes */
+export function AdaptiveSummary({ a }) {
+  return (
+    <div className="mt-4 space-y-2">
+      {a.endReason && <p className="text-sm text-slate-700">{a.endReason}</p>}
+      <table className="text-sm">
+        <thead>
+          <tr className="text-left text-xs text-slate-500">
+            <th className="pr-6 font-medium">Skill</th>
+            <th className="pr-6 font-medium">Mastery at start</th>
+            <th className="font-medium">Now</th>
+          </tr>
+        </thead>
+        <tbody>
+          {a.targets.map((t) => {
+            const d = t.pNow - t.pStart;
+            return (
+              <tr key={t.skill}>
+                <td className="pr-6 text-slate-800">{t.name}</td>
+                <td className="pr-6 tabular-nums text-slate-600">{pctTxt(t.pStart)}</td>
+                <td className="tabular-nums text-slate-800">
+                  {pctTxt(t.pNow)}{' '}
+                  {Math.abs(d) >= 0.01 && <span className={d > 0 ? 'text-green-700' : 'text-red-700'}>({d > 0 ? '+' : ''}{Math.round(d * 100)})</span>}
+                  {t.status === 'mastered' && <span className="ml-1 text-xs text-green-700">mastered</span>}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {a.stopped?.length > 0 && (
+        <ul className="list-disc space-y-0.5 pl-5 text-xs text-amber-800">
+          {a.stopped.map((s) => (
+            <li key={s.skill}>{s.reason}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function InterviewResults({ interview }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -270,8 +316,12 @@ export default function InterviewResults({ interview }) {
           Interview {interview.status === 'abandoned' ? 'abandoned' : 'complete'}
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Attempt {interview.attemptNumber} · {interview.mode === 'gap' ? 'gap-focused' : interview.mode} · {interview.total} questions
+          Attempt {interview.attemptNumber} ·{' '}
+          {interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
+          {interview.total} questions
         </p>
+
+        {data.adaptive && <AdaptiveSummary a={data.adaptive} />}
 
         {busy && (
           <div className="mt-4" role="status" aria-live="polite">

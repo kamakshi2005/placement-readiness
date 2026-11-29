@@ -1,0 +1,213 @@
+// Phase 3 — the shared item bank: writing new generic technical items (flash, one call per batch of
+// up to 3 skills × 3 levels), a one-time quality check (lite), and picking an item for a student.
+import mongoose from 'mongoose';
+import Item from '../../models/Item.js';
+import Answer from '../../models/Answer.js';
+import { generateJSON } from '../llm.js';
+import { isMultiPart } from '../questionGenerator.js';
+import { BANK, DIFFICULTY_RUBRIC, LEVELS } from '../../config/adaptive.js';
+
+const rubricText = LEVELS.map((l) => `- ${l}: ${DIFFICULTY_RUBRIC[l]}`).join('\n');
+
+const keyPointsWithIds = (points) =>
+  (points || [])
+    .map((k) => String(k).trim())
+    .filter(Boolean)
+    .map((text, i) => ({ id: `k${i + 1}`, text }));
+
+/**
+ * Write one item per requested (skill, level) for up to BANK.skillsPerBatch skills — ONE flash call.
+ * @param skills [{ skill, name, levels?: ['easy', …] (default all), avoid?: ['rejected question — reason'] }]
+ */
+export async function writeItems(skills) {
+  const { data, meta } = await generateJSON({
+    task: 'questions',
+    temperature: 0.7,
+    prompt: `You write interview questions for a question bank used to assess Indian MCA/B.Tech freshers.
+For each skill below write exactly one question for EACH LEVEL LISTED for it, using this rubric (version ${BANK.rubricVersion}):
+${rubricText}
+
+Rules:
+- Generic questions about the skill itself: no company, no candidate's resume or projects.
+- Exactly ONE question, ending with a single "?". Never join two questions with "and"/"or". Under 45 words.
+- Answerable in writing in plain sentences. Do NOT ask the candidate to write code.
+- referenceAnswer: what a strong fresher would say (80-150 words), correct and complete.
+- keyPoints: 3-5 short points a good answer must cover.
+
+Skills (use these exact ids) and the levels needed:
+${skills
+  .map((s) => {
+    const avoid = (s.avoid || []).slice(0, 6);
+    return `${s.skill}: ${s.name}, levels: ${(s.levels || LEVELS).join(', ')}${
+      avoid.length ? `\n  Earlier questions REJECTED by the reviewer (do not repeat them or their topic at that level):\n${avoid.map((a) => `  - ${a}`).join('\n')}` : ''
+    }`;
+  })
+  .join('\n')}`,
+    schema: {
+      type: 'OBJECT',
+      properties: {
+        items: {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              skill: { type: 'STRING' },
+              level: { type: 'STRING', enum: LEVELS },
+              question: { type: 'STRING' },
+              referenceAnswer: { type: 'STRING' },
+              keyPoints: { type: 'ARRAY', items: { type: 'STRING' } },
+            },
+            required: ['skill', 'level', 'question', 'referenceAnswer', 'keyPoints'],
+          },
+        },
+      },
+      required: ['items'],
+    },
+  });
+  const wanted = new Map(skills.map((s) => [s.skill, s]));
+  const seen = new Set();
+  const items = [];
+  for (const it of data.items || []) {
+    const key = `${it.skill}|${it.level}`;
+    const want = wanted.get(it.skill);
+    if (!want || !(want.levels || LEVELS).includes(it.level) || seen.has(key) || !it.question?.trim()) continue;
+    seen.add(key);
+    items.push({
+      skill: it.skill,
+      name: wanted.get(it.skill).name,
+      level: it.level,
+      text: it.question.trim(),
+      reference: { answer: String(it.referenceAnswer || '').trim(), keyPoints: keyPointsWithIds(it.keyPoints) },
+      promptVersion: BANK.promptVersion,
+      rubricVersion: BANK.rubricVersion,
+      model: meta.model,
+      modelVersion: meta.modelVersion,
+    });
+  }
+  return items;
+}
+
+/**
+ * Combine the code check and the checker's verdict into the stored quality record.
+ * An item passes only if it is one question (both checks), the checker reads the SAME level from
+ * the rubric, the reference answer is correct, and it has ≥ 3 key points.
+ * A level mismatch discards the item rather than relabelling it (see Decision log).
+ */
+export function judgeQuality(item, verdict, meta = {}) {
+  const codeSingle = !isMultiPart(item.text);
+  const singleQuestion = codeSingle && verdict?.singleQuestion !== false;
+  const levelMatches = verdict?.level === item.level;
+  const referenceOk = verdict?.referenceCorrect === true;
+  const enoughKeyPoints = (item.reference?.keyPoints || []).length >= 3;
+  const notes = [
+    !codeSingle && 'two-part question (code check)',
+    verdict?.singleQuestion === false && 'two-part question (checker)',
+    !levelMatches && `checker reads it as ${verdict?.level || '?'}, not ${item.level}`,
+    !referenceOk && `reference answer problem: ${verdict?.note || 'not confirmed'}`,
+    !enoughKeyPoints && 'fewer than 3 key points',
+  ].filter(Boolean);
+  const passed = singleQuestion && levelMatches && referenceOk && enoughKeyPoints;
+  return {
+    passed,
+    singleQuestion,
+    levelMatches,
+    checkerLevel: verdict?.level,
+    referenceOk,
+    notes: notes.join('; ') || verdict?.note || '',
+    model: meta.model,
+    modelVersion: meta.modelVersion,
+    promptVersion: BANK.checkPromptVersion,
+  };
+}
+
+/** One lite call checks a whole batch of new items. */
+export async function checkItems(items) {
+  const { data, meta } = await generateJSON({
+    task: 'item_check',
+    temperature: 0,
+    prompt: `You review interview questions written for a fresher-level question bank. For each numbered item:
+1. singleQuestion: is it exactly ONE question (not two questions joined together)?
+2. level: which difficulty does the QUESTION match under this rubric?
+${rubricText}
+3. referenceCorrect: is the reference answer technically correct AND does it actually answer the question?
+4. note: one short sentence explaining any problem (empty if none).
+Judge the level from what the question asks, not from any label.
+
+${items.map((it, i) => `${i}. Skill: ${it.name}\nQuestion: ${it.text}\nReference answer: ${it.reference.answer}`).join('\n\n')}`,
+    schema: {
+      type: 'OBJECT',
+      properties: {
+        verdicts: {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              index: { type: 'INTEGER' },
+              singleQuestion: { type: 'BOOLEAN' },
+              level: { type: 'STRING', enum: LEVELS },
+              referenceCorrect: { type: 'BOOLEAN' },
+              note: { type: 'STRING' },
+            },
+            required: ['index', 'singleQuestion', 'level', 'referenceCorrect', 'note'],
+          },
+        },
+      },
+      required: ['verdicts'],
+    },
+  });
+  const byIndex = new Map((data.verdicts || []).map((v) => [v.index, v]));
+  return items.map((it, i) => {
+    const quality = judgeQuality(it, byIndex.get(i), meta);
+    return { ...it, quality, active: quality.passed };
+  });
+}
+
+/**
+ * Write + check + store items for these skills, but only the levels that have NO active item yet
+ * (a batch used to rewrite all 3 levels and kept repeating rejected questions — wasted flash calls).
+ * Recently rejected questions for those levels are passed to the writer as "do not repeat".
+ * Returns { created, passed }.
+ */
+export async function addItemsForSkills(skills) {
+  const needs = [];
+  for (const s of skills) {
+    const levels = [];
+    for (const level of LEVELS) if (!(await Item.exists({ skill: s.skill, level, active: true }))) levels.push(level);
+    if (!levels.length) continue;
+    const rejected = await Item.find({ skill: s.skill, level: { $in: levels }, active: false }).sort({ createdAt: -1 }).limit(6).select('text level quality.notes').lean();
+    needs.push({ ...s, levels, avoid: rejected.map((r) => `[${r.level}] ${r.text} — ${r.quality?.notes || 'rejected'}`) });
+  }
+  let created = 0;
+  let passed = 0;
+  for (let i = 0; i < needs.length; i += BANK.skillsPerBatch) {
+    const batch = needs.slice(i, i + BANK.skillsPerBatch);
+    const written = await writeItems(batch);
+    if (!written.length) continue;
+    const checked = await checkItems(written);
+    await Item.insertMany(checked);
+    created += checked.length;
+    passed += checked.filter((c) => c.active).length;
+  }
+  return { created, passed };
+}
+
+/**
+ * The best unused active item for a student: never one they already answered, never a near-duplicate
+ * of a question whose answer they have seen; least-used first (spreads answer statistics), then oldest.
+ * @param isSeenDuplicate (text) => boolean
+ */
+export async function pickItem({ userId, skill, level, excludeIds = [], isSeenDuplicate = () => false }) {
+  const answered = await Answer.distinct('itemId', { user: userId, itemId: { $exists: true } });
+  const exclude = [...answered, ...excludeIds].map((x) => new mongoose.Types.ObjectId(String(x)));
+  const candidates = await Item.find({ skill, level, active: true, _id: { $nin: exclude } })
+    .select('+reference')
+    .sort({ 'stats.n': 1, createdAt: 1 })
+    .limit(20)
+    .lean();
+  return candidates.find((c) => !isSeenDuplicate(c.text)) || null;
+}
+
+/** Record a scored answer in the item's statistics */
+export function recordItemAnswer(itemId, score) {
+  return Item.updateOne({ _id: itemId }, { $inc: { 'stats.n': 1, 'stats.sumScore': score, 'stats.sumSqScore': score * score } });
+}

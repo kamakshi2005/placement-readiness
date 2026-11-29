@@ -14,6 +14,7 @@
 // ASSUMPTION: answers within one interview are independent evidence given the mastery state.
 import { fitCurve, curveDensity } from '../../utils/beta.js';
 import { PARAMS, CURVES, RANGE } from '../../config/mastery.js';
+import { LEVEL_PARAMS } from '../../config/adaptive.js';
 
 const curveCache = new Map();
 
@@ -61,12 +62,29 @@ export function traceSkill(prior, evidence, { params = PARAMS, model = 'continuo
   let p = prior;
   const steps = [];
   for (const ev of evidence) {
-    if (ev.learnBefore) p = learnStep(p, params.learn);
+    // learnBefore: true = the between-interview rate; a number = that rate (practice: per question)
+    if (ev.learnBefore) p = learnStep(p, typeof ev.learnBefore === 'number' ? ev.learnBefore : params.learn);
     const pBefore = p;
-    if (ev.weight > 0) p = bayesUpdate(p, likelihoods(ev.score, params, model, curves), ev.weight);
+    if (ev.weight > 0) p = bayesUpdate(p, likelihoods(ev.score, levelParams(ev.level, params, curves), model, curves), ev.weight);
     steps.push({ ...ev, pBefore, pAfter: p });
   }
   return { p, steps };
+}
+
+/**
+ * Phase 3 (difficulty-aware BKT, KT-IDEM style): guess/slip for a question of this difficulty level.
+ * The level values are defined relative to the base PARAMS; when `params` differs from PARAMS
+ * (a draw for the uncertainty range), every level shifts by the same factor. Values are kept above
+ * the uniform-part floors (slip ≥ eps·cut, guess ≥ eps·(1 − cut)) and rounded so curves are reused.
+ * No level (old answers without a difficulty) -> the base params, as in Phase 2.
+ */
+export function levelParams(level, params = PARAMS, curves = CURVES) {
+  const lv = level && LEVEL_PARAMS[level];
+  if (!lv) return params;
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const guess = Math.min(0.5, Math.max(curves.eps * (1 - curves.cut) + 0.01, lv.guess * (params.guess / PARAMS.guess)));
+  const slip = Math.min(0.45, Math.max(curves.eps * curves.cut + 0.01, lv.slip * (params.slip / PARAMS.slip)));
+  return { ...params, guess: r2(guess), slip: r2(slip) };
 }
 
 // ---------------- uncertainty range (parameter uncertainty) ----------------

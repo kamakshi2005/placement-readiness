@@ -17,7 +17,7 @@ export function statusFor(p) {
 }
 
 /** Near-duplicate test over all question texts: same normalised text, or embedding cosine ≥ cut-off */
-async function duplicateChecker(texts) {
+export async function duplicateChecker(texts) {
   const unique = [...new Set(texts)];
   let vec = new Map();
   if (unique.length > 1) {
@@ -36,7 +36,9 @@ async function duplicateChecker(texts) {
 /** Recompute all skills of one student from scratch and store the snapshots. */
 export async function recomputeMastery(userId) {
   const [sessions, answers, analyses] = await Promise.all([
-    InterviewSession.find({ user: userId, status: { $ne: 'in_progress' } }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text').lean(),
+    // ALL sessions, including the one in progress: adaptive sessions score each answer immediately.
+    // (Fixed interviews in progress have no scored answers yet, and only scored answers count.)
+    InterviewSession.find({ user: userId }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text questions.difficulty').lean(),
     Answer.find({ user: userId, evaluation: { $exists: true } }).lean(),
     Analysis.find({ user: userId }).select('createdAt results.jdSkill results.canonical results.status').lean(),
   ]);
@@ -70,7 +72,12 @@ export async function recomputeMastery(userId) {
   // replace this student's snapshots (skills no longer present are removed)
   await SkillMastery.deleteMany({ user: userId, skill: { $nin: docs.map((d) => d.skill) } });
   if (docs.length) {
-    await SkillMastery.bulkWrite(docs.map((d) => ({ replaceOne: { filter: { user: userId, skill: d.skill }, replacement: d, upsert: true } })));
+    // throwOnValidationError: by default Mongoose 8 bulkWrite SILENTLY SKIPS documents that fail
+    // validation — that once lost every mastery snapshot without an error. Fail loudly instead.
+    await SkillMastery.bulkWrite(
+      docs.map((d) => ({ replaceOne: { filter: { user: userId, skill: d.skill }, replacement: d, upsert: true } })),
+      { throwOnValidationError: true }
+    );
   }
   return docs;
 }

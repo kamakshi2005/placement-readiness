@@ -41,6 +41,10 @@ const answerSchema = new mongoose.Schema(
     uncertain: Boolean,
     scoreConfidence: Number, // 0–1, from the evaluation (Phase 2 uses it as evidence weight)
 
+    // Phase 3 (adaptive sessions)
+    itemId: { type: mongoose.Schema.Types.ObjectId, ref: 'Item', index: true },
+    feedbackShownAt: Date, // practice: score + key points shown right after answering
+
     // The student has seen the model answer for this question. Later phases discount repeat
     // questions whose answer the student already saw.
     referenceShown: { type: Boolean, default: false },

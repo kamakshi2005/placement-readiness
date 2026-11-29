@@ -61,3 +61,26 @@ test('consistent strong evidence -> high mastery and a NARROW range; little evid
   // same seed -> same range (stable display)
   assert.deepEqual(masteryRange(0.35, one, { seed: 'u|docker' }), r1);
 });
+
+test('Phase 3: every difficulty level keeps "higher score is never weaker evidence"; levels differ mid-range', async () => {
+  const { levelParams } = await import('../src/services/mastery/bkt.js');
+  for (const level of ['easy', 'medium', 'hard']) {
+    const p = levelParams(level);
+    let prev = -Infinity;
+    for (let s = 0; s <= 100; s += 5) {
+      const [m, n] = likelihoods(s, p);
+      assert.ok(m / n >= prev - 1e-12, `${level}: ratio dropped at ${s}`);
+      prev = m / n;
+    }
+  }
+  // a 60 is evidence FOR mastery on a hard question, AGAINST on an easy one
+  const ratio = (level, s) => { const [m, n] = likelihoods(s, levelParams(level)); return m / n; };
+  assert.ok(ratio('hard', 60) > 1 && ratio('easy', 60) < 1);
+  // unknown level (old answers) = Phase 2 defaults
+  assert.deepEqual(levelParams(undefined), PARAMS);
+});
+
+test('Phase 3: learnBefore can carry its own rate (practice per-question learning)', () => {
+  const { steps } = traceSkill(0.2, [{ score: 50, weight: 0 }, { score: 50, weight: 0, learnBefore: 0.05 }]);
+  near(steps[1].pBefore, 0.2 + 0.8 * 0.05);
+});

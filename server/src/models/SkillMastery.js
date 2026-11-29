@@ -27,7 +27,9 @@ const skillMasterySchema = new mongoose.Schema(
         score: Number,
         weight: Number,
         weightParts: { confidence: Number, share: Number, skipped: Number, repeat: Number },
-        learnBefore: Boolean,
+        // true = learning between interviews; a number = that learning rate (practice: per question)
+        learnBefore: mongoose.Schema.Types.Mixed,
+        level: String, // question difficulty (Phase 3)
         pBefore: Number,
         pAfter: Number,
         at: Date,

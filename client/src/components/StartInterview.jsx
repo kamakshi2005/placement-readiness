@@ -4,32 +4,55 @@ import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import ProgressPanel, { useBusyTimer, timeoutAfter } from './ProgressPanel.jsx';
 
-const STEPS = [
+const FIXED_STEPS = [
   'Choosing skills: gaps from this analysis first, then skills your resume claims',
   'Writing the questions for your skills and projects (AI)',
   'Preparing the interview',
 ];
+const ADAPTIVE_STEPS = [
+  'Updating your skill mastery and choosing the target skills',
+  'Picking the first question (writing new bank questions if needed, AI)',
+  'Checking new questions once for quality (AI)',
+];
 
-// "Start mock interview" box on the analysis result page
+const TYPES = {
+  practice: {
+    label: 'Adaptive practice',
+    text: 'One question at a time, aimed at your weakest skills. You see your score and feedback after every answer, and the next question adapts. Up to 10 questions.',
+  },
+  assess: {
+    label: 'Adaptive assessment',
+    text: 'Finds out quickly what you know: each question is the one that tells us the most about your skills. Feedback at the end. Up to 10 questions.',
+  },
+  fixed: {
+    label: 'Fixed interview',
+    text: 'A full mock interview written up front (technical, project and HR questions), scored at the end.',
+  },
+};
+
+// "Start" box on the analysis result page
 export default function StartInterview({ analysisId }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const inStudy = !!user.studyGroup;
+  const [type, setType] = useState('practice');
   const [mode, setMode] = useState('gap');
   const [preset, setPreset] = useState('standard');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [openId, setOpenId] = useState(null); // interview already in progress
   const seconds = useBusyTimer(busy);
+  const adaptive = type !== 'fixed';
 
   async function start() {
     setError('');
     setOpenId(null);
     setBusy(true);
+    const body = adaptive ? { analysisId, mode: 'adaptive', goal: type } : { analysisId, mode, preset };
     try {
       const { session } = await Promise.race([
-        api('/interviews', { method: 'POST', body: { analysisId, mode, preset } }),
-        timeoutAfter(180, 'Preparing the interview took longer than 3 minutes. Check "Your interviews" on the dashboard before trying again.'),
+        api('/interviews', { method: 'POST', body }),
+        timeoutAfter(180, 'Preparing took longer than 3 minutes. Check "Your interviews" on the dashboard before trying again.'),
       ]);
       navigate(`/interview/${session._id}`);
     } catch (err) {
@@ -42,16 +65,28 @@ export default function StartInterview({ analysisId }) {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="font-semibold text-slate-900">Mock interview for this job</h2>
-      <p className="mt-1 text-sm text-slate-500">
-        Your first interview here focuses on the skill gaps above; after that you can choose the focus. One question
-        at a time, with a timer; you can't go back.
-      </p>
+      <h2 className="font-semibold text-slate-900">Practise for this job</h2>
 
-      {!inStudy && !busy && (
+      {!busy && (
+        <fieldset className="mt-3 grid gap-2 sm:grid-cols-3">
+          <legend className="sr-only">Interview type</legend>
+          {Object.entries(TYPES).map(([key, t]) => (
+            <label
+              key={key}
+              className={`cursor-pointer rounded-lg border p-3 text-sm ${type === key ? 'border-slate-900 bg-slate-50' : 'border-slate-200 hover:bg-slate-50'}`}
+            >
+              <input type="radio" name="type" value={key} checked={type === key} onChange={() => setType(key)} className="sr-only" />
+              <span className="font-medium text-slate-900">{t.label}</span>
+              <span className="mt-1 block text-xs text-slate-500">{t.text}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      {!adaptive && !inStudy && !busy && (
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
           <label className="flex items-center gap-2">
-            <span className="text-slate-600">Focus (after baseline)</span>
+            <span className="text-slate-600">Focus (after your first interview)</span>
             <select value={mode} onChange={(e) => setMode(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1">
               <option value="gap">My skill gaps</option>
               <option value="general">General (all JD skills)</option>
@@ -81,14 +116,18 @@ export default function StartInterview({ analysisId }) {
       <div className="mt-4">
         {busy ? (
           <ProgressPanel
-            title="Preparing your interview…"
-            steps={STEPS}
+            title={adaptive ? 'Preparing your adaptive session…' : 'Preparing your interview…'}
+            steps={adaptive ? ADAPTIVE_STEPS : FIXED_STEPS}
             seconds={seconds}
-            firstHint="Writing the questions usually takes 30–90 seconds on the free AI tier. The timer only starts when you see the first question."
+            firstHint={
+              adaptive
+                ? 'Usually a few seconds. The first time for a skill, new bank questions are written and checked (30–90 s on the free AI tier).'
+                : 'Writing the questions usually takes 30–90 seconds on the free AI tier. The timer only starts when you see the first question.'
+            }
           />
         ) : (
           <button onClick={start} className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
-            Start mock interview
+            Start {TYPES[type].label.toLowerCase()}
           </button>
         )}
       </div>

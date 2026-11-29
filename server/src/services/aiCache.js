@@ -53,7 +53,8 @@ export async function cachedBatch({ kind, task, promptVersion, inputs, fn }) {
           update: { $setOnInsert: { key: keyOf(inp), kind, model, value: values[i], meta } },
           upsert: true,
         },
-      }))
+      })),
+      { throwOnValidationError: true } // never skip invalid writes silently
     );
     missing.forEach((inp, i) => byKey.set(keyOf(inp), values[i]));
   }
@@ -79,7 +80,8 @@ export async function cachedEmbed(texts) {
           update: { $setOnInsert: { key: keyOf(t), kind: 'embedding', model: embedModel, value: vecs[i] } },
           upsert: true,
         },
-      }))
+      })),
+      { throwOnValidationError: true } // never skip invalid writes silently
     );
     missing.forEach((t, i) => byKey.set(keyOf(t), vecs[i]));
   }

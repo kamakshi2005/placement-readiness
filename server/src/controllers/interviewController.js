@@ -9,12 +9,64 @@ import { modelInfo } from '../services/llm.js';
 import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import { normalizeKeyPoints } from '../services/questionGenerator.js';
 import { queueSessionScoring } from '../services/scoring/evaluateSession.js';
+import { startAdaptive, advanceAdaptive } from '../services/adaptive/adaptiveSession.js';
+import SkillMastery from '../models/SkillMastery.js';
 
 const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
 // What the student may see of a question DURING the interview: no skills, no difficulty,
 // and never the reference answer (so the test isn't given away).
 const liveQuestion = (q) => ({ index: q.index, category: q.category, text: q.text, timeLimitSec: q.timeLimitSec });
+
+/** The analyses fields the mastery priors need */
+const userAnalyses = (userId) => Analysis.find({ user: userId }).select('createdAt results.jdSkill results.canonical results.status').lean();
+
+/** What the student sees of a scored answer (results page AND practice feedback use this) */
+function evaluationView(e) {
+  if (!e) return null;
+  return {
+    method: e.method,
+    autoReason: e.autoReason,
+    timedOut: e.timedOut,
+    score: e.score,
+    scoreMin: e.scoreMin,
+    scoreMax: e.scoreMax,
+    uncertain: e.uncertain,
+    uncertainReasons: e.uncertainReasons,
+    confidence: e.confidence,
+    keyPoints: e.keyPoints,
+    errors: (e.errorSpans || []).filter((x) => x.accepted), // only majority-confirmed errors are shown
+    dimensions: e.dimensions,
+    feedback: e.feedback,
+    refSimilarity: e.refSimilarity,
+    runs: (e.runs || []).map((r) => ({ variant: r.variant, overall: r.overall })),
+    version: e.version,
+  };
+}
+
+/** Adaptive sessions: goal, current mastery of the target skills, stopped skills */
+async function adaptiveView(session) {
+  if (session.mode !== 'adaptive' || !session.adaptive) return null;
+  const docs = await SkillMastery.find({ user: session.user, skill: { $in: session.adaptive.targets.map((t) => t.skill) } })
+    .select('skill p range status')
+    .lean();
+  const now = new Map(docs.map((d) => [d.skill, d]));
+  return {
+    goal: session.adaptive.goal,
+    maxQuestions: session.adaptive.maxQuestions,
+    endReason: session.adaptive.endReason,
+    stopped: session.adaptive.stopped,
+    targets: session.adaptive.targets.map((t) => ({
+      skill: t.skill,
+      name: t.name,
+      importance: t.importance,
+      pStart: t.pStart,
+      pNow: now.get(t.skill)?.p ?? t.pStart,
+      range: now.get(t.skill)?.range,
+      status: now.get(t.skill)?.status,
+    })),
+  };
+}
 
 async function loadOwnSession(req) {
   if (!mongoose.isValidObjectId(req.params.id)) throw httpError(404, 'Interview not found');
@@ -52,13 +104,15 @@ async function recordAnswer(session, idx, { text, status }) {
       submittedAt: status === 'not_reached' ? undefined : now,
       timeTakenSec: q.shownAt && status !== 'not_reached' ? Math.round((now - q.shownAt) / 1000) : undefined,
       timeLimitSec: q.timeLimitSec,
+      itemId: q.itemId,
     });
   } catch (e) {
     // Answer already saved (e.g. crash between the two writes last time) -> just advance
     if (e.code !== 11000) throw e;
   }
 
-  const last = idx === session.questions.length - 1;
+  // adaptive sessions keep appending questions, so they are ended by the engine, not here
+  const last = session.mode !== 'adaptive' && idx === session.questions.length - 1;
   const update = last
     ? { $set: { currentIndex: idx + 1, status: 'completed', completedAt: now } }
     : { $set: { currentIndex: idx + 1 } };
@@ -79,7 +133,14 @@ async function recordAnswer(session, idx, { text, status }) {
  * one is served — so refreshing or leaving the page never resets or pauses the timer.
  */
 async function currentPayload(session) {
+  let lastResult = null; // adaptive: the answer just scored + mastery change
   while (session.status === 'in_progress') {
+    // Adaptive: the current question was answered -> score it now and append the next one (or end)
+    if (session.mode === 'adaptive' && session.currentIndex >= session.questions.length) {
+      lastResult = await advanceAdaptive(session._id, await userAnalyses(session.user));
+      session = await InterviewSession.findById(session._id);
+      continue;
+    }
     const idx = session.currentIndex;
     const q = session.questions[idx];
     const now = new Date();
@@ -99,11 +160,37 @@ async function currentPayload(session) {
     return {
       status: 'in_progress',
       total: session.questions.length,
-      question: liveQuestion(q),
+      question: { ...liveQuestion(q), ...(session.mode === 'adaptive' && { reason: q.selection?.reason, skill: q.skills[0] }) },
       remainingSec: Math.max(0, Math.round(q.timeLimitSec - elapsed)),
+      ...(await adaptiveExtras(session, lastResult)),
     };
   }
-  return { status: session.status, total: session.questions.length };
+  return { status: session.status, total: session.questions.length, ...(await adaptiveExtras(session, lastResult)) };
+}
+
+/** Adaptive payload parts: mastery of the targets, and (practice only) feedback on the last answer */
+async function adaptiveExtras(session, lastResult) {
+  if (session.mode !== 'adaptive') return {};
+  const out = { adaptive: await adaptiveView(session) };
+  if (lastResult) {
+    out.lastResult = {
+      masteryChange: lastResult.masteryChange,
+      ended: lastResult.ended,
+      // assessment mode gives no feedback until the end; practice shows it right away
+      ...(session.adaptive.goal === 'practice' &&
+        lastResult.answer && {
+          answerText: lastResult.answer.text,
+          answerStatus: lastResult.answer.status,
+          questionIndex: lastResult.answer.questionIndex,
+          questionText: session.questions[lastResult.answer.questionIndex]?.text,
+          questionSkill: session.questions[lastResult.answer.questionIndex]?.skills?.[0],
+          questionLevel: session.questions[lastResult.answer.questionIndex]?.difficulty,
+          questionReason: session.questions[lastResult.answer.questionIndex]?.selection?.reason,
+          evaluation: evaluationView(lastResult.evaluation?.toObject ? lastResult.evaluation.toObject() : lastResult.evaluation),
+        }),
+    };
+  }
+  return out;
 }
 
 // POST /api/interviews  { analysisId, mode?, preset? }
@@ -115,6 +202,24 @@ export async function startInterview(req, res) {
 
   const open = await InterviewSession.findOne({ user: req.user._id, status: 'in_progress' }).select('_id');
   if (open) throw httpError(409, 'You already have an interview in progress. Finish or abandon it first.', { sessionId: open._id });
+
+  // ---- Phase 3: adaptive practice / assessment (one question at a time from the item bank) ----
+  if (req.body.mode === 'adaptive') {
+    const goal = req.body.goal === 'assess' ? 'assess' : 'practice';
+    try {
+      const session = await startAdaptive({
+        user: req.user,
+        analysis,
+        analyses: await userAnalyses(req.user._id),
+        goal,
+        attemptNumber: (await InterviewSession.countDocuments({ user: req.user._id })) + 1,
+      });
+      return res.status(201).json({ session: { _id: session._id, mode: 'adaptive', goal, total: 1 } });
+    } catch (e) {
+      if (e.code === 11000) throw httpError(409, 'You already have an interview in progress.');
+      throw e;
+    }
+  }
 
   // ---- Phase and mode (study design) ----
   // Everyone's first completed interview on an analysis is the BASELINE, in gap mode.
@@ -260,26 +365,8 @@ export async function getResults(req, res) {
       skillSource: q.skillSource,
       difficulty: q.difficulty,
       answer: a ? { text: a.text, status: a.status, timeTakenSec: a.timeTakenSec, referenceShown: a.referenceShown } : null,
-      evaluation: e
-        ? {
-            method: e.method,
-            autoReason: e.autoReason,
-            timedOut: e.timedOut,
-            score: e.score,
-            scoreMin: e.scoreMin,
-            scoreMax: e.scoreMax,
-            uncertain: e.uncertain,
-            uncertainReasons: e.uncertainReasons,
-            confidence: e.confidence,
-            keyPoints: e.keyPoints,
-            errors: (e.errorSpans || []).filter((x) => x.accepted), // only majority-confirmed errors are shown
-            dimensions: e.dimensions,
-            feedback: e.feedback,
-            refSimilarity: e.refSimilarity,
-            runs: (e.runs || []).map((r) => ({ variant: r.variant, overall: r.overall })),
-            version: e.version,
-          }
-        : null,
+      selection: q.selection, // adaptive: why this question was chosen
+      evaluation: evaluationView(e),
     };
   });
 
@@ -299,6 +386,7 @@ export async function getResults(req, res) {
     await InterviewSession.updateOne({ _id: session._id, resultsViewedAt: { $exists: false } }, { $set: { resultsViewedAt: new Date() } });
   }
   res.json({
+    adaptive: await adaptiveView(session),
     scoring: { status: session.scoring?.status || 'none', total: session.scoring?.total, done: session.scoring?.done, error: session.scoring?.error },
     overall: scored.length ? Math.round(scored.reduce((t, it) => t + it.evaluation.score, 0) / scored.length) : null,
     items,
@@ -339,7 +427,7 @@ export async function showReference(req, res) {
 export async function listInterviews(req, res) {
   const sessions = await InterviewSession.find({ user: req.user._id })
     .sort({ createdAt: -1 })
-    .select('phase mode preset status attemptNumber currentIndex questions.index createdAt completedAt analysis')
+    .select('phase mode preset status attemptNumber currentIndex questions.index createdAt completedAt analysis adaptive.goal')
     .populate('analysis', 'jdTitle')
     .lean();
   res.json({

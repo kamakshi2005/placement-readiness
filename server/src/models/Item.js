@@ -1,0 +1,49 @@
+import mongoose from 'mongoose';
+
+// Phase 3 — a reusable, generic technical question in the shared item bank.
+// No resume context, so the same item can be asked to any student and gather answer statistics
+// (later used to estimate item-specific difficulty; Phase 5 simulation only for now).
+const itemSchema = new mongoose.Schema(
+  {
+    skill: { type: String, required: true }, // canonical, e.g. "node.js"
+    name: String, // display name, e.g. "Node.js"
+    level: { type: String, enum: ['easy', 'medium', 'hard'], required: true },
+    text: { type: String, required: true },
+    // reference answer + key points: never sent to students before they answer
+    reference: {
+      type: { answer: String, keyPoints: [mongoose.Schema.Types.Mixed] }, // keyPoints: [{ id, text }]
+      select: false,
+    },
+
+    // provenance
+    promptVersion: String, // item-writing prompt (BANK.promptVersion)
+    rubricVersion: String, // difficulty rubric (BANK.rubricVersion)
+    model: String,
+    modelVersion: String,
+
+    // one-time quality check at creation (BANK.checkPromptVersion)
+    quality: {
+      passed: Boolean,
+      singleQuestion: Boolean, // code check (isMultiPart) AND the checker agree
+      levelMatches: Boolean, // the checker's level for the rubric = the intended level
+      checkerLevel: String,
+      referenceOk: Boolean, // the reference answer is correct and answers the question
+      notes: String,
+      model: String,
+      modelVersion: String,
+      promptVersion: String,
+    },
+    active: { type: Boolean, default: true }, // false = failed the check; never asked
+
+    // answer statistics (raw sums so they can be combined; difficulty estimation later)
+    stats: {
+      n: { type: Number, default: 0 },
+      sumScore: { type: Number, default: 0 },
+      sumSqScore: { type: Number, default: 0 },
+    },
+  },
+  { timestamps: true }
+);
+itemSchema.index({ skill: 1, level: 1, active: 1 });
+
+export default mongoose.model('Item', itemSchema);

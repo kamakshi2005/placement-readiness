@@ -13,9 +13,14 @@
 //    that share a skill (calibration: different-skill pairs can be as similar as real repeats)
 //  - learning (learnBefore) only between interviews: the previous interview that tested the skill
 //    had its results viewed before this interview started
+//  - Phase 3: inside a PRACTICE session, feedback is shown after every answer, so learning
+//    (ADAPTIVE.learnPerQuestion) also applies between two answers on the same skill once the first
+//    answer's feedback was shown; that feedback also makes the question "seen" right away
+//  - Phase 3: each evidence item carries its question's difficulty level (difficulty-aware BKT)
 // ASSUMPTION: answers within one interview are independent evidence (documented in CLAUDE.md).
 import { canonicalSkill } from '../skillNames.js';
 import { PRIORS, WEIGHTS } from '../../config/mastery.js';
+import { ADAPTIVE } from '../../config/adaptive.js';
 
 const time = (d) => (d ? new Date(d).getTime() : null);
 
@@ -36,6 +41,7 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
 
   const bySkill = new Map();
   const lastSessionOfSkill = new Map(); // skill -> the last session (object) that gave evidence
+  const lastAnswerOfSkill = new Map(); // skill -> the last answer that gave evidence
   const seen = []; // questions the student has seen the answers to: { text, seenAt }
 
   for (const s of ordered) {
@@ -60,8 +66,13 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
       for (const skill of skills) {
         if (!bySkill.has(skill)) bySkill.set(skill, { name: q.skills.find((n) => canonicalSkill(n) === skill) || skill, evidence: [] });
         const prev = lastSessionOfSkill.get(skill);
-        const learnBefore =
-          !!prev && String(prev._id) !== String(s._id) && !!prev.resultsViewedAt && time(prev.resultsViewedAt) < time(s.createdAt);
+        const prevAnswer = lastAnswerOfSkill.get(skill);
+        let learnBefore = false;
+        if (prev && String(prev._id) !== String(s._id)) {
+          learnBefore = !!prev.resultsViewedAt && time(prev.resultsViewedAt) < time(s.createdAt);
+        } else if (prevAnswer && prevAnswer.feedbackShownAt && time(prevAnswer.feedbackShownAt) < askedAt) {
+          learnBefore = ADAPTIVE.learnPerQuestion; // practice: feedback seen between the two answers
+        }
         bySkill.get(skill).evidence.push({
           answer: a._id,
           session: s._id,
@@ -72,16 +83,20 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
           weight,
           weightParts: parts,
           learnBefore,
+          level: q.difficulty,
           at: a.shownAt || s.createdAt,
         });
         lastSessionOfSkill.set(skill, s);
+        lastAnswerOfSkill.set(skill, a);
       }
+      // practice feedback makes this question "seen" immediately (key points + model answer shown)
+      if (a.feedbackShownAt) seen.push({ text: q.text, skills, seenAt: time(a.feedbackShownAt) });
     }
     // after this interview, its questions count as "seen" from the first moment the student saw
     // feedback: the results page (which lists the key points) or an opened model answer
     for (const a of sAnswers) {
       const q = s.questions.find((x) => x.index === a.questionIndex);
-      const candidates = [time(s.resultsViewedAt), time(a.referenceShownAt)].filter((t) => t != null);
+      const candidates = [time(s.resultsViewedAt), time(a.referenceShownAt), time(a.feedbackShownAt)].filter((t) => t != null);
       if (q && candidates.length) seen.push({ text: q.text, skills: (q.skills || []).map(canonicalSkill), seenAt: Math.min(...candidates) });
     }
   }

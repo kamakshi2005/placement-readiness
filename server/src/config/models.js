@@ -17,6 +17,8 @@ export const TASK_MODELS = {
   score_b: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'],
   score_c: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
   eval: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'], // validation-script helpers (test answers)
+  // Phase 3: one-time quality check of new item-bank questions (writing them uses `questions`)
+  item_check: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'],
 };
 
 export const EMBED_MODEL = process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-001';
