@@ -62,10 +62,11 @@ test('study-first nudge: 3 answers this session and still below 40 %', () => {
   assert.equal(needsStudyFirst(3, 0.45), false);
 });
 
-test('practice reason: correct article, and honest when ~70 % is out of reach', () => {
+test('practice reason: correct article, and no 70 % promise when it is out of reach', () => {
   const weak = selectNext({ goal: 'practice', skills: [sk('docker', 0.15)] });
   assert.match(weak.reason, /An easy question/);
-  assert.match(weak.reason, /the closest of the three levels/);
+  assert.match(weak.reason, /easiest level available/);
+  assert.doesNotMatch(weak.reason, /70/);
   const mid = selectNext({ goal: 'practice', skills: [sk('docker', 0.75)] });
   assert.match(mid.reason, /close to the ~70 %/);
 });

@@ -101,9 +101,13 @@ export function selectNext({ goal, skills, lastSkill }) {
       reason: `${s.name}: ${pct(s.p)} likely mastered, your weakest ${s.importance === 'required' ? 'required ' : ''}skill right now${
         lastSkill && lastSkill !== s.skill ? ' (not the one you just answered)' : ''
       }. ${aLevel(level)[0].toUpperCase() + aLevel(level).slice(1)} question gives you about a ${pct(ps)} chance of a good score${
+        // Only mention the ~70 % learning sweet spot when this question actually gets near it; for weak
+        // skills even the easiest level is far below it, and the text must not promise otherwise.
         Math.abs(ps - ADAPTIVE.practiceTargetSuccess) <= 0.1
           ? ', close to the ~70 % that is best for learning.'
-          : ', the closest of the three levels to the ~70 % that is best for learning.'
+          : ps < ADAPTIVE.practiceTargetSuccess
+            ? '. It is the easiest level available for this skill, so expect it to be challenging; the feedback afterwards shows what a full answer covers.'
+            : '. It is the hardest level available, to stretch a skill you are close to mastering.'
       }`,
     };
   }
