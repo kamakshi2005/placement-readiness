@@ -170,7 +170,7 @@ async function advanceSession(session, idx) {
  */
 async function maybeInsertFollowUp(session, idx, { text, status }) {
   const q = session.questions[idx];
-  const allowed = probeAllowed({ question: q, answer: { text, status }, questions: session.questions });
+  const allowed = probeAllowed({ question: q, answer: { text, status }, questions: session.questions, adaptive: false });
   if (!allowed.ok) return false;
   const full = await InterviewSession.findById(session._id).select('+questions.reference').lean();
   const result = await writeProbe({ question: full.questions[idx], answer: text });

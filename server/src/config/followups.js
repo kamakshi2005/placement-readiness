@@ -3,7 +3,7 @@
 
 // Probing follow-up: one short question about what the student actually wrote
 export const FOLLOWUP = {
-  promptVersion: 'f1',
+  promptVersion: 'f2', // f2: only ASK (no embedded statements), pitched at the original difficulty
   perSession: 3, // at most 3 follow-ups per session, at most 1 per main question
   minWords: 25, // shorter answers are not probed (a thin answer is already clear evidence)
   maxWords: 45, // the prompt asks for ≤ 35 words; longer ones are dropped by the code check
@@ -34,5 +34,5 @@ export const RETRY = {
 export const HINT = {
   guessShare: 0.25,
   maxGuess: 0.4,
-  writePromptVersion: 'h1', // back-filling hints for existing bank items
+  writePromptVersion: 'h2', // back-filling hints for existing bank items (h2: concepts/steps, no metaphors)
 };

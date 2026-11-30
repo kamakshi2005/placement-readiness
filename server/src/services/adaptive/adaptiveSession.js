@@ -248,7 +248,7 @@ async function doAdvance(sessionId, analyses) {
 
   // Phase 4, assessment: maybe a probing follow-up on what the student just wrote (time-boxed)
   if (last && session.adaptive.goal === 'assess') {
-    const allowed = probeAllowed({ question: last.question, answer: last.answer, questions: session.questions });
+    const allowed = probeAllowed({ question: last.question, answer: last.answer, questions: session.questions, adaptive: true });
     if (allowed.ok) {
       const evaluation = last.evaluation.toObject ? last.evaluation.toObject() : last.evaluation;
       const r = await writeProbe({ question: last.question, answer: last.answer.text, evaluation });

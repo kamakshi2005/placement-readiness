@@ -248,13 +248,28 @@ function PracticeFeedback({ id, result, next, onNext }) {
   const [first, second] = cards;
   const changes = (result.masteryChange || []).filter((m) => Math.abs(m.after - m.before) >= 0.005);
   const done = next.status !== 'in_progress';
+  // after a hinted retry: the improvement comes FIRST; if mastery still drops or stays low, say why in one line
+  const gain = second?.evaluation && first?.evaluation ? second.evaluation.score - first.evaluation.score : null;
+  const skillChange = (result.masteryChange || []).find((m) => m.name === first?.skills?.[0]);
+  const masteryLow = skillChange && (skillChange.after <= skillChange.before || skillChange.after < 0.4);
   return (
     <div className="space-y-3">
-      {second?.evaluation && first?.evaluation && (
-        <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-sm">
-          With the hint your score went from <b>{first.evaluation.score}</b> to <b>{second.evaluation.score}</b>. The second attempt counts as weaker evidence of
-          mastery than an unaided answer, so mastery moves less than the score alone suggests.
-        </p>
+      {gain != null && (
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <p className={`text-2xl font-semibold ${gain > 0 ? 'text-green-700' : 'text-slate-800'}`}>
+            Second attempt {gain > 0 ? '+' : ''}
+            {gain} points
+          </p>
+          <p className="text-sm text-slate-600">
+            {first.evaluation.score} → {second.evaluation.score} with the hint.
+          </p>
+          {gain > 0 && masteryLow && (
+            <p className="mt-1 text-sm text-slate-700">
+              Mastery stays low because your first, unaided answer counts fully, while an answer given after a hint counts only half and is
+              easier to get right without knowing the topic.
+            </p>
+          )}
+        </div>
       )}
       {cards.map((it) => (
         <AnswerCard key={it.index} sessionId={id} it={it} />

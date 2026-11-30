@@ -23,7 +23,7 @@ export const ADAPTIVE = {
 
 // Item bank
 export const BANK = {
-  promptVersion: 'b2', // item-writing prompt (b2: + one hint per key point)
+  promptVersion: 'b3', // item-writing prompt (b2: + one hint per key point; b3: hints name a concept/step, no metaphors)
   rubricVersion: 'd1', // difficulty rubric below
   checkPromptVersion: 'c2', // quality-check prompt (c2: + hint-leak check)
   skillsPerBatch: 3, // one flash call writes up to 3 skills × 3 levels = 9 items

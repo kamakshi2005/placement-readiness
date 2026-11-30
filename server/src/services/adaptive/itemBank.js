@@ -36,8 +36,11 @@ Rules:
 - referenceAnswer: what a strong fresher would say (80-150 words), correct and complete.
 - keyPoints: 3-5 short points a good answer must cover, the MOST IMPORTANT FIRST.
 - hints: one hint per key point, same order (max 25 words each), shown to a student who missed that point
-  before a second attempt: make them think in the right direction WITHOUT stating the point, its answer or
-  the specific term/fact it is about. Good: "Think about what happens to the session when the server restarts."
+  before a second attempt: point to the CONCEPT or the STEP to think about, in plain technical words, WITHOUT
+  stating the point, its answer or the specific term/fact it is about. No metaphors or analogies.
+  Good: "Think about what happens to the user's session data when the server process restarts."
+  Good: "Consider what the image contains besides your application code."
+  Bad (metaphor, too vague): "Think of a self-contained moving box holding everything needed."
   Bad (gives it away): "Sessions are lost on restart unless you store them in Redis."
 
 Skills (use these exact ids) and the levels needed:

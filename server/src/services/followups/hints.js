@@ -125,9 +125,11 @@ export async function backfillHints(items, { deadlineMs } = {}) {
     temperature: 0.4,
     deadlineMs: left(),
     prompt: `You write hints for interview practice. A student answered the question below, missed a key point, and gets
-ONE hint before trying again. For EVERY key point write one hint (max 25 words) that makes the student think
-in the right direction WITHOUT stating the key point, its answer, or the specific term/fact it is about.
-Good: "Think about what happens to the user's session when the server restarts."
+ONE hint before trying again. For EVERY key point write one hint (max 25 words) that points to the CONCEPT or
+the STEP to think about, in plain technical words, WITHOUT stating the key point, its answer, or the specific
+term/fact it is about. No metaphors or analogies.
+Good: "Think about what happens to the user's session data when the server process restarts."
+Bad (metaphor, too vague): "Think of a self-contained moving box holding everything needed."
 Bad (gives it away): "Sessions are lost on restart unless you store them in Redis."
 
 ${items

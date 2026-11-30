@@ -1,7 +1,7 @@
 // Phase 4 — follow-up questions and hint + second attempt (pure parts; no AI, no database)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { probeAllowed, checkProbe, followUpQuestion, probePrompt } from '../src/services/followups/probe.js';
+import { probeAllowed, checkProbe, followUpQuestion, probePrompt, declarativeClaim } from '../src/services/followups/probe.js';
 import { leaksKeyPoint, chooseHint, applyHintVerdicts, contentWords } from '../src/services/followups/hints.js';
 import { hintedParams, levelParams, likelihoods, bayesUpdate, traceSkill } from '../src/services/mastery/bkt.js';
 import { buildEvidence } from '../src/services/mastery/evidence.js';
@@ -30,11 +30,39 @@ test('probe gating: main + submitted + ≥ 25 words + budget + session/skill lim
   const three = [0, 1, 2].flatMap((i) => [mainQ({ index: 2 * i, canonicalSkills: [`s${i}`] }), mainQ({ index: 2 * i + 1, kind: 'followup', parentIndex: 2 * i, canonicalSkills: [`s${i}`] })]);
   const next = mainQ({ index: 6, canonicalSkills: ['x'] });
   assert.match(probeAllowed({ question: next, answer: { text: long, status: 'answered' }, questions: [...three, next] }).reason, /3 follow-ups/);
-  // follow-ups count towards the 10-per-session and 4-per-skill limits
+  // ADAPTIVE sessions: follow-ups count towards the 10-per-session and 4-per-skill limits
   const ten = Array.from({ length: 10 }, (_, i) => mainQ({ index: i, canonicalSkills: [`k${i}`] }));
-  assert.match(probeAllowed({ question: ten[9], answer: { text: long, status: 'answered' }, questions: ten }).reason, /limit of 10/);
+  assert.match(probeAllowed({ question: ten[9], answer: { text: long, status: 'answered' }, questions: ten, adaptive: true }).reason, /limit of 10/);
   const four = Array.from({ length: 4 }, (_, i) => mainQ({ index: i }));
-  assert.match(probeAllowed({ question: four[3], answer: { text: long, status: 'answered' }, questions: four }).reason, /4 questions on this skill/);
+  assert.match(probeAllowed({ question: four[3], answer: { text: long, status: 'answered' }, questions: four, adaptive: true }).reason, /4 questions on this skill/);
+  // FIXED interviews: preset count + up to 3 follow-ups, no session/skill cap
+  assert.equal(probeAllowed({ question: ten[9], answer: { text: long, status: 'answered' }, questions: ten }).ok, true);
+  assert.equal(probeAllowed({ question: four[3], answer: { text: long, status: 'answered' }, questions: four }).ok, true);
+});
+
+test('follow-ups only ASK: declarative claims are flagged (the two live leaks), references to the answer are fine', () => {
+  // live leak #2: a claim attached to the reference sentence
+  assert.ok(declarativeClaim('You mentioned that the user authenticates with an identity provider, but OAuth 2.0 is primarily an authorization framework. How do authentication and authorization differ in this workflow?'));
+  // a statement of fact before the question
+  assert.ok(declarativeClaim('Docker uses namespaces for isolation. How would you limit memory for one container?'));
+  // a claim as a condition in the question sentence
+  assert.ok(declarativeClaim('Since JWTs are stateless, how would you revoke one before it expires?'));
+  // fine: references to the candidate's words, "but how" inside the question, a plain context phrase
+  for (const ok of [
+    'You mentioned how Docker and VMs differ in resource utilization, but how do containers achieve isolation on the host?',
+    'You mentioned that this is always done synchronously. Can you explain how this affects the event loop?',
+    'You said the server stores no session context, so how does a load balancer route requests?',
+    'In a microservices setup, how would you share authentication between services?',
+  ]) assert.equal(declarativeClaim(ok), null, ok);
+  // live leak #5 hides the fact in a qualifier: the code check cannot see it (the f2 prompt rule covers it)
+  assert.equal(declarativeClaim('You mentioned that the client sends the token. How does the server verify this token without querying a database?'), null);
+  // and checkProbe rejects a claim
+  const r = checkProbe(
+    { worthProbing: true, purpose: 'challenge', quote: 'the server checks the signature on every request', question: 'You said the server checks the signature, but signatures are optional. Why check it?', referenceAnswer: 'x y z', keyPoints: ['a', 'b'] },
+    long,
+    []
+  );
+  assert.match(r.reason, /states a claim/);
 });
 
 // ---------------- probing follow-ups: code checks on the AI output ----------------
