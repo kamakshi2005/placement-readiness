@@ -19,7 +19,9 @@
     "sim:mastery": "node scripts/simulateMastery.js",
     "sim:adaptive": "node scripts/simulateAdaptive.js",
     "bank:hints": "node scripts/backfillHints.js",
-    "sim:scaffold": "node scripts/simulateScaffolding.js"
+    "sim:scaffold": "node scripts/simulateScaffolding.js",
+    "sim:study": "node sim/runStudy.js",
+    "sim:charts": "node sim/charts.js"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

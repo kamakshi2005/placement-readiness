@@ -5,3 +5,6 @@ build/
 *.log
 .DS_Store
 .vscode/
+
+# Phase 5 development runs (never reported)
+server/eval/sim/results/phase5-quick-*
