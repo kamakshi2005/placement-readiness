@@ -1,6 +1,6 @@
 # Phase 5 plan: simulation study
 
-Status: **approved 2026-12-02 with changes** (see "Changes at approval" below). The metrics, success criteria,
+Status: **implemented 2026-12-02**: results in `docs/results/phase5-simulation.md` (P1, P2 pass; P3–P6 fail). Originally **approved 2026-12-02 with changes** (see "Changes at approval" below). The metrics, success criteria,
 N and seeds in sections 4–6 are **frozen**: they are written to `server/eval/sim/preregistration.json` and
 committed **before any simulation code is run** (not even a development run). The results report links to that
 commit and lists every deviation.

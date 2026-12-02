@@ -1,0 +1,6990 @@
+{
+  "meta": {
+    "date": "2026-12-02T04:16:29.587Z",
+    "quick": false,
+    "reportable": true,
+    "commit": "e458118d5a4052d631bed860893a5da40ff14829",
+    "preregistrationCommit": "e458118d5a4052d631bed860893a5da40ff14829",
+    "preregistrationModifiedSinceCommit": false,
+    "N": {
+      "A": 5000,
+      "B": 5000,
+      "C": 2000,
+      "D": 5000
+    },
+    "bootstrapResamples": 2000,
+    "implementationNotes": [
+      "P3 has two CIs per scenario; their bootstrap seeds are phase5-boot-P3-<scenario>-adaptive and -diff.",
+      "P4 has one CI per scenario and learning model: seed phase5-boot-P4-<scenario>-<learning>.",
+      "P5 sub-conditions: seed phase5-boot-P5-<scenario>-n<n>; P6: phase5-boot-P6-<world>-lift<lift>.",
+      "Study D applies the retry thresholds (RETRY) without the 4-per-skill session cap, as sim:scaffold did (6 main questions on one skill)."
+    ],
+    "seconds": 1422
+  },
+  "A": {
+    "M0": {
+      "name": "correct model",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.09467,
+            "brierWeighted": 0.08112,
+            "accuracy": 0.8784,
+            "decided": 0.29584,
+            "wrongDecisions": 0.0076,
+            "falseMastery": 0.00401
+          },
+          "10": {
+            "brier": 0.03762,
+            "brierWeighted": 0.03504,
+            "accuracy": 0.95512,
+            "decided": 0.76852,
+            "wrongDecisions": 0.01384,
+            "falseMastery": 0.00637
+          },
+          "15": {
+            "brier": 0.02198,
+            "brierWeighted": 0.02294,
+            "accuracy": 0.97208,
+            "decided": 0.90432,
+            "wrongDecisions": 0.00796,
+            "falseMastery": 0.00684
+          },
+          "20": {
+            "brier": 0.02093,
+            "brierWeighted": 0.02216,
+            "accuracy": 0.97312,
+            "decided": 0.90708,
+            "wrongDecisions": 0.00708,
+            "falseMastery": 0.00684
+          }
+        },
+        "brier10": {
+          "point": 0.03762,
+          "lo": 0.03566,
+          "hi": 0.03956
+        },
+        "falseMastery20": {
+          "point": 0.00684,
+          "lo": 0.00563,
+          "hi": 0.0081
+        },
+        "stepBrier": [
+          0.16823,
+          0.14194,
+          0.12585,
+          0.11109,
+          0.09467,
+          0.08028,
+          0.06674,
+          0.05565,
+          0.04586,
+          0.03762,
+          0.03216,
+          0.02808,
+          0.02511,
+          0.02324,
+          0.02198,
+          0.02133,
+          0.02105,
+          0.02094,
+          0.02092,
+          0.02093
+        ],
+        "ece10": 0.00564,
+        "rangeCoverage10": 0.9752,
+        "allDecided": {
+          "share": 0.705,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.906,
+          "hard": 0.094
+        },
+        "questionsPerSkill": [
+          3.877,
+          3.567,
+          2.916,
+          3.866,
+          3.57
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.1065,
+            "brierWeighted": 0.10552,
+            "accuracy": 0.85164,
+            "decided": 0.2578,
+            "wrongDecisions": 0.00772,
+            "falseMastery": 0.00218
+          },
+          "10": {
+            "brier": 0.06836,
+            "brierWeighted": 0.06796,
+            "accuracy": 0.90652,
+            "decided": 0.6066,
+            "wrongDecisions": 0.00996,
+            "falseMastery": 0.0033
+          },
+          "15": {
+            "brier": 0.04587,
+            "brierWeighted": 0.04575,
+            "accuracy": 0.93916,
+            "decided": 0.73928,
+            "wrongDecisions": 0.00784,
+            "falseMastery": 0.00277
+          },
+          "20": {
+            "brier": 0.03284,
+            "brierWeighted": 0.03305,
+            "accuracy": 0.95556,
+            "decided": 0.81768,
+            "wrongDecisions": 0.00548,
+            "falseMastery": 0.00218
+          }
+        },
+        "brier10": {
+          "point": 0.06836,
+          "lo": 0.06612,
+          "hi": 0.07059
+        },
+        "falseMastery20": {
+          "point": 0.00218,
+          "lo": 0.00153,
+          "hi": 0.0029
+        },
+        "stepBrier": [
+          0.18278,
+          0.15627,
+          0.15338,
+          0.12913,
+          0.1065,
+          0.10347,
+          0.09516,
+          0.08836,
+          0.07898,
+          0.06836,
+          0.06485,
+          0.06147,
+          0.0573,
+          0.05203,
+          0.04587,
+          0.04399,
+          0.04162,
+          0.0387,
+          0.03588,
+          0.03284
+        ],
+        "ece10": 0.01201,
+        "rangeCoverage10": 0.9716,
+        "allDecided": {
+          "share": 0.4484,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.09315,
+            "brierWeighted": 0.09517,
+            "accuracy": 0.87688,
+            "decided": 0.31056,
+            "wrongDecisions": 0.00788,
+            "falseMastery": 0.00218
+          },
+          "10": {
+            "brier": 0.05474,
+            "brierWeighted": 0.0559,
+            "accuracy": 0.9254,
+            "decided": 0.68324,
+            "wrongDecisions": 0.00884,
+            "falseMastery": 0.00365
+          },
+          "15": {
+            "brier": 0.03237,
+            "brierWeighted": 0.03354,
+            "accuracy": 0.95796,
+            "decided": 0.80228,
+            "wrongDecisions": 0.00592,
+            "falseMastery": 0.00283
+          },
+          "20": {
+            "brier": 0.01968,
+            "brierWeighted": 0.02066,
+            "accuracy": 0.9738,
+            "decided": 0.88368,
+            "wrongDecisions": 0.00328,
+            "falseMastery": 0.00183
+          }
+        },
+        "brier10": {
+          "point": 0.05474,
+          "lo": 0.05282,
+          "hi": 0.05692
+        },
+        "falseMastery20": {
+          "point": 0.00183,
+          "lo": 0.00124,
+          "hi": 0.00248
+        },
+        "stepBrier": [
+          0.17958,
+          0.15306,
+          0.13044,
+          0.11741,
+          0.09315,
+          0.08765,
+          0.07935,
+          0.06873,
+          0.06412,
+          0.05474,
+          0.05087,
+          0.04749,
+          0.04134,
+          0.03764,
+          0.03237,
+          0.02985,
+          0.02748,
+          0.02444,
+          0.0225,
+          0.01968
+        ],
+        "ece10": 0.01268,
+        "rangeCoverage10": 0.9766,
+        "allDecided": {
+          "share": 0.6246,
+          "median": 14
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.12318,
+            "brierWeighted": 0.1251,
+            "accuracy": 0.82336,
+            "decided": 0.2838,
+            "wrongDecisions": 0.00528,
+            "falseMastery": 0.00165
+          },
+          "10": {
+            "brier": 0.07936,
+            "brierWeighted": 0.08033,
+            "accuracy": 0.8884,
+            "decided": 0.50936,
+            "wrongDecisions": 0.0058,
+            "falseMastery": 0.00224
+          },
+          "15": {
+            "brier": 0.0539,
+            "brierWeighted": 0.05471,
+            "accuracy": 0.9258,
+            "decided": 0.66628,
+            "wrongDecisions": 0.00476,
+            "falseMastery": 0.00159
+          },
+          "20": {
+            "brier": 0.03576,
+            "brierWeighted": 0.03648,
+            "accuracy": 0.95148,
+            "decided": 0.77144,
+            "wrongDecisions": 0.0042,
+            "falseMastery": 0.00153
+          }
+        },
+        "brier10": {
+          "point": 0.07936,
+          "lo": 0.07726,
+          "hi": 0.08144
+        },
+        "falseMastery20": {
+          "point": 0.00153,
+          "lo": 0.00095,
+          "hi": 0.00214
+        },
+        "stepBrier": [
+          0.17431,
+          0.15965,
+          0.14674,
+          0.13393,
+          0.12318,
+          0.11212,
+          0.10327,
+          0.09433,
+          0.08636,
+          0.07936,
+          0.07362,
+          0.06751,
+          0.06206,
+          0.05761,
+          0.0539,
+          0.04949,
+          0.04572,
+          0.04223,
+          0.03882,
+          0.03576
+        ],
+        "ece10": 0.01166,
+        "rangeCoverage10": 0.9718,
+        "allDecided": {
+          "share": 0.271,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.333,
+          "medium": 0.331,
+          "hard": 0.336
+        },
+        "questionsPerSkill": [
+          3.981,
+          4.02,
+          3.978,
+          4.02,
+          4
+        ]
+      },
+      "adaptive-est": {
+        "budgets": {
+          "5": {
+            "brier": 0.09755,
+            "brierWeighted": 0.08265,
+            "accuracy": 0.87512,
+            "decided": 0.22364,
+            "wrongDecisions": 0.00448,
+            "falseMastery": 0.00159
+          },
+          "10": {
+            "brier": 0.04105,
+            "brierWeighted": 0.03693,
+            "accuracy": 0.95096,
+            "decided": 0.65456,
+            "wrongDecisions": 0.00944,
+            "falseMastery": 0.00277
+          },
+          "15": {
+            "brier": 0.02199,
+            "brierWeighted": 0.02244,
+            "accuracy": 0.97208,
+            "decided": 0.86076,
+            "wrongDecisions": 0.00544,
+            "falseMastery": 0.00324
+          },
+          "20": {
+            "brier": 0.02024,
+            "brierWeighted": 0.02112,
+            "accuracy": 0.97364,
+            "decided": 0.87052,
+            "wrongDecisions": 0.00404,
+            "falseMastery": 0.00324
+          }
+        },
+        "brier10": {
+          "point": 0.04105,
+          "lo": 0.03916,
+          "hi": 0.04294
+        },
+        "falseMastery20": {
+          "point": 0.00324,
+          "lo": 0.00247,
+          "hi": 0.00412
+        },
+        "stepBrier": [
+          0.16828,
+          0.14194,
+          0.12644,
+          0.11286,
+          0.09755,
+          0.08345,
+          0.07042,
+          0.05881,
+          0.04898,
+          0.04105,
+          0.03463,
+          0.02973,
+          0.02654,
+          0.02379,
+          0.02199,
+          0.02099,
+          0.02052,
+          0.02032,
+          0.02023,
+          0.02024
+        ],
+        "ece10": 0.01657,
+        "rangeCoverage10": null,
+        "allDecided": {
+          "share": 0.5622,
+          "median": 11
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.888,
+          "hard": 0.112
+        },
+        "questionsPerSkill": [
+          3.865,
+          3.631,
+          3.238,
+          3.915,
+          3.735
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.03074,
+          "lo": -0.03281,
+          "hi": -0.02883
+        },
+        "fixed-medium": {
+          "point": -0.01712,
+          "lo": -0.01862,
+          "hi": -0.01558
+        },
+        "random": {
+          "point": -0.04174,
+          "lo": -0.04416,
+          "hi": -0.03933
+        }
+      }
+    },
+    "M1a": {
+      "name": "labels wrong at random (30 %)",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.09809,
+            "brierWeighted": 0.08578,
+            "accuracy": 0.8752,
+            "decided": 0.29796,
+            "wrongDecisions": 0.00928,
+            "falseMastery": 0.00496
+          },
+          "10": {
+            "brier": 0.04511,
+            "brierWeighted": 0.04218,
+            "accuracy": 0.946,
+            "decided": 0.77048,
+            "wrongDecisions": 0.01892,
+            "falseMastery": 0.00956
+          },
+          "15": {
+            "brier": 0.03061,
+            "brierWeighted": 0.03095,
+            "accuracy": 0.9616,
+            "decided": 0.90756,
+            "wrongDecisions": 0.01492,
+            "falseMastery": 0.01009
+          },
+          "20": {
+            "brier": 0.02896,
+            "brierWeighted": 0.02969,
+            "accuracy": 0.96308,
+            "decided": 0.90716,
+            "wrongDecisions": 0.0128,
+            "falseMastery": 0.01009
+          }
+        },
+        "brier10": {
+          "point": 0.04511,
+          "lo": 0.04297,
+          "hi": 0.04732
+        },
+        "falseMastery20": {
+          "point": 0.01009,
+          "lo": 0.00862,
+          "hi": 0.01168
+        },
+        "stepBrier": [
+          0.16972,
+          0.14694,
+          0.13033,
+          0.11448,
+          0.09809,
+          0.08335,
+          0.07148,
+          0.0611,
+          0.05217,
+          0.04511,
+          0.04077,
+          0.03663,
+          0.03365,
+          0.03186,
+          0.03061,
+          0.02981,
+          0.02933,
+          0.029,
+          0.02897,
+          0.02896
+        ],
+        "ece10": 0.01312,
+        "rangeCoverage10": 0.9644,
+        "allDecided": {
+          "share": 0.7068,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.913,
+          "hard": 0.087
+        },
+        "questionsPerSkill": [
+          3.881,
+          3.494,
+          2.924,
+          3.91,
+          3.561
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.10617,
+            "brierWeighted": 0.10941,
+            "accuracy": 0.85448,
+            "decided": 0.2854,
+            "wrongDecisions": 0.00904,
+            "falseMastery": 0.00266
+          },
+          "10": {
+            "brier": 0.06849,
+            "brierWeighted": 0.06876,
+            "accuracy": 0.90644,
+            "decided": 0.60872,
+            "wrongDecisions": 0.00888,
+            "falseMastery": 0.00242
+          },
+          "15": {
+            "brier": 0.04231,
+            "brierWeighted": 0.04195,
+            "accuracy": 0.94336,
+            "decided": 0.7616,
+            "wrongDecisions": 0.00724,
+            "falseMastery": 0.00171
+          },
+          "20": {
+            "brier": 0.02968,
+            "brierWeighted": 0.02904,
+            "accuracy": 0.96088,
+            "decided": 0.84184,
+            "wrongDecisions": 0.00564,
+            "falseMastery": 0.00077
+          }
+        },
+        "brier10": {
+          "point": 0.06849,
+          "lo": 0.06635,
+          "hi": 0.07073
+        },
+        "falseMastery20": {
+          "point": 0.00077,
+          "lo": 0.00041,
+          "hi": 0.00119
+        },
+        "stepBrier": [
+          0.18302,
+          0.16085,
+          0.15362,
+          0.12799,
+          0.10617,
+          0.10086,
+          0.09061,
+          0.0878,
+          0.08031,
+          0.06849,
+          0.06381,
+          0.05716,
+          0.05241,
+          0.04767,
+          0.04231,
+          0.04052,
+          0.03754,
+          0.03418,
+          0.03295,
+          0.02968
+        ],
+        "ece10": 0.01397,
+        "rangeCoverage10": 0.9702,
+        "allDecided": {
+          "share": 0.5022,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.10134,
+            "brierWeighted": 0.10485,
+            "accuracy": 0.86432,
+            "decided": 0.30248,
+            "wrongDecisions": 0.00908,
+            "falseMastery": 0.00266
+          },
+          "10": {
+            "brier": 0.06333,
+            "brierWeighted": 0.06429,
+            "accuracy": 0.91464,
+            "decided": 0.6718,
+            "wrongDecisions": 0.01172,
+            "falseMastery": 0.00266
+          },
+          "15": {
+            "brier": 0.04152,
+            "brierWeighted": 0.04184,
+            "accuracy": 0.94548,
+            "decided": 0.79328,
+            "wrongDecisions": 0.01,
+            "falseMastery": 0.00165
+          },
+          "20": {
+            "brier": 0.02756,
+            "brierWeighted": 0.02734,
+            "accuracy": 0.96384,
+            "decided": 0.86504,
+            "wrongDecisions": 0.0068,
+            "falseMastery": 0.00083
+          }
+        },
+        "brier10": {
+          "point": 0.06333,
+          "lo": 0.06112,
+          "hi": 0.06549
+        },
+        "falseMastery20": {
+          "point": 0.00083,
+          "lo": 0.00041,
+          "hi": 0.00124
+        },
+        "stepBrier": [
+          0.18055,
+          0.15837,
+          0.13655,
+          0.12697,
+          0.10134,
+          0.09651,
+          0.08626,
+          0.07445,
+          0.07082,
+          0.06333,
+          0.06123,
+          0.05458,
+          0.04922,
+          0.04626,
+          0.04152,
+          0.03853,
+          0.03555,
+          0.03228,
+          0.02879,
+          0.02756
+        ],
+        "ece10": 0.02078,
+        "rangeCoverage10": 0.9652,
+        "allDecided": {
+          "share": 0.5798,
+          "median": 14
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.11954,
+            "brierWeighted": 0.12246,
+            "accuracy": 0.83192,
+            "decided": 0.28928,
+            "wrongDecisions": 0.00536,
+            "falseMastery": 0.00165
+          },
+          "10": {
+            "brier": 0.07897,
+            "brierWeighted": 0.08063,
+            "accuracy": 0.89156,
+            "decided": 0.5162,
+            "wrongDecisions": 0.0066,
+            "falseMastery": 0.0026
+          },
+          "15": {
+            "brier": 0.05325,
+            "brierWeighted": 0.05416,
+            "accuracy": 0.92828,
+            "decided": 0.67616,
+            "wrongDecisions": 0.00588,
+            "falseMastery": 0.0026
+          },
+          "20": {
+            "brier": 0.03738,
+            "brierWeighted": 0.03789,
+            "accuracy": 0.95048,
+            "decided": 0.77768,
+            "wrongDecisions": 0.0058,
+            "falseMastery": 0.00289
+          }
+        },
+        "brier10": {
+          "point": 0.07897,
+          "lo": 0.07677,
+          "hi": 0.08106
+        },
+        "falseMastery20": {
+          "point": 0.00289,
+          "lo": 0.00207,
+          "hi": 0.00374
+        },
+        "stepBrier": [
+          0.17351,
+          0.15725,
+          0.14298,
+          0.13101,
+          0.11954,
+          0.11077,
+          0.1013,
+          0.09291,
+          0.08528,
+          0.07897,
+          0.07283,
+          0.06807,
+          0.06276,
+          0.05809,
+          0.05325,
+          0.04948,
+          0.04621,
+          0.0432,
+          0.0403,
+          0.03738
+        ],
+        "ece10": 0.00801,
+        "rangeCoverage10": 0.9706,
+        "allDecided": {
+          "share": 0.2904,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.331,
+          "medium": 0.333,
+          "hard": 0.335
+        },
+        "questionsPerSkill": [
+          3.996,
+          4.012,
+          3.976,
+          4.006,
+          4.01
+        ]
+      },
+      "adaptive-est": {
+        "budgets": {
+          "5": {
+            "brier": 0.10112,
+            "brierWeighted": 0.08723,
+            "accuracy": 0.86968,
+            "decided": 0.22532,
+            "wrongDecisions": 0.005,
+            "falseMastery": 0.00271
+          },
+          "10": {
+            "brier": 0.04454,
+            "brierWeighted": 0.03921,
+            "accuracy": 0.946,
+            "decided": 0.63684,
+            "wrongDecisions": 0.01028,
+            "falseMastery": 0.00443
+          },
+          "15": {
+            "brier": 0.02529,
+            "brierWeighted": 0.02562,
+            "accuracy": 0.96752,
+            "decided": 0.8528,
+            "wrongDecisions": 0.0082,
+            "falseMastery": 0.00484
+          },
+          "20": {
+            "brier": 0.02313,
+            "brierWeighted": 0.02395,
+            "accuracy": 0.97,
+            "decided": 0.86376,
+            "wrongDecisions": 0.0062,
+            "falseMastery": 0.00484
+          }
+        },
+        "brier10": {
+          "point": 0.04454,
+          "lo": 0.04266,
+          "hi": 0.04648
+        },
+        "falseMastery20": {
+          "point": 0.00484,
+          "lo": 0.00383,
+          "hi": 0.0059
+        },
+        "stepBrier": [
+          0.17028,
+          0.14956,
+          0.13225,
+          0.11667,
+          0.10112,
+          0.08708,
+          0.07354,
+          0.0625,
+          0.05269,
+          0.04454,
+          0.03832,
+          0.03306,
+          0.02908,
+          0.02668,
+          0.02529,
+          0.02409,
+          0.02348,
+          0.02316,
+          0.02312,
+          0.02313
+        ],
+        "ece10": 0.01434,
+        "rangeCoverage10": null,
+        "allDecided": {
+          "share": 0.552,
+          "median": 11
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.896,
+          "hard": 0.104
+        },
+        "questionsPerSkill": [
+          3.863,
+          3.695,
+          3.103,
+          3.939,
+          3.622
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02339,
+          "lo": -0.02552,
+          "hi": -0.0212
+        },
+        "fixed-medium": {
+          "point": -0.01822,
+          "lo": -0.01987,
+          "hi": -0.01658
+        },
+        "random": {
+          "point": -0.03386,
+          "lo": -0.03616,
+          "hi": -0.03145
+        }
+      }
+    },
+    "M1b": {
+      "name": "labels one level too easy",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.13211,
+            "brierWeighted": 0.12446,
+            "accuracy": 0.83008,
+            "decided": 0.29364,
+            "wrongDecisions": 0.01664,
+            "falseMastery": 0.00165
+          },
+          "10": {
+            "brier": 0.09126,
+            "brierWeighted": 0.0901,
+            "accuracy": 0.88824,
+            "decided": 0.7464,
+            "wrongDecisions": 0.04148,
+            "falseMastery": 0.003
+          },
+          "15": {
+            "brier": 0.07306,
+            "brierWeighted": 0.07548,
+            "accuracy": 0.90768,
+            "decided": 0.86164,
+            "wrongDecisions": 0.033,
+            "falseMastery": 0.00312
+          },
+          "20": {
+            "brier": 0.07102,
+            "brierWeighted": 0.07391,
+            "accuracy": 0.90924,
+            "decided": 0.86188,
+            "wrongDecisions": 0.02984,
+            "falseMastery": 0.00318
+          }
+        },
+        "brier10": {
+          "point": 0.09126,
+          "lo": 0.08808,
+          "hi": 0.09445
+        },
+        "falseMastery20": {
+          "point": 0.00318,
+          "lo": 0.00236,
+          "hi": 0.004
+        },
+        "stepBrier": [
+          0.17512,
+          0.15779,
+          0.14743,
+          0.13975,
+          0.13211,
+          0.12307,
+          0.11408,
+          0.10589,
+          0.09753,
+          0.09126,
+          0.08504,
+          0.08065,
+          0.07743,
+          0.07472,
+          0.07306,
+          0.07191,
+          0.07133,
+          0.07106,
+          0.07106,
+          0.07102
+        ],
+        "ece10": 0.08567,
+        "rangeCoverage10": 0.9444,
+        "allDecided": {
+          "share": 0.5456,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.932,
+          "hard": 0.068
+        },
+        "questionsPerSkill": [
+          3.953,
+          3.781,
+          3.352,
+          3.946,
+          3.807
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.12506,
+            "brierWeighted": 0.12651,
+            "accuracy": 0.82116,
+            "decided": 0.30396,
+            "wrongDecisions": 0.00688,
+            "falseMastery": 0.001
+          },
+          "10": {
+            "brier": 0.09071,
+            "brierWeighted": 0.09363,
+            "accuracy": 0.8772,
+            "decided": 0.65752,
+            "wrongDecisions": 0.02052,
+            "falseMastery": 0.00041
+          },
+          "15": {
+            "brier": 0.0742,
+            "brierWeighted": 0.07864,
+            "accuracy": 0.89992,
+            "decided": 0.75496,
+            "wrongDecisions": 0.02136,
+            "falseMastery": 0.00035
+          },
+          "20": {
+            "brier": 0.06529,
+            "brierWeighted": 0.06974,
+            "accuracy": 0.91428,
+            "decided": 0.81128,
+            "wrongDecisions": 0.02164,
+            "falseMastery": 0.00006
+          }
+        },
+        "brier10": {
+          "point": 0.09071,
+          "lo": 0.08806,
+          "hi": 0.09343
+        },
+        "falseMastery20": {
+          "point": 0.00006,
+          "lo": 0,
+          "hi": 0.00018
+        },
+        "stepBrier": [
+          0.18093,
+          0.16319,
+          0.15261,
+          0.13991,
+          0.12506,
+          0.11934,
+          0.11567,
+          0.11033,
+          0.09959,
+          0.09071,
+          0.08767,
+          0.08584,
+          0.08264,
+          0.07681,
+          0.0742,
+          0.07243,
+          0.0689,
+          0.06782,
+          0.06533,
+          0.06529
+        ],
+        "ece10": 0.0951,
+        "rangeCoverage10": 0.9656,
+        "allDecided": {
+          "share": 0.4254,
+          "median": 14
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.12835,
+            "brierWeighted": 0.12906,
+            "accuracy": 0.82156,
+            "decided": 0.35216,
+            "wrongDecisions": 0.01252,
+            "falseMastery": 0.001
+          },
+          "10": {
+            "brier": 0.09859,
+            "brierWeighted": 0.10041,
+            "accuracy": 0.86664,
+            "decided": 0.69228,
+            "wrongDecisions": 0.02748,
+            "falseMastery": 0.00059
+          },
+          "15": {
+            "brier": 0.08324,
+            "brierWeighted": 0.08656,
+            "accuracy": 0.88964,
+            "decided": 0.768,
+            "wrongDecisions": 0.0278,
+            "falseMastery": 0.00029
+          },
+          "20": {
+            "brier": 0.07318,
+            "brierWeighted": 0.07674,
+            "accuracy": 0.9052,
+            "decided": 0.81988,
+            "wrongDecisions": 0.02704,
+            "falseMastery": 0.00006
+          }
+        },
+        "brier10": {
+          "point": 0.09859,
+          "lo": 0.09572,
+          "hi": 0.10146
+        },
+        "falseMastery20": {
+          "point": 0.00006,
+          "lo": 0,
+          "hi": 0.00018
+        },
+        "stepBrier": [
+          0.18172,
+          0.16397,
+          0.14912,
+          0.14104,
+          0.12835,
+          0.12481,
+          0.12114,
+          0.11227,
+          0.10934,
+          0.09859,
+          0.09621,
+          0.09438,
+          0.09178,
+          0.08907,
+          0.08324,
+          0.08114,
+          0.07761,
+          0.07758,
+          0.07567,
+          0.07318
+        ],
+        "ece10": 0.10452,
+        "rangeCoverage10": 0.9564,
+        "allDecided": {
+          "share": 0.4514,
+          "median": 13
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.13223,
+            "brierWeighted": 0.13431,
+            "accuracy": 0.81276,
+            "decided": 0.30136,
+            "wrongDecisions": 0.00848,
+            "falseMastery": 0.00053
+          },
+          "10": {
+            "brier": 0.0972,
+            "brierWeighted": 0.09851,
+            "accuracy": 0.8648,
+            "decided": 0.52092,
+            "wrongDecisions": 0.0128,
+            "falseMastery": 0.00129
+          },
+          "15": {
+            "brier": 0.07364,
+            "brierWeighted": 0.07471,
+            "accuracy": 0.89904,
+            "decided": 0.66256,
+            "wrongDecisions": 0.0138,
+            "falseMastery": 0.00071
+          },
+          "20": {
+            "brier": 0.05758,
+            "brierWeighted": 0.05814,
+            "accuracy": 0.9228,
+            "decided": 0.75472,
+            "wrongDecisions": 0.01348,
+            "falseMastery": 0.00065
+          }
+        },
+        "brier10": {
+          "point": 0.0972,
+          "lo": 0.09464,
+          "hi": 0.0997
+        },
+        "falseMastery20": {
+          "point": 0.00065,
+          "lo": 0.00029,
+          "hi": 0.00106
+        },
+        "stepBrier": [
+          0.17686,
+          0.16402,
+          0.15181,
+          0.14164,
+          0.13223,
+          0.12379,
+          0.11584,
+          0.10928,
+          0.10324,
+          0.0972,
+          0.09155,
+          0.08665,
+          0.082,
+          0.0777,
+          0.07364,
+          0.06961,
+          0.06694,
+          0.06327,
+          0.06014,
+          0.05758
+        ],
+        "ece10": 0.05871,
+        "rangeCoverage10": 0.9614,
+        "allDecided": {
+          "share": 0.2464,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0.333,
+          "medium": 0.335,
+          "hard": 0.332
+        },
+        "questionsPerSkill": [
+          3.995,
+          4.05,
+          4.028,
+          3.962,
+          3.965
+        ]
+      },
+      "adaptive-est": {
+        "budgets": {
+          "5": {
+            "brier": 0.10979,
+            "brierWeighted": 0.09768,
+            "accuracy": 0.85784,
+            "decided": 0.26796,
+            "wrongDecisions": 0.00808,
+            "falseMastery": 0.00141
+          },
+          "10": {
+            "brier": 0.06304,
+            "brierWeighted": 0.05892,
+            "accuracy": 0.92128,
+            "decided": 0.6912,
+            "wrongDecisions": 0.01956,
+            "falseMastery": 0.00318
+          },
+          "15": {
+            "brier": 0.04459,
+            "brierWeighted": 0.04482,
+            "accuracy": 0.9408,
+            "decided": 0.84228,
+            "wrongDecisions": 0.01452,
+            "falseMastery": 0.00347
+          },
+          "20": {
+            "brier": 0.04236,
+            "brierWeighted": 0.0432,
+            "accuracy": 0.94296,
+            "decided": 0.8466,
+            "wrongDecisions": 0.01192,
+            "falseMastery": 0.00353
+          }
+        },
+        "brier10": {
+          "point": 0.06304,
+          "lo": 0.06064,
+          "hi": 0.06566
+        },
+        "falseMastery20": {
+          "point": 0.00353,
+          "lo": 0.00267,
+          "hi": 0.00442
+        },
+        "stepBrier": [
+          0.16829,
+          0.14743,
+          0.13393,
+          0.12245,
+          0.10979,
+          0.09851,
+          0.08778,
+          0.0783,
+          0.07003,
+          0.06304,
+          0.05683,
+          0.05206,
+          0.04873,
+          0.04646,
+          0.04459,
+          0.04351,
+          0.04277,
+          0.04244,
+          0.0424,
+          0.04236
+        ],
+        "ece10": 0.05074,
+        "rangeCoverage10": null,
+        "allDecided": {
+          "share": 0.4862,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.904,
+          "hard": 0.096
+        },
+        "questionsPerSkill": [
+          3.932,
+          3.747,
+          3.431,
+          3.965,
+          3.803
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": 0.00055,
+          "lo": -0.00177,
+          "hi": 0.00288
+        },
+        "fixed-medium": {
+          "point": -0.00733,
+          "lo": -0.0093,
+          "hi": -0.00535
+        },
+        "random": {
+          "point": -0.00595,
+          "lo": -0.00878,
+          "hi": -0.00309
+        }
+      }
+    },
+    "M2a": {
+      "name": "hump-shaped score curves",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.10881,
+            "brierWeighted": 0.09489,
+            "accuracy": 0.85544,
+            "decided": 0.2244,
+            "wrongDecisions": 0.00408,
+            "falseMastery": 0.00136
+          },
+          "10": {
+            "brier": 0.05462,
+            "brierWeighted": 0.04918,
+            "accuracy": 0.93076,
+            "decided": 0.65976,
+            "wrongDecisions": 0.011,
+            "falseMastery": 0.00266
+          },
+          "15": {
+            "brier": 0.03568,
+            "brierWeighted": 0.03531,
+            "accuracy": 0.95248,
+            "decided": 0.85608,
+            "wrongDecisions": 0.00892,
+            "falseMastery": 0.00302
+          },
+          "20": {
+            "brier": 0.03407,
+            "brierWeighted": 0.03421,
+            "accuracy": 0.95376,
+            "decided": 0.86396,
+            "wrongDecisions": 0.00764,
+            "falseMastery": 0.00302
+          }
+        },
+        "brier10": {
+          "point": 0.05462,
+          "lo": 0.05235,
+          "hi": 0.05689
+        },
+        "falseMastery20": {
+          "point": 0.00302,
+          "lo": 0.00224,
+          "hi": 0.00385
+        },
+        "stepBrier": [
+          0.17097,
+          0.1501,
+          0.13592,
+          0.12223,
+          0.10881,
+          0.09571,
+          0.0837,
+          0.07271,
+          0.0626,
+          0.05462,
+          0.04827,
+          0.04328,
+          0.0396,
+          0.03718,
+          0.03568,
+          0.03482,
+          0.03442,
+          0.03421,
+          0.03409,
+          0.03407
+        ],
+        "ece10": 0.03123,
+        "rangeCoverage10": 0.9742,
+        "allDecided": {
+          "share": 0.5182,
+          "median": 11
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.917,
+          "hard": 0.083
+        },
+        "questionsPerSkill": [
+          3.941,
+          3.709,
+          3.243,
+          3.948,
+          3.749
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.12454,
+            "brierWeighted": 0.12365,
+            "accuracy": 0.82252,
+            "decided": 0.22708,
+            "wrongDecisions": 0.00652,
+            "falseMastery": 0.00065
+          },
+          "10": {
+            "brier": 0.08747,
+            "brierWeighted": 0.08665,
+            "accuracy": 0.8782,
+            "decided": 0.53548,
+            "wrongDecisions": 0.011,
+            "falseMastery": 0.00053
+          },
+          "15": {
+            "brier": 0.06567,
+            "brierWeighted": 0.06431,
+            "accuracy": 0.9094,
+            "decided": 0.6834,
+            "wrongDecisions": 0.0104,
+            "falseMastery": 0.00053
+          },
+          "20": {
+            "brier": 0.05157,
+            "brierWeighted": 0.05067,
+            "accuracy": 0.92988,
+            "decided": 0.77004,
+            "wrongDecisions": 0.00944,
+            "falseMastery": 0.00036
+          }
+        },
+        "brier10": {
+          "point": 0.08747,
+          "lo": 0.08502,
+          "hi": 0.08991
+        },
+        "falseMastery20": {
+          "point": 0.00036,
+          "lo": 0.00012,
+          "hi": 0.00065
+        },
+        "stepBrier": [
+          0.18596,
+          0.16495,
+          0.16226,
+          0.14448,
+          0.12454,
+          0.12111,
+          0.11268,
+          0.10902,
+          0.09774,
+          0.08747,
+          0.08559,
+          0.0798,
+          0.07675,
+          0.07192,
+          0.06567,
+          0.06363,
+          0.06029,
+          0.05735,
+          0.05393,
+          0.05157
+        ],
+        "ece10": 0.06294,
+        "rangeCoverage10": 0.971,
+        "allDecided": {
+          "share": 0.3164,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.11337,
+            "brierWeighted": 0.11393,
+            "accuracy": 0.83712,
+            "decided": 0.28092,
+            "wrongDecisions": 0.0048,
+            "falseMastery": 0.00065
+          },
+          "10": {
+            "brier": 0.07325,
+            "brierWeighted": 0.07385,
+            "accuracy": 0.89764,
+            "decided": 0.5854,
+            "wrongDecisions": 0.00672,
+            "falseMastery": 0.00053
+          },
+          "15": {
+            "brier": 0.05035,
+            "brierWeighted": 0.05037,
+            "accuracy": 0.92952,
+            "decided": 0.7258,
+            "wrongDecisions": 0.00616,
+            "falseMastery": 0.00053
+          },
+          "20": {
+            "brier": 0.03729,
+            "brierWeighted": 0.03754,
+            "accuracy": 0.94952,
+            "decided": 0.8074,
+            "wrongDecisions": 0.00596,
+            "falseMastery": 0.00041
+          }
+        },
+        "brier10": {
+          "point": 0.07325,
+          "lo": 0.07118,
+          "hi": 0.07548
+        },
+        "falseMastery20": {
+          "point": 0.00041,
+          "lo": 0.00012,
+          "hi": 0.00077
+        },
+        "stepBrier": [
+          0.18159,
+          0.16058,
+          0.14064,
+          0.13114,
+          0.11337,
+          0.10805,
+          0.09961,
+          0.08935,
+          0.08453,
+          0.07325,
+          0.07063,
+          0.06484,
+          0.05858,
+          0.05517,
+          0.05035,
+          0.04859,
+          0.04524,
+          0.04289,
+          0.04071,
+          0.03729
+        ],
+        "ece10": 0.05976,
+        "rangeCoverage10": 0.9842,
+        "allDecided": {
+          "share": 0.384,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.13252,
+            "brierWeighted": 0.13353,
+            "accuracy": 0.80988,
+            "decided": 0.23724,
+            "wrongDecisions": 0.00332,
+            "falseMastery": 0.00047
+          },
+          "10": {
+            "brier": 0.09247,
+            "brierWeighted": 0.09257,
+            "accuracy": 0.86912,
+            "decided": 0.43776,
+            "wrongDecisions": 0.00468,
+            "falseMastery": 0.00065
+          },
+          "15": {
+            "brier": 0.06665,
+            "brierWeighted": 0.06645,
+            "accuracy": 0.90576,
+            "decided": 0.58624,
+            "wrongDecisions": 0.0044,
+            "falseMastery": 0.00077
+          },
+          "20": {
+            "brier": 0.04881,
+            "brierWeighted": 0.04829,
+            "accuracy": 0.93144,
+            "decided": 0.70144,
+            "wrongDecisions": 0.00364,
+            "falseMastery": 0.00041
+          }
+        },
+        "brier10": {
+          "point": 0.09247,
+          "lo": 0.09022,
+          "hi": 0.09472
+        },
+        "falseMastery20": {
+          "point": 0.00041,
+          "lo": 0.00012,
+          "hi": 0.00076
+        },
+        "stepBrier": [
+          0.17721,
+          0.16409,
+          0.15277,
+          0.14238,
+          0.13252,
+          0.12359,
+          0.11428,
+          0.10614,
+          0.09898,
+          0.09247,
+          0.08605,
+          0.08058,
+          0.07515,
+          0.07106,
+          0.06665,
+          0.06263,
+          0.05831,
+          0.05478,
+          0.05167,
+          0.04881
+        ],
+        "ece10": 0.03658,
+        "rangeCoverage10": 0.974,
+        "allDecided": {
+          "share": 0.1492,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.335,
+          "medium": 0.331,
+          "hard": 0.334
+        },
+        "questionsPerSkill": [
+          3.944,
+          4.054,
+          3.966,
+          4.02,
+          4.016
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.03285,
+          "lo": -0.03494,
+          "hi": -0.03078
+        },
+        "fixed-medium": {
+          "point": -0.01863,
+          "lo": -0.02005,
+          "hi": -0.01705
+        },
+        "random": {
+          "point": -0.03784,
+          "lo": -0.04021,
+          "hi": -0.03552
+        }
+      }
+    },
+    "M2b": {
+      "name": "skill not binary (continuous ability)",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.10468,
+            "brierWeighted": 0.09232,
+            "accuracy": 0.85952,
+            "decided": 0.26396,
+            "wrongDecisions": 0.00384,
+            "falseMastery": 0.00047
+          },
+          "10": {
+            "brier": 0.07731,
+            "brierWeighted": 0.07192,
+            "accuracy": 0.89884,
+            "decided": 0.68244,
+            "wrongDecisions": 0.02076,
+            "falseMastery": 0.00082
+          },
+          "15": {
+            "brier": 0.06857,
+            "brierWeighted": 0.06637,
+            "accuracy": 0.90836,
+            "decided": 0.81528,
+            "wrongDecisions": 0.02256,
+            "falseMastery": 0.00088
+          },
+          "20": {
+            "brier": 0.06753,
+            "brierWeighted": 0.06571,
+            "accuracy": 0.90928,
+            "decided": 0.81616,
+            "wrongDecisions": 0.0208,
+            "falseMastery": 0.00088
+          }
+        },
+        "brier10": {
+          "point": 0.07731,
+          "lo": 0.07449,
+          "hi": 0.07995
+        },
+        "falseMastery20": {
+          "point": 0.00088,
+          "lo": 0.00047,
+          "hi": 0.00136
+        },
+        "stepBrier": [
+          0.16041,
+          0.13554,
+          0.12527,
+          0.11441,
+          0.10468,
+          0.09642,
+          0.08909,
+          0.08472,
+          0.08117,
+          0.07731,
+          0.07476,
+          0.07296,
+          0.07096,
+          0.06932,
+          0.06857,
+          0.06803,
+          0.06781,
+          0.06761,
+          0.06755,
+          0.06753
+        ],
+        "ece10": 0.07201,
+        "rangeCoverage10": 0.964,
+        "allDecided": {
+          "share": 0.383,
+          "median": 9
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.923,
+          "hard": 0.077
+        },
+        "questionsPerSkill": [
+          3.961,
+          3.738,
+          3.141,
+          3.953,
+          3.836
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.09151,
+            "brierWeighted": 0.09017,
+            "accuracy": 0.86964,
+            "decided": 0.22328,
+            "wrongDecisions": 0.0002,
+            "falseMastery": 0.00018
+          },
+          "10": {
+            "brier": 0.07878,
+            "brierWeighted": 0.07512,
+            "accuracy": 0.88772,
+            "decided": 0.60184,
+            "wrongDecisions": 0.007,
+            "falseMastery": 0.00118
+          },
+          "15": {
+            "brier": 0.08227,
+            "brierWeighted": 0.07933,
+            "accuracy": 0.88628,
+            "decided": 0.72904,
+            "wrongDecisions": 0.0188,
+            "falseMastery": 0.01465
+          },
+          "20": {
+            "brier": 0.08678,
+            "brierWeighted": 0.08531,
+            "accuracy": 0.88644,
+            "decided": 0.79748,
+            "wrongDecisions": 0.03224,
+            "falseMastery": 0.03278
+          }
+        },
+        "brier10": {
+          "point": 0.07878,
+          "lo": 0.0764,
+          "hi": 0.08104
+        },
+        "falseMastery20": {
+          "point": 0.03278,
+          "lo": 0.0301,
+          "hi": 0.03562
+        },
+        "stepBrier": [
+          0.18117,
+          0.15462,
+          0.14604,
+          0.12166,
+          0.09151,
+          0.09148,
+          0.08569,
+          0.0849,
+          0.08432,
+          0.07878,
+          0.08677,
+          0.08471,
+          0.08638,
+          0.08494,
+          0.08227,
+          0.08811,
+          0.08771,
+          0.0901,
+          0.08717,
+          0.08678
+        ],
+        "ece10": 0.02183,
+        "rangeCoverage10": 0.9844,
+        "allDecided": {
+          "share": 0.3592,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.08958,
+            "brierWeighted": 0.0874,
+            "accuracy": 0.87596,
+            "decided": 0.379,
+            "wrongDecisions": 0.0082,
+            "falseMastery": 0.00018
+          },
+          "10": {
+            "brier": 0.0746,
+            "brierWeighted": 0.07046,
+            "accuracy": 0.89952,
+            "decided": 0.7432,
+            "wrongDecisions": 0.01928,
+            "falseMastery": 0.00118
+          },
+          "15": {
+            "brier": 0.06049,
+            "brierWeighted": 0.05642,
+            "accuracy": 0.91872,
+            "decided": 0.8196,
+            "wrongDecisions": 0.01848,
+            "falseMastery": 0.00153
+          },
+          "20": {
+            "brier": 0.05601,
+            "brierWeighted": 0.05377,
+            "accuracy": 0.92688,
+            "decided": 0.86244,
+            "wrongDecisions": 0.02012,
+            "falseMastery": 0.001
+          }
+        },
+        "brier10": {
+          "point": 0.0746,
+          "lo": 0.07212,
+          "hi": 0.07707
+        },
+        "falseMastery20": {
+          "point": 0.001,
+          "lo": 0.00053,
+          "hi": 0.00153
+        },
+        "stepBrier": [
+          0.17867,
+          0.15212,
+          0.12196,
+          0.11396,
+          0.08958,
+          0.08878,
+          0.08299,
+          0.07745,
+          0.07518,
+          0.0746,
+          0.07096,
+          0.06891,
+          0.06623,
+          0.06193,
+          0.06049,
+          0.06151,
+          0.06112,
+          0.06073,
+          0.05894,
+          0.05601
+        ],
+        "ece10": 0.06351,
+        "rangeCoverage10": 0.964,
+        "allDecided": {
+          "share": 0.5246,
+          "median": 12
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.1361,
+            "brierWeighted": 0.13717,
+            "accuracy": 0.80648,
+            "decided": 0.32612,
+            "wrongDecisions": 0.01168,
+            "falseMastery": 0.00053
+          },
+          "10": {
+            "brier": 0.10935,
+            "brierWeighted": 0.10974,
+            "accuracy": 0.8494,
+            "decided": 0.53916,
+            "wrongDecisions": 0.02048,
+            "falseMastery": 0.00212
+          },
+          "15": {
+            "brier": 0.09333,
+            "brierWeighted": 0.09326,
+            "accuracy": 0.87628,
+            "decided": 0.67292,
+            "wrongDecisions": 0.02552,
+            "falseMastery": 0.00388
+          },
+          "20": {
+            "brier": 0.08385,
+            "brierWeighted": 0.08353,
+            "accuracy": 0.89088,
+            "decided": 0.75636,
+            "wrongDecisions": 0.0306,
+            "falseMastery": 0.00565
+          }
+        },
+        "brier10": {
+          "point": 0.10935,
+          "lo": 0.10645,
+          "hi": 0.11212
+        },
+        "falseMastery20": {
+          "point": 0.00565,
+          "lo": 0.00453,
+          "hi": 0.0068
+        },
+        "stepBrier": [
+          0.17649,
+          0.16404,
+          0.15264,
+          0.14353,
+          0.1361,
+          0.12907,
+          0.12258,
+          0.11828,
+          0.11389,
+          0.10935,
+          0.10487,
+          0.10208,
+          0.09853,
+          0.09553,
+          0.09333,
+          0.09113,
+          0.08942,
+          0.08795,
+          0.08559,
+          0.08385
+        ],
+        "ece10": 0.0478,
+        "rangeCoverage10": 0.9492,
+        "allDecided": {
+          "share": 0.2568,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0.332,
+          "medium": 0.335,
+          "hard": 0.333
+        },
+        "questionsPerSkill": [
+          3.989,
+          4.014,
+          4.048,
+          3.976,
+          3.974
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.00147,
+          "lo": -0.00401,
+          "hi": 0.00116
+        },
+        "fixed-medium": {
+          "point": 0.00272,
+          "lo": 0.00123,
+          "hi": 0.00434
+        },
+        "random": {
+          "point": -0.03204,
+          "lo": -0.0346,
+          "hi": -0.02942
+        }
+      }
+    },
+    "M3a": {
+      "name": "guess +0.15",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.12845,
+            "brierWeighted": 0.12035,
+            "accuracy": 0.835,
+            "decided": 0.26152,
+            "wrongDecisions": 0.01596,
+            "falseMastery": 0.01661
+          },
+          "10": {
+            "brier": 0.0843,
+            "brierWeighted": 0.08342,
+            "accuracy": 0.8974,
+            "decided": 0.63932,
+            "wrongDecisions": 0.03392,
+            "falseMastery": 0.03695
+          },
+          "15": {
+            "brier": 0.07245,
+            "brierWeighted": 0.07454,
+            "accuracy": 0.91052,
+            "decided": 0.79684,
+            "wrongDecisions": 0.03732,
+            "falseMastery": 0.04859
+          },
+          "20": {
+            "brier": 0.07143,
+            "brierWeighted": 0.07375,
+            "accuracy": 0.91144,
+            "decided": 0.7968,
+            "wrongDecisions": 0.03692,
+            "falseMastery": 0.04999
+          }
+        },
+        "brier10": {
+          "point": 0.0843,
+          "lo": 0.0815,
+          "hi": 0.08715
+        },
+        "falseMastery20": {
+          "point": 0.04999,
+          "lo": 0.04669,
+          "hi": 0.05326
+        },
+        "stepBrier": [
+          0.17594,
+          0.16307,
+          0.15052,
+          0.13967,
+          0.12845,
+          0.11836,
+          0.10853,
+          0.09924,
+          0.09075,
+          0.0843,
+          0.07969,
+          0.07707,
+          0.07469,
+          0.07309,
+          0.07245,
+          0.07185,
+          0.07132,
+          0.07128,
+          0.07144,
+          0.07143
+        ],
+        "ece10": 0.05102,
+        "rangeCoverage10": 0.9202,
+        "allDecided": {
+          "share": 0.4712,
+          "median": 11
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.887,
+          "hard": 0.113
+        },
+        "questionsPerSkill": [
+          3.858,
+          3.563,
+          2.799,
+          3.84,
+          3.526
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.14071,
+            "brierWeighted": 0.14443,
+            "accuracy": 0.799,
+            "decided": 0.22192,
+            "wrongDecisions": 0.01156,
+            "falseMastery": 0.00766
+          },
+          "10": {
+            "brier": 0.10777,
+            "brierWeighted": 0.10885,
+            "accuracy": 0.84996,
+            "decided": 0.4728,
+            "wrongDecisions": 0.01536,
+            "falseMastery": 0.01245
+          },
+          "15": {
+            "brier": 0.082,
+            "brierWeighted": 0.08252,
+            "accuracy": 0.88784,
+            "decided": 0.6048,
+            "wrongDecisions": 0.01528,
+            "falseMastery": 0.0162
+          },
+          "20": {
+            "brier": 0.06832,
+            "brierWeighted": 0.06841,
+            "accuracy": 0.90768,
+            "decided": 0.69408,
+            "wrongDecisions": 0.01448,
+            "falseMastery": 0.01631
+          }
+        },
+        "brier10": {
+          "point": 0.10777,
+          "lo": 0.105,
+          "hi": 0.11047
+        },
+        "falseMastery20": {
+          "point": 0.01631,
+          "lo": 0.01449,
+          "hi": 0.0182
+        },
+        "stepBrier": [
+          0.18775,
+          0.17469,
+          0.17213,
+          0.15415,
+          0.14071,
+          0.13614,
+          0.12676,
+          0.12371,
+          0.11782,
+          0.10777,
+          0.10388,
+          0.09928,
+          0.09694,
+          0.08986,
+          0.082,
+          0.08056,
+          0.07721,
+          0.07434,
+          0.07242,
+          0.06832
+        ],
+        "ece10": 0.05326,
+        "rangeCoverage10": 0.9468,
+        "allDecided": {
+          "share": 0.2262,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.1307,
+            "brierWeighted": 0.13508,
+            "accuracy": 0.81848,
+            "decided": 0.27544,
+            "wrongDecisions": 0.01112,
+            "falseMastery": 0.00766
+          },
+          "10": {
+            "brier": 0.09934,
+            "brierWeighted": 0.10158,
+            "accuracy": 0.86372,
+            "decided": 0.53656,
+            "wrongDecisions": 0.0174,
+            "falseMastery": 0.01748
+          },
+          "15": {
+            "brier": 0.07316,
+            "brierWeighted": 0.07593,
+            "accuracy": 0.90092,
+            "decided": 0.66344,
+            "wrongDecisions": 0.0162,
+            "falseMastery": 0.01848
+          },
+          "20": {
+            "brier": 0.05812,
+            "brierWeighted": 0.0591,
+            "accuracy": 0.9222,
+            "decided": 0.75736,
+            "wrongDecisions": 0.0148,
+            "falseMastery": 0.01766
+          }
+        },
+        "brier10": {
+          "point": 0.09934,
+          "lo": 0.0965,
+          "hi": 0.1019
+        },
+        "falseMastery20": {
+          "point": 0.01766,
+          "lo": 0.01573,
+          "hi": 0.01974
+        },
+        "stepBrier": [
+          0.18281,
+          0.16974,
+          0.1563,
+          0.14868,
+          0.1307,
+          0.12787,
+          0.11849,
+          0.10844,
+          0.10523,
+          0.09934,
+          0.09695,
+          0.09234,
+          0.08448,
+          0.08024,
+          0.07316,
+          0.06874,
+          0.06538,
+          0.06128,
+          0.06003,
+          0.05812
+        ],
+        "ece10": 0.05572,
+        "rangeCoverage10": 0.9406,
+        "allDecided": {
+          "share": 0.3416,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.14878,
+            "brierWeighted": 0.15134,
+            "accuracy": 0.78628,
+            "decided": 0.21736,
+            "wrongDecisions": 0.00716,
+            "falseMastery": 0.00532
+          },
+          "10": {
+            "brier": 0.11959,
+            "brierWeighted": 0.12152,
+            "accuracy": 0.83204,
+            "decided": 0.39956,
+            "wrongDecisions": 0.01276,
+            "falseMastery": 0.01304
+          },
+          "15": {
+            "brier": 0.09751,
+            "brierWeighted": 0.09895,
+            "accuracy": 0.86628,
+            "decided": 0.53112,
+            "wrongDecisions": 0.01504,
+            "falseMastery": 0.0169
+          },
+          "20": {
+            "brier": 0.08286,
+            "brierWeighted": 0.08439,
+            "accuracy": 0.88696,
+            "decided": 0.63032,
+            "wrongDecisions": 0.01612,
+            "falseMastery": 0.01994
+          }
+        },
+        "brier10": {
+          "point": 0.11959,
+          "lo": 0.11699,
+          "hi": 0.12238
+        },
+        "falseMastery20": {
+          "point": 0.01994,
+          "lo": 0.01797,
+          "hi": 0.022
+        },
+        "stepBrier": [
+          0.1809,
+          0.17205,
+          0.16449,
+          0.15689,
+          0.14878,
+          0.14282,
+          0.13653,
+          0.13119,
+          0.12504,
+          0.11959,
+          0.11396,
+          0.11006,
+          0.10623,
+          0.10216,
+          0.09751,
+          0.09473,
+          0.09173,
+          0.08834,
+          0.08521,
+          0.08286
+        ],
+        "ece10": 0.05462,
+        "rangeCoverage10": 0.935,
+        "allDecided": {
+          "share": 0.1106,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.334,
+          "medium": 0.332,
+          "hard": 0.333
+        },
+        "questionsPerSkill": [
+          4.007,
+          3.992,
+          3.996,
+          4.014,
+          3.991
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02348,
+          "lo": -0.02627,
+          "hi": -0.02074
+        },
+        "fixed-medium": {
+          "point": -0.01504,
+          "lo": -0.01735,
+          "hi": -0.01276
+        },
+        "random": {
+          "point": -0.03529,
+          "lo": -0.03861,
+          "hi": -0.03205
+        }
+      }
+    },
+    "M3b": {
+      "name": "slip +0.15",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.13662,
+            "brierWeighted": 0.12994,
+            "accuracy": 0.82332,
+            "decided": 0.25968,
+            "wrongDecisions": 0.01632,
+            "falseMastery": 0.00241
+          },
+          "10": {
+            "brier": 0.09584,
+            "brierWeighted": 0.09405,
+            "accuracy": 0.88264,
+            "decided": 0.6778,
+            "wrongDecisions": 0.0404,
+            "falseMastery": 0.00477
+          },
+          "15": {
+            "brier": 0.0766,
+            "brierWeighted": 0.07799,
+            "accuracy": 0.90272,
+            "decided": 0.83036,
+            "wrongDecisions": 0.03472,
+            "falseMastery": 0.00541
+          },
+          "20": {
+            "brier": 0.07414,
+            "brierWeighted": 0.07599,
+            "accuracy": 0.90452,
+            "decided": 0.83208,
+            "wrongDecisions": 0.03056,
+            "falseMastery": 0.00553
+          }
+        },
+        "brier10": {
+          "point": 0.09584,
+          "lo": 0.0928,
+          "hi": 0.09878
+        },
+        "falseMastery20": {
+          "point": 0.00553,
+          "lo": 0.00443,
+          "hi": 0.00662
+        },
+        "stepBrier": [
+          0.17245,
+          0.16305,
+          0.15404,
+          0.14621,
+          0.13662,
+          0.12666,
+          0.118,
+          0.10965,
+          0.10185,
+          0.09584,
+          0.09022,
+          0.08585,
+          0.08166,
+          0.07864,
+          0.0766,
+          0.07551,
+          0.0746,
+          0.07431,
+          0.07415,
+          0.07414
+        ],
+        "ece10": 0.06732,
+        "rangeCoverage10": 0.9442,
+        "allDecided": {
+          "share": 0.4914,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.927,
+          "hard": 0.073
+        },
+        "questionsPerSkill": [
+          3.947,
+          3.775,
+          3.26,
+          3.949,
+          3.772
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.14371,
+            "brierWeighted": 0.14603,
+            "accuracy": 0.80124,
+            "decided": 0.2738,
+            "wrongDecisions": 0.01536,
+            "falseMastery": 0.00112
+          },
+          "10": {
+            "brier": 0.11976,
+            "brierWeighted": 0.12015,
+            "accuracy": 0.83872,
+            "decided": 0.5722,
+            "wrongDecisions": 0.03132,
+            "falseMastery": 0.00212
+          },
+          "15": {
+            "brier": 0.10635,
+            "brierWeighted": 0.10715,
+            "accuracy": 0.85884,
+            "decided": 0.66476,
+            "wrongDecisions": 0.0342,
+            "falseMastery": 0.00235
+          },
+          "20": {
+            "brier": 0.09407,
+            "brierWeighted": 0.09377,
+            "accuracy": 0.87844,
+            "decided": 0.74196,
+            "wrongDecisions": 0.0352,
+            "falseMastery": 0.00177
+          }
+        },
+        "brier10": {
+          "point": 0.11976,
+          "lo": 0.1167,
+          "hi": 0.12282
+        },
+        "falseMastery20": {
+          "point": 0.00177,
+          "lo": 0.00118,
+          "hi": 0.0024
+        },
+        "stepBrier": [
+          0.18552,
+          0.17617,
+          0.17426,
+          0.1599,
+          0.14371,
+          0.1413,
+          0.13096,
+          0.12993,
+          0.12445,
+          0.11976,
+          0.11849,
+          0.11508,
+          0.11337,
+          0.10907,
+          0.10635,
+          0.10523,
+          0.10051,
+          0.09888,
+          0.09735,
+          0.09407
+        ],
+        "ece10": 0.08123,
+        "rangeCoverage10": 0.9408,
+        "allDecided": {
+          "share": 0.3032,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.14047,
+            "brierWeighted": 0.14408,
+            "accuracy": 0.8052,
+            "decided": 0.30256,
+            "wrongDecisions": 0.01424,
+            "falseMastery": 0.00112
+          },
+          "10": {
+            "brier": 0.10788,
+            "brierWeighted": 0.1104,
+            "accuracy": 0.85428,
+            "decided": 0.6166,
+            "wrongDecisions": 0.02744,
+            "falseMastery": 0.00241
+          },
+          "15": {
+            "brier": 0.09277,
+            "brierWeighted": 0.09574,
+            "accuracy": 0.87632,
+            "decided": 0.70704,
+            "wrongDecisions": 0.02868,
+            "falseMastery": 0.00218
+          },
+          "20": {
+            "brier": 0.07948,
+            "brierWeighted": 0.08141,
+            "accuracy": 0.89688,
+            "decided": 0.7832,
+            "wrongDecisions": 0.02824,
+            "falseMastery": 0.00159
+          }
+        },
+        "brier10": {
+          "point": 0.10788,
+          "lo": 0.10497,
+          "hi": 0.11079
+        },
+        "falseMastery20": {
+          "point": 0.00159,
+          "lo": 0.00101,
+          "hi": 0.00223
+        },
+        "stepBrier": [
+          0.18563,
+          0.17628,
+          0.1601,
+          0.15483,
+          0.14047,
+          0.13423,
+          0.12388,
+          0.11919,
+          0.11336,
+          0.10788,
+          0.10567,
+          0.10227,
+          0.09954,
+          0.09706,
+          0.09277,
+          0.09112,
+          0.08641,
+          0.08312,
+          0.081,
+          0.07948
+        ],
+        "ece10": 0.08045,
+        "rangeCoverage10": 0.9496,
+        "allDecided": {
+          "share": 0.371,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.14851,
+            "brierWeighted": 0.15214,
+            "accuracy": 0.78968,
+            "decided": 0.27248,
+            "wrongDecisions": 0.012,
+            "falseMastery": 0.00088
+          },
+          "10": {
+            "brier": 0.11926,
+            "brierWeighted": 0.12231,
+            "accuracy": 0.83524,
+            "decided": 0.47524,
+            "wrongDecisions": 0.01852,
+            "falseMastery": 0.00124
+          },
+          "15": {
+            "brier": 0.09937,
+            "brierWeighted": 0.10185,
+            "accuracy": 0.8652,
+            "decided": 0.61048,
+            "wrongDecisions": 0.02224,
+            "falseMastery": 0.00171
+          },
+          "20": {
+            "brier": 0.08424,
+            "brierWeighted": 0.0865,
+            "accuracy": 0.88708,
+            "decided": 0.70028,
+            "wrongDecisions": 0.0238,
+            "falseMastery": 0.00171
+          }
+        },
+        "brier10": {
+          "point": 0.11926,
+          "lo": 0.11639,
+          "hi": 0.12226
+        },
+        "falseMastery20": {
+          "point": 0.00171,
+          "lo": 0.00112,
+          "hi": 0.00235
+        },
+        "stepBrier": [
+          0.17938,
+          0.17049,
+          0.16256,
+          0.15449,
+          0.14851,
+          0.14142,
+          0.13488,
+          0.12951,
+          0.12402,
+          0.11926,
+          0.1147,
+          0.11041,
+          0.10669,
+          0.10286,
+          0.09937,
+          0.09673,
+          0.09311,
+          0.09017,
+          0.0869,
+          0.08424
+        ],
+        "ece10": 0.05591,
+        "rangeCoverage10": 0.949,
+        "allDecided": {
+          "share": 0.1744,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0.334,
+          "medium": 0.334,
+          "hard": 0.333
+        },
+        "questionsPerSkill": [
+          4,
+          4.039,
+          3.997,
+          3.971,
+          3.991
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02392,
+          "lo": -0.02632,
+          "hi": -0.02144
+        },
+        "fixed-medium": {
+          "point": -0.01204,
+          "lo": -0.01401,
+          "hi": -0.01002
+        },
+        "random": {
+          "point": -0.02342,
+          "lo": -0.02633,
+          "hi": -0.0204
+        }
+      }
+    },
+    "M4a": {
+      "name": "resumes overclaim",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.07591,
+            "brierWeighted": 0.06587,
+            "accuracy": 0.91344,
+            "decided": 0.2984,
+            "wrongDecisions": 0.00664,
+            "falseMastery": 0.00425
+          },
+          "10": {
+            "brier": 0.03033,
+            "brierWeighted": 0.02819,
+            "accuracy": 0.96476,
+            "decided": 0.77516,
+            "wrongDecisions": 0.01088,
+            "falseMastery": 0.00693
+          },
+          "15": {
+            "brier": 0.01936,
+            "brierWeighted": 0.02017,
+            "accuracy": 0.97712,
+            "decided": 0.9056,
+            "wrongDecisions": 0.0086,
+            "falseMastery": 0.00781
+          },
+          "20": {
+            "brier": 0.0185,
+            "brierWeighted": 0.01951,
+            "accuracy": 0.97788,
+            "decided": 0.90628,
+            "wrongDecisions": 0.00788,
+            "falseMastery": 0.00786
+          }
+        },
+        "brier10": {
+          "point": 0.03033,
+          "lo": 0.02853,
+          "hi": 0.0322
+        },
+        "falseMastery20": {
+          "point": 0.00786,
+          "lo": 0.00668,
+          "hi": 0.00913
+        },
+        "stepBrier": [
+          0.13363,
+          0.1123,
+          0.10084,
+          0.08995,
+          0.07591,
+          0.06394,
+          0.05167,
+          0.04284,
+          0.03609,
+          0.03033,
+          0.02602,
+          0.0231,
+          0.02128,
+          0.02003,
+          0.01936,
+          0.01885,
+          0.01856,
+          0.01849,
+          0.01848,
+          0.0185
+        ],
+        "ece10": 0.02105,
+        "rangeCoverage10": 0.9754,
+        "allDecided": {
+          "share": 0.7094,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.944,
+          "hard": 0.056
+        },
+        "questionsPerSkill": [
+          3.907,
+          3.737,
+          3.403,
+          3.915,
+          3.757
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.08545,
+            "brierWeighted": 0.08568,
+            "accuracy": 0.88688,
+            "decided": 0.27584,
+            "wrongDecisions": 0.006,
+            "falseMastery": 0.00239
+          },
+          "10": {
+            "brier": 0.05811,
+            "brierWeighted": 0.05679,
+            "accuracy": 0.92064,
+            "decided": 0.62348,
+            "wrongDecisions": 0.00656,
+            "falseMastery": 0.00264
+          },
+          "15": {
+            "brier": 0.03806,
+            "brierWeighted": 0.03579,
+            "accuracy": 0.94848,
+            "decided": 0.7542,
+            "wrongDecisions": 0.00532,
+            "falseMastery": 0.00268
+          },
+          "20": {
+            "brier": 0.02655,
+            "brierWeighted": 0.02455,
+            "accuracy": 0.96428,
+            "decided": 0.8368,
+            "wrongDecisions": 0.004,
+            "falseMastery": 0.00215
+          }
+        },
+        "brier10": {
+          "point": 0.05811,
+          "lo": 0.05613,
+          "hi": 0.06007
+        },
+        "falseMastery20": {
+          "point": 0.00215,
+          "lo": 0.00153,
+          "hi": 0.00283
+        },
+        "stepBrier": [
+          0.1638,
+          0.14272,
+          0.14058,
+          0.12147,
+          0.08545,
+          0.08146,
+          0.07634,
+          0.07473,
+          0.06788,
+          0.05811,
+          0.05608,
+          0.05106,
+          0.04885,
+          0.04455,
+          0.03806,
+          0.03674,
+          0.0345,
+          0.03193,
+          0.02948,
+          0.02655
+        ],
+        "ece10": 0.03676,
+        "rangeCoverage10": 0.974,
+        "allDecided": {
+          "share": 0.4876,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.08014,
+            "brierWeighted": 0.0827,
+            "accuracy": 0.8958,
+            "decided": 0.319,
+            "wrongDecisions": 0.00576,
+            "falseMastery": 0.00239
+          },
+          "10": {
+            "brier": 0.04837,
+            "brierWeighted": 0.05038,
+            "accuracy": 0.93492,
+            "decided": 0.68552,
+            "wrongDecisions": 0.00604,
+            "falseMastery": 0.00337
+          },
+          "15": {
+            "brier": 0.02733,
+            "brierWeighted": 0.02809,
+            "accuracy": 0.96372,
+            "decided": 0.81488,
+            "wrongDecisions": 0.00424,
+            "falseMastery": 0.00244
+          },
+          "20": {
+            "brier": 0.01653,
+            "brierWeighted": 0.01702,
+            "accuracy": 0.97828,
+            "decided": 0.89052,
+            "wrongDecisions": 0.00292,
+            "falseMastery": 0.00176
+          }
+        },
+        "brier10": {
+          "point": 0.04837,
+          "lo": 0.0465,
+          "hi": 0.05021
+        },
+        "falseMastery20": {
+          "point": 0.00176,
+          "lo": 0.00122,
+          "hi": 0.00235
+        },
+        "stepBrier": [
+          0.16435,
+          0.14327,
+          0.10724,
+          0.09924,
+          0.08014,
+          0.07508,
+          0.06997,
+          0.0602,
+          0.05522,
+          0.04837,
+          0.04525,
+          0.04024,
+          0.03374,
+          0.03163,
+          0.02733,
+          0.02558,
+          0.02334,
+          0.02041,
+          0.01898,
+          0.01653
+        ],
+        "ece10": 0.03428,
+        "rangeCoverage10": 0.9754,
+        "allDecided": {
+          "share": 0.6512,
+          "median": 14
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.10585,
+            "brierWeighted": 0.11017,
+            "accuracy": 0.84648,
+            "decided": 0.29668,
+            "wrongDecisions": 0.0032,
+            "falseMastery": 0.00088
+          },
+          "10": {
+            "brier": 0.06985,
+            "brierWeighted": 0.07264,
+            "accuracy": 0.90276,
+            "decided": 0.52808,
+            "wrongDecisions": 0.004,
+            "falseMastery": 0.00142
+          },
+          "15": {
+            "brier": 0.04593,
+            "brierWeighted": 0.0476,
+            "accuracy": 0.9374,
+            "decided": 0.6856,
+            "wrongDecisions": 0.00444,
+            "falseMastery": 0.0021
+          },
+          "20": {
+            "brier": 0.03148,
+            "brierWeighted": 0.03209,
+            "accuracy": 0.95764,
+            "decided": 0.78732,
+            "wrongDecisions": 0.00392,
+            "falseMastery": 0.00239
+          }
+        },
+        "brier10": {
+          "point": 0.06985,
+          "lo": 0.06789,
+          "hi": 0.07181
+        },
+        "falseMastery20": {
+          "point": 0.00239,
+          "lo": 0.00175,
+          "hi": 0.00308
+        },
+        "stepBrier": [
+          0.15434,
+          0.14007,
+          0.12658,
+          0.11559,
+          0.10585,
+          0.0975,
+          0.08968,
+          0.08275,
+          0.07606,
+          0.06985,
+          0.06392,
+          0.05904,
+          0.05417,
+          0.04997,
+          0.04593,
+          0.04261,
+          0.03958,
+          0.03638,
+          0.03347,
+          0.03148
+        ],
+        "ece10": 0.05211,
+        "rangeCoverage10": 0.9714,
+        "allDecided": {
+          "share": 0.3068,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0.332,
+          "medium": 0.334,
+          "hard": 0.334
+        },
+        "questionsPerSkill": [
+          3.958,
+          4.015,
+          4.013,
+          4.045,
+          3.969
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02778,
+          "lo": -0.02971,
+          "hi": -0.02594
+        },
+        "fixed-medium": {
+          "point": -0.01804,
+          "lo": -0.0196,
+          "hi": -0.01654
+        },
+        "random": {
+          "point": -0.03952,
+          "lo": -0.0418,
+          "hi": -0.03719
+        }
+      }
+    },
+    "M4b": {
+      "name": "resumes underclaim",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.13818,
+            "brierWeighted": 0.11406,
+            "accuracy": 0.80104,
+            "decided": 0.29484,
+            "wrongDecisions": 0.00996,
+            "falseMastery": 0.00316
+          },
+          "10": {
+            "brier": 0.05788,
+            "brierWeighted": 0.04931,
+            "accuracy": 0.9286,
+            "decided": 0.71668,
+            "wrongDecisions": 0.01796,
+            "falseMastery": 0.00547
+          },
+          "15": {
+            "brier": 0.02759,
+            "brierWeighted": 0.02672,
+            "accuracy": 0.96472,
+            "decided": 0.87848,
+            "wrongDecisions": 0.00888,
+            "falseMastery": 0.00666
+          },
+          "20": {
+            "brier": 0.02562,
+            "brierWeighted": 0.02525,
+            "accuracy": 0.96656,
+            "decided": 0.88536,
+            "wrongDecisions": 0.00728,
+            "falseMastery": 0.00675
+          }
+        },
+        "brier10": {
+          "point": 0.05788,
+          "lo": 0.05541,
+          "hi": 0.06029
+        },
+        "falseMastery20": {
+          "point": 0.00675,
+          "lo": 0.00534,
+          "hi": 0.00836
+        },
+        "stepBrier": [
+          0.23601,
+          0.20219,
+          0.18088,
+          0.15791,
+          0.13818,
+          0.11842,
+          0.10144,
+          0.0841,
+          0.0699,
+          0.05788,
+          0.04759,
+          0.03967,
+          0.03404,
+          0.02982,
+          0.02759,
+          0.02652,
+          0.02609,
+          0.02574,
+          0.02564,
+          0.02562
+        ],
+        "ece10": 0.05073,
+        "rangeCoverage10": 0.9482,
+        "allDecided": {
+          "share": 0.626,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.848,
+          "hard": 0.152
+        },
+        "questionsPerSkill": [
+          3.72,
+          3.27,
+          2.365,
+          3.755,
+          3.316
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.14008,
+            "brierWeighted": 0.13554,
+            "accuracy": 0.802,
+            "decided": 0.27204,
+            "wrongDecisions": 0.01512,
+            "falseMastery": 0.00128
+          },
+          "10": {
+            "brier": 0.09514,
+            "brierWeighted": 0.09121,
+            "accuracy": 0.87016,
+            "decided": 0.54392,
+            "wrongDecisions": 0.0146,
+            "falseMastery": 0.00188
+          },
+          "15": {
+            "brier": 0.06395,
+            "brierWeighted": 0.06039,
+            "accuracy": 0.91276,
+            "decided": 0.685,
+            "wrongDecisions": 0.01128,
+            "falseMastery": 0.00171
+          },
+          "20": {
+            "brier": 0.04274,
+            "brierWeighted": 0.04081,
+            "accuracy": 0.94308,
+            "decided": 0.78396,
+            "wrongDecisions": 0.00756,
+            "falseMastery": 0.00137
+          }
+        },
+        "brier10": {
+          "point": 0.09514,
+          "lo": 0.09247,
+          "hi": 0.09779
+        },
+        "falseMastery20": {
+          "point": 0.00137,
+          "lo": 0.00076,
+          "hi": 0.00206
+        },
+        "stepBrier": [
+          0.23612,
+          0.20149,
+          0.18797,
+          0.15746,
+          0.14008,
+          0.13209,
+          0.12186,
+          0.11383,
+          0.1029,
+          0.09514,
+          0.08988,
+          0.08342,
+          0.07745,
+          0.07035,
+          0.06395,
+          0.06062,
+          0.05701,
+          0.05127,
+          0.04592,
+          0.04274
+        ],
+        "ece10": 0.09288,
+        "rangeCoverage10": 0.952,
+        "allDecided": {
+          "share": 0.3464,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.12423,
+            "brierWeighted": 0.12162,
+            "accuracy": 0.8324,
+            "decided": 0.2772,
+            "wrongDecisions": 0.01248,
+            "falseMastery": 0.00128
+          },
+          "10": {
+            "brier": 0.07567,
+            "brierWeighted": 0.07338,
+            "accuracy": 0.897,
+            "decided": 0.61156,
+            "wrongDecisions": 0.01176,
+            "falseMastery": 0.00265
+          },
+          "15": {
+            "brier": 0.04412,
+            "brierWeighted": 0.04288,
+            "accuracy": 0.94068,
+            "decided": 0.75596,
+            "wrongDecisions": 0.00776,
+            "falseMastery": 0.00179
+          },
+          "20": {
+            "brier": 0.02548,
+            "brierWeighted": 0.0248,
+            "accuracy": 0.9662,
+            "decided": 0.85636,
+            "wrongDecisions": 0.00456,
+            "falseMastery": 0.00128
+          }
+        },
+        "brier10": {
+          "point": 0.07567,
+          "lo": 0.07335,
+          "hi": 0.07812
+        },
+        "falseMastery20": {
+          "point": 0.00128,
+          "lo": 0.00068,
+          "hi": 0.00196
+        },
+        "stepBrier": [
+          0.22971,
+          0.19508,
+          0.1777,
+          0.15473,
+          0.12423,
+          0.11358,
+          0.10336,
+          0.09559,
+          0.0866,
+          0.07567,
+          0.07129,
+          0.06483,
+          0.05843,
+          0.05122,
+          0.04412,
+          0.04061,
+          0.037,
+          0.03382,
+          0.03083,
+          0.02548
+        ],
+        "ece10": 0.07284,
+        "rangeCoverage10": 0.9576,
+        "allDecided": {
+          "share": 0.537,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.15871,
+            "brierWeighted": 0.15591,
+            "accuracy": 0.76704,
+            "decided": 0.26424,
+            "wrongDecisions": 0.0086,
+            "falseMastery": 0.00094
+          },
+          "10": {
+            "brier": 0.10382,
+            "brierWeighted": 0.10213,
+            "accuracy": 0.85288,
+            "decided": 0.47236,
+            "wrongDecisions": 0.00848,
+            "falseMastery": 0.0012
+          },
+          "15": {
+            "brier": 0.06802,
+            "brierWeighted": 0.06649,
+            "accuracy": 0.90544,
+            "decided": 0.62868,
+            "wrongDecisions": 0.00704,
+            "falseMastery": 0.00154
+          },
+          "20": {
+            "brier": 0.04674,
+            "brierWeighted": 0.04563,
+            "accuracy": 0.93612,
+            "decided": 0.74064,
+            "wrongDecisions": 0.00652,
+            "falseMastery": 0.0012
+          }
+        },
+        "brier10": {
+          "point": 0.10382,
+          "lo": 0.1013,
+          "hi": 0.10643
+        },
+        "falseMastery20": {
+          "point": 0.0012,
+          "lo": 0.0006,
+          "hi": 0.00181
+        },
+        "stepBrier": [
+          0.23019,
+          0.2095,
+          0.18999,
+          0.17301,
+          0.15871,
+          0.14549,
+          0.13326,
+          0.1223,
+          0.11268,
+          0.10382,
+          0.09583,
+          0.08772,
+          0.0802,
+          0.07379,
+          0.06802,
+          0.06279,
+          0.05792,
+          0.05405,
+          0.05036,
+          0.04674
+        ],
+        "ece10": 0.09984,
+        "rangeCoverage10": 0.951,
+        "allDecided": {
+          "share": 0.22,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.33,
+          "medium": 0.334,
+          "hard": 0.336
+        },
+        "questionsPerSkill": [
+          3.994,
+          3.986,
+          3.952,
+          4.057,
+          4.011
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.03726,
+          "lo": -0.03969,
+          "hi": -0.03477
+        },
+        "fixed-medium": {
+          "point": -0.0178,
+          "lo": -0.01961,
+          "hi": -0.01583
+        },
+        "random": {
+          "point": -0.04595,
+          "lo": -0.04866,
+          "hi": -0.04335
+        }
+      }
+    },
+    "M6": {
+      "name": "combined (M1a + M2a + M4a)",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.09075,
+            "brierWeighted": 0.08062,
+            "accuracy": 0.89288,
+            "decided": 0.2136,
+            "wrongDecisions": 0.00332,
+            "falseMastery": 0.002
+          },
+          "10": {
+            "brier": 0.04986,
+            "brierWeighted": 0.04504,
+            "accuracy": 0.93668,
+            "decided": 0.6552,
+            "wrongDecisions": 0.01036,
+            "falseMastery": 0.00533
+          },
+          "15": {
+            "brier": 0.03502,
+            "brierWeighted": 0.03421,
+            "accuracy": 0.95344,
+            "decided": 0.87188,
+            "wrongDecisions": 0.01148,
+            "falseMastery": 0.00567
+          },
+          "20": {
+            "brier": 0.03348,
+            "brierWeighted": 0.03318,
+            "accuracy": 0.95456,
+            "decided": 0.8812,
+            "wrongDecisions": 0.0098,
+            "falseMastery": 0.00567
+          }
+        },
+        "brier10": {
+          "point": 0.04986,
+          "lo": 0.04762,
+          "hi": 0.05203
+        },
+        "falseMastery20": {
+          "point": 0.00567,
+          "lo": 0.00469,
+          "hi": 0.0067
+        },
+        "stepBrier": [
+          0.13477,
+          0.11868,
+          0.10996,
+          0.10131,
+          0.09075,
+          0.08075,
+          0.0716,
+          0.063,
+          0.05607,
+          0.04986,
+          0.0445,
+          0.04052,
+          0.03799,
+          0.03617,
+          0.03502,
+          0.03423,
+          0.0338,
+          0.03359,
+          0.03351,
+          0.03348
+        ],
+        "ece10": 0.01784,
+        "rangeCoverage10": 0.9718,
+        "allDecided": {
+          "share": 0.5752,
+          "median": 11
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.953,
+          "hard": 0.047
+        },
+        "questionsPerSkill": [
+          3.949,
+          3.857,
+          3.558,
+          3.963,
+          3.904
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.09689,
+            "brierWeighted": 0.09743,
+            "accuracy": 0.86792,
+            "decided": 0.26296,
+            "wrongDecisions": 0.00496,
+            "falseMastery": 0.00054
+          },
+          "10": {
+            "brier": 0.07285,
+            "brierWeighted": 0.07347,
+            "accuracy": 0.89848,
+            "decided": 0.59776,
+            "wrongDecisions": 0.00924,
+            "falseMastery": 0.00166
+          },
+          "15": {
+            "brier": 0.05312,
+            "brierWeighted": 0.05142,
+            "accuracy": 0.92676,
+            "decided": 0.75264,
+            "wrongDecisions": 0.00972,
+            "falseMastery": 0.00083
+          },
+          "20": {
+            "brier": 0.04049,
+            "brierWeighted": 0.03821,
+            "accuracy": 0.94528,
+            "decided": 0.83008,
+            "wrongDecisions": 0.00908,
+            "falseMastery": 0.00044
+          }
+        },
+        "brier10": {
+          "point": 0.07285,
+          "lo": 0.07058,
+          "hi": 0.07523
+        },
+        "falseMastery20": {
+          "point": 0.00044,
+          "lo": 0.00019,
+          "hi": 0.00074
+        },
+        "stepBrier": [
+          0.16616,
+          0.15195,
+          0.14893,
+          0.13355,
+          0.09689,
+          0.0954,
+          0.09269,
+          0.08863,
+          0.08295,
+          0.07285,
+          0.07122,
+          0.06303,
+          0.0612,
+          0.05884,
+          0.05312,
+          0.05214,
+          0.04747,
+          0.04628,
+          0.04335,
+          0.04049
+        ],
+        "ece10": 0.01465,
+        "rangeCoverage10": 0.9676,
+        "allDecided": {
+          "share": 0.4482,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.09763,
+            "brierWeighted": 0.10037,
+            "accuracy": 0.86484,
+            "decided": 0.25044,
+            "wrongDecisions": 0.00336,
+            "falseMastery": 0.00054
+          },
+          "10": {
+            "brier": 0.06725,
+            "brierWeighted": 0.06871,
+            "accuracy": 0.90704,
+            "decided": 0.59336,
+            "wrongDecisions": 0.00664,
+            "falseMastery": 0.00176
+          },
+          "15": {
+            "brier": 0.04504,
+            "brierWeighted": 0.04423,
+            "accuracy": 0.93772,
+            "decided": 0.75384,
+            "wrongDecisions": 0.00696,
+            "falseMastery": 0.00088
+          },
+          "20": {
+            "brier": 0.03154,
+            "brierWeighted": 0.03013,
+            "accuracy": 0.95708,
+            "decided": 0.84552,
+            "wrongDecisions": 0.00568,
+            "falseMastery": 0.00059
+          }
+        },
+        "brier10": {
+          "point": 0.06725,
+          "lo": 0.06508,
+          "hi": 0.06943
+        },
+        "falseMastery20": {
+          "point": 0.00059,
+          "lo": 0.00029,
+          "hi": 0.00093
+        },
+        "stepBrier": [
+          0.1701,
+          0.1559,
+          0.11923,
+          0.11301,
+          0.09763,
+          0.09018,
+          0.08747,
+          0.07736,
+          0.07293,
+          0.06725,
+          0.06421,
+          0.05602,
+          0.05029,
+          0.0474,
+          0.04504,
+          0.04352,
+          0.03884,
+          0.03598,
+          0.03447,
+          0.03154
+        ],
+        "ece10": 0.01126,
+        "rangeCoverage10": 0.9724,
+        "allDecided": {
+          "share": 0.4726,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.11692,
+            "brierWeighted": 0.1217,
+            "accuracy": 0.8288,
+            "decided": 0.23992,
+            "wrongDecisions": 0.00212,
+            "falseMastery": 0.00054
+          },
+          "10": {
+            "brier": 0.0822,
+            "brierWeighted": 0.08512,
+            "accuracy": 0.88232,
+            "decided": 0.44384,
+            "wrongDecisions": 0.00348,
+            "falseMastery": 0.00108
+          },
+          "15": {
+            "brier": 0.05769,
+            "brierWeighted": 0.05952,
+            "accuracy": 0.91976,
+            "decided": 0.59876,
+            "wrongDecisions": 0.00372,
+            "falseMastery": 0.00103
+          },
+          "20": {
+            "brier": 0.04063,
+            "brierWeighted": 0.04185,
+            "accuracy": 0.9438,
+            "decided": 0.7132,
+            "wrongDecisions": 0.00312,
+            "falseMastery": 0.00093
+          }
+        },
+        "brier10": {
+          "point": 0.0822,
+          "lo": 0.08017,
+          "hi": 0.08434
+        },
+        "falseMastery20": {
+          "point": 0.00093,
+          "lo": 0.00053,
+          "hi": 0.00137
+        },
+        "stepBrier": [
+          0.1585,
+          0.14692,
+          0.13593,
+          0.12604,
+          0.11692,
+          0.11002,
+          0.10158,
+          0.09444,
+          0.08846,
+          0.0822,
+          0.07649,
+          0.07102,
+          0.06623,
+          0.06197,
+          0.05769,
+          0.05409,
+          0.05008,
+          0.04647,
+          0.04324,
+          0.04063
+        ],
+        "ece10": 0.04763,
+        "rangeCoverage10": 0.9776,
+        "allDecided": {
+          "share": 0.166,
+          "median": 17
+        },
+        "questionsPerLevel": {
+          "easy": 0.333,
+          "medium": 0.333,
+          "hard": 0.333
+        },
+        "questionsPerSkill": [
+          4.045,
+          3.975,
+          3.971,
+          4.007,
+          4.002
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02299,
+          "lo": -0.02479,
+          "hi": -0.02114
+        },
+        "fixed-medium": {
+          "point": -0.01739,
+          "lo": -0.01892,
+          "hi": -0.01594
+        },
+        "random": {
+          "point": -0.03234,
+          "lo": -0.03461,
+          "hi": -0.03013
+        }
+      }
+    },
+    "M7": {
+      "name": "good / bad day (within-session correlation)",
+      "adaptive": {
+        "budgets": {
+          "5": {
+            "brier": 0.11807,
+            "brierWeighted": 0.10998,
+            "accuracy": 0.84772,
+            "decided": 0.28388,
+            "wrongDecisions": 0.01396,
+            "falseMastery": 0.01037
+          },
+          "10": {
+            "brier": 0.07705,
+            "brierWeighted": 0.07585,
+            "accuracy": 0.90632,
+            "decided": 0.71164,
+            "wrongDecisions": 0.034,
+            "falseMastery": 0.02028
+          },
+          "15": {
+            "brier": 0.06807,
+            "brierWeighted": 0.0691,
+            "accuracy": 0.91616,
+            "decided": 0.85596,
+            "wrongDecisions": 0.03592,
+            "falseMastery": 0.02432
+          },
+          "20": {
+            "brier": 0.06704,
+            "brierWeighted": 0.06836,
+            "accuracy": 0.91708,
+            "decided": 0.8568,
+            "wrongDecisions": 0.03488,
+            "falseMastery": 0.02485
+          }
+        },
+        "brier10": {
+          "point": 0.07705,
+          "lo": 0.07401,
+          "hi": 0.08015
+        },
+        "falseMastery20": {
+          "point": 0.02485,
+          "lo": 0.02238,
+          "hi": 0.02724
+        },
+        "stepBrier": [
+          0.16708,
+          0.15078,
+          0.1411,
+          0.1311,
+          0.11807,
+          0.10659,
+          0.09568,
+          0.08724,
+          0.08128,
+          0.07705,
+          0.07351,
+          0.07122,
+          0.07005,
+          0.06898,
+          0.06807,
+          0.06772,
+          0.06723,
+          0.06705,
+          0.06706,
+          0.06704
+        ],
+        "ece10": 0.0375,
+        "rangeCoverage10": 0.9462,
+        "allDecided": {
+          "share": 0.5716,
+          "median": 10
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 0.914,
+          "hard": 0.086
+        },
+        "questionsPerSkill": [
+          3.867,
+          3.628,
+          2.873,
+          3.868,
+          3.608
+        ]
+      },
+      "fixed": {
+        "budgets": {
+          "5": {
+            "brier": 0.11849,
+            "brierWeighted": 0.1219,
+            "accuracy": 0.83692,
+            "decided": 0.28512,
+            "wrongDecisions": 0.013,
+            "falseMastery": 0.00492
+          },
+          "10": {
+            "brier": 0.1015,
+            "brierWeighted": 0.10398,
+            "accuracy": 0.86248,
+            "decided": 0.58832,
+            "wrongDecisions": 0.02188,
+            "falseMastery": 0.0068
+          },
+          "15": {
+            "brier": 0.08257,
+            "brierWeighted": 0.08376,
+            "accuracy": 0.8918,
+            "decided": 0.71852,
+            "wrongDecisions": 0.02624,
+            "falseMastery": 0.00973
+          },
+          "20": {
+            "brier": 0.07351,
+            "brierWeighted": 0.07355,
+            "accuracy": 0.90488,
+            "decided": 0.78748,
+            "wrongDecisions": 0.02776,
+            "falseMastery": 0.00961
+          }
+        },
+        "brier10": {
+          "point": 0.1015,
+          "lo": 0.09841,
+          "hi": 0.10465
+        },
+        "falseMastery20": {
+          "point": 0.00961,
+          "lo": 0.00807,
+          "hi": 0.01121
+        },
+        "stepBrier": [
+          0.18514,
+          0.16803,
+          0.16318,
+          0.14012,
+          0.11849,
+          0.11738,
+          0.11242,
+          0.11115,
+          0.10711,
+          0.1015,
+          0.09886,
+          0.09355,
+          0.09022,
+          0.08804,
+          0.08257,
+          0.07973,
+          0.07742,
+          0.07768,
+          0.07565,
+          0.07351
+        ],
+        "ece10": 0.0432,
+        "rangeCoverage10": 0.9518,
+        "allDecided": {
+          "share": 0.3802,
+          "median": 15
+        },
+        "questionsPerLevel": {
+          "easy": 0.4,
+          "medium": 0.6,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "fixed-medium": {
+        "budgets": {
+          "5": {
+            "brier": 0.11316,
+            "brierWeighted": 0.11617,
+            "accuracy": 0.84588,
+            "decided": 0.30632,
+            "wrongDecisions": 0.01064,
+            "falseMastery": 0.00492
+          },
+          "10": {
+            "brier": 0.08977,
+            "brierWeighted": 0.09171,
+            "accuracy": 0.8792,
+            "decided": 0.64796,
+            "wrongDecisions": 0.02048,
+            "falseMastery": 0.00973
+          },
+          "15": {
+            "brier": 0.07065,
+            "brierWeighted": 0.07135,
+            "accuracy": 0.90744,
+            "decided": 0.75672,
+            "wrongDecisions": 0.0226,
+            "falseMastery": 0.00955
+          },
+          "20": {
+            "brier": 0.06225,
+            "brierWeighted": 0.06272,
+            "accuracy": 0.91984,
+            "decided": 0.82188,
+            "wrongDecisions": 0.02432,
+            "falseMastery": 0.00914
+          }
+        },
+        "brier10": {
+          "point": 0.08977,
+          "lo": 0.08688,
+          "hi": 0.09268
+        },
+        "falseMastery20": {
+          "point": 0.00914,
+          "lo": 0.00767,
+          "hi": 0.01059
+        },
+        "stepBrier": [
+          0.18129,
+          0.16419,
+          0.14255,
+          0.13622,
+          0.11316,
+          0.10801,
+          0.10304,
+          0.09742,
+          0.0938,
+          0.08977,
+          0.08709,
+          0.08177,
+          0.0763,
+          0.07283,
+          0.07065,
+          0.06971,
+          0.06739,
+          0.06525,
+          0.06428,
+          0.06225
+        ],
+        "ece10": 0.03822,
+        "rangeCoverage10": 0.9524,
+        "allDecided": {
+          "share": 0.4756,
+          "median": 14
+        },
+        "questionsPerLevel": {
+          "easy": 0,
+          "medium": 1,
+          "hard": 0
+        },
+        "questionsPerSkill": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "random": {
+        "budgets": {
+          "5": {
+            "brier": 0.13206,
+            "brierWeighted": 0.1347,
+            "accuracy": 0.8148,
+            "decided": 0.28144,
+            "wrongDecisions": 0.0088,
+            "falseMastery": 0.00369
+          },
+          "10": {
+            "brier": 0.10128,
+            "brierWeighted": 0.10285,
+            "accuracy": 0.86208,
+            "decided": 0.49064,
+            "wrongDecisions": 0.01484,
+            "falseMastery": 0.00621
+          },
+          "15": {
+            "brier": 0.08401,
+            "brierWeighted": 0.08544,
+            "accuracy": 0.88672,
+            "decided": 0.63388,
+            "wrongDecisions": 0.01792,
+            "falseMastery": 0.0082
+          },
+          "20": {
+            "brier": 0.0725,
+            "brierWeighted": 0.07347,
+            "accuracy": 0.90484,
+            "decided": 0.72912,
+            "wrongDecisions": 0.02128,
+            "falseMastery": 0.01037
+          }
+        },
+        "brier10": {
+          "point": 0.10128,
+          "lo": 0.0985,
+          "hi": 0.10379
+        },
+        "falseMastery20": {
+          "point": 0.01037,
+          "lo": 0.00885,
+          "hi": 0.01202
+        },
+        "stepBrier": [
+          0.17442,
+          0.16255,
+          0.15143,
+          0.14103,
+          0.13206,
+          0.12459,
+          0.11805,
+          0.113,
+          0.10659,
+          0.10128,
+          0.09699,
+          0.09337,
+          0.08977,
+          0.08654,
+          0.08401,
+          0.08101,
+          0.07831,
+          0.07642,
+          0.07417,
+          0.0725
+        ],
+        "ece10": 0.02019,
+        "rangeCoverage10": 0.9504,
+        "allDecided": {
+          "share": 0.2188,
+          "median": 16
+        },
+        "questionsPerLevel": {
+          "easy": 0.332,
+          "medium": 0.334,
+          "hard": 0.334
+        },
+        "questionsPerSkill": [
+          3.999,
+          3.996,
+          4.001,
+          3.988,
+          4.017
+        ]
+      },
+      "adaptiveVsBaselines10": {
+        "fixed": {
+          "point": -0.02445,
+          "lo": -0.02684,
+          "hi": -0.02211
+        },
+        "fixed-medium": {
+          "point": -0.01272,
+          "lo": -0.01452,
+          "hi": -0.01081
+        },
+        "random": {
+          "point": -0.02423,
+          "lo": -0.02696,
+          "hi": -0.02136
+        }
+      }
+    }
+  },
+  "B": {
+    "M0|L-flat|lift0.25": {
+      "scenario": "M0",
+      "learning": "L-flat",
+      "lift": 0.25,
+      "primary": true,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04604,
+            "lo": 0.04348,
+            "hi": 0.04864
+          },
+          "brier": 0.12568,
+          "questionsPerStudent": 9.8294,
+          "mainsPerStudent": 7.6654,
+          "retriesPerStudent": 2.164,
+          "firstAttemptSuccess": 0.541263339160383,
+          "successWithRetry": 0.682417094998304,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05552,
+            "lo": 0.05288,
+            "hi": 0.05832
+          },
+          "brier": 0.12424,
+          "questionsPerStudent": 9.0476,
+          "mainsPerStudent": 9.0476,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5309032229541536,
+          "successWithRetry": 0.5309032229541536,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.06444,
+            "lo": 0.06132,
+            "hi": 0.06744
+          },
+          "brier": 0.10113,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.47146,
+          "successWithRetry": 0.47146,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.06444,
+            "lo": 0.06144,
+            "hi": 0.06756
+          },
+          "brier": 0.09584,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43072,
+          "successWithRetry": 0.43072,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06432,
+            "lo": 0.06156,
+            "hi": 0.06732
+          },
+          "brier": 0.11212,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.42968,
+          "successWithRetry": 0.42968,
+          "zoneShare": null
+        }
+      }
+    },
+    "M0|L-zone|lift0.25": {
+      "scenario": "M0",
+      "learning": "L-zone",
+      "lift": 0.25,
+      "primary": true,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05808,
+            "lo": 0.05536,
+            "hi": 0.06084
+          },
+          "brier": 0.13547,
+          "questionsPerStudent": 9.8484,
+          "mainsPerStudent": 7.791,
+          "retriesPerStudent": 2.0574,
+          "firstAttemptSuccess": 0.564240790655885,
+          "successWithRetry": 0.7039661147477859,
+          "zoneShare": 0.6731874205008992
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.03424,
+            "lo": 0.03208,
+            "hi": 0.03644
+          },
+          "brier": 0.11834,
+          "questionsPerStudent": 9.1116,
+          "mainsPerStudent": 9.1116,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5449975854954124,
+          "successWithRetry": 0.5449975854954124,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.03928,
+            "lo": 0.03688,
+            "hi": 0.0416
+          },
+          "brier": 0.08856,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.49242,
+          "successWithRetry": 0.49242,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.03928,
+            "lo": 0.03684,
+            "hi": 0.04164
+          },
+          "brier": 0.07477,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43122,
+          "successWithRetry": 0.43122,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.03956,
+            "lo": 0.03712,
+            "hi": 0.04184
+          },
+          "brier": 0.10296,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43398,
+          "successWithRetry": 0.43398,
+          "zoneShare": 0
+        }
+      }
+    },
+    "M4a|L-flat|lift0.25": {
+      "scenario": "M4a",
+      "learning": "L-flat",
+      "lift": 0.25,
+      "primary": true,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05532,
+            "lo": 0.05264,
+            "hi": 0.05816
+          },
+          "brier": 0.11915,
+          "questionsPerStudent": 9.9424,
+          "mainsPerStudent": 7.3886,
+          "retriesPerStudent": 2.5538,
+          "firstAttemptSuccess": 0.45045069431286033,
+          "successWithRetry": 0.6065289770727879,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.06952,
+            "lo": 0.06648,
+            "hi": 0.07268
+          },
+          "brier": 0.11371,
+          "questionsPerStudent": 9.1924,
+          "mainsPerStudent": 9.1924,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.44717375223010314,
+          "successWithRetry": 0.44717375223010314,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.0788,
+            "lo": 0.07552,
+            "hi": 0.08232
+          },
+          "brier": 0.10755,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.3912,
+          "successWithRetry": 0.3912,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.0788,
+            "lo": 0.07564,
+            "hi": 0.082
+          },
+          "brier": 0.10273,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.35814,
+          "successWithRetry": 0.35814,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.07592,
+            "lo": 0.07288,
+            "hi": 0.07916
+          },
+          "brier": 0.11227,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.34956,
+          "successWithRetry": 0.34956,
+          "zoneShare": null
+        }
+      }
+    },
+    "M4a|L-zone|lift0.25": {
+      "scenario": "M4a",
+      "learning": "L-zone",
+      "lift": 0.25,
+      "primary": true,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.06992,
+            "lo": 0.06704,
+            "hi": 0.07288
+          },
+          "brier": 0.127,
+          "questionsPerStudent": 9.9228,
+          "mainsPerStudent": 7.646,
+          "retriesPerStudent": 2.2768,
+          "firstAttemptSuccess": 0.4931990583311535,
+          "successWithRetry": 0.6466649228354695,
+          "zoneShare": 0.6161524500907442
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.0432,
+            "lo": 0.04092,
+            "hi": 0.04572
+          },
+          "brier": 0.10432,
+          "questionsPerStudent": 9.2018,
+          "mainsPerStudent": 9.2018,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.47353778608533115,
+          "successWithRetry": 0.47353778608533115,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.04772,
+            "lo": 0.04512,
+            "hi": 0.05032
+          },
+          "brier": 0.08307,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.38156,
+          "successWithRetry": 0.38156,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.04772,
+            "lo": 0.04508,
+            "hi": 0.0504
+          },
+          "brier": 0.07234,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.31542,
+          "successWithRetry": 0.31542,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.04804,
+            "lo": 0.0454,
+            "hi": 0.0506
+          },
+          "brier": 0.09548,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.33496,
+          "successWithRetry": 0.33496,
+          "zoneShare": 0
+        }
+      }
+    },
+    "M1a|L-flat|lift0.25": {
+      "scenario": "M1a",
+      "learning": "L-flat",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04424,
+            "lo": 0.04172,
+            "hi": 0.0468
+          },
+          "brier": 0.12367,
+          "questionsPerStudent": 9.84,
+          "mainsPerStudent": 7.6836,
+          "retriesPerStudent": 2.1564,
+          "firstAttemptSuccess": 0.54349523660784,
+          "successWithRetry": 0.678900515383414,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05392,
+            "lo": 0.05128,
+            "hi": 0.05668
+          },
+          "brier": 0.1229,
+          "questionsPerStudent": 9.0424,
+          "mainsPerStudent": 9.0424,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5397239670883837,
+          "successWithRetry": 0.5397239670883837,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.06656,
+            "lo": 0.0636,
+            "hi": 0.06964
+          },
+          "brier": 0.11985,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.47852,
+          "successWithRetry": 0.47852,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.06656,
+            "lo": 0.06364,
+            "hi": 0.0698
+          },
+          "brier": 0.10967,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.41378,
+          "successWithRetry": 0.41378,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06672,
+            "lo": 0.06372,
+            "hi": 0.06968
+          },
+          "brier": 0.11933,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.44328,
+          "successWithRetry": 0.44328,
+          "zoneShare": null
+        }
+      }
+    },
+    "M1a|L-zone|lift0.25": {
+      "scenario": "M1a",
+      "learning": "L-zone",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05404,
+            "lo": 0.05136,
+            "hi": 0.05676
+          },
+          "brier": 0.13259,
+          "questionsPerStudent": 9.8206,
+          "mainsPerStudent": 7.7048,
+          "retriesPerStudent": 2.1158,
+          "firstAttemptSuccess": 0.560845187415637,
+          "successWithRetry": 0.6994600768352196,
+          "zoneShare": 0.5636112472706207
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.03556,
+            "lo": 0.03332,
+            "hi": 0.03788
+          },
+          "brier": 0.12102,
+          "questionsPerStudent": 9.0452,
+          "mainsPerStudent": 9.0452,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5428514571264317,
+          "successWithRetry": 0.5428514571264317,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.04036,
+            "lo": 0.03812,
+            "hi": 0.04284
+          },
+          "brier": 0.1147,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.47898,
+          "successWithRetry": 0.47898,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.04036,
+            "lo": 0.03796,
+            "hi": 0.04284
+          },
+          "brier": 0.10238,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.39374,
+          "successWithRetry": 0.39374,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.04004,
+            "lo": 0.03752,
+            "hi": 0.04244
+          },
+          "brier": 0.1093,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.4259,
+          "successWithRetry": 0.4259,
+          "zoneShare": 0
+        }
+      }
+    },
+    "M2b|L-flat|lift0.25": {
+      "scenario": "M2b",
+      "learning": "L-flat",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04888,
+            "lo": 0.04636,
+            "hi": 0.05144
+          },
+          "brier": 0.14852,
+          "questionsPerStudent": 9.803,
+          "mainsPerStudent": 8.3476,
+          "retriesPerStudent": 1.4554,
+          "firstAttemptSuccess": 0.6362786908812114,
+          "successWithRetry": 0.7087066941396329,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05692,
+            "lo": 0.05404,
+            "hi": 0.0598
+          },
+          "brier": 0.14921,
+          "questionsPerStudent": 9.4362,
+          "mainsPerStudent": 9.4362,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.6072571586019796,
+          "successWithRetry": 0.6072571586019796,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.0648,
+            "lo": 0.0618,
+            "hi": 0.06772
+          },
+          "brier": 0.11303,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.51038,
+          "successWithRetry": 0.51038,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.0648,
+            "lo": 0.06176,
+            "hi": 0.06784
+          },
+          "brier": 0.10745,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.38098,
+          "successWithRetry": 0.38098,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06296,
+            "lo": 0.0602,
+            "hi": 0.06612
+          },
+          "brier": 0.14216,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.39654,
+          "successWithRetry": 0.39654,
+          "zoneShare": null
+        }
+      }
+    },
+    "M2b|L-zone|lift0.25": {
+      "scenario": "M2b",
+      "learning": "L-zone",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.03716,
+            "lo": 0.03484,
+            "hi": 0.0394
+          },
+          "brier": 0.13945,
+          "questionsPerStudent": 9.8538,
+          "mainsPerStudent": 8.1228,
+          "retriesPerStudent": 1.731,
+          "firstAttemptSuccess": 0.6008519229822229,
+          "successWithRetry": 0.6881124735312947,
+          "zoneShare": 0.1858341862845445
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.04404,
+            "lo": 0.04164,
+            "hi": 0.04644
+          },
+          "brier": 0.13781,
+          "questionsPerStudent": 9.492,
+          "mainsPerStudent": 9.492,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5678676780446692,
+          "successWithRetry": 0.5678676780446692,
+          "zoneShare": 0.2024146257330114
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.0476,
+            "lo": 0.04492,
+            "hi": 0.0502
+          },
+          "brier": 0.10001,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.48036,
+          "successWithRetry": 0.48036,
+          "zoneShare": 0.12495497658782567
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.0444,
+            "lo": 0.04192,
+            "hi": 0.04696
+          },
+          "brier": 0.08999,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.37138,
+          "successWithRetry": 0.37138,
+          "zoneShare": 0.06819475655430711
+        },
+        "random": {
+          "gain": {
+            "point": 0.04404,
+            "lo": 0.04148,
+            "hi": 0.04652
+          },
+          "brier": 0.13337,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.38114,
+          "successWithRetry": 0.38114,
+          "zoneShare": 0.0872695240120288
+        }
+      }
+    },
+    "M7|L-flat|lift0.25": {
+      "scenario": "M7",
+      "learning": "L-flat",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04516,
+            "lo": 0.04268,
+            "hi": 0.04784
+          },
+          "brier": 0.15327,
+          "questionsPerStudent": 9.7812,
+          "mainsPerStudent": 7.766,
+          "retriesPerStudent": 2.0152,
+          "firstAttemptSuccess": 0.5576616018542364,
+          "successWithRetry": 0.6909090909090909,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05356,
+            "lo": 0.05096,
+            "hi": 0.05612
+          },
+          "brier": 0.15389,
+          "questionsPerStudent": 9.0898,
+          "mainsPerStudent": 9.0898,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5479768531760875,
+          "successWithRetry": 0.5479768531760875,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.06552,
+            "lo": 0.0624,
+            "hi": 0.06856
+          },
+          "brier": 0.13097,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.48038,
+          "successWithRetry": 0.48038,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.06552,
+            "lo": 0.06248,
+            "hi": 0.06852
+          },
+          "brier": 0.11938,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.41974,
+          "successWithRetry": 0.41974,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06356,
+            "lo": 0.06048,
+            "hi": 0.06652
+          },
+          "brier": 0.13788,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.42996,
+          "successWithRetry": 0.42996,
+          "zoneShare": null
+        }
+      }
+    },
+    "M7|L-zone|lift0.25": {
+      "scenario": "M7",
+      "learning": "L-zone",
+      "lift": 0.25,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05752,
+            "lo": 0.05464,
+            "hi": 0.0604
+          },
+          "brier": 0.1577,
+          "questionsPerStudent": 9.8096,
+          "mainsPerStudent": 7.6286,
+          "retriesPerStudent": 2.181,
+          "firstAttemptSuccess": 0.5507170385129644,
+          "successWithRetry": 0.6843457515140393,
+          "zoneShare": 0.6756864305610824
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.03356,
+            "lo": 0.03144,
+            "hi": 0.03568
+          },
+          "brier": 0.14191,
+          "questionsPerStudent": 9.0878,
+          "mainsPerStudent": 9.0878,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5280706001452496,
+          "successWithRetry": 0.5280706001452496,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.03996,
+            "lo": 0.03764,
+            "hi": 0.0424
+          },
+          "brier": 0.11524,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.47722,
+          "successWithRetry": 0.47722,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.03996,
+            "lo": 0.03764,
+            "hi": 0.04244
+          },
+          "brier": 0.10917,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.44422,
+          "successWithRetry": 0.44422,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.03968,
+            "lo": 0.03724,
+            "hi": 0.04208
+          },
+          "brier": 0.1216,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.42344,
+          "successWithRetry": 0.42344,
+          "zoneShare": 0
+        }
+      }
+    },
+    "M0|L-flat|lift0": {
+      "scenario": "M0",
+      "learning": "L-flat",
+      "lift": 0,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04492,
+            "lo": 0.04232,
+            "hi": 0.04744
+          },
+          "brier": 0.13073,
+          "questionsPerStudent": 9.8598,
+          "mainsPerStudent": 7.8768,
+          "retriesPerStudent": 1.983,
+          "firstAttemptSuccess": 0.5663467397928093,
+          "successWithRetry": 0.6750710948608571,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05468,
+            "lo": 0.0518,
+            "hi": 0.0574
+          },
+          "brier": 0.12782,
+          "questionsPerStudent": 9.1626,
+          "mainsPerStudent": 9.1626,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5601248553903914,
+          "successWithRetry": 0.5601248553903914,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.06632,
+            "lo": 0.0632,
+            "hi": 0.06928
+          },
+          "brier": 0.10984,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.49512,
+          "successWithRetry": 0.49512,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.06632,
+            "lo": 0.06328,
+            "hi": 0.06932
+          },
+          "brier": 0.09584,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43822,
+          "successWithRetry": 0.43822,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06532,
+            "lo": 0.0624,
+            "hi": 0.06828
+          },
+          "brier": 0.1159,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43722,
+          "successWithRetry": 0.43722,
+          "zoneShare": null
+        }
+      }
+    },
+    "M0|L-zone|lift0": {
+      "scenario": "M0",
+      "learning": "L-zone",
+      "lift": 0,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05452,
+            "lo": 0.05184,
+            "hi": 0.0572
+          },
+          "brier": 0.13443,
+          "questionsPerStudent": 9.8204,
+          "mainsPerStudent": 7.78,
+          "retriesPerStudent": 2.0404,
+          "firstAttemptSuccess": 0.5666066838046272,
+          "successWithRetry": 0.6708483290488432,
+          "zoneShare": 0.6179441213764155
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.03176,
+            "lo": 0.02964,
+            "hi": 0.03392
+          },
+          "brier": 0.11813,
+          "questionsPerStudent": 9.058,
+          "mainsPerStudent": 9.058,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5467873702804151,
+          "successWithRetry": 0.5467873702804151,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.0396,
+            "lo": 0.03724,
+            "hi": 0.04188
+          },
+          "brier": 0.08811,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.48908,
+          "successWithRetry": 0.48908,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.0396,
+            "lo": 0.03724,
+            "hi": 0.04188
+          },
+          "brier": 0.07669,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43846,
+          "successWithRetry": 0.43846,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.03852,
+            "lo": 0.03616,
+            "hi": 0.04076
+          },
+          "brier": 0.10287,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43878,
+          "successWithRetry": 0.43878,
+          "zoneShare": 0
+        }
+      }
+    },
+    "M0|L-flat|lift0.6": {
+      "scenario": "M0",
+      "learning": "L-flat",
+      "lift": 0.6,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.04644,
+            "lo": 0.04392,
+            "hi": 0.04888
+          },
+          "brier": 0.13351,
+          "questionsPerStudent": 9.8424,
+          "mainsPerStudent": 7.8026,
+          "retriesPerStudent": 2.0398,
+          "firstAttemptSuccess": 0.5631199856458103,
+          "successWithRetry": 0.7437777151206009,
+          "zoneShare": null
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.05464,
+            "lo": 0.05196,
+            "hi": 0.05744
+          },
+          "brier": 0.12982,
+          "questionsPerStudent": 9.156,
+          "mainsPerStudent": 9.156,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.5585845347313237,
+          "successWithRetry": 0.5585845347313237,
+          "zoneShare": null
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.06596,
+            "lo": 0.063,
+            "hi": 0.06896
+          },
+          "brier": 0.1064,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.49126,
+          "successWithRetry": 0.49126,
+          "zoneShare": null
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.06596,
+            "lo": 0.06296,
+            "hi": 0.06904
+          },
+          "brier": 0.096,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.4424,
+          "successWithRetry": 0.4424,
+          "zoneShare": null
+        },
+        "random": {
+          "gain": {
+            "point": 0.06552,
+            "lo": 0.06264,
+            "hi": 0.06852
+          },
+          "brier": 0.11682,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43974,
+          "successWithRetry": 0.43974,
+          "zoneShare": null
+        }
+      }
+    },
+    "M0|L-zone|lift0.6": {
+      "scenario": "M0",
+      "learning": "L-zone",
+      "lift": 0.6,
+      "primary": false,
+      "policies": {
+        "adaptive-scaffold": {
+          "gain": {
+            "point": 0.05684,
+            "lo": 0.05404,
+            "hi": 0.0598
+          },
+          "brier": 0.14091,
+          "questionsPerStudent": 9.8498,
+          "mainsPerStudent": 7.8296,
+          "retriesPerStudent": 2.0202,
+          "firstAttemptSuccess": 0.5743588433636456,
+          "successWithRetry": 0.7538316133646674,
+          "zoneShare": 0.6650371944739639
+        },
+        "adaptive-plain": {
+          "gain": {
+            "point": 0.03436,
+            "lo": 0.03212,
+            "hi": 0.0364
+          },
+          "brier": 0.12152,
+          "questionsPerStudent": 9.1406,
+          "mainsPerStudent": 9.1406,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.559175546463033,
+          "successWithRetry": 0.559175546463033,
+          "zoneShare": 0
+        },
+        "fixed": {
+          "gain": {
+            "point": 0.03872,
+            "lo": 0.03624,
+            "hi": 0.04108
+          },
+          "brier": 0.0881,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.49412,
+          "successWithRetry": 0.49412,
+          "zoneShare": 0
+        },
+        "fixed-medium": {
+          "gain": {
+            "point": 0.03872,
+            "lo": 0.0364,
+            "hi": 0.0412
+          },
+          "brier": 0.07662,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.43028,
+          "successWithRetry": 0.43028,
+          "zoneShare": 0
+        },
+        "random": {
+          "gain": {
+            "point": 0.03928,
+            "lo": 0.03684,
+            "hi": 0.0418
+          },
+          "brier": 0.0984,
+          "questionsPerStudent": 10,
+          "mainsPerStudent": 10,
+          "retriesPerStudent": 0,
+          "firstAttemptSuccess": 0.42496,
+          "successWithRetry": 0.42496,
+          "zoneShare": 0
+        }
+      }
+    }
+  },
+  "C": {
+    "M0": {
+      "5": {
+        "banks": 66,
+        "studentsPerBank": 30,
+        "items": 7920,
+        "meanError": {
+          "label": {
+            "point": 0.02506,
+            "lo": 0.02478,
+            "hi": 0.02536
+          },
+          "raw": {
+            "point": 0.23885,
+            "lo": 0.23554,
+            "hi": 0.24206
+          },
+          "shrink5": {
+            "point": 0.0581,
+            "lo": 0.05733,
+            "hi": 0.05884
+          },
+          "shrink10": {
+            "point": 0.03978,
+            "lo": 0.03927,
+            "hi": 0.0403
+          },
+          "shrink20": {
+            "point": 0.02978,
+            "lo": 0.02943,
+            "hi": 0.03015
+          }
+        }
+      },
+      "10": {
+        "banks": 33,
+        "studentsPerBank": 60,
+        "items": 3960,
+        "meanError": {
+          "label": {
+            "point": 0.02476,
+            "lo": 0.02435,
+            "hi": 0.02518
+          },
+          "raw": {
+            "point": 0.17798,
+            "lo": 0.1744,
+            "hi": 0.18161
+          },
+          "shrink5": {
+            "point": 0.06489,
+            "lo": 0.06373,
+            "hi": 0.06613
+          },
+          "shrink10": {
+            "point": 0.04518,
+            "lo": 0.04436,
+            "hi": 0.046
+          },
+          "shrink20": {
+            "point": 0.03232,
+            "lo": 0.03171,
+            "hi": 0.03289
+          }
+        }
+      },
+      "20": {
+        "banks": 16,
+        "studentsPerBank": 120,
+        "items": 1920,
+        "meanError": {
+          "label": {
+            "point": 0.02527,
+            "lo": 0.02469,
+            "hi": 0.02587
+          },
+          "raw": {
+            "point": 0.13654,
+            "lo": 0.1328,
+            "hi": 0.14038
+          },
+          "shrink5": {
+            "point": 0.06894,
+            "lo": 0.06719,
+            "hi": 0.07072
+          },
+          "shrink10": {
+            "point": 0.05048,
+            "lo": 0.04919,
+            "hi": 0.0518
+          },
+          "shrink20": {
+            "point": 0.03609,
+            "lo": 0.03522,
+            "hi": 0.03703
+          }
+        }
+      },
+      "50": {
+        "banks": 6,
+        "studentsPerBank": 300,
+        "items": 720,
+        "meanError": {
+          "label": {
+            "point": 0.02507,
+            "lo": 0.02407,
+            "hi": 0.02605
+          },
+          "raw": {
+            "point": 0.12007,
+            "lo": 0.11559,
+            "hi": 0.12466
+          },
+          "shrink5": {
+            "point": 0.07748,
+            "lo": 0.07463,
+            "hi": 0.08031
+          },
+          "shrink10": {
+            "point": 0.05917,
+            "lo": 0.05698,
+            "hi": 0.06127
+          },
+          "shrink20": {
+            "point": 0.04271,
+            "lo": 0.04115,
+            "hi": 0.04435
+          }
+        }
+      }
+    },
+    "M1a": {
+      "5": {
+        "banks": 66,
+        "studentsPerBank": 30,
+        "items": 7920,
+        "meanError": {
+          "label": {
+            "point": 0.04916,
+            "lo": 0.0482,
+            "hi": 0.05016
+          },
+          "raw": {
+            "point": 0.23933,
+            "lo": 0.23595,
+            "hi": 0.24249
+          },
+          "shrink5": {
+            "point": 0.06855,
+            "lo": 0.06759,
+            "hi": 0.06947
+          },
+          "shrink10": {
+            "point": 0.05557,
+            "lo": 0.05475,
+            "hi": 0.05639
+          },
+          "shrink20": {
+            "point": 0.04964,
+            "lo": 0.0488,
+            "hi": 0.05048
+          }
+        }
+      },
+      "10": {
+        "banks": 33,
+        "studentsPerBank": 60,
+        "items": 3960,
+        "meanError": {
+          "label": {
+            "point": 0.04843,
+            "lo": 0.04711,
+            "hi": 0.04971
+          },
+          "raw": {
+            "point": 0.17236,
+            "lo": 0.16886,
+            "hi": 0.1759
+          },
+          "shrink5": {
+            "point": 0.06986,
+            "lo": 0.06863,
+            "hi": 0.0711
+          },
+          "shrink10": {
+            "point": 0.05572,
+            "lo": 0.05463,
+            "hi": 0.05682
+          },
+          "shrink20": {
+            "point": 0.0484,
+            "lo": 0.0473,
+            "hi": 0.04949
+          }
+        }
+      },
+      "20": {
+        "banks": 16,
+        "studentsPerBank": 120,
+        "items": 1920,
+        "meanError": {
+          "label": {
+            "point": 0.04783,
+            "lo": 0.04601,
+            "hi": 0.04976
+          },
+          "raw": {
+            "point": 0.13372,
+            "lo": 0.13006,
+            "hi": 0.13757
+          },
+          "shrink5": {
+            "point": 0.0717,
+            "lo": 0.06986,
+            "hi": 0.07348
+          },
+          "shrink10": {
+            "point": 0.05711,
+            "lo": 0.05568,
+            "hi": 0.05856
+          },
+          "shrink20": {
+            "point": 0.04785,
+            "lo": 0.04643,
+            "hi": 0.04926
+          }
+        }
+      },
+      "50": {
+        "banks": 6,
+        "studentsPerBank": 300,
+        "items": 720,
+        "meanError": {
+          "label": {
+            "point": 0.04875,
+            "lo": 0.04575,
+            "hi": 0.05206
+          },
+          "raw": {
+            "point": 0.11618,
+            "lo": 0.11195,
+            "hi": 0.12031
+          },
+          "shrink5": {
+            "point": 0.07679,
+            "lo": 0.07412,
+            "hi": 0.07948
+          },
+          "shrink10": {
+            "point": 0.0618,
+            "lo": 0.05941,
+            "hi": 0.06408
+          },
+          "shrink20": {
+            "point": 0.04968,
+            "lo": 0.04774,
+            "hi": 0.05166
+          }
+        }
+      }
+    },
+    "M1b": {
+      "5": {
+        "banks": 66,
+        "studentsPerBank": 30,
+        "items": 7920,
+        "meanError": {
+          "label": {
+            "point": 0.09289,
+            "lo": 0.09209,
+            "hi": 0.09372
+          },
+          "raw": {
+            "point": 0.24629,
+            "lo": 0.24326,
+            "hi": 0.24944
+          },
+          "shrink5": {
+            "point": 0.09175,
+            "lo": 0.09066,
+            "hi": 0.09279
+          },
+          "shrink10": {
+            "point": 0.08959,
+            "lo": 0.0887,
+            "hi": 0.09054
+          },
+          "shrink20": {
+            "point": 0.09007,
+            "lo": 0.08928,
+            "hi": 0.0909
+          }
+        }
+      },
+      "10": {
+        "banks": 33,
+        "studentsPerBank": 60,
+        "items": 3960,
+        "meanError": {
+          "label": {
+            "point": 0.09369,
+            "lo": 0.09254,
+            "hi": 0.09477
+          },
+          "raw": {
+            "point": 0.17337,
+            "lo": 0.16975,
+            "hi": 0.17688
+          },
+          "shrink5": {
+            "point": 0.08581,
+            "lo": 0.08445,
+            "hi": 0.08734
+          },
+          "shrink10": {
+            "point": 0.08402,
+            "lo": 0.08273,
+            "hi": 0.08521
+          },
+          "shrink20": {
+            "point": 0.08666,
+            "lo": 0.08556,
+            "hi": 0.08775
+          }
+        }
+      },
+      "20": {
+        "banks": 16,
+        "studentsPerBank": 120,
+        "items": 1920,
+        "meanError": {
+          "label": {
+            "point": 0.09472,
+            "lo": 0.09308,
+            "hi": 0.09626
+          },
+          "raw": {
+            "point": 0.12835,
+            "lo": 0.12472,
+            "hi": 0.13203
+          },
+          "shrink5": {
+            "point": 0.07871,
+            "lo": 0.07676,
+            "hi": 0.08046
+          },
+          "shrink10": {
+            "point": 0.07711,
+            "lo": 0.07543,
+            "hi": 0.07882
+          },
+          "shrink20": {
+            "point": 0.08147,
+            "lo": 0.07996,
+            "hi": 0.08303
+          }
+        }
+      },
+      "50": {
+        "banks": 6,
+        "studentsPerBank": 300,
+        "items": 720,
+        "meanError": {
+          "label": {
+            "point": 0.09272,
+            "lo": 0.09009,
+            "hi": 0.09534
+          },
+          "raw": {
+            "point": 0.10023,
+            "lo": 0.09618,
+            "hi": 0.10444
+          },
+          "shrink5": {
+            "point": 0.06605,
+            "lo": 0.06332,
+            "hi": 0.0687
+          },
+          "shrink10": {
+            "point": 0.061,
+            "lo": 0.05884,
+            "hi": 0.0633
+          },
+          "shrink20": {
+            "point": 0.0648,
+            "lo": 0.06267,
+            "hi": 0.06686
+          }
+        }
+      }
+    }
+  },
+  "D": {
+    "M0|lift0": {
+      "world": "M0",
+      "lift": 0,
+      "brier": {
+        "discounted": {
+          "point": 0.0926,
+          "lo": 0.08617,
+          "hi": 0.09931
+        },
+        "unaided": {
+          "point": 0.09046,
+          "lo": 0.08415,
+          "hi": 0.09673
+        },
+        "ignored": {
+          "point": 0.09349,
+          "lo": 0.08722,
+          "hi": 0.09987
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": 0.00214,
+        "lo": 0.00112,
+        "hi": 0.00317
+      },
+      "accuracy": {
+        "discounted": 0.879,
+        "unaided": 0.8798,
+        "ignored": 0.8788
+      },
+      "falseMastery": {
+        "discounted": 0.006783291681542306,
+        "unaided": 0.006783291681542306,
+        "ignored": 0.006783291681542306
+      },
+      "retriesPerStudent": 2.577
+    },
+    "M0|lift0.25": {
+      "world": "M0",
+      "lift": 0.25,
+      "brier": {
+        "discounted": {
+          "point": 0.08868,
+          "lo": 0.08265,
+          "hi": 0.09514
+        },
+        "unaided": {
+          "point": 0.08754,
+          "lo": 0.08139,
+          "hi": 0.0936
+        },
+        "ignored": {
+          "point": 0.0902,
+          "lo": 0.08418,
+          "hi": 0.09616
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": 0.00114,
+        "lo": -0.00017,
+        "hi": 0.00249
+      },
+      "accuracy": {
+        "discounted": 0.8864,
+        "unaided": 0.887,
+        "ignored": 0.8856
+      },
+      "falseMastery": {
+        "discounted": 0.009821753364859949,
+        "unaided": 0.009821753364859949,
+        "ignored": 0.009094216078574026
+      },
+      "retriesPerStudent": 2.532
+    },
+    "M0|lift0.6": {
+      "world": "M0",
+      "lift": 0.6,
+      "brier": {
+        "discounted": {
+          "point": 0.0994,
+          "lo": 0.09327,
+          "hi": 0.1056
+        },
+        "unaided": {
+          "point": 0.1082,
+          "lo": 0.10195,
+          "hi": 0.11424
+        },
+        "ignored": {
+          "point": 0.10008,
+          "lo": 0.0939,
+          "hi": 0.10615
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.0088,
+        "lo": -0.01143,
+        "hi": -0.00639
+      },
+      "accuracy": {
+        "discounted": 0.869,
+        "unaided": 0.85,
+        "ignored": 0.869
+      },
+      "falseMastery": {
+        "discounted": 0.006256900993743099,
+        "unaided": 0.009201324990798674,
+        "ignored": 0.004784688995215311
+      },
+      "retriesPerStudent": 2.423
+    },
+    "M2b|lift0": {
+      "world": "M2b",
+      "lift": 0,
+      "brier": {
+        "discounted": {
+          "point": 0.12516,
+          "lo": 0.11891,
+          "hi": 0.13163
+        },
+        "unaided": {
+          "point": 0.12773,
+          "lo": 0.12111,
+          "hi": 0.13423
+        },
+        "ignored": {
+          "point": 0.1242,
+          "lo": 0.11751,
+          "hi": 0.13027
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.00257,
+        "lo": -0.00328,
+        "hi": -0.00189
+      },
+      "accuracy": {
+        "discounted": 0.8242,
+        "unaided": 0.8212,
+        "ignored": 0.8238
+      },
+      "falseMastery": {
+        "discounted": 0.009355883411299028,
+        "unaided": 0.010795250089960417,
+        "ignored": 0.009355883411299028
+      },
+      "retriesPerStudent": 2.074
+    },
+    "M2b|lift0.25": {
+      "world": "M2b",
+      "lift": 0.25,
+      "brier": {
+        "discounted": {
+          "point": 0.13007,
+          "lo": 0.12367,
+          "hi": 0.13672
+        },
+        "unaided": {
+          "point": 0.13575,
+          "lo": 0.12947,
+          "hi": 0.14238
+        },
+        "ignored": {
+          "point": 0.12838,
+          "lo": 0.12224,
+          "hi": 0.13498
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.00568,
+        "lo": -0.00686,
+        "hi": -0.0046
+      },
+      "accuracy": {
+        "discounted": 0.8128,
+        "unaided": 0.805,
+        "ignored": 0.8152
+      },
+      "falseMastery": {
+        "discounted": 0.010342368045649072,
+        "unaided": 0.013195435092724679,
+        "ignored": 0.009985734664764621
+      },
+      "retriesPerStudent": 1.856
+    },
+    "M2b|lift0.6": {
+      "world": "M2b",
+      "lift": 0.6,
+      "brier": {
+        "discounted": {
+          "point": 0.11486,
+          "lo": 0.10885,
+          "hi": 0.12125
+        },
+        "unaided": {
+          "point": 0.13103,
+          "lo": 0.12496,
+          "hi": 0.13717
+        },
+        "ignored": {
+          "point": 0.11337,
+          "lo": 0.10716,
+          "hi": 0.11964
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.01617,
+        "lo": -0.01878,
+        "hi": -0.0136
+      },
+      "accuracy": {
+        "discounted": 0.8372,
+        "unaided": 0.8092,
+        "ignored": 0.84
+      },
+      "falseMastery": {
+        "discounted": 0.0067289719626168224,
+        "unaided": 0.008598130841121496,
+        "ignored": 0.0067289719626168224
+      },
+      "retriesPerStudent": 1.934
+    },
+    "M4a|lift0": {
+      "world": "M4a",
+      "lift": 0,
+      "brier": {
+        "discounted": {
+          "point": 0.10548,
+          "lo": 0.09891,
+          "hi": 0.11214
+        },
+        "unaided": {
+          "point": 0.10338,
+          "lo": 0.09687,
+          "hi": 0.11022
+        },
+        "ignored": {
+          "point": 0.10667,
+          "lo": 0.10019,
+          "hi": 0.11366
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": 0.0021,
+        "lo": 0.00099,
+        "hi": 0.00321
+      },
+      "accuracy": {
+        "discounted": 0.8602,
+        "unaided": 0.8612,
+        "ignored": 0.8576
+      },
+      "falseMastery": {
+        "discounted": 0.0022661055357720947,
+        "unaided": 0.0022661055357720947,
+        "ignored": 0.0022661055357720947
+      },
+      "retriesPerStudent": 2.924
+    },
+    "M4a|lift0.25": {
+      "world": "M4a",
+      "lift": 0.25,
+      "brier": {
+        "discounted": {
+          "point": 0.09965,
+          "lo": 0.09337,
+          "hi": 0.10606
+        },
+        "unaided": {
+          "point": 0.10264,
+          "lo": 0.09651,
+          "hi": 0.10856
+        },
+        "ignored": {
+          "point": 0.10073,
+          "lo": 0.09444,
+          "hi": 0.10723
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.00299,
+        "lo": -0.00447,
+        "hi": -0.00144
+      },
+      "accuracy": {
+        "discounted": 0.8688,
+        "unaided": 0.864,
+        "ignored": 0.8688
+      },
+      "falseMastery": {
+        "discounted": 0.00799744081893794,
+        "unaided": 0.00799744081893794,
+        "ignored": 0.008317338451695458
+      },
+      "retriesPerStudent": 2.801
+    },
+    "M4a|lift0.6": {
+      "world": "M4a",
+      "lift": 0.6,
+      "brier": {
+        "discounted": {
+          "point": 0.10745,
+          "lo": 0.10125,
+          "hi": 0.11416
+        },
+        "unaided": {
+          "point": 0.11881,
+          "lo": 0.11243,
+          "hi": 0.12495
+        },
+        "ignored": {
+          "point": 0.10805,
+          "lo": 0.10142,
+          "hi": 0.11519
+        }
+      },
+      "discountedMinusUnaided": {
+        "point": -0.01136,
+        "lo": -0.01386,
+        "hi": -0.00894
+      },
+      "accuracy": {
+        "discounted": 0.8576,
+        "unaided": 0.84,
+        "ignored": 0.8606
+      },
+      "falseMastery": {
+        "discounted": 0.010009686793671296,
+        "unaided": 0.010978366160800775,
+        "ignored": 0.009363900548918308
+      },
+      "retriesPerStudent": 2.7
+    }
+  },
+  "criteria": [
+    {
+      "id": "P1",
+      "metric": "relative Brier reduction 1 - Brier(adaptive)/Brier(comparator)",
+      "rule": "CI lower bound >= 0.15",
+      "subs": [
+        {
+          "scenario": "M0",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": 0.31273,
+            "lo": 0.28732,
+            "hi": 0.33962
+          },
+          "pass": true,
+          "rule": "CI lower bound ≥ 0.15"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "P2",
+      "metric": "Brier(adaptive) - Brier(comparator)",
+      "rule": "CI upper bound <= 0.005 in every scenario",
+      "subs": [
+        {
+          "scenario": "M1a",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01822,
+            "lo": -0.01994,
+            "hi": -0.0166
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M1b",
+          "comparator": "fixed",
+          "budget": 10,
+          "value": {
+            "point": 0.00055,
+            "lo": -0.00186,
+            "hi": 0.00293
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M2a",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01863,
+            "lo": -0.0203,
+            "hi": -0.01709
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M2b",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": 0.00272,
+            "lo": 0.00124,
+            "hi": 0.00428
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M3a",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01504,
+            "lo": -0.0174,
+            "hi": -0.01282
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M3b",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01204,
+            "lo": -0.01405,
+            "hi": -0.01013
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M4a",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01804,
+            "lo": -0.01955,
+            "hi": -0.01662
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M4b",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.0178,
+            "lo": -0.01962,
+            "hi": -0.01587
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M6",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01739,
+            "lo": -0.01888,
+            "hi": -0.01584
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        },
+        {
+          "scenario": "M7",
+          "comparator": "fixed-medium",
+          "budget": 10,
+          "value": {
+            "point": -0.01272,
+            "lo": -0.01446,
+            "hi": -0.01089
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ +0.005"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "P3",
+      "metric": "false mastery",
+      "rule": "adaptive CI upper bound <= 0.05 AND CI upper bound of (adaptive - comparator) <= 0.02, every scenario",
+      "subs": [
+        {
+          "scenario": "M0",
+          "comparator": "random",
+          "budget": 20,
+          "value": {
+            "point": 0.00684,
+            "lo": 0.00567,
+            "hi": 0.0081
+          },
+          "diff": {
+            "point": 0.00531,
+            "lo": 0.00406,
+            "hi": 0.00653
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M1a",
+          "comparator": "fixed",
+          "budget": 20,
+          "value": {
+            "point": 0.01009,
+            "lo": 0.00853,
+            "hi": 0.01156
+          },
+          "diff": {
+            "point": 0.00933,
+            "lo": 0.00786,
+            "hi": 0.01093
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M1b",
+          "comparator": "fixed",
+          "budget": 20,
+          "value": {
+            "point": 0.00318,
+            "lo": 0.00236,
+            "hi": 0.00401
+          },
+          "diff": {
+            "point": 0.00312,
+            "lo": 0.00226,
+            "hi": 0.00395
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M2a",
+          "comparator": "fixed",
+          "budget": 20,
+          "value": {
+            "point": 0.00302,
+            "lo": 0.00224,
+            "hi": 0.00387
+          },
+          "diff": {
+            "point": 0.00266,
+            "lo": 0.00185,
+            "hi": 0.00351
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M2b",
+          "comparator": "fixed-medium",
+          "budget": 20,
+          "value": {
+            "point": 0.00088,
+            "lo": 0.00047,
+            "hi": 0.00135
+          },
+          "diff": {
+            "point": -0.00012,
+            "lo": -0.00065,
+            "hi": 0.00041
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M3a",
+          "comparator": "fixed",
+          "budget": 20,
+          "value": {
+            "point": 0.04999,
+            "lo": 0.04678,
+            "hi": 0.05301
+          },
+          "diff": {
+            "point": 0.03368,
+            "lo": 0.03045,
+            "hi": 0.03714
+          },
+          "pass": false,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M3b",
+          "comparator": "fixed-medium",
+          "budget": 20,
+          "value": {
+            "point": 0.00553,
+            "lo": 0.00453,
+            "hi": 0.00662
+          },
+          "diff": {
+            "point": 0.00394,
+            "lo": 0.00277,
+            "hi": 0.00514
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M4a",
+          "comparator": "fixed-medium",
+          "budget": 20,
+          "value": {
+            "point": 0.00786,
+            "lo": 0.00667,
+            "hi": 0.0091
+          },
+          "diff": {
+            "point": 0.0061,
+            "lo": 0.00488,
+            "hi": 0.00729
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M4b",
+          "comparator": "random",
+          "budget": 20,
+          "value": {
+            "point": 0.00675,
+            "lo": 0.00529,
+            "hi": 0.00831
+          },
+          "diff": {
+            "point": 0.00555,
+            "lo": 0.0041,
+            "hi": 0.0071
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M6",
+          "comparator": "fixed",
+          "budget": 20,
+          "value": {
+            "point": 0.00567,
+            "lo": 0.00468,
+            "hi": 0.00668
+          },
+          "diff": {
+            "point": 0.00523,
+            "lo": 0.00425,
+            "hi": 0.00623
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        },
+        {
+          "scenario": "M7",
+          "comparator": "fixed-medium",
+          "budget": 20,
+          "value": {
+            "point": 0.02485,
+            "lo": 0.02237,
+            "hi": 0.02727
+          },
+          "diff": {
+            "point": 0.0157,
+            "lo": 0.01353,
+            "hi": 0.01784
+          },
+          "pass": true,
+          "rule": "adaptive CI upper ≤ 0.05 and (adaptive − comparator) CI upper ≤ 0.02"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "P4",
+      "metric": "true mastery gain (pp of 5 skills), adaptive-scaffold - comparator",
+      "rule": "L-flat: CI lower bound >= -0.01; L-zone: CI lower bound > 0; both scenarios",
+      "subs": [
+        {
+          "scenario": "M0",
+          "learning": "L-flat",
+          "comparator": "fixed",
+          "value": {
+            "point": -0.0184,
+            "lo": -0.02072,
+            "hi": -0.01596
+          },
+          "pass": false,
+          "rule": "CI lower bound ≥ −0.01"
+        },
+        {
+          "scenario": "M0",
+          "learning": "L-zone",
+          "comparator": "random",
+          "value": {
+            "point": 0.01852,
+            "lo": 0.01564,
+            "hi": 0.0214
+          },
+          "pass": true,
+          "rule": "CI lower bound > 0"
+        },
+        {
+          "scenario": "M4a",
+          "learning": "L-flat",
+          "comparator": "fixed",
+          "value": {
+            "point": -0.02348,
+            "lo": -0.02584,
+            "hi": -0.02104
+          },
+          "pass": false,
+          "rule": "CI lower bound ≥ −0.01"
+        },
+        {
+          "scenario": "M4a",
+          "learning": "L-zone",
+          "comparator": "random",
+          "value": {
+            "point": 0.02188,
+            "lo": 0.01872,
+            "hi": 0.025
+          },
+          "pass": true,
+          "rule": "CI lower bound > 0"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "P5",
+      "metric": "mean item error, shrinkage (k=10) vs label-only",
+      "rule": "M1a and M1b at n=20: CI upper bound of (shrinkage - label) < 0; M0 at every n: CI upper bound of (shrinkage/label - 1) <= 0.05",
+      "subs": [
+        {
+          "scenario": "M0",
+          "n": 5,
+          "value": {
+            "point": 0.58751,
+            "lo": 0.56542,
+            "hi": 0.6117
+          },
+          "pass": false,
+          "rule": "CI upper bound of (shrinkage / label − 1) ≤ 0.05"
+        },
+        {
+          "scenario": "M0",
+          "n": 10,
+          "value": {
+            "point": 0.82457,
+            "lo": 0.78222,
+            "hi": 0.86846
+          },
+          "pass": false,
+          "rule": "CI upper bound of (shrinkage / label − 1) ≤ 0.05"
+        },
+        {
+          "scenario": "M0",
+          "n": 20,
+          "value": {
+            "point": 0.99749,
+            "lo": 0.92852,
+            "hi": 1.06972
+          },
+          "pass": false,
+          "rule": "CI upper bound of (shrinkage / label − 1) ≤ 0.05"
+        },
+        {
+          "scenario": "M0",
+          "n": 50,
+          "value": {
+            "point": 1.36065,
+            "lo": 1.23969,
+            "hi": 1.49345
+          },
+          "pass": false,
+          "rule": "CI upper bound of (shrinkage / label − 1) ≤ 0.05"
+        },
+        {
+          "scenario": "M1a",
+          "n": 20,
+          "value": {
+            "point": 0.00928,
+            "lo": 0.00736,
+            "hi": 0.01128
+          },
+          "pass": false,
+          "rule": "CI upper bound of (shrinkage − label) < 0"
+        },
+        {
+          "scenario": "M1b",
+          "n": 20,
+          "value": {
+            "point": -0.01761,
+            "lo": -0.01936,
+            "hi": -0.0158
+          },
+          "pass": true,
+          "rule": "CI upper bound of (shrinkage − label) < 0"
+        }
+      ],
+      "pass": false
+    },
+    {
+      "id": "P6",
+      "metric": "Brier(discounted) - Brier(unaided)",
+      "rule": "lift 0.25 and 0.6: CI upper bound <= 0; lift 0: CI upper bound <= 0.005; every world",
+      "subs": [
+        {
+          "scenario": "M0",
+          "lift": 0,
+          "value": {
+            "point": 0.00214,
+            "lo": 0.00112,
+            "hi": 0.00317
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0.005"
+        },
+        {
+          "scenario": "M0",
+          "lift": 0.25,
+          "value": {
+            "point": 0.00114,
+            "lo": -0.00017,
+            "hi": 0.00249
+          },
+          "pass": false,
+          "rule": "CI upper bound ≤ 0"
+        },
+        {
+          "scenario": "M0",
+          "lift": 0.6,
+          "value": {
+            "point": -0.0088,
+            "lo": -0.01143,
+            "hi": -0.00639
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0"
+        },
+        {
+          "scenario": "M2b",
+          "lift": 0,
+          "value": {
+            "point": -0.00257,
+            "lo": -0.00328,
+            "hi": -0.00189
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0.005"
+        },
+        {
+          "scenario": "M2b",
+          "lift": 0.25,
+          "value": {
+            "point": -0.00568,
+            "lo": -0.00686,
+            "hi": -0.0046
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0"
+        },
+        {
+          "scenario": "M2b",
+          "lift": 0.6,
+          "value": {
+            "point": -0.01617,
+            "lo": -0.01878,
+            "hi": -0.0136
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0"
+        },
+        {
+          "scenario": "M4a",
+          "lift": 0,
+          "value": {
+            "point": 0.0021,
+            "lo": 0.00099,
+            "hi": 0.00321
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0.005"
+        },
+        {
+          "scenario": "M4a",
+          "lift": 0.25,
+          "value": {
+            "point": -0.00299,
+            "lo": -0.00447,
+            "hi": -0.00144
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0"
+        },
+        {
+          "scenario": "M4a",
+          "lift": 0.6,
+          "value": {
+            "point": -0.01136,
+            "lo": -0.01386,
+            "hi": -0.00894
+          },
+          "pass": true,
+          "rule": "CI upper bound ≤ 0"
+        }
+      ],
+      "pass": false
+    }
+  ],
+  "exploratory": {
+    "note": "NOT pre-registered. Study C repeated with full-posterior EM responsibilities (standard EM). No PASS/FAIL.",
+    "C": {
+      "M0": {
+        "5": {
+          "meanError": {
+            "label": {
+              "point": 0.02506,
+              "lo": 0.02475,
+              "hi": 0.02536
+            },
+            "raw": {
+              "point": 0.23308,
+              "lo": 0.23003,
+              "hi": 0.23617
+            },
+            "shrink10": {
+              "point": 0.03896,
+              "lo": 0.03846,
+              "hi": 0.03947
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.0139,
+            "lo": 0.01343,
+            "hi": 0.01438
+          }
+        },
+        "10": {
+          "meanError": {
+            "label": {
+              "point": 0.02476,
+              "lo": 0.02436,
+              "hi": 0.02519
+            },
+            "raw": {
+              "point": 0.16272,
+              "lo": 0.15942,
+              "hi": 0.16599
+            },
+            "shrink10": {
+              "point": 0.04274,
+              "lo": 0.04201,
+              "hi": 0.04348
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.01797,
+            "lo": 0.01721,
+            "hi": 0.01875
+          }
+        },
+        "20": {
+          "meanError": {
+            "label": {
+              "point": 0.02527,
+              "lo": 0.02465,
+              "hi": 0.0259
+            },
+            "raw": {
+              "point": 0.10932,
+              "lo": 0.10617,
+              "hi": 0.11245
+            },
+            "shrink10": {
+              "point": 0.04471,
+              "lo": 0.04361,
+              "hi": 0.04584
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.01944,
+            "lo": 0.0182,
+            "hi": 0.02071
+          }
+        },
+        "50": {
+          "meanError": {
+            "label": {
+              "point": 0.02507,
+              "lo": 0.02411,
+              "hi": 0.02605
+            },
+            "raw": {
+              "point": 0.07109,
+              "lo": 0.06786,
+              "hi": 0.07449
+            },
+            "shrink10": {
+              "point": 0.04178,
+              "lo": 0.03996,
+              "hi": 0.04351
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.01671,
+            "lo": 0.01477,
+            "hi": 0.01865
+          }
+        }
+      },
+      "M1a": {
+        "5": {
+          "meanError": {
+            "label": {
+              "point": 0.04916,
+              "lo": 0.04818,
+              "hi": 0.05005
+            },
+            "raw": {
+              "point": 0.23327,
+              "lo": 0.23003,
+              "hi": 0.23646
+            },
+            "shrink10": {
+              "point": 0.05495,
+              "lo": 0.05412,
+              "hi": 0.05574
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.00579,
+            "lo": 0.00519,
+            "hi": 0.00638
+          }
+        },
+        "10": {
+          "meanError": {
+            "label": {
+              "point": 0.04843,
+              "lo": 0.04714,
+              "hi": 0.04976
+            },
+            "raw": {
+              "point": 0.15844,
+              "lo": 0.15533,
+              "hi": 0.16166
+            },
+            "shrink10": {
+              "point": 0.05416,
+              "lo": 0.0531,
+              "hi": 0.05521
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.00572,
+            "lo": 0.00465,
+            "hi": 0.00678
+          }
+        },
+        "20": {
+          "meanError": {
+            "label": {
+              "point": 0.04783,
+              "lo": 0.046,
+              "hi": 0.04973
+            },
+            "raw": {
+              "point": 0.10957,
+              "lo": 0.1065,
+              "hi": 0.11267
+            },
+            "shrink10": {
+              "point": 0.0522,
+              "lo": 0.05084,
+              "hi": 0.05354
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": 0.00437,
+            "lo": 0.00255,
+            "hi": 0.00623
+          }
+        },
+        "50": {
+          "meanError": {
+            "label": {
+              "point": 0.04875,
+              "lo": 0.04573,
+              "hi": 0.05208
+            },
+            "raw": {
+              "point": 0.06778,
+              "lo": 0.06459,
+              "hi": 0.07096
+            },
+            "shrink10": {
+              "point": 0.04477,
+              "lo": 0.04285,
+              "hi": 0.04665
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": -0.00398,
+            "lo": -0.00689,
+            "hi": -0.00112
+          }
+        }
+      },
+      "M1b": {
+        "5": {
+          "meanError": {
+            "label": {
+              "point": 0.09289,
+              "lo": 0.09209,
+              "hi": 0.09369
+            },
+            "raw": {
+              "point": 0.24481,
+              "lo": 0.24186,
+              "hi": 0.24773
+            },
+            "shrink10": {
+              "point": 0.08876,
+              "lo": 0.08787,
+              "hi": 0.08965
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": -0.00413,
+            "lo": -0.00481,
+            "hi": -0.00346
+          }
+        },
+        "10": {
+          "meanError": {
+            "label": {
+              "point": 0.09369,
+              "lo": 0.09257,
+              "hi": 0.09482
+            },
+            "raw": {
+              "point": 0.17183,
+              "lo": 0.16875,
+              "hi": 0.175
+            },
+            "shrink10": {
+              "point": 0.08294,
+              "lo": 0.08173,
+              "hi": 0.08419
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": -0.01075,
+            "lo": -0.01185,
+            "hi": -0.00962
+          }
+        },
+        "20": {
+          "meanError": {
+            "label": {
+              "point": 0.09472,
+              "lo": 0.0932,
+              "hi": 0.09631
+            },
+            "raw": {
+              "point": 0.11764,
+              "lo": 0.11424,
+              "hi": 0.12078
+            },
+            "shrink10": {
+              "point": 0.07576,
+              "lo": 0.0741,
+              "hi": 0.07748
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": -0.01896,
+            "lo": -0.02069,
+            "hi": -0.01724
+          }
+        },
+        "50": {
+          "meanError": {
+            "label": {
+              "point": 0.09272,
+              "lo": 0.08998,
+              "hi": 0.09533
+            },
+            "raw": {
+              "point": 0.0739,
+              "lo": 0.07047,
+              "hi": 0.07735
+            },
+            "shrink10": {
+              "point": 0.05761,
+              "lo": 0.05545,
+              "hi": 0.05978
+            }
+          },
+          "shrinkMinusLabel": {
+            "point": -0.03511,
+            "lo": -0.03799,
+            "hi": -0.03221
+          }
+        }
+      }
+    }
+  }
+}

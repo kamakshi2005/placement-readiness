@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img" aria-label="Assessment: error vs number of questions (correct model, M0)">
+<style>
+  svg { --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --grid: #e6e5e0; --ref: #b3261e; --s0: #2a78d6; --s1: #eb6834; --s2: #1baf7a; --s3: #eda100; }
+  @media (prefers-color-scheme: dark) { svg { --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --ref: #f2867f; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --s3: #c98500; } }
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .label { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+</style>
+<rect width="760" height="380" fill="var(--surface)" rx="8"/>
+<text x="64" y="26" class="title">Assessment: error vs number of questions (correct model, M0)</text>
+<text x="64" y="44">Brier score of P(mastered) over 5 skills, mean of 5000 simulated students. Lower is better.</text>
+<g><rect x="64" y="55" width="12" height="12" rx="3" fill="var(--s0)"/><text x="82" y="65" class="label">adaptive</text></g>
+<g><rect x="150" y="55" width="12" height="12" rx="3" fill="var(--s1)"/><text x="168" y="65" class="label">fixed</text></g>
+<g><rect x="215" y="55" width="12" height="12" rx="3" fill="var(--s2)"/><text x="233" y="65" class="label">fixed-medium</text></g>
+<g><rect x="329" y="55" width="12" height="12" rx="3" fill="var(--s3)"/><text x="347" y="65" class="label">random</text></g>
+<line class="grid" x1="64" x2="640" y1="330" y2="330"/><text x="56" y="334" text-anchor="end">0.00</text>
+<line class="grid" x1="64" x2="640" y1="267" y2="267"/><text x="56" y="271" text-anchor="end">0.05</text>
+<line class="grid" x1="64" x2="640" y1="204" y2="204"/><text x="56" y="208" text-anchor="end">0.10</text>
+<line class="grid" x1="64" x2="640" y1="140.99999999999997" y2="140.99999999999997"/><text x="56" y="144.99999999999997" text-anchor="end">0.15</text>
+<line class="grid" x1="64" x2="640" y1="78" y2="78"/><text x="56" y="82" text-anchor="end">0.20</text>
+<text x="94.3157894736842" y="348" text-anchor="middle">2</text>
+<text x="154.94736842105263" y="348" text-anchor="middle">4</text>
+<text x="215.57894736842104" y="348" text-anchor="middle">6</text>
+<text x="276.2105263157895" y="348" text-anchor="middle">8</text>
+<text x="336.84210526315786" y="348" text-anchor="middle">10</text>
+<text x="397.47368421052636" y="348" text-anchor="middle">12</text>
+<text x="458.10526315789474" y="348" text-anchor="middle">14</text>
+<text x="518.7368421052631" y="348" text-anchor="middle">16</text>
+<text x="579.3684210526316" y="348" text-anchor="middle">18</text>
+<text x="640" y="348" text-anchor="middle">20</text>
+<text x="352" y="368" text-anchor="middle">questions asked</text>
+<text x="16" y="204" text-anchor="middle" transform="rotate(-90 16 204)">Brier score</text>
+<g><path d="M64.0,118.0L94.3,151.2L124.6,171.4L154.9,190.0L185.3,210.7L215.6,228.8L245.9,245.9L276.2,259.9L306.5,272.2L336.8,282.6L367.2,289.5L397.5,294.6L427.8,298.4L458.1,300.7L488.4,302.3L518.7,303.1L549.1,303.5L579.4,303.6L609.7,303.6L640.0,303.6" fill="none" stroke="var(--s0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g><path d="M64.0,99.7L94.3,133.1L124.6,136.7L154.9,167.3L185.3,195.8L215.6,199.6L245.9,210.1L276.2,218.7L306.5,230.5L336.8,243.9L367.2,248.3L397.5,252.5L427.8,257.8L458.1,264.4L488.4,272.2L518.7,274.6L549.1,277.6L579.4,281.2L609.7,284.8L640.0,288.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g><path d="M64.0,103.7L94.3,137.1L124.6,165.6L154.9,182.1L185.3,212.6L215.6,219.6L245.9,230.0L276.2,243.4L306.5,249.2L336.8,261.0L367.2,265.9L397.5,270.2L427.8,277.9L458.1,282.6L488.4,289.2L518.7,292.4L549.1,295.4L579.4,299.2L609.7,301.6L640.0,305.2" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g><path d="M64.0,110.4L94.3,128.8L124.6,145.1L154.9,161.2L185.3,174.8L215.6,188.7L245.9,199.9L276.2,211.1L306.5,221.2L336.8,230.0L367.2,237.2L397.5,244.9L427.8,251.8L458.1,257.4L488.4,262.1L518.7,267.6L549.1,272.4L579.4,276.8L609.7,281.1L640.0,284.9" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="648" y="288.9424" class="label">random</text>
+<text x="648" y="303.9424" class="label">fixed</text>
+<text x="648" y="318.9424" class="label">adaptive</text>
+<text x="648" y="333.9424" class="label">fixed-medium</text>
+</svg>

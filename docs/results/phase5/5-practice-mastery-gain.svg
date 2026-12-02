@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-label="Practice: true mastery gained in 10 questions">
+<style>
+  svg { --surface: #fcfcfb; --ink: #0b0b0b; --ink2: #52514e; --grid: #e6e5e0; --ref: #b3261e; --s0: #2a78d6; --s1: #eb6834; --s2: #1baf7a; --s3: #eda100; --s4: #e87ba4; }
+  @media (prefers-color-scheme: dark) { svg { --surface: #1a1a19; --ink: #f0efec; --ink2: #c3c2b7; --grid: #3a3936; --ref: #f2867f; --s0: #3987e5; --s1: #d95926; --s2: #199e70; --s3: #c98500; --s4: #d55181; } }
+  text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
+  .title { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .label { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+</style>
+<rect width="760" height="400" fill="var(--surface)" rx="8"/>
+<text x="64" y="26" class="title">Practice: true mastery gained in 10 questions</text>
+<text x="64" y="44">Skills that became truly mastered, as % of 5 skills; 95 % CI. Two assumed learning models.</text>
+<g><rect x="64" y="57" width="12" height="12" rx="3" fill="var(--s0)"/><text x="82" y="67" class="label">adaptive-scaffold</text></g>
+<g><rect x="213" y="57" width="12" height="12" rx="3" fill="var(--s4)"/><text x="231" y="67" class="label">adaptive-plain</text></g>
+<g><rect x="341" y="57" width="12" height="12" rx="3" fill="var(--s1)"/><text x="359" y="67" class="label">fixed</text></g>
+<g><rect x="406" y="57" width="12" height="12" rx="3" fill="var(--s2)"/><text x="424" y="67" class="label">fixed-medium</text></g>
+<g><rect x="520" y="57" width="12" height="12" rx="3" fill="var(--s3)"/><text x="538" y="67" class="label">random</text></g>
+<line class="grid" x1="64" x2="736" y1="336" y2="336"/><text x="56" y="340" text-anchor="end">0 %</text>
+<line class="grid" x1="64" x2="736" y1="285.6" y2="285.6"/><text x="56" y="289.6" text-anchor="end">2 %</text>
+<line class="grid" x1="64" x2="736" y1="235.2" y2="235.2"/><text x="56" y="239.2" text-anchor="end">4 %</text>
+<line class="grid" x1="64" x2="736" y1="184.8" y2="184.8"/><text x="56" y="188.8" text-anchor="end">6 %</text>
+<line class="grid" x1="64" x2="736" y1="134.4" y2="134.4"/><text x="56" y="138.4" text-anchor="end">8 %</text>
+<line class="grid" x1="64" x2="736" y1="84" y2="84"/><text x="56" y="88" text-anchor="end">10 %</text>
+<text x="16" y="210" text-anchor="middle" transform="rotate(-90 16 210)">true mastery gain</text>
+
+<g><g><line x1="113" x2="113" y1="226.38" y2="213.52800000000002" stroke="var(--s0)" stroke-width="2" stroke-linecap="round"/><circle cx="113" cy="220.08" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-flat · adaptive-scaffold: 0.046 [0.0435, 0.0486]</title></circle></g><g><line x1="130.5" x2="130.5" y1="202.692" y2="189.084" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/><circle cx="130.5" cy="196.14000000000001" r="4.5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-flat · adaptive-plain: 0.0555 [0.0529, 0.0583]</title></circle></g><g><line x1="148" x2="148" y1="181.524" y2="166.15200000000002" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/><circle cx="148" cy="173.71200000000002" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-flat · fixed: 0.0644 [0.0613, 0.0674]</title></circle></g><g><line x1="165.5" x2="165.5" y1="181.272" y2="165.64800000000002" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/><circle cx="165.5" cy="173.71200000000002" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-flat · fixed-medium: 0.0644 [0.0614, 0.0676]</title></circle></g><g><line x1="183" x2="183" y1="180.768" y2="166.40400000000002" stroke="var(--s3)" stroke-width="2" stroke-linecap="round"/><circle cx="183" cy="173.96400000000003" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-flat · random: 0.0643 [0.0616, 0.0673]</title></circle></g><text x="148" y="354" text-anchor="middle" class="label">M0</text><text x="148" y="369" text-anchor="middle">L-flat</text></g>
+<g><g><line x1="281" x2="281" y1="196.39200000000002" y2="182.784" stroke="var(--s0)" stroke-width="2" stroke-linecap="round"/><circle cx="281" cy="189.58800000000002" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-zone · adaptive-scaffold: 0.0581 [0.0554, 0.0608]</title></circle></g><g><line x1="298.5" x2="298.5" y1="255.108" y2="244.272" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/><circle cx="298.5" cy="249.816" r="4.5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-zone · adaptive-plain: 0.0342 [0.0321, 0.0364]</title></circle></g><g><line x1="316" x2="316" y1="243.012" y2="231.168" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/><circle cx="316" cy="236.964" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-zone · fixed: 0.0393 [0.0369, 0.0416]</title></circle></g><g><line x1="333.5" x2="333.5" y1="243.264" y2="231.168" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/><circle cx="333.5" cy="236.964" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-zone · fixed-medium: 0.0393 [0.0368, 0.0416]</title></circle></g><g><line x1="351" x2="351" y1="242.50799999999998" y2="230.66400000000002" stroke="var(--s3)" stroke-width="2" stroke-linecap="round"/><circle cx="351" cy="236.208" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>M0
+L-zone · random: 0.0396 [0.0371, 0.0418]</title></circle></g><text x="316" y="354" text-anchor="middle" class="label">M0</text><text x="316" y="369" text-anchor="middle">L-zone</text></g>
+<g><g><line x1="449" x2="449" y1="203.448" y2="189.336" stroke="var(--s0)" stroke-width="2" stroke-linecap="round"/><circle cx="449" cy="196.644" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-flat · adaptive-scaffold: 0.0553 [0.0526, 0.0582]</title></circle></g><g><line x1="466.5" x2="466.5" y1="168.42" y2="152.796" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/><circle cx="466.5" cy="160.85999999999999" r="4.5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-flat · adaptive-plain: 0.0695 [0.0665, 0.0727]</title></circle></g><g><line x1="484" x2="484" y1="145.74000000000004" y2="128.604" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/><circle cx="484" cy="137.424" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-flat · fixed: 0.0788 [0.0755, 0.0823]</title></circle></g><g><line x1="501.5" x2="501.5" y1="145.488" y2="129.36" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/><circle cx="501.5" cy="137.424" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-flat · fixed-medium: 0.0788 [0.0756, 0.082]</title></circle></g><g><line x1="519" x2="519" y1="152.292" y2="136.416" stroke="var(--s3)" stroke-width="2" stroke-linecap="round"/><circle cx="519" cy="144.73200000000003" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-flat · random: 0.0759 [0.0729, 0.0792]</title></circle></g><text x="484" y="354" text-anchor="middle" class="label">M4a</text><text x="484" y="369" text-anchor="middle">L-flat</text></g>
+<g><g><line x1="617" x2="617" y1="167.16" y2="152.292" stroke="var(--s0)" stroke-width="2" stroke-linecap="round"/><circle cx="617" cy="159.852" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-zone · adaptive-scaffold: 0.0699 [0.067, 0.0729]</title></circle></g><g><line x1="634.5" x2="634.5" y1="232.93200000000002" y2="220.836" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/><circle cx="634.5" cy="227.136" r="4.5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-zone · adaptive-plain: 0.0432 [0.0409, 0.0457]</title></circle></g><g><line x1="652" x2="652" y1="222.348" y2="209.24400000000003" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/><circle cx="652" cy="215.796" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-zone · fixed: 0.0477 [0.0451, 0.0503]</title></circle></g><g><line x1="669.5" x2="669.5" y1="222.348" y2="208.99200000000002" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/><circle cx="669.5" cy="215.796" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-zone · fixed-medium: 0.0477 [0.0451, 0.0504]</title></circle></g><g><line x1="687" x2="687" y1="221.59199999999998" y2="208.488" stroke="var(--s3)" stroke-width="2" stroke-linecap="round"/><circle cx="687" cy="215.04000000000002" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>M4a
+L-zone · random: 0.048 [0.0454, 0.0506]</title></circle></g><text x="652" y="354" text-anchor="middle" class="label">M4a</text><text x="652" y="369" text-anchor="middle">L-zone</text></g>
+</svg>

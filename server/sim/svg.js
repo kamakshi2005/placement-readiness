@@ -29,7 +29,8 @@ function niceTicks(lo, hi, n = 5) {
   const mag = 10 ** Math.floor(Math.log10(step0));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= step0);
   const ticks = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) ticks.push(Math.round(v / step) * step);
+  // first tick at or below lo, last tick at or above hi, so no data point falls outside the axis
+  for (let j = Math.floor(lo / step + 1e-9); j <= Math.ceil(hi / step - 1e-9); j++) ticks.push(j * step);
   return { ticks, step };
 }
 const fmt = (v, step) => (step >= 1 ? String(Math.round(v)) : v.toFixed(Math.min(4, Math.max(0, -Math.floor(Math.log10(step))))));
@@ -60,7 +61,7 @@ export function lineChart({ title, subtitle = '', xLabel, yLabel, series, yMin =
   const Y = (v) => height - m.b - ((v - yMin) / (y1 - yMin || 1)) * (height - m.t - m.b);
   const xt = niceTicks(x0, x1, Math.min(10, x1 - x0));
   const grid = yt.ticks.map((v) => `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${fmtTick(v, yt.step, pct)}</text>`).join('\n');
-  const xaxis = xt.ticks.map((v) => `<text x="${X(v)}" y="${height - m.b + 18}" text-anchor="middle">${fmt(v, xt.step)}</text>`).join('\n');
+  const xaxis = xt.ticks.filter((v) => v >= x0 && v <= x1).map((v) => `<text x="${X(v)}" y="${height - m.b + 18}" text-anchor="middle">${fmt(v, xt.step)}</text>`).join('\n');
   // end labels, nudged apart so they never overlap
   const ends = series.map((s, i) => ({ i, y: Y(s.points.at(-1)[1]), s })).sort((a, b) => a.y - b.y);
   for (let j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 15) ends[j].y = ends[j - 1].y + 15;

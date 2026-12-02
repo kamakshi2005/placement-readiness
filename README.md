@@ -10,6 +10,23 @@ JD-driven mock interviews with evidence-grounded, uncertainty-aware scoring, per
 - **Follow-ups**: fixed interviews and assessments may ask one short probing follow-up about what you actually wrote (at most 3 per session).
 - **Practice scaffolding**: a weak first attempt on a weak skill gets one hint and a second attempt. Simulation: success on weak skills rises from 41 % to about 71 %, but **much of that gain comes from the second attempt itself**: even with a useless hint it rises to 63 %. Hinted answers count as weaker evidence of mastery (half weight, and a good score is expected more often with a hint).
 
+## Does it work? Simulation study (Phase 5)
+Synthetic students with a known true skill, 5000 per world, in the correct world and in 10 deliberately wrong ones
+(wrong difficulty labels, wrong score curves, wrong guess/slip, wrong priors, good/bad days). Six success criteria
+were pre-registered before any simulation code existed; **2 passed, 4 failed**, and all six are reported.
+- **Assessment works:** after 10 questions, adaptive selection has a third less error than the best fixed order
+  (Brier −31 %, 95 % CI 29–34 %), and it is never meaningfully worse in any wrong world.
+- **But:** its stop-at-95 % rule lets lucky streaks lock in. False mastery reaches 5 % when the scorer is more
+  lenient than assumed.
+- **Practice and per-question calibration did not pass:** hint + retry does not produce more learning under a flat
+  learning model, and estimating each question's difficulty from answers only helps when labels are
+  systematically wrong.
+
+![Robustness](docs/results/phase5/2-robustness-brier-by-scenario.svg)
+![False mastery](docs/results/phase5/3-false-mastery-by-scenario.svg)
+
+Full write-up, charts and limitations: [docs/results/phase5-simulation.md](docs/results/phase5-simulation.md).
+
 ## Structure
 - `client/` – React (Vite) + Tailwind CSS
 - `server/` – Node.js + Express + MongoDB (Mongoose)
