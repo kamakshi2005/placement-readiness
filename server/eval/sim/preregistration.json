@@ -1,0 +1,93 @@
+{
+  "study": "Phase 5 simulation study",
+  "frozen": "2026-12-02",
+  "plan": "docs/plans/phase-5-simulation-study.md",
+  "note": "Committed before any simulation code was written or run. The runner reads these criteria and prints PASS/FAIL. Do not edit after the first full run; deviations go into the results file and the write-up.",
+  "world": {
+    "skills": [
+      { "id": "s0", "importance": "required", "status": "missing" },
+      { "id": "s1", "importance": "required", "status": "partial" },
+      { "id": "s2", "importance": "required", "status": "matched" },
+      { "id": "s3", "importance": "nice_to_have", "status": "missing" },
+      { "id": "s4", "importance": "nice_to_have", "status": "partial" }
+    ],
+    "itemsPerSkillAndLevel": 8,
+    "itemJitter": [0.7, 1.3],
+    "guessBounds": [0.07, 0.5],
+    "slipBounds": [0.1, 0.45],
+    "confidence": { "highShare": 0.85, "high": [0.85, 1], "low": [0.5, 0.85] },
+    "noiseSd": "3 + 20 * (1 - confidence)"
+  },
+  "scenarios": {
+    "M0": "correct model",
+    "M1a": "30 % of items truly one level off the label (random direction, forced inwards at the edges)",
+    "M1b": "every item truly one level harder; hard -> very hard (guess 0.07, slip 0.40)",
+    "M2a": "hump curves without uniform part: mastered Beta(a,2), not mastered Beta(2,b), fitted to the item's guess/slip",
+    "M2b": "continuous ability theta ~ N(probit(base rate), 1), mastered = theta >= 0; item delta -1/0/+1 + U(-0.3,0.3); q ~ Beta(10m, 10(1-m)), m = logistic(1.7(theta - delta + 0.3))",
+    "M3a": "true guess + 0.15",
+    "M3b": "true slip + 0.15",
+    "M4a": "true base rates 0.10/0.20/0.30",
+    "M4b": "true base rates 0.30/0.60/0.85",
+    "M5": "true hint lift 0 / 0.25 / 0.6",
+    "M6": "M1a + M2a + M4a",
+    "M7": "per-session day effect N(0, 12) score points added to every score of the session"
+  },
+  "studies": {
+    "A": {
+      "N": 5000,
+      "budgets": [5, 10, 15, 20],
+      "scenarios": ["M0", "M1a", "M1b", "M2a", "M2b", "M3a", "M3b", "M4a", "M4b", "M6", "M7"],
+      "policies": ["adaptive", "fixed", "fixed-medium", "random"],
+      "secondaryPolicies": ["adaptive-est (M0, M1a, M1b; shrinkage k=10 from n=20 per item)"],
+      "seed": "phase5-A-<scenario>",
+      "rangeCoverageStudents": 1000
+    },
+    "B": {
+      "N": 5000,
+      "questions": 10,
+      "retriesCountAsQuestions": true,
+      "primaryScenarios": ["M0", "M4a"],
+      "secondaryScenarios": ["M1a", "M2b", "M7"],
+      "lift": 0.25,
+      "secondaryLifts": [0, 0.6],
+      "learningModels": { "L-flat": { "rate": 0.05 }, "L-zone": { "inZone": 0.08, "outside": 0.03, "zone": [0.5, 0.85] } },
+      "policies": ["adaptive-scaffold", "adaptive-plain", "fixed", "fixed-medium", "random"],
+      "seed": "phase5-B-<scenario>-<learning>-lift<lift>"
+    },
+    "C": {
+      "cohort": 2000,
+      "answersPerItem": [5, 10, 20, 50],
+      "answersPerStudentPerSkill": 4,
+      "scenarios": ["M0", "M1a", "M1b"],
+      "emIterations": 5,
+      "k": 10,
+      "kSensitivity": [5, 20],
+      "seed": "phase5-C-<scenario>-n<n>"
+    },
+    "D": {
+      "N": 5000,
+      "mainQuestions": 6,
+      "worlds": ["M0", "M2b", "M4a"],
+      "lifts": [0, 0.25, 0.6],
+      "learning": "L-flat",
+      "handlings": ["discounted", "unaided", "ignored"],
+      "seed": "phase5-D-<world>-lift<lift>"
+    }
+  },
+  "bootstrap": { "resamples": 2000, "level": 0.95, "method": "percentile, paired, resampling students (C: items)", "seed": "phase5-boot-<criterion>-<scenario>" },
+  "comparatorRule": "for each criterion and scenario: the non-adaptive policy (fixed, fixed-medium, random) with the best point estimate on that metric",
+  "criteria": [
+    { "id": "P1", "study": "A", "metric": "relative Brier reduction 1 - Brier(adaptive)/Brier(comparator)", "budget": 10, "scenarios": ["M0"], "pass": "CI lower bound >= 0.15" },
+    { "id": "P2", "study": "A", "metric": "Brier(adaptive) - Brier(comparator)", "budget": 10, "scenarios": ["M1a", "M1b", "M2a", "M2b", "M3a", "M3b", "M4a", "M4b", "M6", "M7"], "pass": "CI upper bound <= 0.005 in every scenario" },
+    { "id": "P3", "study": "A", "metric": "false mastery", "budget": 20, "scenarios": ["M0", "M1a", "M1b", "M2a", "M2b", "M3a", "M3b", "M4a", "M4b", "M6", "M7"], "pass": "adaptive CI upper bound <= 0.05 AND CI upper bound of (adaptive - comparator) <= 0.02, every scenario" },
+    { "id": "P4", "study": "B", "metric": "true mastery gain (pp of 5 skills), adaptive-scaffold - comparator", "scenarios": ["M0", "M4a"], "lift": 0.25, "pass": "L-flat: CI lower bound >= -0.01; L-zone: CI lower bound > 0; both scenarios" },
+    { "id": "P5", "study": "C", "metric": "mean item error, shrinkage (k=10) vs label-only", "pass": "M1a and M1b at n=20: CI upper bound of (shrinkage - label) < 0; M0 at every n: CI upper bound of (shrinkage/label - 1) <= 0.05" },
+    { "id": "P6", "study": "D", "metric": "Brier(discounted) - Brier(unaided)", "worlds": ["M0", "M2b", "M4a"], "pass": "lift 0.25 and 0.6: CI upper bound <= 0; lift 0: CI upper bound <= 0.005; every world" }
+  ],
+  "notBlind": "P1's 15 % threshold and the expected comparator (fixed-medium) were informed by the Phase 3 simulation (sim-2026-11-29: Brier 0.031 vs 0.049 at 10 questions).",
+  "rules": [
+    "A failed criterion is reported as FAIL with its meaning; nothing is dropped.",
+    "No setting is tuned on study results; exploratory re-runs are labelled exploratory and kept apart.",
+    "--quick (N=300) is for development only and never reported."
+  ]
+}
