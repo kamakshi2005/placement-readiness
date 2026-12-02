@@ -22,7 +22,6 @@ async function writeFreshItem(pick) {
   if (written.length) await Item.insertMany(await checkItems(written));
 }
 import { ADAPTIVE, LEVELS, BANK } from '../../config/adaptive.js';
-import { MASTERED_AT } from '../../config/mastery.js';
 import { modelInfo } from '../llm.js';
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -30,9 +29,12 @@ const httpError = (status, message) => Object.assign(new Error(message), { statu
 /** Current P(mastered) per canonical skill for a user (recomputed), falling back to the prior */
 async function masteryMap(userId, analyses) {
   await recomputeMastery(userId);
-  const docs = await SkillMastery.find({ user: userId }).select('skill p').lean();
-  const map = new Map(docs.map((d) => [d.skill, d.p]));
-  return (skill) => (map.has(skill) ? map.get(skill) : priorFor(skill, analyses).prior);
+  const docs = await SkillMastery.find({ user: userId }).select('skill p confirmed').lean();
+  const map = new Map(docs.map((d) => [d.skill, d]));
+  const pOf = (skill) => (map.has(skill) ? map.get(skill).p : priorFor(skill, analyses).prior);
+  // declared mastered (confirmation rule, decision.js); a skill without a snapshot is never confirmed
+  pOf.confirmed = (skill) => !!map.get(skill)?.confirmed;
+  return pOf;
 }
 
 /** Texts of questions whose answers this user has SEEN (results, model answer, practice feedback) */
@@ -60,7 +62,7 @@ function chooseTargets(analysis, pOf) {
     importance: r.importance,
   }));
   const unique = [...new Map(all.map((t) => [t.skill, t])).values()].map((t) => ({ ...t, pStart: pOf(t.skill) }));
-  const open = (imp) => unique.filter((t) => t.importance === imp && t.pStart < MASTERED_AT);
+  const open = (imp) => unique.filter((t) => t.importance === imp && !pOf.confirmed(t.skill));
   return open('required').length ? open('required') : open('nice_to_have');
 }
 
@@ -110,6 +112,7 @@ export async function appendNext(sessionId, analyses) {
     p: pOf(t.skill),
     askedThisSession: asked.get(t.skill) || 0,
     stopped: stoppedNow.has(t.skill),
+    confirmed: pOf.confirmed(t.skill),
   }));
 
   // try the selection; if no item can be found for a skill even after writing new ones, drop it
@@ -133,7 +136,7 @@ export async function appendNext(sessionId, analyses) {
       // the other skills most likely to be asked next (same priority as practice: required, weakest)
       const imp = (c) => ADAPTIVE.importance[c.importance] ?? 1;
       const others = candidates
-        .filter((c) => c.skill !== pick.skill && !c.stopped && c.p < MASTERED_AT)
+        .filter((c) => c.skill !== pick.skill && !c.stopped && !c.confirmed)
         .sort((x, y) => imp(y) - imp(x) || x.p - y.p)
         .slice(0, BANK.skillsPerBatch - 1);
       // the picked skill needs a NEW item at its level even if other active items exist (already answered)
@@ -170,7 +173,7 @@ export async function appendNext(sessionId, analyses) {
     await InterviewSession.updateOne({ _id: sessionId, 'questions.index': { $ne: question.index } }, { $push: { questions: question } });
     return { appended: question };
   }
-  const allMastered = candidates.every((c) => c.p >= MASTERED_AT);
+  const allMastered = candidates.every((c) => c.confirmed);
   return { ended: allMastered ? 'All target skills are mastered.' : 'No more useful questions for the remaining skills in this session.' };
 }
 

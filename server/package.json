@@ -21,7 +21,8 @@
     "bank:hints": "node scripts/backfillHints.js",
     "sim:scaffold": "node scripts/simulateScaffolding.js",
     "sim:study": "node sim/runStudy.js",
-    "sim:charts": "node sim/charts.js"
+    "sim:charts": "node sim/charts.js",
+    "sim:confirm": "node sim/runConfirm.js"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

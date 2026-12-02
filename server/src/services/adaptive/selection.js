@@ -8,7 +8,7 @@
 // same tempered Bayes rule as the mastery model, with the expected scoring confidence as weight.
 import { curvesFor, levelParams, bayesUpdate } from '../mastery/bkt.js';
 import { curveDensity } from '../../utils/beta.js';
-import { CURVES, MASTERED_AT } from '../../config/mastery.js';
+import { CURVES, MASTERED_AT, CONFIRM } from '../../config/mastery.js';
 import { ADAPTIVE, LEVELS } from '../../config/adaptive.js';
 
 const BANDS = 50;
@@ -72,12 +72,15 @@ const aLevel = (level) => (level === 'easy' ? 'an easy' : `a ${level}`);
 /**
  * Pick the next (skill, level).
  * @param goal    'practice' | 'assess'
- * @param skills  [{ skill, name, importance, p, askedThisSession, stopped }]
+ * @param skills  [{ skill, name, importance, p, askedThisSession, stopped, confirmed }]
+ *                 confirmed = declared mastered by the confirmation rule (decision.js); when it is not given,
+ *                 P ≥ 95 % counts as confirmed (the behaviour before the rule)
  * @param lastSkill  canonical skill of the previous question (practice interleaving)
  * @returns { skill, name, level, p, infoGain, predictedSuccess, reason } or null (nothing left to ask)
  */
 export function selectNext({ goal, skills, lastSkill }) {
-  let eligible = skills.filter((s) => s.p < MASTERED_AT && !s.stopped && (s.askedThisSession || 0) < ADAPTIVE.maxPerSkill);
+  const isConfirmed = (s) => s.confirmed ?? s.p >= MASTERED_AT;
+  let eligible = skills.filter((s) => !isConfirmed(s) && !s.stopped && (s.askedThisSession || 0) < ADAPTIVE.maxPerSkill);
   if (!eligible.length) return null;
 
   // Practice interleaves skills: never the same skill twice in a row while others remain, so the
@@ -85,6 +88,24 @@ export function selectNext({ goal, skills, lastSkill }) {
   if (goal === 'practice' && eligible.length > 1) eligible = eligible.filter((s) => s.skill !== lastSkill);
 
   const weightOf = (s) => ADAPTIVE.importance[s.importance] ?? 1;
+
+  // Confirmation rule: a skill above 95 % that is not yet confirmed gets ONE confirming question first (hard,
+  // the level where a good score is the strongest evidence), most important skill first, then the highest P.
+  const toConfirm = eligible.filter((s) => s.p >= MASTERED_AT).sort((a, b) => weightOf(b) - weightOf(a) || b.p - a.p);
+  if (toConfirm.length) {
+    const s = toConfirm[0];
+    const level = CONFIRM.level;
+    return {
+      skill: s.skill,
+      name: s.name,
+      level,
+      p: s.p,
+      confirming: true,
+      infoGain: expectedInfoGain(s.p, level),
+      predictedSuccess: predictedSuccess(s.p, level),
+      reason: `${s.name}: ${pct(s.p)} likely mastered. Before it counts as mastered, one ${level} confirming question checks that this was not a lucky streak.`,
+    };
+  }
 
   if (goal === 'practice') {
     // weakest first, required before nice-to-have

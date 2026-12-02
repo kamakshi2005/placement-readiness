@@ -11,6 +11,7 @@ import { ADAPTIVE, LEVELS } from '../src/config/adaptive.js';
 import { RETRY } from '../src/config/followups.js';
 import { SKILLS, ITEMS_PER_LEVEL, makeStudent, answer, learn, studentSuccess } from './world.js';
 import { rng } from './random.js';
+import { masteryDecision } from '../src/services/mastery/decision.js';
 
 export const DECIDED = { hi: 0.95, lo: 0.05 };
 const K = SKILLS.length;
@@ -51,9 +52,11 @@ const skillsFor = (p, asked, extra = {}) =>
 /**
  * @param policy  'adaptive' | 'adaptive-est' | 'fixed' | 'fixed-medium' | 'random'
  * @param estParams  Map item id -> {guess, slip} (adaptive-est only)
+ * @param confirmRule  EXPLORATORY (post hoc, 2026-12-02): adaptive selection uses the confirmation rule
+ *                     (decision.js). Declared-mastery metrics (fmDecl*) are computed for every policy either way.
  * @returns per-student arrays at each budget + per-step mean Brier + descriptive counts
  */
-export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10 }) {
+export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10, confirmRule = false }) {
   const maxB = Math.max(...budgets);
   const at = Object.fromEntries(
     budgets.map((b) => [
@@ -66,6 +69,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         wrong: new Float64Array(N),
         fmNum: new Float64Array(N),
         fmDen: new Float64Array(N),
+        fmDeclNum: new Float64Array(N), // declared mastered by the confirmation rule, truly not mastered
+        declared: new Float64Array(N), // share of skills declared mastered by the rule
       },
     ])
   );
@@ -84,6 +89,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
     const asked = new Array(K).fill(0);
     const used = new Array(K * 3).fill(0);
     const evidence = SKILLS.map(() => []);
+    const steps = SKILLS.map(() => []);
+    const confirmed = new Array(K).fill(false);
     const r = rng(`${seed}|${i}|policy`);
     let allDecidedAt = null;
     let ended = false;
@@ -93,7 +100,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
       let pick = null;
       if (!ended) {
         if (policy === 'adaptive' || policy === 'adaptive-est') {
-          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked) });
+          const extra = confirmRule ? Object.fromEntries(confirmed.map((c, k) => [k, { confirmed: c }])) : {};
+          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked, extra) });
           if (sel) pick = { k: SKILLS.findIndex((s) => s.id === sel.skill), level: sel.level };
           else ended = true;
         } else pick = baselinePick(policy, t, r);
@@ -102,7 +110,10 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         const { item, attempt } = nextItem(bank, used, pick.k, pick.level);
         const a = answer(sc, seed, student, pick.k, item, attempt);
         const params = estParams ? estParams.get(item.id) : levelParams(pick.level);
+        const pBefore = p[pick.k];
         p[pick.k] = bayesUpdate(p[pick.k], likelihoods(a.score, params), a.confidence);
+        steps[pick.k].push({ weight: a.confidence, kind: 'main', pBefore, pAfter: p[pick.k] });
+        confirmed[pick.k] = masteryDecision(p[pick.k], steps[pick.k]).confirmed;
         asked[pick.k]++;
         evidence[pick.k].push({ score: a.score, weight: a.confidence, level: pick.level, params });
         if (t < 20) {
@@ -121,15 +132,17 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
       if (allDecidedAt == null && dec === K) allDecidedAt = t + 1;
       const m = at[t + 1];
       if (m) {
-        let bw = 0, acc = 0, wrong = 0, fmN = 0, fmD = 0;
+        let bw = 0, acc = 0, wrong = 0, fmN = 0, fmD = 0, fmDecl = 0, decl = 0;
         for (let k = 0; k < K; k++) {
           const y = truth[k] ? 1 : 0;
           bw += IMPORTANCE_W[k] * (p[k] - y) ** 2;
           if ((p[k] >= 0.5) === truth[k]) acc++;
           if ((p[k] >= DECIDED.hi && !truth[k]) || (p[k] <= DECIDED.lo && truth[k])) wrong++;
+          if (confirmed[k]) decl++;
           if (!truth[k]) {
             fmD++;
             if (p[k] >= MASTERED_AT) fmN++;
+            if (confirmed[k]) fmDecl++;
           }
         }
         m.brier[i] = b / K;
@@ -139,6 +152,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         m.wrong[i] = wrong / K;
         m.fmNum[i] = fmN;
         m.fmDen[i] = fmD;
+        m.fmDeclNum[i] = fmDecl;
+        m.declared[i] = decl / K;
       }
       if (t + 1 === rangeBudget) {
         for (let k = 0; k < K; k++) {

@@ -9,13 +9,9 @@ import { cosine } from '../matcher.js';
 import { normalizeText } from '../../utils/normalizeText.js';
 import { buildEvidence, priorFor } from './evidence.js';
 import { traceSkill, masteryRange } from './bkt.js';
+import { masteryDecision } from './decision.js';
 import { HINT, followUpAffectsMastery } from '../../config/followups.js';
-import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, STATUS_BANDS, NEAR_DUPLICATE_COSINE, RANGE } from '../../config/mastery.js';
-
-export function statusFor(p) {
-  if (p >= MASTERED_AT) return 'mastered';
-  return p < STATUS_BANDS.notYet ? 'not_yet' : 'developing';
-}
+import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE, CONFIRM } from '../../config/mastery.js';
 
 /** Near-duplicate test over all question texts: same normalised text, or embedding cosine ≥ cut-off */
 export async function duplicateChecker(texts) {
@@ -54,6 +50,7 @@ export async function recomputeMastery(userId) {
     const cont = traceSkill(prior, evidence);
     const thr = traceSkill(prior, evidence, { model: 'threshold' });
     const range = masteryRange(prior, evidence, { seed: `${userId}|${skill}` });
+    const decision = masteryDecision(cont.p, cont.steps);
     docs.push({
       user: userId,
       skill,
@@ -63,11 +60,13 @@ export async function recomputeMastery(userId) {
       p: cont.p,
       range,
       pThreshold: thr.p,
-      status: statusFor(cont.p),
+      status: decision.status, // 'confirming' = P ≥ 95 % but not yet confirmed (decision.js)
+      confirmed: decision.confirmed,
+      unaidedAnswers: decision.unaidedAnswers,
       answers: evidence.length,
       uncertainAnswers: evidence.filter((e) => e.weightParts.confidence < 0.9).length,
       evidence: cont.steps,
-      params: { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE: { draws: RANGE.draws, percentiles: RANGE.percentiles }, HINT, followUpsCount: followUpAffectsMastery() },
+      params: { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE: { draws: RANGE.draws, percentiles: RANGE.percentiles }, HINT, CONFIRM, followUpsCount: followUpAffectsMastery() },
     });
   }
 

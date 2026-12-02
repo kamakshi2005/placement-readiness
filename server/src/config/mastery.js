@@ -43,6 +43,11 @@ export const WEIGHTS = {
 export const NEAR_DUPLICATE_COSINE = 0.885;
 
 export const MASTERED_AT = 0.95; // provisional; choose from the simulation (85 / 90 / 95 %)
+// Confirmation rule (2026-12-02, after Phase 5: stopping at 95 % let lucky streaks lock in; false mastery 5 % when
+// the scorer is more lenient than assumed). Mastered = P ≥ 95 % AND ≥ minUnaided unaided answers AND the last
+// unaided answer was a confirming question asked at ≥ 95 % that kept P ≥ 95 % (services/mastery/decision.js).
+export const CONFIRM = { minUnaided: 2, level: 'hard' };
+
 export const STATUS_BANDS = { notYet: 0.4 }; // < 40 % "not yet", up to MASTERED_AT "developing"
 
 // Uncertainty range = spread of P(mastered) over plausible parameter values (parameter

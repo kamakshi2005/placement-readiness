@@ -91,6 +91,9 @@ What this means: the simulation does not support the claim that hint + retry mak
 value rests entirely on an untested learning model. It may still help with motivation; this study cannot show
 that.
 
+**Decision (2026-12-02):** hint + retry stays, as an **optional offer** (the student can decline it), offered for
+motivation; our simulation did not show a learning benefit. Retries keep counting towards the session limit.
+
 ![Practice](phase5/5-practice-mastery-gain.svg)
 
 ### Per-question difficulty: not worth switching on yet (P5 failed)
@@ -113,6 +116,15 @@ What this means: per-item calibration is worth it only to correct **systematic**
 to spot those is the mean score per level (already on the admin page). Use per-item estimates only with ≥ 50
 answers per item, which one user will not reach.
 
+**Decision (2026-12-02):** per-question calibration stays **off**. The admin page's mean score per level is the
+check for systematically wrong labels. Turning it on is worth it when there is **systematic label drift**, for
+example:
+- the mean scores per level stop being ordered easy > medium > hard;
+- one level's mean score moves well away from what its guess/slip predict (for the same students);
+- the items have enough answers (≥ 50 each) to estimate them individually.
+
+In this simulation, correcting a systematic one-level shift cut the assessment error from 0.091 to 0.063.
+
 ![Shrinkage](phase5/4-shrinkage-item-error.svg)
 
 ### Hint discount: insurance with a small premium (P6 failed in one cell)
@@ -130,13 +142,56 @@ they don't.
 
 ![Hint discount](phase5/6-hint-discount.svg)
 
+## Exploratory, post hoc: the confirmation rule (not pre-registered)
+Added after the results above, by decision on 2026-12-02. **It does not change the Phase 5 verdict.**
+
+The new rule: a skill is declared mastered only if
+- it is above 95 %;
+- it has at least 2 unaided answers;
+- one confirming question (hard), asked after it crossed 95 %, kept it there.
+
+Study A was re-run with the same students, answers and seeds (`npm run sim:confirm`,
+`server/eval/sim/results/phase5-confirm-2026-12-02.json`). False mastery below counts skills **declared**
+mastered by the rule. All policies are judged by the same rule, so a fixed interview also "confirms" whenever it
+happens to ask again above 95 %.
+
+| World | False mastery at 20 q, before → with rule | vs best baseline | Brier at 10 q, before → with rule | vs best baseline |
+|---|---|---|---|---|
+| M0 | 0.7 % → **0.14 %** | +0.06 pts [−0.01, +0.12] | 0.038 → 0.043 | −0.012 [−0.013, −0.010] |
+| M3a (lenient scorer) | 5.0 % → **1.9 %** [1.7, 2.1] | +1.1 pts [0.9, 1.4] | 0.084 → 0.087 | −0.013 |
+| M7 (good/bad days) | 2.5 % → **1.1 %** | +0.6 pts | 0.077 → 0.078 | −0.012 |
+| M1b (labels too easy) | 0.3 % → 0.09 % | +0.09 pts | 0.091 → 0.095 | **+0.0044 [+0.0021, +0.0067]** |
+| M2b (continuous skill) | 0.09 % → 0.01 % | −0.08 pts | 0.077 → 0.080 | **+0.0053 [+0.0037, +0.0069]** |
+| M4b (resumes underclaim) | 0.7 % → 0.13 % | +0.10 pts | 0.058 → 0.074 | −0.0016 [−0.0037, +0.0005] (tie) |
+
+The other worlds (M1a, M2a, M3b, M4a, M6) are like M0: false mastery ≤ 0.34 %, and still clearly better than the
+baselines.
+
+What it means:
+- **The rule does what it was for.** False mastery falls in every world. In the lenient-scorer world it is now
+  1.9 %, within both of P3's limits (≤ 5 %, ≤ 2 points above the baseline). P3's original FAIL stands; this is a
+  post-hoc observation.
+- **It costs measurement efficiency.** Confirming questions are spent on skills that already look mastered, so
+  Brier at 10 questions rises in every world:
+  - in M0, adaptive's lead over fixed-medium shrinks from 31 % to 21 %;
+  - with underclaiming resumes (M4b, many skills start high) the lead disappears;
+  - in two wrong worlds (M1b, M2b) adaptive is now worse than the best baseline by more than P2's 0.005
+    margin (upper CI bounds 0.0067 and 0.0069).
+- So the rule trades some robustness of the **estimate** for safer **declarations**. For a tool that tells
+  students "you have mastered this", that is the right side to err on. It should be re-checked once real data
+  shows how lenient the scorer actually is.
+
 ## Limitations
 - **Every world is a model.** M2a, M2b and M7 are the main guards against circularity, but no world is a real
   student. These results show robustness to known kinds of error, not real-student validity.
 - Study B depends on its learning model, and neither learning model is measured anywhere.
 - The fixed baseline asks technical questions only: no project or HR questions, no follow-ups.
-- Many comparisons: only P1–P6 are claims. Everything else, including the exploratory EM, is descriptive.
-- Nothing in the engine was changed because of these results; any change is a separate decision.
+- Many comparisons: only P1–P6 are claims. Everything else, including the exploratory EM and the confirmation
+  rule, is descriptive.
+- The pre-registered results above were produced before any engine change. The confirmation rule (next section)
+  was added afterwards and is reported only as an exploratory analysis.
+- Practice hints were rewritten on 2026-12-02 without metaphors; some are now too abstract (e.g. "Consider the
+  operational state of a template when it is actively executed"). Review them with real use.
 
 ## Deviations from the plan
 - No changes to the criteria, N or seeds.

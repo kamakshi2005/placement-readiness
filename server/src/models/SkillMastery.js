@@ -13,7 +13,9 @@ const skillMasterySchema = new mongoose.Schema(
     p: Number, // P(mastered), continuous evidence model
     range: { low: Number, high: Number }, // middle 80 % over plausible parameters
     pThreshold: Number, // baseline: same evidence, score ≥ 60 = correct
-    status: { type: String, enum: ['not_yet', 'developing', 'mastered'] },
+    status: { type: String, enum: ['not_yet', 'developing', 'confirming', 'mastered'] },
+    confirmed: { type: Boolean, default: false }, // confirmation rule (decision.js)
+    unaidedAnswers: Number,
     answers: Number, // evidence items
     uncertainAnswers: Number, // evidence items with scoring confidence < 0.9
     evidence: [

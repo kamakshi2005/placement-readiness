@@ -29,6 +29,7 @@ function MasteryBars({ adaptive }) {
               {pct(t.pNow)}
               {stopped.has(t.skill) && <span className="ml-1 text-amber-700">· study first</span>}
               {t.status === 'mastered' && <span className="ml-1 text-green-700">· done</span>}
+              {t.status === 'confirming' && <span className="ml-1 text-sky-700">· needs a confirming question</span>}
             </span>
           </li>
         ))}
