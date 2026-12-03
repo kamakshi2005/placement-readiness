@@ -7,6 +7,7 @@ import { api } from '../lib/api.js';
 export default function AdminHome() {
   const [usage, setUsage] = useState(null);
   const [items, setItems] = useState(null);
+  const [jobs, setJobs] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -15,6 +16,9 @@ export default function AdminHome() {
       .catch((e) => setError(e.message));
     api('/admin/item-stats')
       .then(setItems)
+      .catch((e) => setError(e.message));
+    api('/admin/jobs')
+      .then(setJobs)
       .catch((e) => setError(e.message));
   }, []);
 
@@ -30,6 +34,30 @@ export default function AdminHome() {
         )}
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
+      {jobs && (
+        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="font-semibold text-slate-900">Background jobs</h2>
+          <p className="mt-1 text-xs text-slate-500">Finished jobs are kept for 7 days.</p>
+          <ul className="mt-2 flex flex-wrap gap-2 text-xs">
+            {jobs.counts.map((c) => (
+              <li key={`${c.type}-${c.status}`} className="rounded bg-slate-100 px-2 py-1 tabular-nums text-slate-700">
+                {c.type} · {c.status}: <b>{c.n}</b>
+              </li>
+            ))}
+            {!jobs.counts.length && <li className="text-slate-500">No jobs yet.</li>}
+          </ul>
+          {jobs.failures.length > 0 && (
+            <ul className="mt-3 space-y-1 text-xs text-slate-700">
+              {jobs.failures.map((f) => (
+                <li key={f._id}>
+                  <span className={f.status === 'failed' ? 'text-red-700' : 'text-amber-700'}>{f.status}</span> · {f.type} ·{' '}
+                  {new Date(f.updatedAt).toLocaleString()} · {f.lastError}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
       {items && (
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="font-semibold text-slate-900">Item bank by difficulty</h2>

@@ -1,0 +1,60 @@
+# Phase 6 CI: runs on every push and pull request. Needs no secrets: AI calls replay recorded fixtures
+# (LLM_MODE=replay) and the API tests use an in-memory MongoDB.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Cache the MongoDB binary used by the API tests
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('server/package-lock.json') }}
+      - run: npm ci
+      - name: Tests (unit + replay + API) with coverage
+        run: npm run test:coverage
+        env:
+          LLM_MODE: replay
+      - name: Simulation smoke run (catches broken simulation code)
+        run: npm run sim:study -- --smoke
+      - name: Audit production dependencies (fails on high severity)
+        run: npm audit --omit=dev --audit-level=high
+
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: No secrets in the built bundle
+        run: |
+          if grep -RInE "AIza[0-9A-Za-z_-]{20,}|mongodb(\+srv)?://|JWT_SECRET|GEMINI_API_KEY" dist/; then
+            echo "Secret-like string found in the client bundle"; exit 1
+          fi
+      - name: Audit production dependencies (fails on high severity)
+        run: npm audit --omit=dev --audit-level=high

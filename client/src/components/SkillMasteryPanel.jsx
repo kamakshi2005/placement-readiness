@@ -4,7 +4,7 @@ import { api } from '../lib/api.js';
 const STATUS = {
   not_yet: { label: 'not yet', cls: 'bg-red-50 text-red-700' },
   developing: { label: 'developing', cls: 'bg-amber-50 text-amber-800' },
-  confirming: { label: 'above 95 %, needs one confirming question', cls: 'bg-sky-50 text-sky-800' },
+  confirming: { label: 'likely mastered, not yet confirmed (one confirming question in your next practice session)', cls: 'bg-sky-50 text-sky-800' },
   mastered: { label: 'mastered', cls: 'bg-green-50 text-green-700' },
 };
 const PRIOR_SOURCE = {

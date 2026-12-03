@@ -5,8 +5,8 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  function handleLogout() {
-    logout();
+  async function handleLogout() {
+    await logout();
     navigate('/login');
   }
 
@@ -18,15 +18,19 @@ export default function Layout() {
             Placement Readiness
           </Link>
           <nav className="flex items-center gap-4 text-sm">
-            <Link to="/analyze" className="text-slate-600 hover:text-slate-900">
-              Analyze
-            </Link>
+            {!user?.isDemo && (
+              <Link to="/analyze" className="text-slate-600 hover:text-slate-900">
+                Analyze
+              </Link>
+            )}
             {user?.role === 'admin' && (
               <Link to="/admin" className="text-slate-600 hover:text-slate-900">
                 Admin
               </Link>
             )}
-            <span className="text-slate-500">{user?.name}</span>
+            <Link to="/account" className="text-slate-500 hover:text-slate-900" title="Account and data">
+              {user?.name}
+            </Link>
             <button
               onClick={handleLogout}
               className="rounded-md border border-slate-300 px-3 py-1 text-slate-700 hover:bg-slate-100"
@@ -36,6 +40,12 @@ export default function Layout() {
           </nav>
         </div>
       </header>
+      {user?.isDemo && (
+        <div className="bg-sky-50 px-4 py-2 text-center text-xs text-sky-900">
+          Demo account with fictional data · expires {new Date(user.demoExpiresAt).toLocaleString()} · new analyses and fixed interviews
+          are turned off
+        </div>
+      )}
       <main className="mx-auto max-w-5xl px-4 py-8">
         <Outlet />
       </main>

@@ -108,7 +108,7 @@ export function selectNext({ goal, skills, lastSkill, confirmInAssessment = CONF
       confirming: true,
       infoGain: expectedInfoGain(s.p, level),
       predictedSuccess: predictedSuccess(s.p, level),
-      reason: `${s.name}: ${pct(s.p)}, likely mastered but not yet confirmed. Before it counts as mastered, one ${level} confirming question checks that this was not a lucky streak.`,
+      reason: `${s.name}: estimated mastery ${pct(s.p)}, so likely mastered but not yet confirmed. Before it counts as mastered, one ${level} confirming question checks that this was not a lucky streak.`,
     };
   }
 
@@ -124,7 +124,7 @@ export function selectNext({ goal, skills, lastSkill, confirmInAssessment = CONF
       p: s.p,
       infoGain: expectedInfoGain(s.p, level),
       predictedSuccess: ps,
-      reason: `${s.name}: ${pct(s.p)} likely mastered, your weakest ${s.importance === 'required' ? 'required ' : ''}skill right now${
+      reason: `${s.name}: estimated mastery ${pct(s.p)}, your weakest ${s.importance === 'required' ? 'required ' : ''}skill right now${
         lastSkill && lastSkill !== s.skill ? ' (not the one you just answered)' : ''
       }. ${aLevel(level)[0].toUpperCase() + aLevel(level).slice(1)} question gives you about a ${pct(ps)} chance of a good score${
         // Only mention the ~70 % learning sweet spot when this question actually gets near it; for weak
@@ -155,6 +155,6 @@ export function selectNext({ goal, skills, lastSkill, confirmInAssessment = CONF
     p: s.p,
     infoGain: eig,
     predictedSuccess: predictedSuccess(s.p, level),
-    reason: `${s.name}: ${pct(s.p)} likely mastered${s.importance === 'required' ? ', required by the job' : ''}. ${aLevel(level)[0].toUpperCase() + aLevel(level).slice(1)} question tells us the most about this skill right now (expected ${eig.toFixed(2)} bits of information).`,
+    reason: `${s.name}: estimated mastery ${pct(s.p)}${s.importance === 'required' ? ', required by the job' : ''}. ${aLevel(level)[0].toUpperCase() + aLevel(level).slice(1)} question tells us the most about this skill right now (expected ${eig.toFixed(2)} bits of information).`,
   };
 }

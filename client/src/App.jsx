@@ -10,39 +10,44 @@ import Analyze from './pages/Analyze.jsx';
 import AnalysisDetail from './pages/AnalysisDetail.jsx';
 import Interview from './pages/Interview.jsx';
 import SetupCheck from './pages/SetupCheck.jsx';
+import Account from './pages/Account.jsx';
+import ServerGate from './components/ServerGate.jsx';
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/setup" element={<SetupCheck />} />
+    <ServerGate>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/setup" element={<SetupCheck />} />
 
-        {/* Everything inside here needs a logged-in user */}
-        <Route
-          element={
-            <ProtectedRoute>
-              <Layout />
-            </ProtectedRoute>
-          }
-        >
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/analyze" element={<Analyze />} />
-          <Route path="/analysis/:id" element={<AnalysisDetail />} />
-          <Route path="/interview/:id" element={<Interview />} />
+          {/* Everything inside here needs a logged-in user */}
           <Route
-            path="/admin"
             element={
-              <ProtectedRoute roles={['admin']}>
-                <AdminHome />
+              <ProtectedRoute>
+                <Layout />
               </ProtectedRoute>
             }
-          />
-        </Route>
+          >
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/analyze" element={<Analyze />} />
+            <Route path="/analysis/:id" element={<AnalysisDetail />} />
+            <Route path="/interview/:id" element={<Interview />} />
+            <Route path="/account" element={<Account />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute roles={['admin']}>
+                  <AdminHome />
+                </ProtectedRoute>
+              }
+            />
+          </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AuthProvider>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </ServerGate>
   );
 }

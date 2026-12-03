@@ -29,7 +29,7 @@ function MasteryBars({ adaptive }) {
               {pct(t.pNow)}
               {stopped.has(t.skill) && <span className="ml-1 text-amber-700">· study first</span>}
               {t.status === 'mastered' && <span className="ml-1 text-green-700">· done</span>}
-              {t.status === 'confirming' && <span className="ml-1 text-sky-700">· needs a confirming question</span>}
+              {t.status === 'confirming' && <span className="ml-1 text-sky-700" title="Above 95 %. One confirming question in your next practice session decides.">· likely mastered, not yet confirmed</span>}
             </span>
           </li>
         ))}
@@ -98,11 +98,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
         ? `Second attempt · question ${question.number}`
         : `Question ${question.number} of ${adaptive ? `up to ${max}` : max}`;
   // what the wait after submitting is for (fixed interviews: a follow-up may be written, ≤ 15 s)
-  const busyText = !adaptive
-    ? 'The interviewer is thinking…'
-    : adaptive.goal === 'assess'
-      ? 'Scoring your answer; the interviewer may ask a follow-up…'
-      : 'Scoring your answer and choosing the next question…';
+  const busyText = !adaptive ? 'The interviewer is thinking…' : 'Sending…';
   const done = Math.max(0, question.number - (kind === 'main' ? 1 : 0));
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -165,12 +161,31 @@ function LiveQuestion({ id, payload, onUpdate }) {
         </button>
         {sending ? (
           <span className="text-xs text-slate-500" role="status" aria-live="polite">
-            {busyText} {waited}s{adaptive ? ' (usually 5–20 s; longer if new questions are written)' : ''}
+            {busyText} {waited}s
           </span>
         ) : (
           <span className="text-xs text-slate-500">When the timer ends, what you have typed is submitted automatically.</span>
         )}
       </div>
+    </div>
+  );
+}
+
+// ---------------- Phase 6: the AI work runs as a background job; this shows it while the page polls ----------------
+function Working({ work, onRetry }) {
+  const waited = useBusyTimer(true);
+  const failed = work.job?.status === 'failed';
+  const quota = work.job?.status === 'waiting_quota';
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" role="status" aria-live="polite">
+      {!failed && !quota && <div className="mb-3 h-1 overflow-hidden rounded bg-slate-100"><div className="h-full w-1/3 animate-pulse rounded bg-slate-500" /></div>}
+      <p className={`text-sm ${failed ? 'text-red-700' : 'text-slate-700'}`}>{work.message}</p>
+      {!failed && !quota && <p className="mt-1 text-xs text-slate-500">{waited}s · you can leave this page; the work continues on the server.</p>}
+      {work.canRetry && (
+        <button onClick={onRetry} className="mt-3 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+          Try again now
+        </button>
+      )}
     </div>
   );
 }
@@ -311,10 +326,18 @@ export default function Interview() {
   const [live, setLive] = useState(null); // payload from /current while in progress
   const [feedback, setFeedback] = useState(null); // practice: { result, next } shown before the next question
   const [offer, setOffer] = useState(null); // practice: hint + second attempt on offer
+  const [working, setWorking] = useState(null); // Phase 6: { work, adaptive } while a background step runs
   const [summary, setSummary] = useState(null);
   const [error, setError] = useState('');
+  const poll = useRef({ timer: null, delay: 1500 });
+  // each step's feedback is shown once (a refresh after "Next question" must not show it again)
+  const seenKey = `pr-seen-step-${id}`;
+  const seenStep = (stepId) => sessionStorage.getItem(seenKey) === String(stepId);
+  const markSeen = (stepId) => sessionStorage.setItem(seenKey, String(stepId));
+  useEffect(() => () => clearTimeout(poll.current.timer), []);
 
   const showSummary = useCallback(async () => {
+    setWorking(null);
     setLive(null);
     setFeedback(null);
     setOffer(null);
@@ -327,6 +350,7 @@ export default function Interview() {
     (payload) => {
       setFeedback(null);
       setOffer(null);
+      setWorking(null);
       if (payload.status === 'in_progress' && payload.retryOffer) {
         setLive(null);
         setOffer(payload.retryOffer);
@@ -341,22 +365,45 @@ export default function Interview() {
 
   const handleUpdate = useCallback(
     (payload) => {
-      // practice: show the scored answer(s) first, then continue on "Next question"
-      if (payload.lastResult?.cards?.length) {
+      clearTimeout(poll.current.timer);
+      // Phase 6: the server is still scoring / choosing -> show progress and ask again soon (1.5 s, slowing to 5 s)
+      if (payload.status === 'in_progress' && payload.working) {
         setLive(null);
         setOffer(null);
-        setFeedback({ result: payload.lastResult, next: payload });
+        setFeedback(null);
+        setWorking({ work: payload.working, adaptive: payload.adaptive });
+        const s = payload.working.job?.status;
+        if (s !== 'failed' && s !== 'waiting_quota') {
+          poll.current.timer = setTimeout(
+            () => api(`/interviews/${id}/current`).then(handleUpdate).catch((e) => setError(e.message)),
+            poll.current.delay
+          );
+          poll.current.delay = Math.min(5000, poll.current.delay * 1.3);
+        }
+        return;
+      }
+      poll.current.delay = 1500;
+      // practice: show the scored answer(s) first, then continue on "Next question"
+      const lr = payload.lastResult;
+      if (lr?.cards?.length && !seenStep(lr.id)) {
+        setWorking(null);
+        setLive(null);
+        setOffer(null);
+        setFeedback({ result: lr, next: payload });
         window.scrollTo(0, 0);
         return;
       }
       proceed(payload);
     },
-    [proceed]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [proceed, id]
   );
 
   useEffect(() => {
     api(`/interviews/${id}/current`).then(handleUpdate).catch((e) => setError(e.message));
   }, [id, handleUpdate]);
+
+  const retryStep = () => api(`/interviews/${id}/current?retry=1`).then(handleUpdate).catch((e) => setError(e.message));
 
   async function abandon() {
     if (!window.confirm('Abandon this session? Unanswered questions will be scored as 0. This cannot be undone.')) return;
@@ -380,7 +427,15 @@ export default function Interview() {
   if (feedback) {
     return (
       <div className="space-y-3">
-        <PracticeFeedback id={id} result={feedback.result} next={feedback.next} onNext={() => proceed(feedback.next)} />
+        <PracticeFeedback
+          id={id}
+          result={feedback.result}
+          next={feedback.next}
+          onNext={() => {
+            markSeen(feedback.result.id);
+            proceed(feedback.next);
+          }}
+        />
         <MasteryBars adaptive={feedback.next.adaptive} />
       </div>
     );
@@ -390,6 +445,18 @@ export default function Interview() {
       <div className="space-y-3">
         <RetryOffer id={id} offer={offer} onUpdate={handleUpdate} />
         <div className="flex justify-end text-xs text-slate-500">
+          <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
+        </div>
+      </div>
+    );
+  }
+  if (working) {
+    return (
+      <div className="space-y-3">
+        <Working work={working.work} onRetry={retryStep} />
+        <MasteryBars adaptive={working.adaptive} />
+        <div className="flex justify-between text-xs text-slate-500">
+          <Link to="/" className="hover:text-slate-900">Leave for now</Link>
           <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
         </div>
       </div>

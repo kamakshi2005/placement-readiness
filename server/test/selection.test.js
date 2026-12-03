@@ -39,7 +39,7 @@ test('practice: weakest required skill first, never the same skill twice in a ro
   assert.equal(selectNext({ goal: 'practice', skills, lastSkill: 'docker' }).skill, 'git');
   // if only the last skill remains, it may be asked again
   assert.equal(selectNext({ goal: 'practice', skills: [sk('docker', 0.2)], lastSkill: 'docker' }).skill, 'docker');
-  assert.match(selectNext({ goal: 'practice', skills }).reason, /docker: 20 % likely mastered/);
+  assert.match(selectNext({ goal: 'practice', skills }).reason, /docker: estimated mastery 20 %/);
 });
 
 test('skips mastered, stopped and capped skills; null when nothing is left', () => {

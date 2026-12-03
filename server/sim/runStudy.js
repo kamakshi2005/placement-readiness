@@ -17,14 +17,15 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PREREG_PATH = path.join(ROOT, 'eval', 'sim', 'preregistration.json');
 const prereg = JSON.parse(fs.readFileSync(PREREG_PATH, 'utf8'));
 const args = process.argv.slice(2);
-const QUICK = args.includes('--quick');
+const SMOKE = args.includes('--smoke'); // CI (Phase 6): tiny run that only checks the code still works end to end
+const QUICK = SMOKE || args.includes('--quick');
 const ONLY = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : ['A', 'B', 'C', 'D'];
 const S = prereg.studies;
-const NA = QUICK ? 300 : S.A.N;
-const NB = QUICK ? 300 : S.B.N;
-const ND = QUICK ? 300 : S.D.N;
-const COHORT = QUICK ? 600 : S.C.cohort;
-const R = QUICK ? 200 : prereg.bootstrap.resamples;
+const NA = SMOKE ? 30 : QUICK ? 300 : S.A.N;
+const NB = SMOKE ? 30 : QUICK ? 300 : S.B.N;
+const ND = SMOKE ? 30 : QUICK ? 300 : S.D.N;
+const COHORT = SMOKE ? 60 : QUICK ? 600 : S.C.cohort;
+const R = SMOKE ? 20 : QUICK ? 200 : prereg.bootstrap.resamples;
 const BASELINES = ['fixed', 'fixed-medium', 'random'];
 const boot = (arrays, stat, seed) => bootstrap({ arrays, stat, resamples: R, level: prereg.bootstrap.level, seed });
 const t0 = Date.now();
@@ -75,7 +76,7 @@ if (ONLY.includes('A')) {
     const bank = makeBank(sc, rng(`${seed}|bank`));
     const runs = {};
     for (const policy of ['adaptive', ...BASELINES]) {
-      runs[policy] = runAssessment({ sc, seed, policy, N: NA, budgets: S.A.budgets, bank, rangeStudents: QUICK ? 50 : S.A.rangeCoverageStudents });
+      runs[policy] = runAssessment({ sc, seed, policy, N: NA, budgets: S.A.budgets, bank, rangeStudents: SMOKE ? 5 : QUICK ? 50 : S.A.rangeCoverageStudents });
     }
     if (['M0', 'M1a', 'M1b'].includes(id)) {
       const est = estimateBank({ sc, seed: `${seed}-est`, bank, n: 20, k: 10 });

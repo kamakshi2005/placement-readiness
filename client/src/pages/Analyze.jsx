@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../lib/api.js';
-import ProgressPanel, { useBusyTimer, timeoutAfter } from '../components/ProgressPanel.jsx';
+import { api, waitForJob } from '../lib/api.js';
+import ProgressPanel, { useBusyTimer } from '../components/ProgressPanel.jsx';
 
 const MAX_MB = 2;
-const TIMEOUT_S = 180; // give up waiting after 3 minutes (the server may still finish)
 
 // What happens on the server, in order (shown as steps, not a fake percentage)
 const STEPS = [
@@ -49,13 +48,11 @@ export default function Analyze() {
     form.append('jdText', jdText);
 
     setBusy(true);
-    const timeout = timeoutAfter(
-      TIMEOUT_S,
-      'This is taking longer than 3 minutes. The analysis may still finish in the background — check "Your analyses" on the dashboard in a minute before trying again.'
-    );
     try {
-      const { analysis } = await Promise.race([api('/analysis', { method: 'POST', body: form }), timeout]);
-      navigate(`/analysis/${analysis._id}`);
+      // Phase 6: the upload returns at once with a background job; we poll it until the analysis exists
+      const { job } = await api('/analysis', { method: 'POST', body: form });
+      const { analysisId } = await waitForJob(job);
+      navigate(`/analysis/${analysisId}`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -82,6 +79,12 @@ export default function Analyze() {
           />
           <span className="mt-1 block text-xs text-slate-500">
             Your phone number, email, links and name are removed before the text is sent to the AI. The PDF itself is not stored.
+          </span>
+          <span className="mt-2 block rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            <b>Data notice:</b> the remaining resume text and the job description are sent to Google's Gemini API (free tier), and Google
+            may use free-tier data to improve its products. Removal of contact details is automatic and can miss unusual formats, so
+            do not upload anything you would not share. You can delete your analyses and interviews at any time (Account → Delete my
+            data).
           </span>
         </label>
 

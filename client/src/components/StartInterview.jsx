@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api } from '../lib/api.js';
+import { api, waitForJob } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import ProgressPanel, { useBusyTimer, timeoutAfter } from './ProgressPanel.jsx';
+import ProgressPanel, { useBusyTimer } from './ProgressPanel.jsx';
 
 const FIXED_STEPS = [
   'Choosing skills: gaps from this analysis first, then skills your resume claims',
@@ -50,11 +50,11 @@ export default function StartInterview({ analysisId }) {
     setBusy(true);
     const body = adaptive ? { analysisId, mode: 'adaptive', goal: type } : { analysisId, mode, preset };
     try {
-      const { session } = await Promise.race([
-        api('/interviews', { method: 'POST', body }),
-        timeoutAfter(180, 'Preparing took longer than 3 minutes. Check "Your interviews" on the dashboard before trying again.'),
-      ]);
-      navigate(`/interview/${session._id}`);
+      const r = await api('/interviews', { method: 'POST', body });
+      // adaptive: the session exists at once (the first question is prepared in the background, shown on the
+      // interview page); fixed: writing the questions is a background job we wait for here
+      const sessionId = r.session ? r.session._id : (await waitForJob(r.job)).sessionId;
+      navigate(`/interview/${sessionId}`);
     } catch (err) {
       setError(err.message);
       if (err.data?.sessionId) setOpenId(err.data.sessionId);
@@ -70,7 +70,9 @@ export default function StartInterview({ analysisId }) {
       {!busy && (
         <fieldset className="mt-3 grid gap-2 sm:grid-cols-3">
           <legend className="sr-only">Interview type</legend>
-          {Object.entries(TYPES).map(([key, t]) => (
+          {Object.entries(TYPES)
+            .filter(([key]) => !(user.isDemo && key === 'fixed')) // demo: adaptive sessions only (lite AI models)
+            .map(([key, t]) => (
             <label
               key={key}
               className={`cursor-pointer rounded-lg border p-3 text-sm ${type === key ? 'border-slate-900 bg-slate-50' : 'border-slate-200 hover:bg-slate-50'}`}
@@ -81,6 +83,13 @@ export default function StartInterview({ analysisId }) {
             </label>
           ))}
         </fieldset>
+      )}
+
+      {user.isDemo && !busy && (
+        <p className="mt-2 text-xs text-slate-500">
+          Demo: adaptive practice and assessment on the existing question bank, up to 10 answers per day. Fixed interviews and new analyses
+          are turned off to save the shared free AI quota; the dashboard has a scored fixed interview to look at.
+        </p>
       )}
 
       {!adaptive && !inStudy && !busy && (

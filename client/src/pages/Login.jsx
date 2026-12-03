@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { AuthCard, Field } from '../components/AuthForm.jsx';
+import DemoButton from '../components/DemoButton.jsx';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -31,7 +32,7 @@ export default function Login() {
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   return (
-    <AuthCard title="Log in" subtitle="Placement Readiness Platform">
+    <AuthCard title="Log in" subtitle="Adaptive interview prep: evidence-based scores and Bayesian skill mastery">
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field label="Email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update} />
         <Field label="Password" name="password" type="password" autoComplete="current-password" required value={form.password} onChange={update} />
@@ -50,6 +51,7 @@ export default function Login() {
           Create an account
         </Link>
       </p>
+      <DemoButton />
     </AuthCard>
   );
 }

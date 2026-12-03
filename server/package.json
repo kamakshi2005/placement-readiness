@@ -23,7 +23,10 @@
     "sim:study": "node sim/runStudy.js",
     "sim:charts": "node sim/charts.js",
     "sim:confirm": "node sim/runConfirm.js",
-    "sim:decoupled": "node sim/runDecoupled.js"
+    "sim:decoupled": "node sim/runDecoupled.js",
+    "demo:build": "node scripts/buildDemoSeed.js",
+    "seed:demo": "node scripts/seedDemo.js",
+    "test:coverage": "node --test --experimental-test-coverage test/"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

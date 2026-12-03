@@ -8,3 +8,6 @@ build/
 
 # Phase 5 development runs (never reported)
 server/eval/sim/results/phase5-quick-*
+
+# local tool config (Claude Code launch configs, local settings)
+.claude/

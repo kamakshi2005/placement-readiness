@@ -309,7 +309,7 @@ export function AdaptiveSummary({ a }) {
                   {pctTxt(t.pNow)}{' '}
                   {Math.abs(d) >= 0.01 && <span className={d > 0 ? 'text-green-700' : 'text-red-700'}>({d > 0 ? '+' : ''}{Math.round(d * 100)})</span>}
                   {t.status === 'mastered' && <span className="ml-1 text-xs text-green-700">mastered</span>}
-                  {t.status === 'confirming' && <span className="ml-1 text-xs text-sky-700">needs a confirming question</span>}
+                  {t.status === 'confirming' && <span className="ml-1 text-xs text-sky-700">likely mastered, not yet confirmed</span>}
                 </td>
               </tr>
             );

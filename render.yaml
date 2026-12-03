@@ -1,0 +1,34 @@
+# Phase 6: Render blueprint for the API (free web service). Secrets are entered in the Render dashboard
+# (sync: false), never committed.
+services:
+  - type: web
+    name: placement-readiness-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: LLM_MODE
+        value: live
+      - key: FOLLOWUP_AFFECTS_MASTERY
+        value: "false"
+      # browser -> Vercel edge -> Render proxy -> app: the client IP is two hops back (per-IP limits)
+      - key: TRUST_PROXY_HOPS
+        value: "2"
+      - key: CLIENT_URL # the Vercel URL, e.g. https://placement-readiness.vercel.app
+        sync: false
+      - key: MONGO_URI # Atlas, database placement-readiness-prod, readWrite user
+        sync: false
+      - key: JWT_SECRET # 64+ random hex characters
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SIGNUP_CODE # invite code for real sign-ups (the demo needs none)
+        sync: false
