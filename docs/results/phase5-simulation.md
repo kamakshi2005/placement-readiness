@@ -181,13 +181,64 @@ What it means:
   students "you have mastered this", that is the right side to err on. It should be re-checked once real data
   shows how lenient the scorer actually is.
 
+## Exploratory, post hoc: decoupling the confirmation from the assessment (not pre-registered)
+Added on 2026-12-03, before accepting the efficiency cost of the rule above. **It does not change the Phase 5
+verdict.**
+
+The idea: measuring and labelling are separate jobs.
+- An assessment keeps the **original stopping rule**: it stops asking about a skill at P ≥ 95 % and shows it as
+  "likely mastered, not yet confirmed".
+- The confirming (hard) question is asked at the **start of the next practice session** on that skill.
+- Only skills the confirmation rule accepts are shown as "mastered".
+
+Study A was re-run with the same students, answers and seeds (`npm run sim:decoupled`,
+`server/eval/sim/results/phase5-decoupled-2026-12-03.json`, N = 5000, 2000 bootstrap resamples).
+- **Decoupled** is simulated as follows: at each budget, one hard confirming question is asked for every
+  unconfirmed skill at ≥ 95 %, then the rule decides.
+- The baselines get the same follow-up question, so "mastered" means the same thing for every policy.
+- Nothing is learned or forgotten between the sessions (the study A world).
+
+| World | False "mastered" at 20 q: original | current rule | **decoupled** [95 % CI] | decoupled − best baseline [upper] | Brier at 10 q: current → decoupled | decoupled − best baseline [upper] | accuracy at 10 q: current → decoupled |
+|---|---|---|---|---|---|---|---|
+| M0 | 0.68 % | 0.14 % | **0.14 %** [0.09, 0.20] | +0.05 [+0.11] | 0.043 → **0.038** | −0.0171 [−0.0156] | 94.8 → 95.5 % |
+| M1a | 1.01 % | 0.34 % | **0.36 %** [0.27, 0.45] | +0.31 [+0.40] | 0.050 → **0.045** | −0.0182 [−0.0165] | 93.9 → 94.6 % |
+| M1b | 0.32 % | 0.09 % | **0.09 %** [0.05, 0.14] | +0.09 [+0.13] | 0.095 → **0.091** | +0.0006 [+0.0028] | 88.4 → 88.8 % |
+| M2a | 0.30 % | 0.08 % | **0.09 %** [0.05, 0.14] | +0.08 [+0.13] | 0.058 → **0.055** | −0.0186 [−0.0171] | 92.5 → 93.1 % |
+| M2b | 0.09 % | 0.01 % | **0.01 %** [0.00, 0.02] | −0.08 [−0.03] | 0.080 → **0.077** | +0.0027 [+0.0043] | 89.6 → 89.9 % |
+| M3a (lenient scorer) | 5.00 % | 1.92 % | **2.39 %** [2.17, 2.62] | +1.13 [+1.39] | 0.086 → **0.084** | −0.0150 [−0.0127] | 89.3 → 89.7 % |
+| M3b | 0.55 % | 0.11 % | **0.13 %** [0.08, 0.19] | +0.04 [+0.11] | 0.099 → **0.096** | −0.0120 [−0.0100] | 87.9 → 88.3 % |
+| M4a | 0.79 % | 0.18 % | **0.19 %** [0.14, 0.26] | +0.08 [+0.16] | 0.032 → **0.030** | −0.0180 [−0.0165] | 96.3 → 96.5 % |
+| M4b (resumes underclaim) | 0.68 % | 0.13 % | **0.14 %** [0.08, 0.21] | +0.10 [+0.18] | 0.074 → **0.058** | −0.0178 [−0.0159] | 90.7 → 92.9 % |
+| M6 | 0.57 % | 0.24 % | **0.28 %** [0.21, 0.36] | +0.25 [+0.33] | 0.051 → **0.050** | −0.0174 [−0.0159] | 93.5 → 93.7 % |
+| M7 (good/bad days) | 2.48 % | 1.06 % | **1.27 %** [1.10, 1.45] | +0.50 [+0.67] | 0.078 → **0.077** | −0.0127 [−0.0108] | 90.4 → 90.6 % |
+
+"Original" = P ≥ 95 % with no rule (the pre-registered definition). Accuracy and Brier of "decoupled" equal the
+original adaptive engine (the assessment is unchanged). At 10 questions the picture is the same (all worlds
+within the P3 limits).
+
+What it means:
+- **False "mastered" labels stay within P3's limits in every world**, at 10 and at 20 questions (≤ 5 %, and the
+  upper CI bound of the difference to the best baseline ≤ 2 points; worst M3a: 2.39 % [2.17, 2.62], +1.13 points
+  [upper 1.39]).
+- **Less efficiency loss.** Brier at 10 questions is better than with the current rule in every world (paired
+  differences 0.001–0.016, all CIs exclude 0), and the two worlds where the current rule broke P2's 0.005 margin
+  are back inside it (M1b upper bound 0.0028, M2b 0.0043).
+- **The price:** slightly more false "mastered" labels than the current rule (+0.0–0.5 points; M3a 1.92 → 2.39 %),
+  because the confirming question no longer comes right after the streak but once at the next practice session.
+- **Decision (by the rule set in advance):** both conditions hold, so the app switched to the decoupled version
+  (2026-12-03, `CONFIRM.inAssessment = false`).
+- **Caveat:**
+  - the simulation asks every confirming question; in reality a student may never start the next practice
+    session, and the skill then simply stays "likely mastered" (the safe direction);
+  - learning or forgetting between sessions is not modelled.
+
 ## Limitations
 - **Every world is a model.** M2a, M2b and M7 are the main guards against circularity, but no world is a real
   student. These results show robustness to known kinds of error, not real-student validity.
 - Study B depends on its learning model, and neither learning model is measured anywhere.
 - The fixed baseline asks technical questions only: no project or HR questions, no follow-ups.
-- Many comparisons: only P1–P6 are claims. Everything else, including the exploratory EM and the confirmation
-  rule, is descriptive.
+- Many comparisons: only P1–P6 are claims. Everything else, including the exploratory EM, the confirmation
+  rule and its decoupled variant, is descriptive.
 - The pre-registered results above were produced before any engine change. The confirmation rule (next section)
   was added afterwards and is reported only as an exploratory analysis.
 - Practice hints were rewritten on 2026-12-02 without metaphors; some are now too abstract (e.g. "Consider the
