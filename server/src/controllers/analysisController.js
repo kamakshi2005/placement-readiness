@@ -1,11 +1,13 @@
 import mongoose from 'mongoose';
 import Analysis from '../models/Analysis.js';
 import { pdfToText } from '../services/pdf.js';
-import { runAnalysis } from '../services/analysisService.js';
+import { redactResume } from '../services/analysisService.js';
+import { enqueue, jobView } from '../services/jobs/queue.js';
 import { normalizeText } from '../utils/normalizeText.js';
 
 // POST /api/analysis  (multipart form: resume = PDF file, jdText, jdTitle)
 export async function createAnalysis(req, res) {
+  if (req.user.isDemo) return res.status(403).json({ message: 'The demo cannot run new analyses (they use the scarce daily AI quota). Explore the ready-made demo analysis instead.' });
   if (!req.file) return res.status(400).json({ message: 'Please upload your resume as a PDF' });
   // Check the file really is a PDF (the "%PDF-" signature), not just named .pdf
   if (req.file.buffer.subarray(0, 5).toString() !== '%PDF-') {
@@ -21,15 +23,16 @@ export async function createAnalysis(req, res) {
     return res.status(400).json({ message: 'Job description is too long (max 20,000 characters)' });
   }
 
-  const resumeText = await pdfToText(req.file.buffer);
-  const analysis = await runAnalysis({
-    user: req.user,
-    resumeText,
-    resumeFileName: req.file.originalname,
-    jdText,
-    jdTitle,
-  });
-  res.status(201).json({ analysis });
+  const raw = await pdfToText(req.file.buffer);
+  // Privacy first: only the REDACTED text is queued, sent to the AI or stored (the PDF itself is never kept)
+  const { resumeText, redactions } = redactResume(raw, req.user);
+  // Phase 6: the AI part (30–100 s) runs as a job; the client polls GET /api/jobs/:id for { analysisId }
+  const job = await enqueue(
+    'analysis',
+    { userId: String(req.user._id), resumeText, redactions, resumeFileName: req.file.originalname, jdText, jdTitle },
+    { key: `analysis:${req.user._id}`, user: req.user._id, maxAttempts: 2 }
+  );
+  res.status(202).json({ job: jobView(job) });
 }
 
 // GET /api/analysis  — the logged-in user's analyses, newest first (summary only)

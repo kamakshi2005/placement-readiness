@@ -1,6 +1,6 @@
 // Background scoring of a finished interview, plus saving results to the database.
-// Runs inside the server process (Phase 6 replaces this with a real job queue). If the server
-// restarts mid-way, resumePendingScoring() picks unfinished sessions up again on start-up.
+// Phase 6: runs as a durable job (services/jobs, type score_session): it survives restarts and the free
+// host's sleep, and waits for the daily quota reset instead of failing.
 import InterviewSession from '../../models/InterviewSession.js';
 import Answer from '../../models/Answer.js';
 import AnswerEvaluation from '../../models/AnswerEvaluation.js';
@@ -12,6 +12,7 @@ import { modelsForTask, DAILY_RESERVE } from '../../config/models.js';
 import { remainingToday, resetInWords } from '../aiQuota.js';
 import { llmMode } from '../llmRecorder.js';
 import { recomputeMastery } from '../mastery/masteryService.js';
+import { enqueue, QuotaWait } from '../jobs/queue.js';
 
 // Expected AI requests per AI-scored answer: run A + run B always, run C for about half
 const THIRD_RUN_SHARE = 0.5;
@@ -123,7 +124,7 @@ export async function scoreSession(sessionId, { rescore = false } = {}) {
         { $set: { 'scoring.status': 'waiting_quota', 'scoring.total': answers.length + already, 'scoring.done': already, 'scoring.error': quota.message } }
       );
       console.log(`[scoring] session ${id} waiting for quota: ${quota.message}`);
-      return;
+      throw new QuotaWait(quota.message); // the job runs again after the daily reset
     }
 
     await InterviewSession.updateOne(
@@ -162,22 +163,21 @@ export async function scoreSession(sessionId, { rescore = false } = {}) {
   }
 }
 
-/** Mark a session for scoring and start it in the background (not awaited by the request). */
-export function queueSessionScoring(sessionId) {
-  InterviewSession.updateOne({ _id: sessionId }, { $set: { 'scoring.status': 'pending', 'scoring.done': 0 } })
-    .then(() => scoreSession(sessionId))
-    .catch((e) => console.error('[scoring] could not score session', String(sessionId), e.message));
+/** Mark a session for scoring and queue the durable scoring job (not awaited by the request). */
+export async function queueSessionScoring(sessionId) {
+  await InterviewSession.updateOne({ _id: sessionId }, { $set: { 'scoring.status': 'pending', 'scoring.done': 0 } });
+  return enqueue('score_session', { sessionId: String(sessionId) }, { key: `score:${sessionId}` });
 }
 
 /**
- * Continue scoring that was interrupted (server restart) or is waiting for quota.
- * Called on start-up and every 15 minutes (index.js).
+ * Start-up check: sessions whose scoring is unfinished but that have no scoring job (scored before Phase 6,
+ * or the job failed for good) get one. Jobs that already exist resume by themselves.
  */
-export async function resumePendingScoring() {
+export async function ensureScoringJobs() {
   const pending = await InterviewSession.find({
     'scoring.status': { $in: ['pending', 'running', 'waiting_quota'] },
     status: { $ne: 'in_progress' },
   }).select('_id');
-  if (pending.length) console.log(`[scoring] resuming ${pending.length} session(s)`);
-  for (const s of pending) scoreSession(s._id).catch((e) => console.error('[scoring] resume failed', e.message));
+  for (const s of pending) await enqueue('score_session', { sessionId: String(s._id) }, { key: `score:${s._id}` });
+  if (pending.length) console.log(`[scoring] ${pending.length} unfinished session(s) have a scoring job`);
 }

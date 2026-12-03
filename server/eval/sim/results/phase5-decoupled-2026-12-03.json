@@ -1,0 +1,3493 @@
+{
+  "meta": {
+    "exploratory": true,
+    "note": "Post-hoc, NOT pre-registered. original = P >= 95 % (fmNum); current = confirmation rule inside the assessment (fmDeclNum); decoupled = original assessment + one hard confirming question afterwards (fmPostNum). Baselines judged with the post-session confirming question too.",
+    "date": "2026-12-03T04:04:52.242Z",
+    "commit": "a8b6d38de797ad8c4fe47eca67b08ebd8f693ad5",
+    "N": 5000,
+    "bootstrapResamples": 2000,
+    "quick": false,
+    "p3Limits": {
+      "maxRate": 0.05,
+      "maxAbove": 0.02
+    }
+  },
+  "scenarios": {
+    "M0": {
+      "name": "correct model",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00401,
+            "accuracy": 0.8784,
+            "brier": 0.09467
+          },
+          "current": {
+            "fm": 0.00047,
+            "accuracy": 0.87064,
+            "brier": 0.09962,
+            "mastered": 0.06308
+          },
+          "decoupled": {
+            "fm": 0.00071,
+            "accuracy": 0.8784,
+            "brier": 0.09467,
+            "mastered": 0.0852,
+            "brierAfterConfirm": 0.09412,
+            "confirmingQuestions": 0.4844
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00637,
+            "accuracy": 0.95512,
+            "brier": 0.03762
+          },
+          "current": {
+            "fm": 0.00088,
+            "accuracy": 0.94824,
+            "brier": 0.04306,
+            "mastered": 0.15396
+          },
+          "decoupled": {
+            "fm": 0.00124,
+            "accuracy": 0.95512,
+            "brier": 0.03762,
+            "mastered": 0.20516,
+            "brierAfterConfirm": 0.03684,
+            "confirmingQuestions": 1.1346
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00684,
+            "accuracy": 0.97208,
+            "brier": 0.02198
+          },
+          "current": {
+            "fm": 0.00136,
+            "accuracy": 0.97184,
+            "brier": 0.02164,
+            "mastered": 0.21452
+          },
+          "decoupled": {
+            "fm": 0.00141,
+            "accuracy": 0.97208,
+            "brier": 0.02198,
+            "mastered": 0.2522,
+            "brierAfterConfirm": 0.0212,
+            "confirmingQuestions": 1.3858
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00684,
+            "accuracy": 0.97312,
+            "brier": 0.02093
+          },
+          "current": {
+            "fm": 0.00136,
+            "accuracy": 0.97452,
+            "brier": 0.01911,
+            "mastered": 0.21956
+          },
+          "decoupled": {
+            "fm": 0.00141,
+            "accuracy": 0.97312,
+            "brier": 0.02093,
+            "mastered": 0.25408,
+            "brierAfterConfirm": 0.02015,
+            "confirmingQuestions": 1.3958
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00041,
+            "fmDecl": 0,
+            "accuracy": 0.85164,
+            "brier": 0.1065
+          },
+          "fixed-medium": {
+            "fmPost": 0.00041,
+            "fmDecl": 0,
+            "accuracy": 0.87688,
+            "brier": 0.09315
+          },
+          "random": {
+            "fmPost": 0.00029,
+            "fmDecl": 0.00012,
+            "accuracy": 0.82336,
+            "brier": 0.12318
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00141,
+            "fmDecl": 0.00065,
+            "accuracy": 0.90652,
+            "brier": 0.06836
+          },
+          "fixed-medium": {
+            "fmPost": 0.00153,
+            "fmDecl": 0.00065,
+            "accuracy": 0.9254,
+            "brier": 0.05474
+          },
+          "random": {
+            "fmPost": 0.00059,
+            "fmDecl": 0.00018,
+            "accuracy": 0.8884,
+            "brier": 0.07936
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00171,
+            "fmDecl": 0.00118,
+            "accuracy": 0.93916,
+            "brier": 0.04587
+          },
+          "fixed-medium": {
+            "fmPost": 0.00177,
+            "fmDecl": 0.00124,
+            "accuracy": 0.95796,
+            "brier": 0.03237
+          },
+          "random": {
+            "fmPost": 0.00071,
+            "fmDecl": 0.00029,
+            "accuracy": 0.9258,
+            "brier": 0.0539
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00124,
+            "fmDecl": 0.001,
+            "accuracy": 0.95556,
+            "brier": 0.03284
+          },
+          "fixed-medium": {
+            "fmPost": 0.00118,
+            "fmDecl": 0.001,
+            "accuracy": 0.9738,
+            "brier": 0.01968
+          },
+          "random": {
+            "fmPost": 0.00094,
+            "fmDecl": 0.00077,
+            "accuracy": 0.95148,
+            "brier": 0.03576
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00071,
+              "lo": 0.00035,
+              "hi": 0.00112
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00041,
+              "lo": 0.00006,
+              "hi": 0.00082
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00047,
+              "lo": 0.00018,
+              "hi": 0.00082
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00047,
+              "lo": 0.00018,
+              "hi": 0.00083
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00124,
+              "lo": 0.00071,
+              "hi": 0.00179
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00065,
+              "lo": 0.00012,
+              "hi": 0.00124
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00136
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00071,
+              "lo": 0.00024,
+              "hi": 0.00123
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00141,
+              "lo": 0.00088,
+              "hi": 0.002
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00071,
+              "lo": 0.00012,
+              "hi": 0.00135
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00136,
+              "lo": 0.00083,
+              "hi": 0.00194
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00106,
+              "lo": 0.00053,
+              "hi": 0.00165
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00141,
+              "lo": 0.00088,
+              "hi": 0.00201
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00047,
+              "lo": -0.00018,
+              "hi": 0.00112
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00136,
+              "lo": 0.00082,
+              "hi": 0.00195
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00059,
+              "lo": -0.00006,
+              "hi": 0.0013
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01712,
+            "lo": -0.01867,
+            "hi": -0.0156
+          },
+          "currentVsBest": {
+            "point": -0.01167,
+            "lo": -0.01333,
+            "hi": -0.0101
+          },
+          "currentVsDecoupled": {
+            "point": 0.00544,
+            "lo": 0.00449,
+            "hi": 0.00638
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00688,
+            "lo": -0.00828,
+            "hi": -0.00552
+          }
+        }
+      }
+    },
+    "M1a": {
+      "name": "labels wrong at random (30 %)",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00496,
+            "accuracy": 0.8752,
+            "brier": 0.09809
+          },
+          "current": {
+            "fm": 0.00136,
+            "accuracy": 0.8654,
+            "brier": 0.10396,
+            "mastered": 0.06732
+          },
+          "decoupled": {
+            "fm": 0.00171,
+            "accuracy": 0.8752,
+            "brier": 0.09809,
+            "mastered": 0.09104,
+            "brierAfterConfirm": 0.09758,
+            "confirmingQuestions": 0.5056
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00956,
+            "accuracy": 0.946,
+            "brier": 0.04511
+          },
+          "current": {
+            "fm": 0.00289,
+            "accuracy": 0.93924,
+            "brier": 0.04986,
+            "mastered": 0.16012
+          },
+          "decoupled": {
+            "fm": 0.00342,
+            "accuracy": 0.946,
+            "brier": 0.04511,
+            "mastered": 0.20672,
+            "brierAfterConfirm": 0.04415,
+            "confirmingQuestions": 1.13
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.01009,
+            "accuracy": 0.9616,
+            "brier": 0.03061
+          },
+          "current": {
+            "fm": 0.00342,
+            "accuracy": 0.9618,
+            "brier": 0.03013,
+            "mastered": 0.21744
+          },
+          "decoupled": {
+            "fm": 0.0036,
+            "accuracy": 0.9616,
+            "brier": 0.03061,
+            "mastered": 0.24708,
+            "brierAfterConfirm": 0.02961,
+            "confirmingQuestions": 1.3472
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.01009,
+            "accuracy": 0.96308,
+            "brier": 0.02896
+          },
+          "current": {
+            "fm": 0.00342,
+            "accuracy": 0.96448,
+            "brier": 0.02696,
+            "mastered": 0.2214
+          },
+          "decoupled": {
+            "fm": 0.0036,
+            "accuracy": 0.96308,
+            "brier": 0.02896,
+            "mastered": 0.24876,
+            "brierAfterConfirm": 0.02796,
+            "confirmingQuestions": 1.356
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00065,
+            "fmDecl": 0,
+            "accuracy": 0.85448,
+            "brier": 0.10617
+          },
+          "fixed-medium": {
+            "fmPost": 0.00065,
+            "fmDecl": 0,
+            "accuracy": 0.86432,
+            "brier": 0.10134
+          },
+          "random": {
+            "fmPost": 0.00047,
+            "fmDecl": 0.00024,
+            "accuracy": 0.83192,
+            "brier": 0.11954
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00112,
+            "fmDecl": 0.00071,
+            "accuracy": 0.90644,
+            "brier": 0.06849
+          },
+          "fixed-medium": {
+            "fmPost": 0.00112,
+            "fmDecl": 0.00071,
+            "accuracy": 0.91464,
+            "brier": 0.06333
+          },
+          "random": {
+            "fmPost": 0.00165,
+            "fmDecl": 0.00065,
+            "accuracy": 0.89156,
+            "brier": 0.07897
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00094,
+            "fmDecl": 0.00053,
+            "accuracy": 0.94336,
+            "brier": 0.04231
+          },
+          "fixed-medium": {
+            "fmPost": 0.001,
+            "fmDecl": 0.00059,
+            "accuracy": 0.94548,
+            "brier": 0.04152
+          },
+          "random": {
+            "fmPost": 0.00153,
+            "fmDecl": 0.00112,
+            "accuracy": 0.92828,
+            "brier": 0.05325
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00053,
+            "fmDecl": 0.00047,
+            "accuracy": 0.96088,
+            "brier": 0.02968
+          },
+          "fixed-medium": {
+            "fmPost": 0.00053,
+            "fmDecl": 0.00047,
+            "accuracy": 0.96384,
+            "brier": 0.02756
+          },
+          "random": {
+            "fmPost": 0.00183,
+            "fmDecl": 0.00136,
+            "accuracy": 0.95048,
+            "brier": 0.03738
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00171,
+              "lo": 0.00111,
+              "hi": 0.00235
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00124,
+              "lo": 0.00065,
+              "hi": 0.0019
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00136,
+              "lo": 0.00088,
+              "hi": 0.00194
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00136,
+              "lo": 0.00083,
+              "hi": 0.00194
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00342,
+              "lo": 0.00259,
+              "hi": 0.00433
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.0023,
+              "lo": 0.00142,
+              "hi": 0.00324
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00289,
+              "lo": 0.00212,
+              "hi": 0.00373
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00224,
+              "lo": 0.00142,
+              "hi": 0.00311
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.0036,
+              "lo": 0.00271,
+              "hi": 0.00451
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00266,
+              "lo": 0.00165,
+              "hi": 0.00367
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00342,
+              "lo": 0.00261,
+              "hi": 0.00429
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00289,
+              "lo": 0.00199,
+              "hi": 0.00382
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.0036,
+              "lo": 0.00272,
+              "hi": 0.00454
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00307,
+              "lo": 0.00212,
+              "hi": 0.00401
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00342,
+              "lo": 0.00256,
+              "hi": 0.00432
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00295,
+              "lo": 0.00204,
+              "hi": 0.0039
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01822,
+            "lo": -0.01992,
+            "hi": -0.01655
+          },
+          "currentVsBest": {
+            "point": -0.01347,
+            "lo": -0.0151,
+            "hi": -0.0118
+          },
+          "currentVsDecoupled": {
+            "point": 0.00476,
+            "lo": 0.00384,
+            "hi": 0.0057
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00676,
+            "lo": -0.00828,
+            "hi": -0.00532
+          }
+        }
+      }
+    },
+    "M1b": {
+      "name": "labels one level too easy",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00165,
+            "accuracy": 0.83008,
+            "brier": 0.13211
+          },
+          "current": {
+            "fm": 0.00029,
+            "accuracy": 0.82624,
+            "brier": 0.13433,
+            "mastered": 0.03356
+          },
+          "decoupled": {
+            "fm": 0.00047,
+            "accuracy": 0.83008,
+            "brier": 0.13211,
+            "mastered": 0.04552,
+            "brierAfterConfirm": 0.13229,
+            "confirmingQuestions": 0.2942
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.003,
+            "accuracy": 0.88824,
+            "brier": 0.09126
+          },
+          "current": {
+            "fm": 0.00077,
+            "accuracy": 0.88392,
+            "brier": 0.0951,
+            "mastered": 0.08144
+          },
+          "decoupled": {
+            "fm": 0.00082,
+            "accuracy": 0.88824,
+            "brier": 0.09126,
+            "mastered": 0.1108,
+            "brierAfterConfirm": 0.09154,
+            "confirmingQuestions": 0.6926
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00312,
+            "accuracy": 0.90768,
+            "brier": 0.07306
+          },
+          "current": {
+            "fm": 0.00088,
+            "accuracy": 0.90596,
+            "brier": 0.07458,
+            "mastered": 0.10584
+          },
+          "decoupled": {
+            "fm": 0.00088,
+            "accuracy": 0.90768,
+            "brier": 0.07306,
+            "mastered": 0.13624,
+            "brierAfterConfirm": 0.07343,
+            "confirmingQuestions": 0.8376
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00318,
+            "accuracy": 0.90924,
+            "brier": 0.07102
+          },
+          "current": {
+            "fm": 0.00088,
+            "accuracy": 0.90868,
+            "brier": 0.07132,
+            "mastered": 0.10728
+          },
+          "decoupled": {
+            "fm": 0.00088,
+            "accuracy": 0.90924,
+            "brier": 0.07102,
+            "mastered": 0.13724,
+            "brierAfterConfirm": 0.07138,
+            "confirmingQuestions": 0.8436
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00024,
+            "fmDecl": 0,
+            "accuracy": 0.82116,
+            "brier": 0.12506
+          },
+          "fixed-medium": {
+            "fmPost": 0.00024,
+            "fmDecl": 0,
+            "accuracy": 0.82156,
+            "brier": 0.12835
+          },
+          "random": {
+            "fmPost": 0,
+            "fmDecl": 0,
+            "accuracy": 0.81276,
+            "brier": 0.13223
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00018,
+            "fmDecl": 0.00006,
+            "accuracy": 0.8772,
+            "brier": 0.09071
+          },
+          "fixed-medium": {
+            "fmPost": 0.00018,
+            "fmDecl": 0.00006,
+            "accuracy": 0.86664,
+            "brier": 0.09859
+          },
+          "random": {
+            "fmPost": 0.00041,
+            "fmDecl": 0.00018,
+            "accuracy": 0.8648,
+            "brier": 0.0972
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00024,
+            "accuracy": 0.89992,
+            "brier": 0.0742
+          },
+          "fixed-medium": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00024,
+            "accuracy": 0.88964,
+            "brier": 0.08324
+          },
+          "random": {
+            "fmPost": 0.00029,
+            "fmDecl": 0.00024,
+            "accuracy": 0.89904,
+            "brier": 0.07364
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0,
+            "fmDecl": 0,
+            "accuracy": 0.91428,
+            "brier": 0.06529
+          },
+          "fixed-medium": {
+            "fmPost": 0,
+            "fmDecl": 0,
+            "accuracy": 0.9052,
+            "brier": 0.07318
+          },
+          "random": {
+            "fmPost": 0.00029,
+            "fmDecl": 0.00018,
+            "accuracy": 0.9228,
+            "brier": 0.05758
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00047,
+              "lo": 0.00018,
+              "hi": 0.00082
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00047,
+              "lo": 0.00018,
+              "hi": 0.00082
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00029,
+              "lo": 0.00006,
+              "hi": 0.00059
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00029,
+              "lo": 0.00006,
+              "hi": 0.00059
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00082,
+              "lo": 0.00041,
+              "hi": 0.00129
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00065,
+              "lo": 0.00018,
+              "hi": 0.00112
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00077,
+              "lo": 0.00041,
+              "hi": 0.00118
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00071,
+              "lo": 0.00035,
+              "hi": 0.00117
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00136
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00065,
+              "lo": 0.00012,
+              "hi": 0.00113
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00135
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00065,
+              "lo": 0.00018,
+              "hi": 0.00117
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00135
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.0013
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00135
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00088,
+              "lo": 0.00047,
+              "hi": 0.00135
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed",
+          "decoupledVsBest": {
+            "point": 0.00055,
+            "lo": -0.00201,
+            "hi": 0.00282
+          },
+          "currentVsBest": {
+            "point": 0.00439,
+            "lo": 0.00204,
+            "hi": 0.00678
+          },
+          "currentVsDecoupled": {
+            "point": 0.00384,
+            "lo": 0.00302,
+            "hi": 0.00472
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00432,
+            "lo": -0.00552,
+            "hi": -0.00304
+          }
+        }
+      }
+    },
+    "M2a": {
+      "name": "hump-shaped score curves",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00136,
+            "accuracy": 0.85544,
+            "brier": 0.10881
+          },
+          "current": {
+            "fm": 0.0003,
+            "accuracy": 0.85128,
+            "brier": 0.11164,
+            "mastered": 0.04396
+          },
+          "decoupled": {
+            "fm": 0.00041,
+            "accuracy": 0.85544,
+            "brier": 0.10881,
+            "mastered": 0.064,
+            "brierAfterConfirm": 0.1086,
+            "confirmingQuestions": 0.3388
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00266,
+            "accuracy": 0.93076,
+            "brier": 0.05462
+          },
+          "current": {
+            "fm": 0.00059,
+            "accuracy": 0.92532,
+            "brier": 0.05831,
+            "mastered": 0.11556
+          },
+          "decoupled": {
+            "fm": 0.00083,
+            "accuracy": 0.93076,
+            "brier": 0.05462,
+            "mastered": 0.16092,
+            "brierAfterConfirm": 0.05422,
+            "confirmingQuestions": 0.847
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00302,
+            "accuracy": 0.95248,
+            "brier": 0.03568
+          },
+          "current": {
+            "fm": 0.00077,
+            "accuracy": 0.95204,
+            "brier": 0.03599,
+            "mastered": 0.15944
+          },
+          "decoupled": {
+            "fm": 0.00089,
+            "accuracy": 0.95248,
+            "brier": 0.03568,
+            "mastered": 0.20788,
+            "brierAfterConfirm": 0.03522,
+            "confirmingQuestions": 1.0928
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00302,
+            "accuracy": 0.95376,
+            "brier": 0.03407
+          },
+          "current": {
+            "fm": 0.00077,
+            "accuracy": 0.95424,
+            "brier": 0.03335,
+            "mastered": 0.16496
+          },
+          "decoupled": {
+            "fm": 0.00089,
+            "accuracy": 0.95376,
+            "brier": 0.03407,
+            "mastered": 0.21144,
+            "brierAfterConfirm": 0.03361,
+            "confirmingQuestions": 1.1108
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00018,
+            "fmDecl": 0,
+            "accuracy": 0.82252,
+            "brier": 0.12454
+          },
+          "fixed-medium": {
+            "fmPost": 0.00018,
+            "fmDecl": 0,
+            "accuracy": 0.83712,
+            "brier": 0.11337
+          },
+          "random": {
+            "fmPost": 0.0003,
+            "fmDecl": 0.00012,
+            "accuracy": 0.80988,
+            "brier": 0.13252
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00006,
+            "accuracy": 0.8782,
+            "brier": 0.08747
+          },
+          "fixed-medium": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00006,
+            "accuracy": 0.89764,
+            "brier": 0.07325
+          },
+          "random": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00012,
+            "accuracy": 0.86912,
+            "brier": 0.09247
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00012,
+            "fmDecl": 0.00012,
+            "accuracy": 0.9094,
+            "brier": 0.06567
+          },
+          "fixed-medium": {
+            "fmPost": 0.00012,
+            "fmDecl": 0.00012,
+            "accuracy": 0.92952,
+            "brier": 0.05035
+          },
+          "random": {
+            "fmPost": 0.00047,
+            "fmDecl": 0.0003,
+            "accuracy": 0.90576,
+            "brier": 0.06665
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00012,
+            "fmDecl": 0,
+            "accuracy": 0.92988,
+            "brier": 0.05157
+          },
+          "fixed-medium": {
+            "fmPost": 0.00012,
+            "fmDecl": 0,
+            "accuracy": 0.94952,
+            "brier": 0.03729
+          },
+          "random": {
+            "fmPost": 0.00024,
+            "fmDecl": 0,
+            "accuracy": 0.93144,
+            "brier": 0.04881
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00041,
+              "lo": 0.00012,
+              "hi": 0.00071
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00024,
+              "lo": 0.00006,
+              "hi": 0.00047
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.0003,
+              "lo": 0.00006,
+              "hi": 0.00059
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.0003,
+              "lo": 0.00006,
+              "hi": 0.00059
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00083,
+              "lo": 0.00042,
+              "hi": 0.0013
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00059,
+              "lo": 0.00018,
+              "hi": 0.00106
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00059,
+              "lo": 0.00024,
+              "hi": 0.00095
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00053,
+              "lo": 0.00024,
+              "hi": 0.00089
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00089,
+              "lo": 0.00047,
+              "hi": 0.00136
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00077,
+              "lo": 0.00035,
+              "hi": 0.00129
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00077,
+              "lo": 0.00036,
+              "hi": 0.0012
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00065,
+              "lo": 0.00024,
+              "hi": 0.00112
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00089,
+              "lo": 0.00047,
+              "hi": 0.00135
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00077,
+              "lo": 0.0003,
+              "hi": 0.00129
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00077,
+              "lo": 0.00041,
+              "hi": 0.00119
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00077,
+              "lo": 0.00041,
+              "hi": 0.00119
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01863,
+            "lo": -0.02016,
+            "hi": -0.01712
+          },
+          "currentVsBest": {
+            "point": -0.01494,
+            "lo": -0.01652,
+            "hi": -0.01344
+          },
+          "currentVsDecoupled": {
+            "point": 0.00368,
+            "lo": 0.00305,
+            "hi": 0.00432
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00544,
+            "lo": -0.00656,
+            "hi": -0.00424
+          }
+        }
+      }
+    },
+    "M2b": {
+      "name": "skill not binary (continuous ability)",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00047,
+            "accuracy": 0.85952,
+            "brier": 0.10468
+          },
+          "current": {
+            "fm": 0,
+            "accuracy": 0.85424,
+            "brier": 0.1081,
+            "mastered": 0.04416
+          },
+          "decoupled": {
+            "fm": 0,
+            "accuracy": 0.85952,
+            "brier": 0.10468,
+            "mastered": 0.05252,
+            "brierAfterConfirm": 0.1049,
+            "confirmingQuestions": 0.334
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00082,
+            "accuracy": 0.89884,
+            "brier": 0.07731
+          },
+          "current": {
+            "fm": 0.00006,
+            "accuracy": 0.89584,
+            "brier": 0.07993,
+            "mastered": 0.08384
+          },
+          "decoupled": {
+            "fm": 0.00006,
+            "accuracy": 0.89884,
+            "brier": 0.07731,
+            "mastered": 0.10148,
+            "brierAfterConfirm": 0.07769,
+            "confirmingQuestions": 0.6234
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00088,
+            "accuracy": 0.90836,
+            "brier": 0.06857
+          },
+          "current": {
+            "fm": 0.00006,
+            "accuracy": 0.90632,
+            "brier": 0.07017,
+            "mastered": 0.11012
+          },
+          "decoupled": {
+            "fm": 0.00006,
+            "accuracy": 0.90836,
+            "brier": 0.06857,
+            "mastered": 0.12296,
+            "brierAfterConfirm": 0.06901,
+            "confirmingQuestions": 0.7506
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00088,
+            "accuracy": 0.90928,
+            "brier": 0.06753
+          },
+          "current": {
+            "fm": 0.00006,
+            "accuracy": 0.90768,
+            "brier": 0.06861,
+            "mastered": 0.11228
+          },
+          "decoupled": {
+            "fm": 0.00006,
+            "accuracy": 0.90928,
+            "brier": 0.06753,
+            "mastered": 0.12456,
+            "brierAfterConfirm": 0.06797,
+            "confirmingQuestions": 0.7592
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0,
+            "fmDecl": 0,
+            "accuracy": 0.86964,
+            "brier": 0.09151
+          },
+          "fixed-medium": {
+            "fmPost": 0,
+            "fmDecl": 0,
+            "accuracy": 0.87596,
+            "brier": 0.08958
+          },
+          "random": {
+            "fmPost": 0.00006,
+            "fmDecl": 0.00006,
+            "accuracy": 0.80648,
+            "brier": 0.1361
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00024,
+            "fmDecl": 0,
+            "accuracy": 0.88772,
+            "brier": 0.07878
+          },
+          "fixed-medium": {
+            "fmPost": 0.00024,
+            "fmDecl": 0,
+            "accuracy": 0.89952,
+            "brier": 0.0746
+          },
+          "random": {
+            "fmPost": 0.00065,
+            "fmDecl": 0.00053,
+            "accuracy": 0.8494,
+            "brier": 0.10935
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00206,
+            "fmDecl": 0.00065,
+            "accuracy": 0.88628,
+            "brier": 0.08227
+          },
+          "fixed-medium": {
+            "fmPost": 0.00076,
+            "fmDecl": 0.00065,
+            "accuracy": 0.91872,
+            "brier": 0.06049
+          },
+          "random": {
+            "fmPost": 0.00194,
+            "fmDecl": 0.00159,
+            "accuracy": 0.87628,
+            "brier": 0.09333
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.01548,
+            "fmDecl": 0.0133,
+            "accuracy": 0.88644,
+            "brier": 0.08678
+          },
+          "fixed-medium": {
+            "fmPost": 0.00082,
+            "fmDecl": 0.00082,
+            "accuracy": 0.92688,
+            "brier": 0.05601
+          },
+          "random": {
+            "fmPost": 0.00294,
+            "fmDecl": 0.00265,
+            "accuracy": 0.89088,
+            "brier": 0.08385
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0,
+              "lo": 0,
+              "hi": 0
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0,
+              "lo": 0,
+              "hi": 0
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0,
+              "lo": 0,
+              "hi": 0
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0,
+              "lo": 0,
+              "hi": 0
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": -0.00018,
+              "lo": -0.00041,
+              "hi": 0
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed-medium",
+            "vsBest": {
+              "point": -0.00071,
+              "lo": -0.00112,
+              "hi": -0.00035
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": -0.00059,
+              "lo": -0.001,
+              "hi": -0.00029
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed-medium",
+            "vsBest": {
+              "point": -0.00076,
+              "lo": -0.00124,
+              "hi": -0.00035
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00006,
+              "lo": 0,
+              "hi": 0.00018
+            },
+            "comparator": "fixed-medium",
+            "vsBest": {
+              "point": -0.00076,
+              "lo": -0.00123,
+              "hi": -0.00035
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": 0.00272,
+            "lo": 0.00116,
+            "hi": 0.00434
+          },
+          "currentVsBest": {
+            "point": 0.00534,
+            "lo": 0.00381,
+            "hi": 0.00694
+          },
+          "currentVsDecoupled": {
+            "point": 0.00262,
+            "lo": 0.00199,
+            "hi": 0.00318
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.003,
+            "lo": -0.00404,
+            "hi": -0.002
+          }
+        }
+      }
+    },
+    "M3a": {
+      "name": "guess +0.15",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.01661,
+            "accuracy": 0.835,
+            "brier": 0.12845
+          },
+          "current": {
+            "fm": 0.0052,
+            "accuracy": 0.82972,
+            "brier": 0.13133,
+            "mastered": 0.06844
+          },
+          "decoupled": {
+            "fm": 0.00772,
+            "accuracy": 0.835,
+            "brier": 0.12845,
+            "mastered": 0.08916,
+            "brierAfterConfirm": 0.12712,
+            "confirmingQuestions": 0.5168
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.03695,
+            "accuracy": 0.8974,
+            "brier": 0.0843
+          },
+          "current": {
+            "fm": 0.01321,
+            "accuracy": 0.89284,
+            "brier": 0.0865,
+            "mastered": 0.15016
+          },
+          "decoupled": {
+            "fm": 0.01748,
+            "accuracy": 0.8974,
+            "brier": 0.0843,
+            "mastered": 0.19672,
+            "brierAfterConfirm": 0.08132,
+            "confirmingQuestions": 1.1368
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.04859,
+            "accuracy": 0.91052,
+            "brier": 0.07245
+          },
+          "current": {
+            "fm": 0.0183,
+            "accuracy": 0.9134,
+            "brier": 0.06848,
+            "mastered": 0.21596
+          },
+          "decoupled": {
+            "fm": 0.02327,
+            "accuracy": 0.91052,
+            "brier": 0.07245,
+            "mastered": 0.25928,
+            "brierAfterConfirm": 0.06863,
+            "confirmingQuestions": 1.4912
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.04999,
+            "accuracy": 0.91144,
+            "brier": 0.07143
+          },
+          "current": {
+            "fm": 0.01924,
+            "accuracy": 0.91448,
+            "brier": 0.06634,
+            "mastered": 0.22864
+          },
+          "decoupled": {
+            "fm": 0.02386,
+            "accuracy": 0.91144,
+            "brier": 0.07143,
+            "mastered": 0.26476,
+            "brierAfterConfirm": 0.06746,
+            "confirmingQuestions": 1.5224
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00339,
+            "fmDecl": 0,
+            "accuracy": 0.799,
+            "brier": 0.14071
+          },
+          "fixed-medium": {
+            "fmPost": 0.00339,
+            "fmDecl": 0,
+            "accuracy": 0.81848,
+            "brier": 0.1307
+          },
+          "random": {
+            "fmPost": 0.0031,
+            "fmDecl": 0.00047,
+            "accuracy": 0.78628,
+            "brier": 0.14878
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00783,
+            "fmDecl": 0.00275,
+            "accuracy": 0.84996,
+            "brier": 0.10777
+          },
+          "fixed-medium": {
+            "fmPost": 0.01006,
+            "fmDecl": 0.00275,
+            "accuracy": 0.86372,
+            "brier": 0.09934
+          },
+          "random": {
+            "fmPost": 0.00824,
+            "fmDecl": 0.00304,
+            "accuracy": 0.83204,
+            "brier": 0.11959
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.01082,
+            "fmDecl": 0.00555,
+            "accuracy": 0.88784,
+            "brier": 0.082
+          },
+          "fixed-medium": {
+            "fmPost": 0.01286,
+            "fmDecl": 0.00719,
+            "accuracy": 0.90092,
+            "brier": 0.07316
+          },
+          "random": {
+            "fmPost": 0.0114,
+            "fmDecl": 0.00614,
+            "accuracy": 0.86628,
+            "brier": 0.09751
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.01257,
+            "fmDecl": 0.00778,
+            "accuracy": 0.90768,
+            "brier": 0.06832
+          },
+          "fixed-medium": {
+            "fmPost": 0.01327,
+            "fmDecl": 0.00859,
+            "accuracy": 0.9222,
+            "brier": 0.05812
+          },
+          "random": {
+            "fmPost": 0.01403,
+            "fmDecl": 0.00936,
+            "accuracy": 0.88696,
+            "brier": 0.08286
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00772,
+              "lo": 0.00645,
+              "hi": 0.00902
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00462,
+              "lo": 0.00328,
+              "hi": 0.00606
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.0052,
+              "lo": 0.0042,
+              "hi": 0.00627
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.0052,
+              "lo": 0.00414,
+              "hi": 0.0063
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.01748,
+              "lo": 0.01557,
+              "hi": 0.01937
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00965,
+              "lo": 0.00767,
+              "hi": 0.01173
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.01321,
+              "lo": 0.01148,
+              "hi": 0.01482
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.01047,
+              "lo": 0.00875,
+              "hi": 0.01226
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.02327,
+              "lo": 0.0211,
+              "hi": 0.02552
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.01245,
+              "lo": 0.01002,
+              "hi": 0.01479
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.0183,
+              "lo": 0.01629,
+              "hi": 0.0203
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.01275,
+              "lo": 0.01068,
+              "hi": 0.01495
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.02386,
+              "lo": 0.02165,
+              "hi": 0.0262
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.01128,
+              "lo": 0.00869,
+              "hi": 0.01385
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.01924,
+              "lo": 0.01738,
+              "hi": 0.02128
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.01146,
+              "lo": 0.0093,
+              "hi": 0.01363
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01504,
+            "lo": -0.01722,
+            "hi": -0.01275
+          },
+          "currentVsBest": {
+            "point": -0.01284,
+            "lo": -0.01524,
+            "hi": -0.01061
+          },
+          "currentVsDecoupled": {
+            "point": 0.0022,
+            "lo": 0.001,
+            "hi": 0.00343
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00456,
+            "lo": -0.00652,
+            "hi": -0.00264
+          }
+        }
+      }
+    },
+    "M3b": {
+      "name": "slip +0.15",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00241,
+            "accuracy": 0.82332,
+            "brier": 0.13662
+          },
+          "current": {
+            "fm": 0.00053,
+            "accuracy": 0.81908,
+            "brier": 0.13928,
+            "mastered": 0.03792
+          },
+          "decoupled": {
+            "fm": 0.00065,
+            "accuracy": 0.82332,
+            "brier": 0.13662,
+            "mastered": 0.04984,
+            "brierAfterConfirm": 0.13658,
+            "confirmingQuestions": 0.318
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00477,
+            "accuracy": 0.88264,
+            "brier": 0.09584
+          },
+          "current": {
+            "fm": 0.00094,
+            "accuracy": 0.87944,
+            "brier": 0.09854,
+            "mastered": 0.08772
+          },
+          "decoupled": {
+            "fm": 0.00106,
+            "accuracy": 0.88264,
+            "brier": 0.09584,
+            "mastered": 0.11616,
+            "brierAfterConfirm": 0.09566,
+            "confirmingQuestions": 0.7092
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00541,
+            "accuracy": 0.90272,
+            "brier": 0.0766
+          },
+          "current": {
+            "fm": 0.00106,
+            "accuracy": 0.90208,
+            "brier": 0.07719,
+            "mastered": 0.11796
+          },
+          "decoupled": {
+            "fm": 0.00124,
+            "accuracy": 0.90272,
+            "brier": 0.0766,
+            "mastered": 0.14608,
+            "brierAfterConfirm": 0.07644,
+            "confirmingQuestions": 0.8838
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00553,
+            "accuracy": 0.90452,
+            "brier": 0.07414
+          },
+          "current": {
+            "fm": 0.00106,
+            "accuracy": 0.90464,
+            "brier": 0.07353,
+            "mastered": 0.12032
+          },
+          "decoupled": {
+            "fm": 0.00129,
+            "accuracy": 0.90452,
+            "brier": 0.07414,
+            "mastered": 0.14808,
+            "brierAfterConfirm": 0.07399,
+            "confirmingQuestions": 0.8964
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00029,
+            "fmDecl": 0,
+            "accuracy": 0.80124,
+            "brier": 0.14371
+          },
+          "fixed-medium": {
+            "fmPost": 0.00029,
+            "fmDecl": 0,
+            "accuracy": 0.8052,
+            "brier": 0.14047
+          },
+          "random": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.00006,
+            "accuracy": 0.78968,
+            "brier": 0.14851
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00088,
+            "fmDecl": 0.00012,
+            "accuracy": 0.83872,
+            "brier": 0.11976
+          },
+          "fixed-medium": {
+            "fmPost": 0.00088,
+            "fmDecl": 0.00012,
+            "accuracy": 0.85428,
+            "brier": 0.10788
+          },
+          "random": {
+            "fmPost": 0.00035,
+            "fmDecl": 0,
+            "accuracy": 0.83524,
+            "brier": 0.11926
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00124,
+            "fmDecl": 0.00077,
+            "accuracy": 0.85884,
+            "brier": 0.10635
+          },
+          "fixed-medium": {
+            "fmPost": 0.00118,
+            "fmDecl": 0.00082,
+            "accuracy": 0.87632,
+            "brier": 0.09277
+          },
+          "random": {
+            "fmPost": 0.00082,
+            "fmDecl": 0.00035,
+            "accuracy": 0.8652,
+            "brier": 0.09937
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.001,
+            "fmDecl": 0.00082,
+            "accuracy": 0.87844,
+            "brier": 0.09407
+          },
+          "fixed-medium": {
+            "fmPost": 0.00106,
+            "fmDecl": 0.00088,
+            "accuracy": 0.89688,
+            "brier": 0.07948
+          },
+          "random": {
+            "fmPost": 0.00088,
+            "fmDecl": 0.00059,
+            "accuracy": 0.88708,
+            "brier": 0.08424
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00065,
+              "lo": 0.00029,
+              "hi": 0.00106
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00041,
+              "lo": 0,
+              "hi": 0.00088
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00053,
+              "lo": 0.00023,
+              "hi": 0.00089
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00053,
+              "lo": 0.00023,
+              "hi": 0.00088
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00106,
+              "lo": 0.00059,
+              "hi": 0.00159
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00071,
+              "lo": 0.00018,
+              "hi": 0.00125
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00094,
+              "lo": 0.00053,
+              "hi": 0.00143
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00094,
+              "lo": 0.00047,
+              "hi": 0.00141
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00124,
+              "lo": 0.00076,
+              "hi": 0.00177
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00041,
+              "lo": -0.00018,
+              "hi": 0.001
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00106,
+              "lo": 0.00059,
+              "hi": 0.00159
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00071,
+              "lo": 0.00018,
+              "hi": 0.00124
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00129,
+              "lo": 0.00081,
+              "hi": 0.00188
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00041,
+              "lo": -0.00024,
+              "hi": 0.00111
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00106,
+              "lo": 0.00059,
+              "hi": 0.00159
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00047,
+              "lo": -0.00006,
+              "hi": 0.00106
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01204,
+            "lo": -0.01406,
+            "hi": -0.01005
+          },
+          "currentVsBest": {
+            "point": -0.00934,
+            "lo": -0.01148,
+            "hi": -0.00733
+          },
+          "currentVsDecoupled": {
+            "point": 0.0027,
+            "lo": 0.00188,
+            "hi": 0.00354
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.0032,
+            "lo": -0.00452,
+            "hi": -0.00184
+          }
+        }
+      }
+    },
+    "M4a": {
+      "name": "resumes overclaim",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00425,
+            "accuracy": 0.91344,
+            "brier": 0.07591
+          },
+          "current": {
+            "fm": 0.00059,
+            "accuracy": 0.91132,
+            "brier": 0.07735,
+            "mastered": 0.03612
+          },
+          "decoupled": {
+            "fm": 0.00088,
+            "accuracy": 0.91344,
+            "brier": 0.07591,
+            "mastered": 0.04816,
+            "brierAfterConfirm": 0.07518,
+            "confirmingQuestions": 0.2816
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00693,
+            "accuracy": 0.96476,
+            "brier": 0.03033
+          },
+          "current": {
+            "fm": 0.00142,
+            "accuracy": 0.96292,
+            "brier": 0.03164,
+            "mastered": 0.09092
+          },
+          "decoupled": {
+            "fm": 0.00156,
+            "accuracy": 0.96476,
+            "brier": 0.03033,
+            "mastered": 0.11504,
+            "brierAfterConfirm": 0.02924,
+            "confirmingQuestions": 0.6502
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00781,
+            "accuracy": 0.97712,
+            "brier": 0.01936
+          },
+          "current": {
+            "fm": 0.00171,
+            "accuracy": 0.97892,
+            "brier": 0.01728,
+            "mastered": 0.1222
+          },
+          "decoupled": {
+            "fm": 0.0019,
+            "accuracy": 0.97712,
+            "brier": 0.01936,
+            "mastered": 0.1416,
+            "brierAfterConfirm": 0.01817,
+            "confirmingQuestions": 0.7942
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00786,
+            "accuracy": 0.97788,
+            "brier": 0.0185
+          },
+          "current": {
+            "fm": 0.00176,
+            "accuracy": 0.97988,
+            "brier": 0.01605,
+            "mastered": 0.12436
+          },
+          "decoupled": {
+            "fm": 0.00195,
+            "accuracy": 0.97788,
+            "brier": 0.0185,
+            "mastered": 0.14292,
+            "brierAfterConfirm": 0.0173,
+            "confirmingQuestions": 0.801
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00029,
+            "fmDecl": 0,
+            "accuracy": 0.88688,
+            "brier": 0.08545
+          },
+          "fixed-medium": {
+            "fmPost": 0.00029,
+            "fmDecl": 0,
+            "accuracy": 0.8958,
+            "brier": 0.08014
+          },
+          "random": {
+            "fmPost": 0.00015,
+            "fmDecl": 0.0001,
+            "accuracy": 0.84648,
+            "brier": 0.10585
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00093,
+            "fmDecl": 0.00029,
+            "accuracy": 0.92064,
+            "brier": 0.05811
+          },
+          "fixed-medium": {
+            "fmPost": 0.00112,
+            "fmDecl": 0.00029,
+            "accuracy": 0.93492,
+            "brier": 0.04837
+          },
+          "random": {
+            "fmPost": 0.00068,
+            "fmDecl": 0.00024,
+            "accuracy": 0.90276,
+            "brier": 0.06985
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00132,
+            "fmDecl": 0.00073,
+            "accuracy": 0.94848,
+            "brier": 0.03806
+          },
+          "fixed-medium": {
+            "fmPost": 0.00137,
+            "fmDecl": 0.00083,
+            "accuracy": 0.96372,
+            "brier": 0.02733
+          },
+          "random": {
+            "fmPost": 0.00078,
+            "fmDecl": 0.00059,
+            "accuracy": 0.9374,
+            "brier": 0.04593
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00117,
+            "fmDecl": 0.00098,
+            "accuracy": 0.96428,
+            "brier": 0.02655
+          },
+          "fixed-medium": {
+            "fmPost": 0.00112,
+            "fmDecl": 0.00093,
+            "accuracy": 0.97828,
+            "brier": 0.01653
+          },
+          "random": {
+            "fmPost": 0.00122,
+            "fmDecl": 0.00068,
+            "accuracy": 0.95764,
+            "brier": 0.03148
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00088,
+              "lo": 0.00049,
+              "hi": 0.00132
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00073,
+              "lo": 0.00029,
+              "hi": 0.00117
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00059,
+              "lo": 0.00029,
+              "hi": 0.00093
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00059,
+              "lo": 0.00029,
+              "hi": 0.00093
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00156,
+              "lo": 0.00107,
+              "hi": 0.00214
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00088,
+              "lo": 0.00039,
+              "hi": 0.00142
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00142,
+              "lo": 0.00093,
+              "hi": 0.00195
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00117,
+              "lo": 0.00063,
+              "hi": 0.00171
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.0019,
+              "lo": 0.00132,
+              "hi": 0.00253
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00112,
+              "lo": 0.00054,
+              "hi": 0.00171
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00171,
+              "lo": 0.00117,
+              "hi": 0.00234
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00112,
+              "lo": 0.00059,
+              "hi": 0.00167
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00195,
+              "lo": 0.00137,
+              "hi": 0.00263
+            },
+            "comparator": "fixed-medium",
+            "vsBest": {
+              "point": 0.00083,
+              "lo": 0.00015,
+              "hi": 0.00156
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00176,
+              "lo": 0.00117,
+              "hi": 0.00234
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00107,
+              "lo": 0.00049,
+              "hi": 0.00166
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01804,
+            "lo": -0.01949,
+            "hi": -0.01649
+          },
+          "currentVsBest": {
+            "point": -0.01673,
+            "lo": -0.01829,
+            "hi": -0.01519
+          },
+          "currentVsDecoupled": {
+            "point": 0.00131,
+            "lo": 0.00046,
+            "hi": 0.00211
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00184,
+            "lo": -0.00296,
+            "hi": -0.00072
+          }
+        }
+      }
+    },
+    "M4b": {
+      "name": "resumes underclaim",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.00316,
+            "accuracy": 0.80104,
+            "brier": 0.13818
+          },
+          "current": {
+            "fm": 0.00068,
+            "accuracy": 0.77928,
+            "brier": 0.14949,
+            "mastered": 0.09568
+          },
+          "decoupled": {
+            "fm": 0.00077,
+            "accuracy": 0.80104,
+            "brier": 0.13818,
+            "mastered": 0.13444,
+            "brierAfterConfirm": 0.13824,
+            "confirmingQuestions": 0.752
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00547,
+            "accuracy": 0.9286,
+            "brier": 0.05788
+          },
+          "current": {
+            "fm": 0.00103,
+            "accuracy": 0.90732,
+            "brier": 0.07412,
+            "mastered": 0.2282
+          },
+          "decoupled": {
+            "fm": 0.00111,
+            "accuracy": 0.9286,
+            "brier": 0.05788,
+            "mastered": 0.31976,
+            "brierAfterConfirm": 0.0579,
+            "confirmingQuestions": 1.757
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00666,
+            "accuracy": 0.96472,
+            "brier": 0.02759
+          },
+          "current": {
+            "fm": 0.00128,
+            "accuracy": 0.95892,
+            "brier": 0.0324,
+            "mastered": 0.33532
+          },
+          "decoupled": {
+            "fm": 0.00128,
+            "accuracy": 0.96472,
+            "brier": 0.02759,
+            "mastered": 0.40736,
+            "brierAfterConfirm": 0.02761,
+            "confirmingQuestions": 2.2272
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00675,
+            "accuracy": 0.96656,
+            "brier": 0.02562
+          },
+          "current": {
+            "fm": 0.00128,
+            "accuracy": 0.96648,
+            "brier": 0.02517,
+            "mastered": 0.35352
+          },
+          "decoupled": {
+            "fm": 0.00137,
+            "accuracy": 0.96656,
+            "brier": 0.02562,
+            "mastered": 0.4122,
+            "brierAfterConfirm": 0.02565,
+            "confirmingQuestions": 2.2534
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00034,
+            "fmDecl": 0,
+            "accuracy": 0.802,
+            "brier": 0.14008
+          },
+          "fixed-medium": {
+            "fmPost": 0.00034,
+            "fmDecl": 0,
+            "accuracy": 0.8324,
+            "brier": 0.12423
+          },
+          "random": {
+            "fmPost": 0.00026,
+            "fmDecl": 0,
+            "accuracy": 0.76704,
+            "brier": 0.15871
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00051,
+            "fmDecl": 0,
+            "accuracy": 0.87016,
+            "brier": 0.09514
+          },
+          "fixed-medium": {
+            "fmPost": 0.0006,
+            "fmDecl": 0,
+            "accuracy": 0.897,
+            "brier": 0.07567
+          },
+          "random": {
+            "fmPost": 0.00026,
+            "fmDecl": 0.00017,
+            "accuracy": 0.85288,
+            "brier": 0.10382
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00068,
+            "fmDecl": 0.0006,
+            "accuracy": 0.91276,
+            "brier": 0.06395
+          },
+          "fixed-medium": {
+            "fmPost": 0.00077,
+            "fmDecl": 0.00077,
+            "accuracy": 0.94068,
+            "brier": 0.04412
+          },
+          "random": {
+            "fmPost": 0.00034,
+            "fmDecl": 0.00009,
+            "accuracy": 0.90544,
+            "brier": 0.06802
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00077,
+            "fmDecl": 0.00043,
+            "accuracy": 0.94308,
+            "brier": 0.04274
+          },
+          "fixed-medium": {
+            "fmPost": 0.00068,
+            "fmDecl": 0.00043,
+            "accuracy": 0.9662,
+            "brier": 0.02548
+          },
+          "random": {
+            "fmPost": 0.00034,
+            "fmDecl": 0.00026,
+            "accuracy": 0.93612,
+            "brier": 0.04674
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00077,
+              "lo": 0.00034,
+              "hi": 0.00128
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00051,
+              "lo": 0,
+              "hi": 0.00103
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00068,
+              "lo": 0.00025,
+              "hi": 0.0012
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00068,
+              "lo": 0.00026,
+              "hi": 0.00119
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00111,
+              "lo": 0.00052,
+              "hi": 0.00178
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00085,
+              "lo": 0.00025,
+              "hi": 0.00154
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00103,
+              "lo": 0.00051,
+              "hi": 0.00163
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00103,
+              "lo": 0.00043,
+              "hi": 0.00163
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00128,
+              "lo": 0.00068,
+              "hi": 0.00196
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00094,
+              "lo": 0.00026,
+              "hi": 0.00163
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00128,
+              "lo": 0.00068,
+              "hi": 0.00197
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.0012,
+              "lo": 0.0006,
+              "hi": 0.00189
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00137,
+              "lo": 0.00076,
+              "hi": 0.00207
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00103,
+              "lo": 0.00034,
+              "hi": 0.00178
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00128,
+              "lo": 0.00068,
+              "hi": 0.00197
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00103,
+              "lo": 0.00042,
+              "hi": 0.00172
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.0178,
+            "lo": -0.01967,
+            "hi": -0.0159
+          },
+          "currentVsBest": {
+            "point": -0.00155,
+            "lo": -0.00354,
+            "hi": 0.00054
+          },
+          "currentVsDecoupled": {
+            "point": 0.01625,
+            "lo": 0.01491,
+            "hi": 0.01765
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.02128,
+            "lo": -0.0234,
+            "hi": -0.01912
+          }
+        }
+      }
+    },
+    "M6": {
+      "name": "combined (M1a + M2a + M4a)",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.002,
+            "accuracy": 0.89288,
+            "brier": 0.09075
+          },
+          "current": {
+            "fm": 0.00054,
+            "accuracy": 0.89264,
+            "brier": 0.09141,
+            "mastered": 0.0244
+          },
+          "decoupled": {
+            "fm": 0.00068,
+            "accuracy": 0.89288,
+            "brier": 0.09075,
+            "mastered": 0.03496,
+            "brierAfterConfirm": 0.09052,
+            "confirmingQuestions": 0.1864
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.00533,
+            "accuracy": 0.93668,
+            "brier": 0.04986
+          },
+          "current": {
+            "fm": 0.0022,
+            "accuracy": 0.93504,
+            "brier": 0.05132,
+            "mastered": 0.06696
+          },
+          "decoupled": {
+            "fm": 0.00269,
+            "accuracy": 0.93668,
+            "brier": 0.04986,
+            "mastered": 0.08764,
+            "brierAfterConfirm": 0.04939,
+            "confirmingQuestions": 0.4604
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.00567,
+            "accuracy": 0.95344,
+            "brier": 0.03502
+          },
+          "current": {
+            "fm": 0.00244,
+            "accuracy": 0.9534,
+            "brier": 0.0346,
+            "mastered": 0.08808
+          },
+          "decoupled": {
+            "fm": 0.00279,
+            "accuracy": 0.95344,
+            "brier": 0.03502,
+            "mastered": 0.1136,
+            "brierAfterConfirm": 0.03451,
+            "confirmingQuestions": 0.5948
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.00567,
+            "accuracy": 0.95456,
+            "brier": 0.03348
+          },
+          "current": {
+            "fm": 0.00244,
+            "accuracy": 0.95512,
+            "brier": 0.03253,
+            "mastered": 0.08976
+          },
+          "decoupled": {
+            "fm": 0.00279,
+            "accuracy": 0.95456,
+            "brier": 0.03348,
+            "mastered": 0.11572,
+            "brierAfterConfirm": 0.03297,
+            "confirmingQuestions": 0.6054
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.0002,
+            "fmDecl": 0,
+            "accuracy": 0.86792,
+            "brier": 0.09689
+          },
+          "fixed-medium": {
+            "fmPost": 0.0002,
+            "fmDecl": 0,
+            "accuracy": 0.86484,
+            "brier": 0.09763
+          },
+          "random": {
+            "fmPost": 0.00029,
+            "fmDecl": 0.00015,
+            "accuracy": 0.8288,
+            "brier": 0.11692
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00088,
+            "fmDecl": 0.00015,
+            "accuracy": 0.89848,
+            "brier": 0.07285
+          },
+          "fixed-medium": {
+            "fmPost": 0.00093,
+            "fmDecl": 0.00015,
+            "accuracy": 0.90704,
+            "brier": 0.06725
+          },
+          "random": {
+            "fmPost": 0.00034,
+            "fmDecl": 0.0002,
+            "accuracy": 0.88232,
+            "brier": 0.0822
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00073,
+            "fmDecl": 0.00034,
+            "accuracy": 0.92676,
+            "brier": 0.05312
+          },
+          "fixed-medium": {
+            "fmPost": 0.00078,
+            "fmDecl": 0.00034,
+            "accuracy": 0.93772,
+            "brier": 0.04504
+          },
+          "random": {
+            "fmPost": 0.00034,
+            "fmDecl": 0.00024,
+            "accuracy": 0.91976,
+            "brier": 0.05769
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00024,
+            "fmDecl": 0.0002,
+            "accuracy": 0.94528,
+            "brier": 0.04049
+          },
+          "fixed-medium": {
+            "fmPost": 0.00034,
+            "fmDecl": 0.00024,
+            "accuracy": 0.95708,
+            "brier": 0.03154
+          },
+          "random": {
+            "fmPost": 0.00054,
+            "fmDecl": 0.0002,
+            "accuracy": 0.9438,
+            "brier": 0.04063
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00068,
+              "lo": 0.00034,
+              "hi": 0.00107
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00049,
+              "lo": 0.0002,
+              "hi": 0.00083
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00054,
+              "lo": 0.00024,
+              "hi": 0.00084
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00054,
+              "lo": 0.00024,
+              "hi": 0.00088
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00269,
+              "lo": 0.00201,
+              "hi": 0.00341
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00235,
+              "lo": 0.00161,
+              "hi": 0.00308
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.0022,
+              "lo": 0.0016,
+              "hi": 0.00283
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00205,
+              "lo": 0.00142,
+              "hi": 0.0027
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00279,
+              "lo": 0.00209,
+              "hi": 0.00357
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00244,
+              "lo": 0.00167,
+              "hi": 0.00318
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00244,
+              "lo": 0.00176,
+              "hi": 0.00313
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.0022,
+              "lo": 0.0015,
+              "hi": 0.00291
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00279,
+              "lo": 0.0021,
+              "hi": 0.00356
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00254,
+              "lo": 0.00181,
+              "hi": 0.00327
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00244,
+              "lo": 0.0018,
+              "hi": 0.00317
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00225,
+              "lo": 0.00156,
+              "hi": 0.00298
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01739,
+            "lo": -0.01888,
+            "hi": -0.01589
+          },
+          "currentVsBest": {
+            "point": -0.01593,
+            "lo": -0.01742,
+            "hi": -0.01446
+          },
+          "currentVsDecoupled": {
+            "point": 0.00146,
+            "lo": 0.00094,
+            "hi": 0.00197
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00164,
+            "lo": -0.00248,
+            "hi": -0.0008
+          }
+        }
+      }
+    },
+    "M7": {
+      "name": "good / bad day (within-session correlation)",
+      "variants": {
+        "5": {
+          "original": {
+            "fm": 0.01037,
+            "accuracy": 0.84772,
+            "brier": 0.11807
+          },
+          "current": {
+            "fm": 0.00275,
+            "accuracy": 0.84268,
+            "brier": 0.12145,
+            "mastered": 0.0652
+          },
+          "decoupled": {
+            "fm": 0.00393,
+            "accuracy": 0.84772,
+            "brier": 0.11807,
+            "mastered": 0.08612,
+            "brierAfterConfirm": 0.11724,
+            "confirmingQuestions": 0.4848
+          }
+        },
+        "10": {
+          "original": {
+            "fm": 0.02028,
+            "accuracy": 0.90632,
+            "brier": 0.07705
+          },
+          "current": {
+            "fm": 0.00715,
+            "accuracy": 0.904,
+            "brier": 0.07822,
+            "mastered": 0.14164
+          },
+          "decoupled": {
+            "fm": 0.00979,
+            "accuracy": 0.90632,
+            "brier": 0.07705,
+            "mastered": 0.18384,
+            "brierAfterConfirm": 0.07586,
+            "confirmingQuestions": 1.0196
+          }
+        },
+        "15": {
+          "original": {
+            "fm": 0.02432,
+            "accuracy": 0.91616,
+            "brier": 0.06807
+          },
+          "current": {
+            "fm": 0.00996,
+            "accuracy": 0.91724,
+            "brier": 0.06597,
+            "mastered": 0.19524
+          },
+          "decoupled": {
+            "fm": 0.01231,
+            "accuracy": 0.91616,
+            "brier": 0.06807,
+            "mastered": 0.22608,
+            "brierAfterConfirm": 0.06674,
+            "confirmingQuestions": 1.25
+          }
+        },
+        "20": {
+          "original": {
+            "fm": 0.02485,
+            "accuracy": 0.91708,
+            "brier": 0.06704
+          },
+          "current": {
+            "fm": 0.01061,
+            "accuracy": 0.9188,
+            "brier": 0.06429,
+            "mastered": 0.20216
+          },
+          "decoupled": {
+            "fm": 0.01272,
+            "accuracy": 0.91708,
+            "brier": 0.06704,
+            "mastered": 0.22816,
+            "brierAfterConfirm": 0.0657,
+            "confirmingQuestions": 1.2616
+          }
+        }
+      },
+      "baselines": {
+        "5": {
+          "fixed": {
+            "fmPost": 0.00188,
+            "fmDecl": 0,
+            "accuracy": 0.83692,
+            "brier": 0.11849
+          },
+          "fixed-medium": {
+            "fmPost": 0.00188,
+            "fmDecl": 0,
+            "accuracy": 0.84588,
+            "brier": 0.11316
+          },
+          "random": {
+            "fmPost": 0.00229,
+            "fmDecl": 0.00029,
+            "accuracy": 0.8148,
+            "brier": 0.13206
+          }
+        },
+        "10": {
+          "fixed": {
+            "fmPost": 0.00404,
+            "fmDecl": 0.00123,
+            "accuracy": 0.86248,
+            "brier": 0.1015
+          },
+          "fixed-medium": {
+            "fmPost": 0.00527,
+            "fmDecl": 0.00123,
+            "accuracy": 0.8792,
+            "brier": 0.08977
+          },
+          "random": {
+            "fmPost": 0.00416,
+            "fmDecl": 0.0017,
+            "accuracy": 0.86208,
+            "brier": 0.10128
+          }
+        },
+        "15": {
+          "fixed": {
+            "fmPost": 0.00662,
+            "fmDecl": 0.00346,
+            "accuracy": 0.8918,
+            "brier": 0.08257
+          },
+          "fixed-medium": {
+            "fmPost": 0.00691,
+            "fmDecl": 0.00428,
+            "accuracy": 0.90744,
+            "brier": 0.07065
+          },
+          "random": {
+            "fmPost": 0.00592,
+            "fmDecl": 0.00293,
+            "accuracy": 0.88672,
+            "brier": 0.08401
+          }
+        },
+        "20": {
+          "fixed": {
+            "fmPost": 0.00803,
+            "fmDecl": 0.00498,
+            "accuracy": 0.90488,
+            "brier": 0.07351
+          },
+          "fixed-medium": {
+            "fmPost": 0.00768,
+            "fmDecl": 0.00475,
+            "accuracy": 0.91984,
+            "brier": 0.06225
+          },
+          "random": {
+            "fmPost": 0.00791,
+            "fmDecl": 0.00451,
+            "accuracy": 0.90484,
+            "brier": 0.0725
+          }
+        }
+      },
+      "compare": {
+        "5": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00393,
+              "lo": 0.00303,
+              "hi": 0.00498
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00205,
+              "lo": 0.00141,
+              "hi": 0.00276
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00275,
+              "lo": 0.002,
+              "hi": 0.00357
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00275,
+              "lo": 0.00199,
+              "hi": 0.00355
+            },
+            "withinP3": true
+          }
+        },
+        "10": {
+          "decoupled": {
+            "fm": {
+              "point": 0.00979,
+              "lo": 0.00826,
+              "hi": 0.01134
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00574,
+              "lo": 0.00426,
+              "hi": 0.00726
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00715,
+              "lo": 0.00588,
+              "hi": 0.00842
+            },
+            "comparator": "fixed",
+            "vsBest": {
+              "point": 0.00592,
+              "lo": 0.00465,
+              "hi": 0.0072
+            },
+            "withinP3": true
+          }
+        },
+        "15": {
+          "decoupled": {
+            "fm": {
+              "point": 0.01231,
+              "lo": 0.01059,
+              "hi": 0.01403
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00639,
+              "lo": 0.0047,
+              "hi": 0.00818
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.00996,
+              "lo": 0.00844,
+              "hi": 0.0116
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00703,
+              "lo": 0.00544,
+              "hi": 0.00856
+            },
+            "withinP3": true
+          }
+        },
+        "20": {
+          "decoupled": {
+            "fm": {
+              "point": 0.01272,
+              "lo": 0.01098,
+              "hi": 0.01448
+            },
+            "comparator": "fixed-medium",
+            "vsBest": {
+              "point": 0.00504,
+              "lo": 0.00341,
+              "hi": 0.00674
+            },
+            "withinP3": true
+          },
+          "current": {
+            "fm": {
+              "point": 0.01061,
+              "lo": 0.00905,
+              "hi": 0.01215
+            },
+            "comparator": "random",
+            "vsBest": {
+              "point": 0.00609,
+              "lo": 0.0044,
+              "hi": 0.00767
+            },
+            "withinP3": true
+          }
+        },
+        "brier10": {
+          "comparator": "fixed-medium",
+          "decoupledVsBest": {
+            "point": -0.01272,
+            "lo": -0.01453,
+            "hi": -0.01078
+          },
+          "currentVsBest": {
+            "point": -0.01154,
+            "lo": -0.01336,
+            "hi": -0.00966
+          },
+          "currentVsDecoupled": {
+            "point": 0.00117,
+            "lo": 0.00019,
+            "hi": 0.00218
+          },
+          "accuracyCurrentVsDecoupled": {
+            "point": -0.00232,
+            "lo": -0.00388,
+            "hi": -0.0008
+          }
+        }
+      }
+    }
+  }
+}

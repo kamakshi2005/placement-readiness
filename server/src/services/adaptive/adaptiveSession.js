@@ -1,6 +1,7 @@
 // Phase 3 — adaptive sessions: start, choose + append the next question, and advance after each
 // answer (score now, update mastery, pick the next question or end).
 import InterviewSession from '../../models/InterviewSession.js';
+import Analysis from '../../models/Analysis.js';
 import Answer from '../../models/Answer.js';
 import SkillMastery from '../../models/SkillMastery.js';
 import { recomputeMastery, duplicateChecker } from '../mastery/masteryService.js';
@@ -14,6 +15,7 @@ import AnswerEvaluation from '../../models/AnswerEvaluation.js';
 import { probeAllowed, writeProbe, followUpQuestion } from '../followups/probe.js';
 import { ensureHints, chooseHint } from '../followups/hints.js';
 import { RETRY } from '../../config/followups.js';
+import { MASTERED_AT, CONFIRM } from '../../config/mastery.js';
 
 /** The student has used every active item of this (skill, level): write + check fresh ones for all levels */
 async function writeFreshItem(pick) {
@@ -53,16 +55,18 @@ async function seenQuestions(userId) {
 
 /**
  * Target skills for a new session: the JD's REQUIRED skills not yet mastered; if all are mastered,
- * the nice-to-have ones not yet mastered.
+ * the nice-to-have ones not yet mastered. Practice: "mastered" = confirmed, so likely-mastered skills get their
+ * confirming question; assessment (decoupled confirmation): skills at ≥ 95 % are already measured.
  */
-function chooseTargets(analysis, pOf) {
+function chooseTargets(analysis, pOf, goal = 'practice') {
   const all = (analysis.results || []).map((r) => ({
     skill: canonicalSkill(r.canonical || r.jdSkill),
     name: r.jdSkill,
     importance: r.importance,
   }));
   const unique = [...new Map(all.map((t) => [t.skill, t])).values()].map((t) => ({ ...t, pStart: pOf(t.skill) }));
-  const open = (imp) => unique.filter((t) => t.importance === imp && !pOf.confirmed(t.skill));
+  const measured = (t) => goal === 'assess' && !CONFIRM.inAssessment && t.pStart >= MASTERED_AT;
+  const open = (imp) => unique.filter((t) => t.importance === imp && !pOf.confirmed(t.skill) && !measured(t));
   return open('required').length ? open('required') : open('nice_to_have');
 }
 
@@ -131,7 +135,7 @@ export async function appendNext(sessionId, analyses) {
           break;
         }
       }
-      if (item || pass === 1) break;
+      if (item || pass === 1 || ad.noWrite) break; // demo sessions use the existing bank only
       // nothing in the bank: write a batch for this skill + the next most likely skills
       // the other skills most likely to be asked next (same priority as practice: required, weakest)
       const imp = (c) => ADAPTIVE.importance[c.importance] ?? 1;
@@ -174,14 +178,28 @@ export async function appendNext(sessionId, analyses) {
     return { appended: question };
   }
   const allMastered = candidates.every((c) => c.confirmed);
-  return { ended: allMastered ? 'All target skills are mastered.' : 'No more useful questions for the remaining skills in this session.' };
+  const allMeasured = ad.goal === 'assess' && !CONFIRM.inAssessment && candidates.every((c) => c.confirmed || c.p >= MASTERED_AT);
+  return {
+    ended: allMastered
+      ? 'All target skills are mastered.'
+      : allMeasured
+        ? 'All target skills are likely mastered (≥ 95 %). Each needs one confirming question, asked at the start of your next practice session, before it counts as mastered.'
+        : 'No more useful questions for the remaining skills in this session.',
+  };
 }
 
 /** Start an adaptive session for an analysis. */
-export async function startAdaptive({ user, analysis, analyses, goal, attemptNumber }) {
+export async function startAdaptive({ user, analysis, analyses, goal, attemptNumber, noWrite = false }) {
   const pOf = await masteryMap(user._id, analyses);
-  const targets = chooseTargets(analysis, pOf);
-  if (!targets.length) throw httpError(409, 'All skills from this job description are already mastered.');
+  const targets = chooseTargets(analysis, pOf, goal);
+  if (!targets.length) {
+    throw httpError(
+      409,
+      goal === 'assess'
+        ? 'All skills from this job description are already mastered or likely mastered. Start a practice session to confirm the likely-mastered ones.'
+        : 'All skills from this job description are already mastered.'
+    );
+  }
 
   const session = await InterviewSession.create({
     user: user._id,
@@ -191,16 +209,48 @@ export async function startAdaptive({ user, analysis, analyses, goal, attemptNum
     preset: 'adaptive',
     attemptNumber,
     questions: [],
-    adaptive: { goal, maxQuestions: ADAPTIVE.maxQuestions, targets, stopped: [] },
+    adaptive: { goal, maxQuestions: ADAPTIVE.maxQuestions, targets, stopped: [], ...(noWrite && { noWrite: true }) },
     scoring: { status: 'running', total: 0, done: 0, startedAt: new Date() }, // scored answer by answer
     config: { genModel: modelInfo('questions').genModel, promptVersion: `${BANK.promptVersion}/${BANK.rubricVersion}` },
   });
-  const first = await appendNext(session._id, analyses);
-  if (first.ended) {
-    await InterviewSession.deleteOne({ _id: session._id });
-    throw httpError(503, `Could not prepare a question: ${first.ended}`);
-  }
+  // Phase 6: the first question is chosen (and, if the bank is empty, written) by the adaptive_step job
   return session;
+}
+
+/**
+ * Phase 6 job handler (adaptive_step): score the answer just given, update mastery and append the next question
+ * (or end), or, with `decline`, show the feedback of a declined retry offer and move on. The result is stored on
+ * the session (adaptive.lastResult) for the client's next /current poll.
+ */
+export async function runAdaptiveStep(sessionId) {
+  const session = await InterviewSession.findById(sessionId).select('status mode user currentIndex adaptive.pendingRetry questions.index').lean();
+  if (!session || session.status !== 'in_progress' || session.mode !== 'adaptive') return { skipped: 'not in progress' };
+  // only act when the session is waiting for a step (a late duplicate job must not append a 2nd question)
+  if (session.currentIndex < session.questions.length) return { skipped: 'a question is already waiting' };
+  // the decision comes from the session itself, not the job payload: a declined retry offer -> feedback + next
+  const decline = !!session.adaptive?.pendingRetry?.declinedAt;
+  const analyses = await Analysis.find({ user: session.user }).select('createdAt results.jdSkill results.canonical results.status').lean();
+  let r;
+  if (decline) r = await resolveRetry(sessionId, false, analyses);
+  else {
+    if (session.adaptive?.pendingRetry) return { skipped: 'retry offer pending' };
+    r = await advanceAdaptive(sessionId, analyses);
+  }
+  if (!r) return { skipped: 'nothing to do' };
+  const lastResult = {
+    at: new Date(),
+    retryOffered: !!r.retryOffered,
+    ended: r.ended || null,
+    masteryChange: r.masteryChange || [],
+    cards: (r.cards || []).map((c) => ({ questionIndex: c.answer.questionIndex })),
+  };
+  await InterviewSession.updateOne({ _id: sessionId }, { $set: { 'adaptive.lastResult': lastResult } });
+  return { ended: lastResult.ended, retryOffered: lastResult.retryOffered };
+}
+
+/** Feedback card data (answer + evaluation) for a stored lastResult card */
+export async function cardFor(sessionId, questionIndex) {
+  return answerWithEvaluation(sessionId, questionIndex);
 }
 
 const advancing = new Map(); // sessionId -> promise (one advance at a time per session)

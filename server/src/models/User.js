@@ -11,6 +11,9 @@ const userSchema = new mongoose.Schema(
     // Evaluation study group, set by an admin. null = not in the study (free practice).
     // A = general-mode practice, B = targeted practice (Module 5).
     studyGroup: { type: String, enum: ['A', 'B', null], default: null },
+    // Phase 6 demo: a temporary account made by "Try the demo" (fictional seed data), deleted after demoExpiresAt
+    isDemo: { type: Boolean, default: false },
+    demoExpiresAt: Date,
   },
   { timestamps: true }
 );

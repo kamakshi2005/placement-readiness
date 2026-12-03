@@ -6,6 +6,7 @@ import User from '../models/User.js';
 import InterviewSession from '../models/InterviewSession.js';
 import { MODEL_LIMITS } from '../config/models.js';
 import Item from '../models/Item.js';
+import Job from '../models/Job.js';
 import { usageReport, dayKey, resetInWords } from '../services/aiQuota.js';
 import { llmMode } from '../services/llmRecorder.js';
 
@@ -68,6 +69,16 @@ router.get(
       }),
       recentFailures: failed.map((f) => ({ skill: f.skill, level: f.level, notes: f.quality?.notes })),
     });
+  })
+);
+
+// GET /api/admin/jobs — Phase 6 job queue: counts per type and status, and the latest failures
+router.get(
+  '/jobs',
+  asyncHandler(async (req, res) => {
+    const counts = await Job.aggregate([{ $group: { _id: { type: '$type', status: '$status' }, n: { $sum: 1 } } }]);
+    const failures = await Job.find({ status: { $in: ['failed', 'waiting_quota'] } }).sort({ updatedAt: -1 }).limit(10).select('type status lastError attempts updatedAt runAt').lean();
+    res.json({ counts: counts.map((c) => ({ type: c._id.type, status: c._id.status, n: c.n })), failures });
   })
 );
 

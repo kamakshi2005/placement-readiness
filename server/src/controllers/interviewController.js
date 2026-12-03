@@ -2,14 +2,12 @@ import mongoose from 'mongoose';
 import Analysis from '../models/Analysis.js';
 import InterviewSession from '../models/InterviewSession.js';
 import Answer from '../models/Answer.js';
-import { PRESETS, TIME_LIMITS, GRACE_SEC, GAP_SHARE, MAX_ANSWER_CHARS } from '../config/interview.js';
-import { buildPlan } from '../services/interviewPlanner.js';
-import { generateQuestions, QUESTION_PROMPT_VERSION, QUESTION_TEMPERATURE } from '../services/questionGenerator.js';
-import { modelInfo } from '../services/llm.js';
+import { PRESETS, GRACE_SEC, MAX_ANSWER_CHARS } from '../config/interview.js';
 import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import { normalizeKeyPoints } from '../services/questionGenerator.js';
 import { queueSessionScoring } from '../services/scoring/evaluateSession.js';
-import { startAdaptive, advanceAdaptive, resolveRetry } from '../services/adaptive/adaptiveSession.js';
+import { startAdaptive, resolveRetry, cardFor } from '../services/adaptive/adaptiveSession.js';
+import { enqueue, jobForKey, retryJob, jobView } from '../services/jobs/queue.js';
 import SkillMastery from '../models/SkillMastery.js';
 import { probeAllowed, writeProbe, followUpQuestion } from '../services/followups/probe.js';
 import { withSessionLock } from '../services/sessionLock.js';
@@ -157,7 +155,7 @@ async function advanceSession(session, idx) {
     session.completedAt = now;
     // Phase 1: score the finished interview in the background (only the request that
     // actually completed it starts scoring, so a double submit can't start it twice)
-    if (res.modifiedCount) queueSessionScoring(session._id);
+    if (res.modifiedCount) await queueSessionScoring(session._id);
   }
 }
 
@@ -196,18 +194,20 @@ async function maybeInsertFollowUp(session, idx, { text, status }) {
  * longer than the time limit (+ grace), the question is recorded as timed out and the next
  * one is served — so refreshing or leaving the page never resets or pauses the timer.
  */
-async function currentPayload(session) {
-  let lastResult = null; // adaptive: the answer just scored + mastery change
+async function currentPayload(session, { retry = false } = {}) {
   while (session.status === 'in_progress') {
     // Practice (Phase 4): a hint + second attempt is on offer -> wait for the student's choice
     if (session.mode === 'adaptive' && session.adaptive?.pendingRetry && session.currentIndex >= session.questions.length) {
-      return { status: 'in_progress', total: session.questions.length, retryOffer: await retryOfferView(session), ...(await adaptiveExtras(session, lastResult)) };
+      // declined: the step job prepares the first attempt's feedback and the next question
+      if (session.adaptive.pendingRetry.declinedAt) {
+        return { status: 'in_progress', total: session.questions.length, working: await stepWork(session, { retry }), ...(await adaptiveExtras(session)) };
+      }
+      return { status: 'in_progress', total: session.questions.length, retryOffer: await retryOfferView(session), ...(await adaptiveExtras(session)) };
     }
-    // Adaptive: the current question was answered -> score it now and append the next one (or end)
+    // Adaptive: the current question was answered -> the adaptive_step JOB scores it and appends the next one
+    // (or ends the session). Phase 6: the request never waits for the AI; the client polls this endpoint.
     if (session.mode === 'adaptive' && session.currentIndex >= session.questions.length) {
-      lastResult = await advanceAdaptive(session._id, await userAnalyses(session.user));
-      session = await InterviewSession.findById(session._id);
-      continue;
+      return { status: 'in_progress', total: session.questions.length, working: await stepWork(session, { retry }), ...(await adaptiveExtras(session)) };
     }
     const idx = session.currentIndex;
     const q = session.questions[idx];
@@ -238,23 +238,55 @@ async function currentPayload(session) {
         ...(session.mode === 'adaptive' && { reason: q.selection?.reason, skill: q.skills[0] }),
       },
       remainingSec: Math.max(0, Math.round(q.timeLimitSec - elapsed)),
-      ...(await adaptiveExtras(session, lastResult)),
+      ...(await adaptiveExtras(session)),
     };
   }
-  return { status: session.status, total: session.questions.length, ...(await adaptiveExtras(session, lastResult)) };
+  return { status: session.status, total: session.questions.length, ...(await adaptiveExtras(session)) };
 }
 
-/** Adaptive payload parts: mastery of the targets, and (practice only) feedback on the last answer */
-async function adaptiveExtras(session, lastResult) {
+/**
+ * Phase 6: make sure the adaptive step job for this session exists (one active job per session) and say how it
+ * is doing. `retry` re-queues a failed / quota-parked job (the student pressed "try again").
+ */
+async function stepWork(session, { retry = false } = {}) {
+  const key = `step:${session._id}`;
+  let job = await jobForKey(key);
+  // a finished job belongs to an EARLIER step if the session still waits: start a new one
+  const stale = job && job.status === 'done';
+  if (!job || stale) job = await enqueue('adaptive_step', { sessionId: String(session._id) }, { key, user: session.user });
+  else if (retry && ['failed', 'waiting_quota'].includes(job.status)) job = (await retryJob(job._id)) || job;
+  const first = session.questions.length === 0;
+  const message =
+    session.adaptive?.pendingRetry?.declinedAt && !['failed', 'waiting_quota'].includes(job.status)
+      ? 'Preparing your feedback…'
+      : job.status === 'failed'
+      ? `Something went wrong: ${job.lastError || 'unknown error'}`
+      : job.status === 'waiting_quota'
+        ? job.lastError || 'Waiting for the daily AI limit to reset.'
+        : first
+          ? 'Choosing your first question… (usually a few seconds; up to ~1 min if new questions must be written)'
+          : session.adaptive?.goal === 'practice'
+            ? 'Scoring your answer… usually 5–20 s.'
+            : 'Scoring your answer and choosing the next question… usually 5–20 s.';
+  return { job: jobView(job), message, canRetry: ['failed', 'waiting_quota'].includes(job.status) };
+}
+
+/**
+ * Adaptive payload parts: mastery of the targets, and the result of the last step (stored by the job):
+ * mastery change for both goals; feedback cards in practice only (assessment gives none until the end).
+ * A retry offer shows no feedback yet: the key points would give the second attempt away.
+ */
+async function adaptiveExtras(session) {
   if (session.mode !== 'adaptive') return {};
   const out = { adaptive: await adaptiveView(session) };
-  // practice shows feedback right away (assessment gives none until the end); a retry offer shows
-  // no feedback yet: the key points would give the second attempt away
-  if (lastResult && !lastResult.retryOffered) {
+  const lr = session.adaptive?.lastResult;
+  if (lr && !lr.retryOffered) {
+    const cards = session.adaptive.goal === 'practice' ? await Promise.all((lr.cards || []).map((c) => cardFor(session._id, c.questionIndex))) : [];
     out.lastResult = {
-      masteryChange: lastResult.masteryChange,
-      ended: lastResult.ended,
-      ...(session.adaptive.goal === 'practice' && lastResult.cards?.length && { cards: lastResult.cards.map((c) => feedbackCard(session, c)) }),
+      id: new Date(lr.at).getTime(), // the client shows each step's feedback once
+      masteryChange: lr.masteryChange,
+      ended: lr.ended,
+      ...(cards.length && { cards: cards.filter((c) => c.answer).map((c) => feedbackCard(session, c)) }),
     };
   }
   return out;
@@ -314,8 +346,11 @@ export async function startInterview(req, res) {
         analyses: await userAnalyses(req.user._id),
         goal,
         attemptNumber: (await InterviewSession.countDocuments({ user: req.user._id })) + 1,
+        noWrite: !!req.user.isDemo, // demo: existing bank items only (lite models only)
       });
-      return res.status(201).json({ session: { _id: session._id, mode: 'adaptive', goal, total: 1 } });
+      // the first question is chosen by the adaptive_step job; queue it now so it is ready sooner
+      await enqueue('adaptive_step', { sessionId: String(session._id) }, { key: `step:${session._id}`, user: req.user._id });
+      return res.status(201).json({ session: { _id: session._id, mode: 'adaptive', goal, total: 0 } });
     } catch (e) {
       if (e.code === 11000) throw httpError(409, 'You already have an interview in progress.');
       throw e;
@@ -349,48 +384,23 @@ export async function startInterview(req, res) {
   // Study participants always get the short study preset, so both groups are comparable
   const preset = group ? 'study' : PRESETS[req.body.preset] ? req.body.preset : 'standard';
 
-  // ---- Plan (code) + texts (LLM) ----
-  const { plan, counts } = buildPlan({ analysis, mode, preset });
-  const earlier = await InterviewSession.find({ user: req.user._id, analysis: analysis._id }).select('questions.text').lean();
-  const previousQuestions = earlier.flatMap((s) => s.questions.map((q) => q.text)).slice(-30);
-
-  const { questions: written, meta: qMeta } = await generateQuestions({ plan, analysis, previousQuestions });
-
-  try {
-    const session = await InterviewSession.create({
-      user: req.user._id,
-      analysis: analysis._id,
-      phase,
-      mode,
-      studyGroup: group,
-      preset,
-      counts,
-      attemptNumber: (await InterviewSession.countDocuments({ user: req.user._id })) + 1,
-      questions: plan.map((p, i) => ({ ...p, text: written[i].text, reference: written[i].reference })),
-      config: {
-        genModel: modelInfo('questions').genModel,
-        questionModelVersion: qMeta.modelVersion, // the model that actually wrote them
-        ...(qMeta.repair && { repair: qMeta.repair }),
-        promptVersion: QUESTION_PROMPT_VERSION,
-        temperature: QUESTION_TEMPERATURE,
-        gapShare: GAP_SHARE,
-        timeLimits: TIME_LIMITS,
-        graceSec: GRACE_SEC,
-      },
-    });
-    res.status(201).json({ session: { _id: session._id, phase, mode, preset, total: session.questions.length } });
-  } catch (e) {
-    // unique "one in-progress interview" index: a second start raced this one
-    if (e.code === 11000) throw httpError(409, 'You already have an interview in progress.');
-    throw e;
-  }
+  // ---- Plan (code) + texts (LLM): Phase 6 runs this as a job (writing takes 15–90 s). The client polls
+  // GET /api/jobs/:id and opens the interview when the job's result has the sessionId.
+  if (req.user.isDemo) throw httpError(403, 'The demo cannot start fixed interviews (they use the scarce daily AI quota). Try adaptive practice or assessment instead.');
+  const job = await enqueue(
+    'questions',
+    { userId: String(req.user._id), analysisId: String(analysis._id), phase, mode, group, preset },
+    { key: `start:${req.user._id}`, user: req.user._id, maxAttempts: 2 }
+  );
+  res.status(202).json({ job: jobView(job) });
 }
 
 // GET /api/interviews/:id/current
 export async function getCurrent(req, res) {
   const first = await loadOwnSession(req);
   // same lock as submitting: a refresh while a follow-up is being written waits for it
-  res.json(await withSessionLock(first._id, async () => currentPayload(await InterviewSession.findById(first._id))));
+  const retry = req.query.retry === '1' && first.user.equals(req.user._id);
+  res.json(await withSessionLock(first._id, async () => currentPayload(await InterviewSession.findById(first._id), { retry })));
 }
 
 // POST /api/interviews/:id/answer  { index, text, action: 'submit' | 'skip' | 'timeout' }
@@ -419,6 +429,10 @@ export async function submitAnswer(req, res) {
     else status = text.trim() ? 'answered' : 'skipped';
 
     await saveAnswer(session, idx, { text, status });
+    if (session.mode === 'adaptive') {
+      await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
+      session.adaptive.lastResult = undefined;
+    }
     // Phase 4, fixed interviews: maybe a probing follow-up right after this question (assessment
     // sessions do this in the adaptive engine, after scoring the answer)
     if (session.mode !== 'adaptive' && (await maybeInsertFollowUp(session, idx, { text, status }))) {
@@ -439,18 +453,15 @@ export async function answerRetryOffer(req, res) {
   const out = await withSessionLock(first._id, async () => {
     const session = await InterviewSession.findById(first._id);
     if (session.status !== 'in_progress' || !session.adaptive?.pendingRetry) return { stale: true, current: await currentPayload(session) };
-    const lastResult = await resolveRetry(session._id, !!req.body.accept, await userAnalyses(session.user));
-    const fresh = await InterviewSession.findById(session._id);
-    return lastResult ? { ...(await currentPayloadAfter(fresh, lastResult)) } : await currentPayload(fresh);
+    if (req.body.accept) await resolveRetry(session._id, true, await userAnalyses(session.user)); // quick: appends the retry
+    else {
+      // declining shows the first attempt's feedback and moves on: the adaptive_step job does that (may write items)
+      await InterviewSession.updateOne({ _id: session._id, 'adaptive.pendingRetry': { $exists: true } }, { $set: { 'adaptive.pendingRetry.declinedAt': new Date() } });
+    }
+    return currentPayload(await InterviewSession.findById(session._id));
   });
   if (out.stale) return res.status(409).json({ message: 'That offer was already answered', current: out.current });
   res.json(out);
-}
-
-/** currentPayload, carrying the feedback of a declined retry offer */
-async function currentPayloadAfter(session, lastResult) {
-  const payload = await currentPayload(session);
-  return { ...payload, ...(await adaptiveExtras(session, lastResult)) };
 }
 
 // POST /api/interviews/:id/abandon — remaining questions are stored as "not_reached"
@@ -480,7 +491,7 @@ export async function abandonInterview(req, res) {
     { _id: session._id, status: 'in_progress' },
     { $set: { status: 'abandoned', completedAt: new Date() }, $unset: { 'adaptive.pendingRetry': 1 } }
   );
-  if (upd.modifiedCount) queueSessionScoring(session._id); // answered questions still get scored
+  if (upd.modifiedCount) await queueSessionScoring(session._id); // answered questions still get scored
   res.json({ status: 'abandoned' });
 }
 

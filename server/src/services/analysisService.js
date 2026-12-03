@@ -18,9 +18,17 @@ export function getThresholds() {
 // Embedding models have an input limit (~2048 tokens); whole-document similarity only needs the gist
 const DOC_EMBED_CHARS = 6000;
 
-export async function runAnalysis({ user, resumeText: rawResume, resumeFileName, jdText, jdTitle }) {
-  // 1. Privacy: redact BEFORE anything is sent to the LLM or stored
-  const { text: resumeText, counts: redactions } = redactPII(rawResume, { name: user.name });
+/** Privacy step, run in the upload request: only the REDACTED text is queued, sent to the LLM or stored */
+export function redactResume(rawResume, user) {
+  const { text, counts } = redactPII(rawResume, { name: user.name });
+  return { resumeText: text, redactions: counts };
+}
+
+/**
+ * Run one analysis (job handler, Phase 6). `resumeText` must already be redacted (redactResume).
+ * @param userId owner
+ */
+export async function runAnalysis({ userId, resumeText, redactions, resumeFileName, jdText, jdTitle }) {
 
   // 2. Skill extraction (cached by hash of text + model + prompt version)
   const [resume, jd] = await Promise.all([extractResumeSkills(resumeText), extractJdSkills(jdText)]);
@@ -40,7 +48,7 @@ export async function runAnalysis({ user, resumeText: rawResume, resumeFileName,
   ]);
 
   return Analysis.create({
-    user: user._id,
+    user: userId,
     jdTitle: jdTitle || undefined,
     jdText,
     resumeFileName,

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { protect } from '../middleware/auth.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { aiLimiter } from '../middleware/security.js';
 import { createAnalysis, listAnalyses, getAnalysis } from '../controllers/analysisController.js';
 
 // Keep the upload in memory: we only need its text, the file itself is never saved
@@ -28,7 +29,7 @@ function uploadResume(req, res, next) {
 const router = Router();
 router.use(protect); // every analysis route needs a logged-in user
 
-router.post('/', uploadResume, asyncHandler(createAnalysis));
+router.post('/', aiLimiter, uploadResume, asyncHandler(createAnalysis));
 router.get('/', asyncHandler(listAnalyses));
 router.get('/:id', asyncHandler(getAnalysis));
 

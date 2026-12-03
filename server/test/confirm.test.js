@@ -54,8 +54,9 @@ test('selection asks the confirming question first (hard), most important skill 
     { skill: 'b', name: 'B', importance: 'nice_to_have', p: 0.97, askedThisSession: 1, confirmed: false },
     { skill: 'c', name: 'C', importance: 'required', p: 0.96, askedThisSession: 1, confirmed: false },
   ];
-  for (const goal of ['assess', 'practice']) {
-    const pick = selectNext({ goal, skills });
+  // practice (decoupled default) and assessment with the 2026-12-02 rule
+  for (const [goal, confirmInAssessment] of [['practice', false], ['assess', true]]) {
+    const pick = selectNext({ goal, skills, confirmInAssessment });
     assert.equal(pick.skill, 'c');
     assert.equal(pick.level, 'hard');
     assert.equal(pick.confirming, true);
@@ -70,5 +71,21 @@ test('confirmed skills are not asked; without the confirmed field P ≥ 95 % cou
 });
 
 test('the per-skill cap also limits confirming questions', () => {
-  assert.equal(selectNext({ goal: 'assess', skills: [{ skill: 'x', name: 'X', importance: 'required', p: 0.97, askedThisSession: 4, confirmed: false }] }), null);
+  assert.equal(selectNext({ goal: 'practice', skills: [{ skill: 'x', name: 'X', importance: 'required', p: 0.97, askedThisSession: 4, confirmed: false }] }), null);
+});
+
+test('decoupled (default): an assessment does not ask confirming questions; P ≥ 95 % counts as measured', () => {
+  const skills = [
+    { skill: 'a', name: 'A', importance: 'required', p: 0.4, askedThisSession: 1, confirmed: false },
+    { skill: 'c', name: 'C', importance: 'required', p: 0.96, askedThisSession: 1, confirmed: false },
+  ];
+  const pick = selectNext({ goal: 'assess', skills });
+  assert.equal(pick.skill, 'a');
+  assert.ok(!pick.confirming);
+  assert.equal(selectNext({ goal: 'assess', skills: [skills[1]] }), null);
+  // the next practice session asks it first
+  const p = selectNext({ goal: 'practice', skills });
+  assert.equal(p.skill, 'c');
+  assert.equal(p.confirming, true);
+  assert.match(p.reason, /not yet confirmed/);
 });

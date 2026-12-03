@@ -84,7 +84,12 @@ const interviewSessionSchema = new mongoose.Schema(
         stopped: [{ _id: false, skill: String, name: String, reason: String }], // "study first" etc.
         endReason: String,
         // Phase 4 (practice): a hint + second attempt is on offer for the answer at parentIndex
-        pendingRetry: { type: { parentIndex: Number, keyPointId: String, hint: String, hintSource: String, offeredAt: Date }, default: undefined },
+        pendingRetry: { type: { parentIndex: Number, keyPointId: String, hint: String, hintSource: String, offeredAt: Date, declinedAt: Date }, default: undefined },
+        // Phase 6: the result of the last adaptive step (written by the adaptive_step job, read by /current):
+        // { at, retryOffered, ended, masteryChange: [...], cards: [{ questionIndex }] }
+        lastResult: { type: mongoose.Schema.Types.Mixed, default: undefined },
+        // Phase 6 demo: never write new bank items (flash) in this session; use the existing bank only
+        noWrite: { type: Boolean, default: undefined },
       },
       default: undefined,
     },

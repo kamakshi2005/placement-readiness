@@ -54,9 +54,13 @@ const skillsFor = (p, asked, extra = {}) =>
  * @param estParams  Map item id -> {guess, slip} (adaptive-est only)
  * @param confirmRule  EXPLORATORY (post hoc, 2026-12-02): adaptive selection uses the confirmation rule
  *                     (decision.js). Declared-mastery metrics (fmDecl*) are computed for every policy either way.
+ * @param postConfirm  EXPLORATORY (2026-12-03, "decoupled" variant): at each recorded budget, on a copy of the
+ *                     state, every skill with P >= 95 % that is not yet confirmed gets ONE hard confirming question
+ *                     (the start of the next practice session; no learning in study A), then the rule decides.
+ *                     Recorded as fmPostNum / declaredPost / brierPost; the assessment itself is unchanged.
  * @returns per-student arrays at each budget + per-step mean Brier + descriptive counts
  */
-export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10, confirmRule = false }) {
+export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10, confirmRule = false, postConfirm = false }) {
   const maxB = Math.max(...budgets);
   const at = Object.fromEntries(
     budgets.map((b) => [
@@ -71,6 +75,10 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         fmDen: new Float64Array(N),
         fmDeclNum: new Float64Array(N), // declared mastered by the confirmation rule, truly not mastered
         declared: new Float64Array(N), // share of skills declared mastered by the rule
+        fmPostNum: new Float64Array(N), // postConfirm: declared mastered after the confirming question, truly not
+        declaredPost: new Float64Array(N),
+        brierPost: new Float64Array(N),
+        confirmAsked: new Float64Array(N), // confirming questions asked
       },
     ])
   );
@@ -101,7 +109,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
       if (!ended) {
         if (policy === 'adaptive' || policy === 'adaptive-est') {
           const extra = confirmRule ? Object.fromEntries(confirmed.map((c, k) => [k, { confirmed: c }])) : {};
-          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked, extra) });
+          // confirmRule = the 2026-12-02 version (confirming question INSIDE the assessment)
+          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked, extra), confirmInAssessment: confirmRule });
           if (sel) pick = { k: SKILLS.findIndex((s) => s.id === sel.skill), level: sel.level };
           else ended = true;
         } else pick = baselinePick(policy, t, r);
@@ -154,6 +163,31 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         m.fmDen[i] = fmD;
         m.fmDeclNum[i] = fmDecl;
         m.declared[i] = decl / K;
+        if (postConfirm) {
+          const p2 = p.slice();
+          const used2 = used.slice();
+          let fmP = 0, dP = 0, bP = 0, nAsk = 0;
+          for (let k = 0; k < K; k++) {
+            let conf = confirmed[k];
+            if (!conf && p2[k] >= MASTERED_AT) {
+              const { item, attempt } = nextItem(bank, used2, k, 'hard');
+              const a = answer(sc, seed, student, k, item, attempt);
+              const params = estParams ? estParams.get(item.id) : levelParams('hard');
+              const pBefore = p2[k];
+              p2[k] = bayesUpdate(p2[k], likelihoods(a.score, params), a.confidence);
+              const st = [...steps[k], { weight: a.confidence, kind: 'main', pBefore, pAfter: p2[k] }];
+              conf = masteryDecision(p2[k], st).confirmed;
+              nAsk++;
+            }
+            if (conf) dP++;
+            if (conf && !truth[k]) fmP++;
+            bP += (p2[k] - (truth[k] ? 1 : 0)) ** 2;
+          }
+          m.fmPostNum[i] = fmP;
+          m.declaredPost[i] = dP / K;
+          m.brierPost[i] = bP / K;
+          m.confirmAsked[i] = nAsk;
+        }
       }
       if (t + 1 === rangeBudget) {
         for (let k = 0; k < K; k++) {

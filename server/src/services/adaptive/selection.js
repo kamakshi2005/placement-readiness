@@ -76,11 +76,15 @@ const aLevel = (level) => (level === 'easy' ? 'an easy' : `a ${level}`);
  *                 confirmed = declared mastered by the confirmation rule (decision.js); when it is not given,
  *                 P ≥ 95 % counts as confirmed (the behaviour before the rule)
  * @param lastSkill  canonical skill of the previous question (practice interleaving)
+ * @param confirmInAssessment  false (default, decoupled): an assessment treats P ≥ 95 % as done and leaves the
+ *                 confirming question to the next practice session; true: the 2026-12-02 rule (sim:confirm)
  * @returns { skill, name, level, p, infoGain, predictedSuccess, reason } or null (nothing left to ask)
  */
-export function selectNext({ goal, skills, lastSkill }) {
+export function selectNext({ goal, skills, lastSkill, confirmInAssessment = CONFIRM.inAssessment }) {
   const isConfirmed = (s) => s.confirmed ?? s.p >= MASTERED_AT;
-  let eligible = skills.filter((s) => !isConfirmed(s) && !s.stopped && (s.askedThisSession || 0) < ADAPTIVE.maxPerSkill);
+  // decoupled: measuring stops at 95 % in an assessment; only practice asks confirming questions
+  const done = (s) => isConfirmed(s) || (goal === 'assess' && !confirmInAssessment && s.p >= MASTERED_AT);
+  let eligible = skills.filter((s) => !done(s) && !s.stopped && (s.askedThisSession || 0) < ADAPTIVE.maxPerSkill);
   if (!eligible.length) return null;
 
   // Practice interleaves skills: never the same skill twice in a row while others remain, so the
@@ -91,6 +95,7 @@ export function selectNext({ goal, skills, lastSkill }) {
 
   // Confirmation rule: a skill above 95 % that is not yet confirmed gets ONE confirming question first (hard,
   // the level where a good score is the strongest evidence), most important skill first, then the highest P.
+  // Decoupled (default): only in practice, i.e. at the start of the next practice session on that skill.
   const toConfirm = eligible.filter((s) => s.p >= MASTERED_AT).sort((a, b) => weightOf(b) - weightOf(a) || b.p - a.p);
   if (toConfirm.length) {
     const s = toConfirm[0];
@@ -103,7 +108,7 @@ export function selectNext({ goal, skills, lastSkill }) {
       confirming: true,
       infoGain: expectedInfoGain(s.p, level),
       predictedSuccess: predictedSuccess(s.p, level),
-      reason: `${s.name}: ${pct(s.p)} likely mastered. Before it counts as mastered, one ${level} confirming question checks that this was not a lucky streak.`,
+      reason: `${s.name}: ${pct(s.p)}, likely mastered but not yet confirmed. Before it counts as mastered, one ${level} confirming question checks that this was not a lucky streak.`,
     };
   }
 
