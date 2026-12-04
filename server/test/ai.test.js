@@ -104,3 +104,84 @@ test('a hung request is cancelled by the timeout, retried, then reported as busy
   assert.equal(aborted, 3); // every attempt was actually cancelled
   delete MODEL_LIMITS['test-hang-model'];
 });
+
+// ---- 2026-12-04: lite as the last resort for extraction + questions when every flash model is overloaded ----
+async function fallbackSetup() {
+  const { withFallback, RETRY } = await import('../src/services/llm.js');
+  const { MODEL_LIMITS, TASK_MODELS, TASK_LAST_RESORT } = await import('../src/config/models.js');
+  for (const m of ['t-flash', 't-flash2', 't-lite']) MODEL_LIMITS[m] = { rpm: 1000, rpd: 1000, concurrency: 2, timeoutMs: 1000 };
+  const saved = { models: TASK_MODELS.extraction, last: TASK_LAST_RESORT.extraction, delays: RETRY.delays };
+  TASK_MODELS.extraction = ['t-flash', 't-flash2'];
+  TASK_LAST_RESORT.extraction = ['t-lite'];
+  RETRY.delays = [1, 1];
+  const restore = () => {
+    TASK_MODELS.extraction = saved.models;
+    TASK_LAST_RESORT.extraction = saved.last;
+    RETRY.delays = saved.delays;
+    for (const m of ['t-flash', 't-flash2', 't-lite']) delete MODEL_LIMITS[m];
+  };
+  return { withFallback, restore };
+}
+const overloaded = () => Promise.reject({ status: 503, message: 'This model is currently experiencing high demand' });
+
+test('last resort: lite answers when BOTH flash models are overloaded, and the answer is marked', async () => {
+  const { withFallback, restore } = await fallbackSetup();
+  const calls = [];
+  try {
+    const out = await withFallback('extraction', (m) => (calls.push(m), m === 't-lite' ? Promise.resolve({ text: '{}' }) : overloaded()));
+    assert.equal(out.model, 't-lite');
+    assert.equal(out.lastResort, true);
+    assert.equal(out.fallbackFrom, 't-flash');
+    assert.deepEqual([...new Set(calls)], ['t-flash', 't-flash2', 't-lite']);
+  } finally {
+    restore();
+  }
+});
+
+test('last resort: not used when a flash model hit a rate limit (only overloads count)', async () => {
+  const { withFallback, restore } = await fallbackSetup();
+  const calls = [];
+  try {
+    const req = (m) => {
+      calls.push(m);
+      if (m === 't-flash') return Promise.reject(quota429('GenerateRequestsPerMinutePerProjectPerModel-FreeTier', '0s'));
+      return m === 't-lite' ? Promise.resolve({ text: '{}' }) : overloaded();
+    };
+    await assert.rejects(withFallback('extraction', req), (e) => e.status === 503);
+    assert.ok(!calls.includes('t-lite'));
+  } finally {
+    restore();
+  }
+});
+
+test('last resort: a normal flash answer or a backup-flash answer never reaches lite; AI_LAST_RESORT=off disables it', async () => {
+  const { withFallback, restore } = await fallbackSetup();
+  try {
+    const backup = await withFallback('extraction', (m) => (m === 't-flash2' ? Promise.resolve({ text: '{}' }) : overloaded()));
+    assert.equal(backup.model, 't-flash2');
+    assert.equal(backup.lastResort, false);
+    process.env.AI_LAST_RESORT = 'off';
+    await assert.rejects(withFallback('extraction', (m) => (m === 't-lite' ? Promise.resolve({ text: '{}' }) : overloaded())), (e) => e.status === 503);
+  } finally {
+    delete process.env.AI_LAST_RESORT;
+    restore();
+  }
+});
+
+test('last resort: used when one flash model is out of daily quota and the other overloaded, not when both are out of quota', async () => {
+  const { withFallback, restore } = await fallbackSetup();
+  const daily = () => Promise.reject(quota429('GenerateRequestsPerDayPerProjectPerModel-FreeTier', '0s'));
+  try {
+    const mixed = await withFallback('extraction', (m) => (m === 't-flash' ? daily() : m === 't-lite' ? Promise.resolve({ text: '{}' }) : overloaded()));
+    assert.equal(mixed.model, 't-lite');
+    assert.equal(mixed.lastResort, true);
+    const calls = [];
+    await assert.rejects(
+      withFallback('extraction', (m) => (calls.push(m), m === 't-lite' ? Promise.resolve({ text: '{}' }) : daily())),
+      (e) => e.status === 429
+    );
+    assert.ok(!calls.includes('t-lite'));
+  } finally {
+    restore();
+  }
+});

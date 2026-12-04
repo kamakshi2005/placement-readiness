@@ -151,7 +151,7 @@ ${plan.map((q) => describePlanItem(q, analysis)).join('\n')}`;
   const flagged = questions.filter((q) => isMultiPart(q.text));
   let repairMeta;
   if (flagged.length) ({ questions, meta: repairMeta } = await repairMultiPart(questions, flagged, plan));
-  return { questions, meta: { model: meta.model, modelVersion: meta.modelVersion, ...(repairMeta && { repair: repairMeta }) } };
+  return { questions, meta: { model: meta.model, modelVersion: meta.modelVersion, ...(meta.lastResort && { lastResort: true }), ...(repairMeta && { repair: repairMeta }) } };
 }
 
 /**

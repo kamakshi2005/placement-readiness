@@ -1,0 +1,34 @@
+{
+  "note": "Fictional resumes and job descriptions (no real person or company) for comparing skill extraction across models (npm run eval:extraction). Pair i = resumes[i] with jds[i]. resumes[0]/jds[0] are the demo seed's inputs (scripts/buildDemoSeed.js), redacted with the name 'Asha Verma' exactly as the demo build does.",
+  "resumes": [
+    {
+      "id": "demo-asha",
+      "redactName": "Asha Verma",
+      "text": "Asha Verma (fictional)\nB.Tech Computer Science, 2026\n\nSkills: JavaScript, React, HTML, CSS, Git, REST APIs, MongoDB, Python\n\nProjects\n- Campus Events Board: React single-page app with a Node.js/Express REST API and MongoDB; JWT login; deployed on a free tier.\n- Expense Splitter: Python CLI that splits shared expenses and exports CSV reports.\n\nExperience\n- Web development intern, a small agency (3 months): built React components and fixed CSS layout bugs."
+    },
+    {
+      "id": "data-ravi",
+      "redactName": "Ravi Menon",
+      "text": "Ravi Menon (fictional)\nB.Sc. Statistics, M.Sc. Data Science (2026)\n\nTechnical skills: Python (pandas, NumPy, scikit-learn), SQL (PostgreSQL), Tableau, Excel, basic PyTorch, Jupyter, Git\n\nProjects\n- Churn prediction for a fictional telecom dataset: feature engineering in pandas, gradient boosting (XGBoost), model evaluation with ROC-AUC; dashboard in Tableau.\n- Text classification of product reviews with TF-IDF and logistic regression; later fine-tuned a small BERT model with Hugging Face Transformers.\n- Wrote SQL queries with window functions to build monthly cohort tables.\n\nInternship\n- Analytics intern (4 months): automated weekly reports with Python and Airflow, cleaned data in a Snowflake warehouse.\n\nCertifications: AWS Cloud Practitioner"
+    },
+    {
+      "id": "backend-li",
+      "redactName": "Li Na Chen",
+      "text": "Li Na Chen (fictional)\nB.E. Information Technology, 2025\n\nSkills\nLanguages: Java, Kotlin, SQL\nFrameworks: Spring Boot, Hibernate/JPA, JUnit, Mockito\nTools: Docker, Maven, GitHub Actions, Linux, Postman\nDatabases: MySQL, Redis\n\nExperience\n- Junior backend developer, fictional fintech startup (1 year): built REST endpoints in Spring Boot, wrote integration tests with Testcontainers, added Redis caching that cut response time by 40 %.\n- Set up a CI pipeline with GitHub Actions and Docker images pushed to a registry.\n\nProjects\n- Library management system with Spring Security (JWT) and a MySQL database.\n- Small Android app in Kotlin for tracking study hours."
+    }
+  ],
+  "jds": [
+    {
+      "id": "demo-fullstack",
+      "text": "Junior Full-Stack Developer (fictional company)\n\nWe are looking for a junior developer to build and maintain web applications.\n\nRequired:\n- JavaScript and React\n- Node.js and Express for REST APIs\n- SQL databases (PostgreSQL)\n- Docker for local development and deployment\n- Git and code reviews\n\nNice to have:\n- TypeScript\n- Cloud experience (AWS)\n- Automated testing (Jest)\n\nYou will work in a small team, write clean, tested code and take part in code reviews."
+    },
+    {
+      "id": "junior-data-scientist",
+      "text": "Junior Data Scientist (fictional retail company)\n\nAbout the role: you will build models that forecast demand and segment customers, working with analysts and engineers.\n\nWhat you need:\n- Strong Python, especially pandas and scikit-learn\n- SQL for querying large tables\n- Statistics: hypothesis testing, regression, A/B test analysis\n- Experience with machine learning model evaluation and feature engineering\n- Data visualisation (Tableau or Power BI)\n\nGood to have:\n- Experience with Spark or Databricks\n- Time-series forecasting (Prophet, ARIMA)\n- Deep learning with PyTorch or TensorFlow\n- Cloud platforms (AWS or GCP)\n\nWe value curiosity, clear communication and a degree in a quantitative field. 0-2 years of experience."
+    },
+    {
+      "id": "java-backend",
+      "text": "Backend Engineer (Java) - fictional payments company\n\nResponsibilities\n- Design and build microservices in Java 17 with Spring Boot\n- Own REST and gRPC APIs used by our mobile apps\n- Write unit and integration tests; keep the CI/CD pipeline green\n\nMust have\n- Java and Spring Boot (Spring Data JPA, Spring Security)\n- Relational databases (MySQL or PostgreSQL) and SQL\n- Docker and Kubernetes basics\n- Message queues such as Kafka or RabbitMQ\n- Git\n\nPreferred\n- Redis caching\n- Observability (Prometheus, Grafana)\n- Experience with AWS\n\nYou are a team player who enjoys code reviews and mentoring."
+    }
+  ]
+}

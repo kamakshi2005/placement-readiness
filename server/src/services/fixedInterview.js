@@ -40,6 +40,7 @@ export async function createFixedSession({ userId, analysisId, phase, mode, grou
       config: {
         genModel: modelInfo('questions').genModel,
         questionModelVersion: qMeta.modelVersion, // the model that actually wrote them
+        ...(qMeta.lastResort && { questionsLastResort: true }),
         ...(qMeta.repair && { repair: qMeta.repair }),
         promptVersion: QUESTION_PROMPT_VERSION,
         temperature: QUESTION_TEMPERATURE,

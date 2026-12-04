@@ -12,6 +12,7 @@
     "eval:prepare": "node scripts/evalPrepare.js",
     "eval:matcher": "node scripts/evalMatcher.js",
     "eval:scorer": "node scripts/evalScorer.js",
+    "eval:extraction": "node scripts/evalExtraction.js",
     "eval:label-sheet": "node scripts/exportLabelSheet.js",
     "eval:human": "node scripts/compareHumanLabels.js",
     "rescore": "node scripts/rescore.js",

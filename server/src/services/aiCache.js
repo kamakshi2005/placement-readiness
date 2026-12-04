@@ -25,6 +25,8 @@ export async function cachedCall({ kind, task, promptVersion, input, fn }) {
   if (hit) return { value: hit.value, cacheHit: true, meta: hit.meta || { model: hit.model, modelVersion: UNKNOWN_VERSION } };
 
   const { data, meta } = await fn();
+  // a last-resort (lite) answer during a flash outage is used once but not cached: next time flash is asked again
+  if (meta?.lastResort) return { value: data, cacheHit: false, meta };
   // upsert: two requests racing on the same input won't fail on the unique key
   await LlmCache.updateOne({ key }, { $setOnInsert: { key, kind, model, value: data, meta } }, { upsert: true });
   return { value: data, cacheHit: false, meta };

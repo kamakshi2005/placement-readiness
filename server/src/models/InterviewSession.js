@@ -116,6 +116,7 @@ const interviewSessionSchema = new mongoose.Schema(
     config: {
       genModel: String, // requested model for question writing
       questionModelVersion: String, // model version that actually answered
+      questionsLastResort: Boolean, // written by the lite last-resort model during a flash outage (2026-12-04)
       repair: mongoose.Schema.Types.Mixed, // multi-part repair call: model, flagged, rewritten
       promptVersion: String,
       temperature: Number,

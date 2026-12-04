@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-04T08:08:01.310Z",
+  "reference": "flash (task default)",
+  "inputs": {
+    "demo-asha": {
+      "flash": {
+        "skills": [
+          "javascript",
+          "react",
+          "html",
+          "css",
+          "git",
+          "rest api",
+          "mongodb",
+          "python",
+          "node.js",
+          "express.js",
+          "jwt"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.846,
+        "recall": 1,
+        "f1": 0.917,
+        "onlyModel": [
+          "cli",
+          "csv"
+        ],
+        "onlyFlash": []
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 0.846,
+        "recall": 1,
+        "f1": 0.917,
+        "onlyModel": [
+          "cli",
+          "csv"
+        ],
+        "onlyFlash": []
+      }
+    },
+    "data-ravi": {
+      "flash": {
+        "skills": [
+          "python",
+          "sql",
+          "tableau",
+          "excel",
+          "pytorch",
+          "jupyter",
+          "git",
+          "feature engineering",
+          "gradient boosting",
+          "xgboost",
+          "model evaluation",
+          "roc-auc",
+          "text classification",
+          "tf-idf",
+          "logistic regression",
+          "bert",
+          "hugging face transformers",
+          "window functions",
+          "airflow",
+          "snowflake",
+          "aws"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.762,
+        "recall": 0.762,
+        "f1": 0.762,
+        "onlyModel": [
+          "pandas",
+          "numpy",
+          "scikit-learn",
+          "postgresql",
+          "aws cloud practitioner"
+        ],
+        "onlyFlash": [
+          "feature engineering",
+          "gradient boosting",
+          "model evaluation",
+          "text classification",
+          "aws"
+        ]
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 0.789,
+        "recall": 0.714,
+        "f1": 0.75,
+        "onlyModel": [
+          "pandas",
+          "numpy",
+          "scikit-learn",
+          "postgresql"
+        ],
+        "onlyFlash": [
+          "feature engineering",
+          "gradient boosting",
+          "model evaluation",
+          "roc-auc",
+          "text classification",
+          "window functions"
+        ]
+      }
+    },
+    "backend-li": {
+      "flash": {
+        "skills": [
+          "java",
+          "kotlin",
+          "sql",
+          "spring boot",
+          "hibernate",
+          "jpa",
+          "junit",
+          "mockito",
+          "docker",
+          "maven",
+          "github actions",
+          "linux",
+          "postman",
+          "mysql",
+          "redis",
+          "rest api",
+          "testcontainers",
+          "spring security",
+          "jwt",
+          "android"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.895,
+        "recall": 0.85,
+        "f1": 0.872,
+        "onlyModel": [
+          "hibernate/jpa",
+          "ci"
+        ],
+        "onlyFlash": [
+          "hibernate",
+          "jpa",
+          "testcontainers"
+        ]
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 0.947,
+        "recall": 0.9,
+        "f1": 0.923,
+        "onlyModel": [
+          "hibernate/jpa"
+        ],
+        "onlyFlash": [
+          "hibernate",
+          "jpa"
+        ]
+      }
+    },
+    "demo-fullstack": {
+      "flash": {
+        "skills": [
+          "javascript",
+          "react",
+          "node.js",
+          "express.js",
+          "rest api",
+          "sql",
+          "docker",
+          "git",
+          "typescript",
+          "aws",
+          "jest"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.909,
+        "recall": 0.909,
+        "f1": 0.909,
+        "onlyModel": [
+          "postgresql"
+        ],
+        "onlyFlash": [
+          "sql"
+        ],
+        "importanceAgreement": 1
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 0.917,
+        "recall": 1,
+        "f1": 0.957,
+        "onlyModel": [
+          "postgresql"
+        ],
+        "onlyFlash": [],
+        "importanceAgreement": 1
+      }
+    },
+    "junior-data-scientist": {
+      "flash": {
+        "skills": [
+          "python",
+          "pandas",
+          "scikit-learn",
+          "sql",
+          "statistics",
+          "hypothesis testing",
+          "regression",
+          "a/b testing",
+          "machine learning",
+          "model evaluation",
+          "feature engineering",
+          "data visualization",
+          "spark",
+          "databricks",
+          "time series forecasting",
+          "deep learning",
+          "pytorch",
+          "tensorflow",
+          "cloud platforms"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.833,
+        "recall": 0.526,
+        "f1": 0.645,
+        "onlyModel": [
+          "data visualisation",
+          "time-series forecasting"
+        ],
+        "onlyFlash": [
+          "hypothesis testing",
+          "regression",
+          "a/b testing",
+          "model evaluation",
+          "feature engineering",
+          "data visualization",
+          "time series forecasting",
+          "pytorch",
+          "tensorflow"
+        ],
+        "importanceAgreement": 1
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 0.2,
+        "recall": 0.105,
+        "f1": 0.138,
+        "onlyModel": [
+          "python (pandas, scikit-learn)",
+          "statistics (hypothesis testing, regression, a/b test analysis)",
+          "machine learning model evaluation",
+          "data visualisation (tableau, power bi)",
+          "spark or databricks",
+          "time-series forecasting (prophet, arima)",
+          "deep learning (pytorch, tensorflow)",
+          "cloud platforms (aws, gcp)"
+        ],
+        "onlyFlash": [
+          "python",
+          "pandas",
+          "scikit-learn",
+          "statistics",
+          "hypothesis testing",
+          "regression",
+          "a/b testing",
+          "machine learning",
+          "model evaluation",
+          "data visualization",
+          "spark",
+          "databricks",
+          "time series forecasting",
+          "deep learning",
+          "pytorch",
+          "tensorflow",
+          "cloud platforms"
+        ],
+        "importanceAgreement": 1
+      }
+    },
+    "java-backend": {
+      "flash": {
+        "skills": [
+          "java",
+          "spring boot",
+          "microservices",
+          "rest api",
+          "grpc",
+          "unit testing",
+          "integration testing",
+          "ci/cd",
+          "relational databases",
+          "sql",
+          "docker",
+          "kubernetes",
+          "message queues",
+          "git",
+          "redis",
+          "observability",
+          "aws"
+        ],
+        "modelVersion": "gemini-3.6-flash"
+      },
+      "lite-3.5": {
+        "modelVersion": "gemini-3.5-flash-lite",
+        "precision": 0.579,
+        "recall": 0.647,
+        "f1": 0.611,
+        "onlyModel": [
+          "spring data jpa",
+          "spring security",
+          "mysql",
+          "postgresql",
+          "kafka",
+          "rabbitmq",
+          "prometheus",
+          "grafana"
+        ],
+        "onlyFlash": [
+          "microservices",
+          "unit testing",
+          "integration testing",
+          "ci/cd",
+          "message queues",
+          "observability"
+        ],
+        "importanceAgreement": 1
+      },
+      "lite-3.1": {
+        "modelVersion": "gemini-3.1-flash-lite",
+        "precision": 1,
+        "recall": 0.941,
+        "f1": 0.97,
+        "onlyModel": [],
+        "onlyFlash": [
+          "microservices"
+        ],
+        "importanceAgreement": 1
+      }
+    }
+  },
+  "pairs": [
+    {
+      "resume": "demo-asha",
+      "jd": "demo-fullstack",
+      "flash": {
+        "matchScore": 66,
+        "missing": [
+          "SQL",
+          "Docker",
+          "AWS",
+          "Jest"
+        ]
+      },
+      "lite-3.5": {
+        "matchScore": 66,
+        "missing": [
+          "PostgreSQL",
+          "Docker",
+          "AWS",
+          "Jest"
+        ]
+      },
+      "lite-3.1": {
+        "matchScore": 60,
+        "missing": [
+          "SQL",
+          "PostgreSQL",
+          "Docker",
+          "AWS",
+          "Jest"
+        ]
+      }
+    },
+    {
+      "resume": "data-ravi",
+      "jd": "junior-data-scientist",
+      "flash": {
+        "matchScore": 65,
+        "missing": [
+          "Hypothesis Testing",
+          "A/B Testing",
+          "Spark",
+          "Time Series Forecasting"
+        ]
+      },
+      "lite-3.5": {
+        "matchScore": 82,
+        "missing": [
+          "Spark",
+          "Time-series forecasting"
+        ]
+      },
+      "lite-3.1": {
+        "matchScore": 63,
+        "missing": [
+          "Spark or Databricks",
+          "Time-series forecasting (Prophet, ARIMA)"
+        ]
+      }
+    },
+    {
+      "resume": "backend-li",
+      "jd": "java-backend",
+      "flash": {
+        "matchScore": 68,
+        "missing": [
+          "Microservices",
+          "gRPC",
+          "Message Queues",
+          "Observability",
+          "AWS"
+        ]
+      },
+      "lite-3.5": {
+        "matchScore": 65,
+        "missing": [
+          "gRPC",
+          "Kafka",
+          "RabbitMQ",
+          "Prometheus",
+          "Grafana",
+          "AWS"
+        ]
+      },
+      "lite-3.1": {
+        "matchScore": 72,
+        "missing": [
+          "gRPC",
+          "Message queues",
+          "Observability",
+          "AWS"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "lite-3.5": {
+      "meanPrecision": 0.804,
+      "meanRecall": 0.782,
+      "meanF1": 0.786,
+      "meanImportanceAgreement": 1,
+      "matchScoreDiffs": [
+        0,
+        17,
+        -3
+      ],
+      "maxAbsMatchScoreDiff": 17,
+      "modelVersions": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    "lite-3.1": {
+      "meanPrecision": 0.783,
+      "meanRecall": 0.777,
+      "meanF1": 0.776,
+      "meanImportanceAgreement": 1,
+      "matchScoreDiffs": [
+        -6,
+        -2,
+        4
+      ],
+      "maxAbsMatchScoreDiff": 6,
+      "modelVersions": [
+        "gemini-3.1-flash-lite"
+      ]
+    }
+  }
+}

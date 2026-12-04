@@ -63,6 +63,7 @@ export async function runAnalysis({ userId, resumeText, redactions, resumeFileNa
       ...modelInfo('extraction'),
       judgeModel: modelInfo('judge').genModel,
       modelVersions: { resumeSkills: resume.meta?.modelVersion, jdSkills: jd.meta?.modelVersion },
+      lastResort: [resume.meta?.lastResort && 'resumeSkills', jd.meta?.lastResort && 'jdSkills'].filter(Boolean),
       promptVersion: PROMPT_VERSION,
       thresholds,
       weights: IMPORTANCE_WEIGHT,

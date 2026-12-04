@@ -25,6 +25,21 @@ export const TASK_MODELS = {
   hint: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
 };
 
+// Last resort (2026-12-04): used ONLY when every model of the task above is unavailable (overloaded =
+// 503 / no response, or out of daily quota) and at least one was overloaded. Not used for per-minute
+// limits, nor when all are only out of daily quota (jobs wait for the reset). The answer is marked
+// `lastResort: true` in its meta (stored with the analysis / questions) and is not cached, so the
+// same input goes to flash again next time. Extraction quality on lite: eval:extraction.
+export const TASK_LAST_RESORT = {
+  extraction: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+  questions: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+};
+
+export function lastResortForTask(task) {
+  if (process.env.AI_LAST_RESORT === 'off') return [];
+  return TASK_LAST_RESORT[task] || [];
+}
+
 export const EMBED_MODEL = process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-001';
 
 // rpm = requests per minute, rpd = requests per day, concurrency = calls in flight at once,

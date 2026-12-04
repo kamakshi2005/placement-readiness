@@ -44,6 +44,7 @@ const analysisSchema = new mongoose.Schema(
       // model versions that ACTUALLY answered the two extraction calls (Google may serve a
       // newer model behind a name, e.g. gemini-3.5-flash -> 3.6)
       modelVersions: { resumeSkills: String, jdSkills: String },
+      lastResort: [String], // steps answered by the lite last-resort model during a flash outage (2026-12-04)
       promptVersion: String,
       thresholds: { high: Number, low: Number },
       weights: { required: Number, nice_to_have: Number },

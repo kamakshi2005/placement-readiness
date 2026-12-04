@@ -6,7 +6,7 @@
 // paced per model (requests/minute, calls in flight), counted per day in MongoDB, and can be
 // recorded/replayed (llmRecorder.js) so tests don't spend the free-tier quota.
 import { GoogleGenAI } from '@google/genai';
-import { modelsForTask, EMBED_MODEL, limitsFor } from '../config/models.js';
+import { modelsForTask, lastResortForTask, EMBED_MODEL, limitsFor } from '../config/models.js';
 import { acquireSlot, countRequest, markExhausted, remainingToday, resetInWords } from './aiQuota.js';
 import { llmMode, fixtureKey, replay, record } from './llmRecorder.js';
 
@@ -57,6 +57,9 @@ export function classifyError(e) {
   };
 }
 
+// waits before retry 2 and 3 on an overload (tests shorten them)
+export const RETRY = { delays: [2000, 6000] };
+
 const deadlineError = () => Object.assign(new Error('time-box reached'), { kind: 'deadline', status: 504 });
 
 /**
@@ -67,7 +70,7 @@ export async function callModel(model, request, { deadline } = {}) {
   const remaining = await remainingToday(model);
   if (remaining <= 0) throw Object.assign(new Error(`${model}: daily limit used up`), { kind: 'daily' });
 
-  const delays = [2000, 6000];
+  const { delays } = RETRY;
   for (let attempt = 0; ; attempt++) {
     if (deadline && Date.now() >= deadline) throw deadlineError();
     const release = await acquireSlot(model);
@@ -112,7 +115,8 @@ export async function callModel(model, request, { deadline } = {}) {
         await sleep(wait);
         continue;
       }
-      if (c.perMinute || c.overloaded) throw Object.assign(new Error(`${model}: ${c.perMinute ? 'rate limited' : 'overloaded'}`), { kind: 'busy' });
+      if (c.perMinute || c.overloaded)
+        throw Object.assign(new Error(`${model}: ${c.perMinute ? 'rate limited' : 'overloaded'}`), { kind: 'busy', overloaded: !c.perMinute });
       throw Object.assign(new Error(`AI service error (${model}): ${e.message}`), { kind: 'fatal', status: 502 });
     } finally {
       clearTimeout(timer);
@@ -122,18 +126,42 @@ export async function callModel(model, request, { deadline } = {}) {
   }
 }
 
-/** Try each model of the task in order; return { res, model, fallbackFrom } */
-async function withFallback(task, request, deadline) {
+/**
+ * Try each model of the task in order; return { res, model, fallbackFrom, lastResort }.
+ * If every model of the task is unavailable (overloaded = 503/500/no response, or out of daily quota) and at
+ * least one was OVERLOADED, the task's last-resort models are tried too (2026-12-04: lite for extraction +
+ * questions, so a flash outage doesn't give real users an error). Not on per-minute limits (a short wait
+ * fixes those) and not when every model is only out of daily quota (the job queue waits for the reset).
+ * `lastResort: true` marks such answers.
+ */
+export async function withFallback(task, request, deadline) {
   const models = modelsForTask(task);
   const problems = [];
+  let anyOverloaded = false;
+  let allUnavailable = true; // overloaded or daily limit
+  const tryModel = async (model, lastResort) => {
+    const res = await callModel(model, request, { deadline });
+    if (model !== models[0]) console.log(`[ai] ${task}: answered by ${lastResort ? 'LAST-RESORT' : 'fallback'} ${model} (${problems.join('; ')})`);
+    return { res, model, fallbackFrom: model !== models[0] ? models[0] : undefined, lastResort };
+  };
   for (const model of models) {
     try {
-      const res = await callModel(model, request, { deadline });
-      if (model !== models[0]) console.log(`[ai] ${task}: answered by fallback ${model} (${problems.join('; ')})`);
-      return { res, model, fallbackFrom: model !== models[0] ? models[0] : undefined };
+      return await tryModel(model, false);
     } catch (e) {
       if (e.kind === 'fatal' || e.kind === 'deadline') throw e;
+      if (e.overloaded) anyOverloaded = true;
+      else if (e.kind !== 'daily') allUnavailable = false;
       problems.push(e.message);
+    }
+  }
+  if (anyOverloaded && allUnavailable) {
+    for (const model of lastResortForTask(task)) {
+      try {
+        return await tryModel(model, true);
+      } catch (e) {
+        if (e.kind === 'fatal' || e.kind === 'deadline') throw e;
+        problems.push(e.message);
+      }
     }
   }
   const allDaily = problems.every((p) => /daily/.test(p));
@@ -163,7 +191,7 @@ export async function generateJSON({ task, prompt, schema, temperature = 0, dead
   }
 
   const deadline = deadlineMs ? Date.now() + deadlineMs : undefined;
-  const { res, model, fallbackFrom } = await withFallback(task, (m, signal) =>
+  const { res, model, fallbackFrom, lastResort } = await withFallback(task, (m, signal) =>
     getClient().models.generateContent({
       model: m,
       contents: prompt,
@@ -178,7 +206,7 @@ export async function generateJSON({ task, prompt, schema, temperature = 0, dead
     throw Object.assign(new Error('AI returned invalid JSON'), { status: 502 });
   }
   // modelVersion = the model that ACTUALLY answered (Google may serve a newer one behind a name)
-  const meta = { task, model, modelVersion: res.modelVersion || model, ...(fallbackFrom && { fallbackFrom }) };
+  const meta = { task, model, modelVersion: res.modelVersion || model, ...(fallbackFrom && { fallbackFrom }), ...(lastResort && { lastResort: true }) };
   if (mode === 'record') record(key, { kind: 'generate', task, promptStart: prompt.slice(0, 300) }, { data, meta });
   return { data, meta };
 }
