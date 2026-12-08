@@ -30,7 +30,7 @@ Accounts and secrets are created by Kamakshi; nothing here needs a card. If any 
    - `npm run seed:admin`: creates the admin with a strong password.
 
 ## 3. Vercel (client)
-1. Edit `client/vercel.json` and replace `RENDER-SERVICE-NAME` with the Render service name. Commit.
+1. Edit `client/vercel.json` and replace the service name in the `/api` rewrite with the Render service name (done 2026-12-09: `placement-readiness-api-yy6s`). Commit.
 2. Vercel: **Add New → Project**, choose this repository, set **Root Directory = `client`**. The framework preset
    is Vite (build `npm run build`, output `dist`).
 3. Deploy, copy the URL into Render's `CLIENT_URL`, and redeploy Render.
