@@ -55,6 +55,7 @@ export async function runAnalysis({ userId, resumeText, redactions, resumeFileNa
     resumeText,
     redactions,
     resumeSkills: resume.skills,
+    resumeSkillDetails: resume.details,
     jdSkills: jd.skills,
     results: results.map(({ exact, ...r }) => r), // "exact" flag is internal only
     matchScore: computeScore(results),

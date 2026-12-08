@@ -3,6 +3,31 @@
 // are not reused.
 import { generateJSON } from './llm.js';
 import { cachedCall, cachedBatch } from './aiCache.js';
+import { splitBundledName, canonicalSkill } from './skillNames.js';
+
+/**
+ * Bundled names "X (a, b)" -> skill "X" with detail "a, b"; duplicates that appear after this (e.g.
+ * "Python" and "Python (pandas)") are merged, keeping the first entry and joining the details.
+ * Applied to cached answers too, so old cache entries are read the same way.
+ */
+export function unbundleSkills(items, getName = (x) => x) {
+  const out = [];
+  const byKey = new Map();
+  for (const item of items) {
+    const { name, detail } = splitBundledName(getName(item));
+    if (!name) continue;
+    const key = canonicalSkill(name);
+    const seen = byKey.get(key);
+    if (seen) {
+      if (detail) seen.detail = seen.detail ? `${seen.detail}, ${detail}` : detail;
+      continue;
+    }
+    const entry = { item, name, detail };
+    byKey.set(key, entry);
+    out.push(entry);
+  }
+  return out;
+}
 
 // v2: examples in brackets stay under their parent skill; stricter "partial" in the judge
 export const PROMPT_VERSION = 'v2';
@@ -35,7 +60,13 @@ export async function extractResumeSkills(resumeText) {
         },
       }),
   });
-  return { skills: value.skills ?? [], cacheHit, meta };
+  const list = unbundleSkills(value.skills ?? []);
+  return {
+    skills: list.map((e) => e.name),
+    details: list.filter((e) => e.detail).map((e) => ({ name: e.name, detail: e.detail })),
+    cacheHit,
+    meta,
+  };
 }
 
 export async function extractJdSkills(jdText) {
@@ -74,7 +105,12 @@ ${jdText}
         },
       }),
   });
-  return { skills: value.skills ?? [], cacheHit, meta };
+  const list = unbundleSkills(value.skills ?? [], (s) => s.name);
+  return {
+    skills: list.map((e) => ({ name: e.name, importance: e.item.importance, ...(e.detail && { detail: e.detail }) })),
+    cacheHit,
+    meta,
+  };
 }
 
 /**

@@ -29,7 +29,9 @@ const analysisSchema = new mongoose.Schema(
     redactions: { emails: Number, urls: Number, phones: Number, names: Number },
 
     resumeSkills: [String],
-    jdSkills: [{ _id: false, name: String, importance: String }],
+    // "X (a, b)" is stored as skill X with detail "a, b" (2026-12-08)
+    resumeSkillDetails: [{ _id: false, name: String, detail: String }],
+    jdSkills: [{ _id: false, name: String, importance: String, detail: String }],
     results: [skillResultSchema],
 
     matchScore: { type: Number, min: 0, max: 100 }, // weighted per-skill score (main score)

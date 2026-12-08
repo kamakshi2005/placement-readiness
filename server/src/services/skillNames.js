@@ -55,6 +55,20 @@ export const ALIASES = {
   github: 'git',
 };
 
+/**
+ * A bundled name "X (a, b)" is ONE skill X with "a, b" as detail (Module 2 rule, prompt v2: "AWS (EC2, S3,
+ * Lambda)" is the skill AWS). Flash follows the rule; lite models sometimes return the bundle as the name
+ * (2026-12-04 eval: "python (pandas, scikit-learn)"), so it is normalised in code. Names without a bracket
+ * part, or that are only a bracket, are returned unchanged.
+ * @returns {{ name: string, detail: string | null }}
+ */
+export function splitBundledName(raw) {
+  const s = String(raw ?? '').trim();
+  const m = s.match(/^([^()]*[^()\s])\s*\(([^()]+)\)$/);
+  if (!m) return { name: s, detail: null };
+  return { name: m[1].trim(), detail: m[2].trim() };
+}
+
 /** lowercase, trim, collapse spaces, strip trailing punctuation */
 export function normalizeSkill(raw) {
   return String(raw)

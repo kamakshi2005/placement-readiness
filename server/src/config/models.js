@@ -45,10 +45,13 @@ export const EMBED_MODEL = process.env.GEMINI_EMBED_MODEL || 'gemini-embedding-0
 // rpm = requests per minute, rpd = requests per day, concurrency = calls in flight at once,
 // timeoutMs = give up on ONE request after this long (a hung request once stalled scoring for
 // 5 minutes); a timeout is treated like an overload: retry, then fall back to the next model.
+// overloadRetries = how often ONE model is retried after a 503 / no response before moving on (default 2).
+// Flash: 0 (2026-12-08): Google counts failed requests against the 20/day limit, so after one overload the
+// task moves straight to the backup flash, then lite (TASK_LAST_RESORT). Per-minute 429s are still retried.
 // Note: Google serves "gemini-3.5-flash" with Gemini 3.6 Flash; its quota is listed under 3.6.
 export const MODEL_LIMITS = {
-  'gemini-3.5-flash': { rpm: 5, rpd: 20, concurrency: 1, timeoutMs: 120000 }, // writing 8 questions can take ~45 s
-  'gemini-3.8-flash': { rpm: 5, rpd: 20, concurrency: 1, timeoutMs: 120000 },
+  'gemini-3.5-flash': { rpm: 5, rpd: 20, concurrency: 1, timeoutMs: 120000, overloadRetries: 0 }, // writing 8 questions can take ~45 s
+  'gemini-3.8-flash': { rpm: 5, rpd: 20, concurrency: 1, timeoutMs: 120000, overloadRetries: 0 },
   'gemini-3.5-flash-lite': { rpm: 15, rpd: 500, concurrency: 3, timeoutMs: 45000 }, // usually 2–4 s
   'gemini-3.1-flash-lite': { rpm: 15, rpd: 500, concurrency: 3, timeoutMs: 45000 },
   'gemini-embedding-001': { rpm: 100, rpd: 1000, concurrency: 5, timeoutMs: 30000 },

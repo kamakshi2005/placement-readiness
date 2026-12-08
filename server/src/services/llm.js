@@ -71,6 +71,7 @@ export async function callModel(model, request, { deadline } = {}) {
   if (remaining <= 0) throw Object.assign(new Error(`${model}: daily limit used up`), { kind: 'daily' });
 
   const { delays } = RETRY;
+  const overloadRetries = Math.min(limitsFor(model).overloadRetries ?? delays.length, delays.length);
   for (let attempt = 0; ; attempt++) {
     if (deadline && Date.now() >= deadline) throw deadlineError();
     const release = await acquireSlot(model);
@@ -109,7 +110,7 @@ export async function callModel(model, request, { deadline } = {}) {
         throw Object.assign(new Error(`${model}: daily limit reached (Google)`), { kind: 'daily' });
       }
       // per-minute limit: wait as long as Google asks (max 60 s); overload: short backoff
-      if ((c.perMinute || c.overloaded) && attempt < delays.length) {
+      if ((c.perMinute && attempt < delays.length) || (c.overloaded && attempt < overloadRetries)) {
         const wait = c.perMinute ? Math.min(c.retryAfterMs ?? 20000, 60000) : delays[attempt];
         if (deadline && Date.now() + wait >= deadline) throw deadlineError(); // no time left for a retry
         await sleep(wait);

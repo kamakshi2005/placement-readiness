@@ -185,3 +185,31 @@ test('last resort: used when one flash model is out of daily quota and the other
     restore();
   }
 });
+
+test('flash overload: one 503 moves straight to the next model (overloadRetries 0); lite keeps its retries; per-minute limits are still retried', async () => {
+  const { withFallback, restore } = await fallbackSetup();
+  const { MODEL_LIMITS } = await import('../src/config/models.js');
+  MODEL_LIMITS['t-flash'].overloadRetries = 0;
+  MODEL_LIMITS['t-flash2'].overloadRetries = 0;
+  try {
+    const calls = [];
+    const out = await withFallback('extraction', (m) => (calls.push(m), m === 't-lite' && calls.filter((c) => c === 't-lite').length === 2 ? Promise.resolve({ text: '{}' }) : overloaded()));
+    assert.equal(out.model, 't-lite');
+    assert.deepEqual(calls, ['t-flash', 't-flash2', 't-lite', 't-lite']); // one request per flash model, lite retried once
+
+    let n = 0;
+    const perMinute = await withFallback('extraction', (m) =>
+      m === 't-flash' && n++ === 0 ? Promise.reject(quota429('GenerateRequestsPerMinutePerProjectPerModel-FreeTier', '0s')) : Promise.resolve({ text: '{}' })
+    );
+    assert.equal(perMinute.model, 't-flash'); // same model, after a wait
+  } finally {
+    restore();
+  }
+});
+
+test('real config: both flash models have overloadRetries 0, lite models keep the default retries', async () => {
+  const { limitsFor } = await import('../src/config/models.js');
+  assert.equal(limitsFor('gemini-3.5-flash').overloadRetries, 0);
+  assert.equal(limitsFor('gemini-3.8-flash').overloadRetries, 0);
+  assert.equal(limitsFor('gemini-3.5-flash-lite').overloadRetries, undefined);
+});
