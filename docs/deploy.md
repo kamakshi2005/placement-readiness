@@ -1,5 +1,7 @@
 # Deploy checklist (Vercel + Render + Atlas, all free tiers)
 
+**Live since 2026-12-09:** site https://placement-readiness-zeta.vercel.app, API https://placement-readiness-api-yy6s.onrender.com (Render service `placement-readiness-api`, database `placement-readiness-prod`). All checks of section 4 passed except the cold-start check, which is still to do.
+
 Accounts and secrets are created by Kamakshi; nothing here needs a card. If any service asks for one, stop.
 
 ## 1. Atlas (database)
