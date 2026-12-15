@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { Button } from './ui/index.jsx';
 
-// "Try the demo": a temporary account with fictional data (resume analysis, a scored interview, mastery
-// history). No password; it expires after 24 hours.
-export default function DemoButton() {
+// "Try the demo": a temporary account with fictional data (resume analysis, a scored interview, aptitude
+// progress, mastery history). No password; it expires after 24 hours.
+// variant: 'primary' on the login page (Phase 7), 'outline' elsewhere.
+export default function DemoButton({ variant = 'outline', note = true }) {
   const { config, startDemo } = useAuth();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -23,16 +25,12 @@ export default function DemoButton() {
     }
   }
   return (
-    <div className="mt-6 border-t border-slate-200 pt-4">
-      <button
-        onClick={go}
-        disabled={busy}
-        className="w-full rounded-md border border-slate-900 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100 disabled:opacity-60"
-      >
-        {busy ? 'Preparing your demo…' : 'Try the demo (no sign-up)'}
-      </button>
-      <p className="mt-2 text-center text-xs text-slate-500">Fictional data · your own temporary copy · deleted after 24 h</p>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+    <div className="flex flex-col gap-2">
+      <Button variant={variant} onClick={go} disabled={busy} className="w-full">
+        {busy ? 'Preparing your demo…' : 'Try the demo'}
+      </Button>
+      {note && <p className="text-center text-xs text-ash">Sample data · your own temporary copy · deleted after 24 h</p>}
+      {error && <p className="text-sm text-error" role="alert">{error}</p>}
     </div>
   );
 }

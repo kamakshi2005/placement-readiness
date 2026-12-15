@@ -1,3 +1,29 @@
+/* Fonts are bundled with the app (no request to Google): the site's CSP allows only font-src 'self',
+   and students' IP addresses are not sent to a font CDN. Latin subset only, to keep the download small. */
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/plus-jakarta-sans/latin-400.css';
+@import '@fontsource/plus-jakarta-sans/latin-500.css';
+@import '@fontsource/plus-jakarta-sans/latin-600.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-flour font-body text-ink antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-display font-medium text-masala;
+  }
+  a {
+    @apply text-masala;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.masala.DEFAULT');
+    outline-offset: 2px;
+  }
+}

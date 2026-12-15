@@ -61,26 +61,26 @@ export default function Analyze() {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-xl font-semibold text-slate-900">New resume–JD analysis</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="rounded-card border border-line bg-card p-6">
+      <h1 className="text-3xl">New resume–JD analysis</h1>
+      <p className="mt-1 text-sm text-ash-page">
         Upload your resume and paste a job description to see which required skills you have and which are missing.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-5">
         <label className="block text-sm">
-          <span className="text-slate-700">Resume (PDF, max {MAX_MB} MB)</span>
+          <span className="text-ink">Resume (PDF, max {MAX_MB} MB)</span>
           <input
             type="file"
             accept="application/pdf"
             onChange={pickFile}
             disabled={busy}
-            className="mt-1 block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-slate-700 hover:file:bg-slate-200"
+            className="mt-1 block w-full text-sm text-ash-page file:mr-3 file:rounded-btn file:border-0 file:bg-flour file:px-3 file:py-2 file:text-ink hover:file:bg-track"
           />
-          <span className="mt-1 block text-xs text-slate-500">
+          <span className="mt-1 block text-xs text-ash-page">
             Your phone number, email, links and name are removed before the text is sent to the AI. The PDF itself is not stored.
           </span>
-          <span className="mt-2 block rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <span className="mt-2 block rounded-btn bg-mocha/40 px-3 py-2 text-xs text-masala">
             <b>Data notice:</b> the remaining resume text and the job description are sent to Google's Gemini API (free tier), and Google
             may use free-tier data to improve its products. Removal of contact details is automatic and can miss unusual formats, so
             do not upload anything you would not share. You can delete your analyses and interviews at any time (Account → Delete my
@@ -89,19 +89,19 @@ export default function Analyze() {
         </label>
 
         <label className="block text-sm">
-          <span className="text-slate-700">Job title (optional)</span>
+          <span className="text-ink">Job title (optional)</span>
           <input
             value={jdTitle}
             onChange={(e) => setJdTitle(e.target.value)}
             maxLength={150}
             disabled={busy}
             placeholder="e.g. Junior Backend Developer – Zoho"
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500"
+            className="mt-1 w-full rounded-btn border border-mocha bg-white px-3.5 py-2.5 outline-none focus:border-masala focus:ring-1 focus:ring-masala"
           />
         </label>
 
         <label className="block text-sm">
-          <span className="text-slate-700">Job description</span>
+          <span className="text-ink">Job description</span>
           <textarea
             value={jdText}
             onChange={(e) => setJdText(e.target.value)}
@@ -109,12 +109,12 @@ export default function Analyze() {
             maxLength={20000}
             disabled={busy}
             placeholder="Paste the full job description here…"
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500"
+            className="mt-1 w-full rounded-btn border border-mocha bg-white px-3.5 py-2.5 outline-none focus:border-masala focus:ring-1 focus:ring-masala"
           />
-          <span className="mt-1 block text-right text-xs text-slate-400">{jdText.length} / 20000</span>
+          <span className="mt-1 block text-right text-xs text-ash-page">{jdText.length} / 20000</span>
         </label>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-error">{error}</p>}
 
         {busy ? (
           <ProgressPanel
@@ -126,7 +126,7 @@ export default function Analyze() {
         ) : (
           <button
             type="submit"
-            className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800"
+            className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner"
           >
             Analyse
           </button>

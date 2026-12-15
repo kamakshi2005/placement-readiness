@@ -50,6 +50,7 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - run: npm ci
+      - run: npm test # design-token contrast + text helpers (Phase 7)
       - run: npm run build
       - name: No secrets in the built bundle
         run: |

@@ -12,16 +12,16 @@ const SOURCE_LABEL = {
   adaptive: 'chosen adaptively',
 };
 const STATUS_LABEL = { answered: 'answered', skipped: 'skipped', timed_out: 'time ran out', not_reached: 'not reached' };
-const KP_STYLE = { covered: 'text-green-700', partial: 'text-amber-700', missing: 'text-red-700' };
+const KP_STYLE = { covered: 'text-sage-ink', partial: 'text-warn', missing: 'text-ash' };
 const KP_ICON = { covered: '✓', partial: '½', missing: '✗' };
 
 /** "62" or "62, range 58–66" — a range, not ±, because 2–3 runs can't support a ± statistic */
 function ScoreText({ e }) {
   return (
     <span>
-      <span className="text-2xl font-semibold text-slate-900">{e.score}</span>
+      <span className="text-2xl font-semibold text-ink">{e.score}</span>
       {e.scoreMax > e.scoreMin && (
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-ash-page">
           , range {e.scoreMin}–{e.scoreMax}
         </span>
       )}
@@ -54,9 +54,9 @@ function HighlightedAnswer({ text, keyPoints, errors }) {
     pieces.push({ text: text.slice(a, b), kind: top?.kind, note: [...new Set(covering.map((s) => s.note))].join('\n') });
   }
   const style = {
-    error: 'bg-red-100 decoration-red-500 underline decoration-wavy',
-    covered: 'bg-green-100',
-    partial: 'bg-amber-100',
+    error: 'bg-card text-ink underline decoration-warn decoration-wavy decoration-2',
+    covered: 'bg-sage-tint',
+    partial: 'bg-mocha/40',
   };
   return pieces.map((p, i) =>
     p.kind ? (
@@ -75,18 +75,18 @@ function DimBar({ label, d, max }) {
   const pct = (x) => `${(x / max) * 100}%`;
   return (
     <div className="flex items-center gap-2 text-xs">
-      <span className="w-24 shrink-0 text-slate-600">{label}</span>
-      <div className="relative h-2 flex-1 rounded bg-slate-100">
-        <div className="absolute inset-y-0 left-0 rounded bg-slate-600" style={{ width: pct(d.value) }} />
+      <span className="w-24 shrink-0 text-ash-page">{label}</span>
+      <div className="relative h-2 flex-1 rounded bg-flour">
+        <div className="absolute inset-y-0 left-0 rounded bg-masala" style={{ width: pct(d.value) }} />
         {d.max > d.min && (
           <div
-            className="absolute -inset-y-0.5 rounded border border-slate-400"
+            className="absolute -inset-y-0.5 rounded border border-masala"
             style={{ left: pct(d.min), width: `calc(${pct(d.max)} - ${pct(d.min)})` }}
             title={`runs ranged ${d.min}–${d.max}`}
           />
         )}
       </div>
-      <span className="w-12 shrink-0 text-right tabular-nums text-slate-700">
+      <span className="w-12 shrink-0 text-right tabular-nums text-ink">
         {max === 1 ? `${Math.round(d.value * 100)}%` : `${d.value}/4`}
       </span>
     </div>
@@ -112,15 +112,15 @@ function ModelAnswer({ sessionId, index, alreadyShown }) {
 
   return (
     <div className="mt-3">
-      <button onClick={toggle} className="text-sm font-medium text-slate-700 underline-offset-2 hover:underline">
+      <button onClick={toggle} className="text-sm font-medium text-ink underline-offset-2 hover:underline">
         {open ? '▾ Hide model answer' : '▸ Show model answer'}
       </button>
       {!open && !alreadyShown && (
-        <span className="ml-2 text-xs text-slate-400">(viewing it is recorded, so later practice can account for it)</span>
+        <span className="ml-2 text-xs text-ash-page">(viewing it is recorded, so later practice can account for it)</span>
       )}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-error">{error}</p>}
       {open && ref && (
-        <div className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+        <div className="mt-2 rounded-btn border border-line bg-flour p-3 text-sm text-ink">
           <p className="whitespace-pre-line">{ref.answer}</p>
         </div>
       )}
@@ -140,7 +140,7 @@ export const PURPOSE_TEXT = {
 function DependentNote({ it, followUpsAffectMastery }) {
   if (it.kind === 'retry') {
     return (
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1 text-xs text-ash-page">
         A second attempt after a hint: not part of the averages, and it counts as weaker evidence of mastery than an unaided answer (half weight, and a good score
         is expected more often with a hint).
       </p>
@@ -148,7 +148,7 @@ function DependentNote({ it, followUpsAffectMastery }) {
   }
   if (it.kind === 'followup') {
     return (
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1 text-xs text-ash-page">
         A follow-up is not part of the averages.{' '}
         {it.category === 'hr'
           ? 'HR answers never affect skill mastery.'
@@ -167,49 +167,49 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
   const kind = it.kind || 'main';
   const title = kind === 'followup' ? 'Follow-up' : kind === 'retry' ? 'Second attempt, with a hint' : `Q${number ?? it.index + 1}`;
   return (
-    <div className={`rounded-xl border bg-white p-5 shadow-sm ${kind === 'main' ? 'border-slate-200' : 'ml-4 border-slate-200 border-l-4 border-l-slate-400 sm:ml-8'}`}>
+    <div className={`rounded-card border bg-card p-5 ${kind === 'main' ? 'border-line' : 'ml-4 border-line border-l-4 border-l-mocha sm:ml-8'}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-medium text-slate-700">
+        <span className="font-medium text-ink">
           {title} · {CATEGORY_LABEL[it.category]}
         </span>
-        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{it.difficulty}</span>
-        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{SOURCE_LABEL[it.skillSource]}</span>
+        <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{it.difficulty}</span>
+        <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{SOURCE_LABEL[it.skillSource]}</span>
         {it.skills.map((s) => (
-          <span key={s} className="rounded bg-blue-50 px-2 py-0.5 text-blue-700">{s}</span>
+          <span key={s} className="rounded bg-mocha/40 px-2 py-0.5 text-masala">{s}</span>
         ))}
       </div>
-      <p className="mt-2 text-slate-900">{it.text}</p>
+      <p className="mt-2 text-ink">{it.text}</p>
       {kind === 'followup' && it.followUp ? (
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-ash-page">
           Why we asked this: {PURPOSE_TEXT[it.followUp.purpose] || 'a follow-up on your answer'}
           {it.followUp.quote && <>, about your words “{it.followUp.quote}”</>}.
         </p>
       ) : (
-        kind === 'main' && it.selection?.reason && <p className="mt-1 text-xs text-slate-500">Why this question: {it.selection.reason}</p>
+        kind === 'main' && it.selection?.reason && <p className="mt-1 text-xs text-ash-page">Why this question: {it.selection.reason}</p>
       )}
       {kind === 'retry' && it.hint && (
-        <p className="mt-1 rounded-md bg-sky-50 px-3 py-1.5 text-xs text-sky-900">
+        <p className="mt-1 rounded-btn bg-mocha/40 px-3 py-1.5 text-xs text-masala">
           <span className="font-medium">Hint shown:</span> {it.hint}
         </p>
       )}
       <DependentNote it={{ ...it, kind }} followUpsAffectMastery={followUpsAffectMastery} />
 
       <div className="mt-3 flex flex-wrap items-baseline gap-3">
-        {e ? <ScoreText e={e} /> : <span className="text-sm text-slate-400">Scoring…</span>}
+        {e ? <ScoreText e={e} /> : <span className="text-sm text-ash-page">Scoring…</span>}
         {it.answer && it.answer.status !== 'answered' && (
-          <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">{STATUS_LABEL[it.answer.status]}</span>
+          <span className="rounded bg-mocha/40 px-2 py-0.5 text-xs font-medium text-masala">{STATUS_LABEL[it.answer.status]}</span>
         )}
         {e?.uncertain && (
-          <span className="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800" title={e.uncertainReasons.join('\n')}>
+          <span className="rounded bg-mocha/40 px-2 py-0.5 text-xs font-medium text-masala" title={e.uncertainReasons.join('\n')}>
             uncertain score
           </span>
         )}
       </div>
-      {e?.uncertain && <p className="mt-1 text-xs text-purple-800">{e.uncertainReasons.join(' ')}</p>}
-      {e?.method === 'auto' && <p className="mt-1 text-xs text-slate-500">Scored 0 automatically ({e.autoReason}).</p>}
+      {e?.uncertain && <p className="mt-1 text-xs text-masala">{e.uncertainReasons.join(' ')}</p>}
+      {e?.method === 'auto' && <p className="mt-1 text-xs text-ash-page">Scored 0 automatically ({e.autoReason}).</p>}
 
       {it.answer?.text?.trim() && (
-        <div className="mt-3 whitespace-pre-line rounded-md bg-slate-50 p-3 text-sm leading-relaxed text-slate-800">
+        <div className="mt-3 whitespace-pre-line rounded-btn bg-flour p-3 text-sm leading-relaxed text-ink">
           {e?.method === 'llm' ? <HighlightedAnswer text={it.answer.text} keyPoints={e.keyPoints} errors={e.errors} /> : it.answer.text}
         </div>
       )}
@@ -217,22 +217,22 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
       {e?.method === 'llm' && (
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Key points</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-ash-page">Key points</p>
             <ul className="mt-2 space-y-1 text-sm">
               {e.keyPoints.map((k) => (
                 <li key={k.id} className="flex gap-2">
                   <span className={`w-4 shrink-0 font-semibold ${KP_STYLE[k.label]}`} title={k.label}>{KP_ICON[k.label]}</span>
-                  <span className="text-slate-700">
+                  <span className="text-ink">
                     {k.text}
-                    {k.unresolved && <span className="ml-1 text-xs text-purple-700">(examiners split)</span>}
+                    {k.unresolved && <span className="ml-1 text-xs text-masala">(examiners split)</span>}
                   </span>
                 </li>
               ))}
             </ul>
             {e.errors.length > 0 && (
               <>
-                <p className="mt-3 text-xs font-medium uppercase tracking-wide text-slate-500">Incorrect statements</p>
-                <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-red-800">
+                <p className="mt-3 text-xs font-medium uppercase tracking-wide text-ash-page">Incorrect statements</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-warn">
                   {e.errors.map((x, i) => (
                     <li key={i}>
                       "{x.text}" — {x.explanation}
@@ -243,12 +243,12 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
             )}
           </div>
           <div className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Rubric</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-ash-page">Rubric</p>
             <DimBar label="Coverage (40%)" d={e.dimensions.coverage} max={1} />
             <DimBar label="Correctness (30%)" d={e.dimensions.correctness} max={4} />
             <DimBar label="Depth (20%)" d={e.dimensions.depth} max={4} />
             <DimBar label="Clarity (10%)" d={e.dimensions.clarity} max={4} />
-            <p className="pt-1 text-xs text-slate-400">
+            <p className="pt-1 text-xs text-ash-page">
               Scored {e.runs.length}× independently ({e.runs.map((r) => `${r.variant}: ${r.overall}`).join(', ')}).
               {e.refSimilarity != null && ` Similarity to model answer: ${e.refSimilarity.toFixed(2)} (not part of the score).`}
             </p>
@@ -260,18 +260,18 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
         <div className="mt-4 grid gap-4 text-sm md:grid-cols-2">
           {e.feedback.strengths?.length > 0 && (
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-green-700">Strengths</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-slate-700">
+              <p className="text-xs font-medium uppercase tracking-wide text-sage-ink">Strengths</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-ink">
                 {e.feedback.strengths.map((s, i) => <li key={i}>{s}</li>)}
               </ul>
             </div>
           )}
           {(e.feedback.improvements?.length > 0 || e.feedback.jdGaps?.length > 0) && (
             <div>
-              <p className="text-xs font-medium uppercase tracking-wide text-amber-700">To improve</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-slate-700">
+              <p className="text-xs font-medium uppercase tracking-wide text-warn">To improve</p>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-ink">
                 {e.feedback.improvements?.map((s, i) => <li key={i}>{s}</li>)}
-                {e.feedback.jdGaps?.map((s, i) => <li key={`jd${i}`} className="text-slate-600">{s}</li>)}
+                {e.feedback.jdGaps?.map((s, i) => <li key={`jd${i}`} className="text-ash-page">{s}</li>)}
               </ul>
             </div>
           )}
@@ -289,10 +289,10 @@ const pctTxt = (x) => `${Math.round(x * 100)}%`;
 export function AdaptiveSummary({ a }) {
   return (
     <div className="mt-4 space-y-2">
-      {a.endReason && <p className="text-sm text-slate-700">{a.endReason}</p>}
+      {a.endReason && <p className="text-sm text-ink">{a.endReason}</p>}
       <table className="text-sm">
         <thead>
-          <tr className="text-left text-xs text-slate-500">
+          <tr className="text-left text-xs text-ash-page">
             <th className="pr-6 font-medium">Skill</th>
             <th className="pr-6 font-medium">Mastery at start</th>
             <th className="font-medium">Now</th>
@@ -303,13 +303,13 @@ export function AdaptiveSummary({ a }) {
             const d = t.pNow - t.pStart;
             return (
               <tr key={t.skill}>
-                <td className="pr-6 text-slate-800">{t.name}</td>
-                <td className="pr-6 tabular-nums text-slate-600">{pctTxt(t.pStart)}</td>
-                <td className="tabular-nums text-slate-800">
+                <td className="pr-6 text-ink">{t.name}</td>
+                <td className="pr-6 tabular-nums text-ash-page">{pctTxt(t.pStart)}</td>
+                <td className="tabular-nums text-ink">
                   {pctTxt(t.pNow)}{' '}
-                  {Math.abs(d) >= 0.01 && <span className={d > 0 ? 'text-green-700' : 'text-red-700'}>({d > 0 ? '+' : ''}{Math.round(d * 100)})</span>}
-                  {t.status === 'mastered' && <span className="ml-1 text-xs text-green-700">mastered</span>}
-                  {t.status === 'confirming' && <span className="ml-1 text-xs text-sky-700">likely mastered, not yet confirmed</span>}
+                  {Math.abs(d) >= 0.01 && <span className={d > 0 ? 'text-sage-ink' : 'text-ash'}>({d > 0 ? '+' : ''}{Math.round(d * 100)})</span>}
+                  {t.status === 'mastered' && <span className="ml-1 text-xs text-sage-ink">mastered</span>}
+                  {t.status === 'confirming' && <span className="ml-1 text-xs text-masala">likely mastered, not yet confirmed</span>}
                 </td>
               </tr>
             );
@@ -317,7 +317,7 @@ export function AdaptiveSummary({ a }) {
         </tbody>
       </table>
       {a.stopped?.length > 0 && (
-        <ul className="list-disc space-y-0.5 pl-5 text-xs text-amber-800">
+        <ul className="list-disc space-y-0.5 pl-5 text-xs text-masala">
           {a.stopped.map((s) => (
             <li key={s.skill}>{s.reason}</li>
           ))}
@@ -354,17 +354,17 @@ export default function InterviewResults({ interview }) {
     };
   }, [interview._id]);
 
-  if (error) return <p className="text-sm text-red-600">{error}</p>;
-  if (!data) return <p className="text-sm text-slate-500">Loading results…</p>;
+  if (error) return <p className="text-sm text-error">{error}</p>;
+  if (!data) return <p className="text-sm text-ash-page">Loading results…</p>;
 
   const busy = ['pending', 'running'].includes(data.scoring.status);
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-900">
+      <div className="rounded-card border border-line bg-card p-6">
+        <h1 className="text-3xl">
           Interview {interview.status === 'abandoned' ? 'abandoned' : 'complete'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ash-page">
           Attempt {interview.attemptNumber} ·{' '}
           {interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
           {data.items.filter((it) => (it.kind || 'main') === 'main').length} questions
@@ -376,37 +376,37 @@ export default function InterviewResults({ interview }) {
 
         {busy && (
           <div className="mt-4" role="status" aria-live="polite">
-            <p className="text-sm text-slate-700">
+            <p className="text-sm text-ink">
               Scoring your answers… {data.scoring.done ?? 0} of {data.scoring.total ?? '?'} done
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded bg-slate-200">
-              <div className="h-full rounded bg-slate-700 transition-all" style={{ width: `${((data.scoring.done || 0) / (data.scoring.total || 1)) * 100}%` }} />
+            <div className="mt-2 h-1.5 overflow-hidden rounded bg-track">
+              <div className="h-full rounded bg-masala transition-all" style={{ width: `${((data.scoring.done || 0) / (data.scoring.total || 1)) * 100}%` }} />
             </div>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-ash-page">
               Each answer is scored 2–3 times independently to check how certain the score is. This usually takes 1–3 minutes; you can leave and come back.
             </p>
           </div>
         )}
         {data.scoring.status === 'waiting_quota' && (
-          <p className="mt-3 rounded-md bg-amber-50 p-3 text-sm text-amber-900" role="status">
+          <p className="mt-3 rounded-btn bg-mocha/40 p-3 text-sm text-masala" role="status">
             {data.scoring.error} Your answers are saved; you can leave this page.
           </p>
         )}
         {data.scoring.status === 'failed' && (
-          <p className="mt-3 text-sm text-red-600">Some answers could not be scored: {data.scoring.error}</p>
+          <p className="mt-3 text-sm text-error">Some answers could not be scored: {data.scoring.error}</p>
         )}
-        {data.scoring.status === 'none' && <p className="mt-3 text-sm text-slate-500">This interview has not been scored.</p>}
+        {data.scoring.status === 'none' && <p className="mt-3 text-sm text-ash-page">This interview has not been scored.</p>}
 
         {data.overall != null && !busy && (
           <div className="mt-4 flex flex-wrap items-end gap-6">
             <div>
-              <p className="text-sm text-slate-500">Overall</p>
-              <p className="text-4xl font-semibold text-slate-900">{data.overall}</p>
+              <p className="text-sm text-ash-page">Overall</p>
+              <p className="text-4xl font-semibold text-ink">{data.overall}</p>
             </div>
             {data.skills.length > 0 && (
               <table className="text-sm">
                 <thead>
-                  <tr className="text-left text-xs text-slate-500">
+                  <tr className="text-left text-xs text-ash-page">
                     <th className="pr-6 font-medium">Skill</th>
                     <th className="pr-6 font-medium">Score</th>
                     <th className="font-medium">Questions</th>
@@ -415,12 +415,12 @@ export default function InterviewResults({ interview }) {
                 <tbody>
                   {data.skills.map((s) => (
                     <tr key={s.skill}>
-                      <td className="pr-6 text-slate-800">{s.skill}</td>
-                      <td className="pr-6 tabular-nums text-slate-800">
+                      <td className="pr-6 text-ink">{s.skill}</td>
+                      <td className="pr-6 tabular-nums text-ink">
                         {s.score}
-                        {s.uncertain && <span className="ml-1 text-xs text-purple-700">uncertain</span>}
+                        {s.uncertain && <span className="ml-1 text-xs text-masala">uncertain</span>}
                       </td>
-                      <td className="tabular-nums text-slate-600">{s.questions}</td>
+                      <td className="tabular-nums text-ash-page">{s.questions}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -429,9 +429,9 @@ export default function InterviewResults({ interview }) {
           </div>
         )}
         {!busy && data.overall != null && (
-          <p className="mt-3 text-xs text-slate-500">
-            Highlights in your answers: <mark className="bg-green-100">green</mark> earned a key point,{' '}
-            <mark className="bg-amber-100">amber</mark> partly, <mark className="bg-red-100">red</mark> was judged incorrect. Hover for details.
+          <p className="mt-3 text-xs text-ash-page">
+            Highlights in your answers: <mark className="bg-sage-tint text-ink">green</mark> earned a key point,{' '}
+            <mark className="bg-mocha/40 text-ink">rose</mark> partly, <mark className="bg-card text-ink underline decoration-warn decoration-wavy decoration-2">wavy underline</mark> was judged incorrect. Hover for details.
           </p>
         )}
       </div>

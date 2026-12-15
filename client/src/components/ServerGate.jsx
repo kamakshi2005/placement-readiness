@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { onServerWaking } from '../lib/api.js';
+import { Logo } from './ui/index.jsx';
 
 // Phase 6: the free server sleeps after ~15 min without visitors and takes ~30–60 s to wake up. Before the app
 // loads we ping /api/health; if it is slow, a clear "Waking up the server…" screen with progress is shown
@@ -26,26 +27,27 @@ async function healthy() {
 function WakingScreen({ seconds, failed, onRetry }) {
   const progress = Math.min(95, Math.round((seconds / EXPECTED_S) * 100));
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
-      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm" role="status" aria-live="polite">
-        <h1 className="text-lg font-semibold text-slate-900">{failed ? 'The server did not wake up' : 'Waking up the server…'}</h1>
-        <p className="mt-1 text-sm text-slate-600">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-flour p-4">
+      <Logo />
+      <div className="w-full max-w-sm rounded-card border border-line bg-card p-6" role="status" aria-live="polite">
+        <h1 className="text-2xl">{failed ? 'The server did not wake up' : 'Waking up the server…'}</h1>
+        <p className="mt-2 text-sm text-ash">
           {failed
             ? 'It is taking much longer than usual. The host or the database may be down; please try again in a minute.'
             : 'This demo runs on a free server that sleeps when nobody uses it. Starting it takes about a minute, only for the first visit.'}
         </p>
         {!failed && (
           <>
-            <div className="mt-4 h-2 overflow-hidden rounded bg-slate-100">
-              <div className="h-full rounded bg-slate-700 transition-all duration-1000" style={{ width: `${progress}%` }} />
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-track">
+              <div className="h-full rounded-full bg-masala transition-all duration-1000" style={{ width: `${progress}%` }} />
             </div>
-            <p className="mt-2 text-xs tabular-nums text-slate-500">
+            <p className="mt-2 text-xs tabular-nums text-ash">
               {seconds}s · {seconds < EXPECTED_S ? `usually ready within ~${EXPECTED_S}s` : 'almost there, still starting…'}
             </p>
           </>
         )}
         {failed && (
-          <button onClick={onRetry} className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+          <button onClick={onRetry} className="mt-4 rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
             Try again
           </button>
         )}
@@ -94,7 +96,7 @@ export default function ServerGate({ children }) {
       <>
         {children}
         {wakingLater && (
-          <div className="fixed inset-x-0 top-0 z-50 bg-amber-100 px-4 py-2 text-center text-sm text-amber-900" role="status">
+          <div className="fixed inset-x-0 top-0 z-50 bg-mocha px-4 py-2 text-center text-sm text-masala" role="status">
             Waking up the server… (it sleeps when idle; about a minute). Your page stays as it is.
           </div>
         )}

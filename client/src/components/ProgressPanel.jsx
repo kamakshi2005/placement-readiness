@@ -34,20 +34,20 @@ export default function ProgressPanel({ title, steps, seconds, firstHint }) {
   }, []);
 
   return (
-    <div ref={ref} className="rounded-lg border border-slate-200 bg-slate-50 p-4" role="status" aria-live="polite">
+    <div ref={ref} className="rounded-btn border border-line bg-flour p-4" role="status" aria-live="polite">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-medium text-slate-800">{title}</span>
-        <span className="tabular-nums text-slate-500">{seconds}s</span>
+        <span className="font-medium text-ink">{title}</span>
+        <span className="tabular-nums text-ash-page">{seconds}s</span>
       </div>
-      <div className="mt-3 h-1.5 overflow-hidden rounded bg-slate-200">
-        <div className="h-full w-1/3 animate-[slide_1.2s_ease-in-out_infinite] rounded bg-slate-700" />
+      <div className="mt-3 h-1.5 overflow-hidden rounded bg-track">
+        <div className="h-full w-1/3 animate-[slide_1.2s_ease-in-out_infinite] rounded bg-masala" />
       </div>
-      <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-slate-600">
+      <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-ash-page">
         {steps.map((s) => (
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-ash-page">
         {seconds < 60
           ? firstHint
           : seconds < 120

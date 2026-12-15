@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { AuthCard, Field } from '../components/AuthForm.jsx';
+import { AuthCard, Divider, Field } from '../components/AuthForm.jsx';
 import DemoButton from '../components/DemoButton.jsx';
+import { Button } from '../components/ui/index.jsx';
 
 export default function Signup() {
   const { user, signup, config } = useAuth();
@@ -31,30 +32,29 @@ export default function Signup() {
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   return (
-    <AuthCard title="Create account" subtitle="Students sign up here">
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <AuthCard title="Create your account" subtitle={config.inviteRequired ? 'Sign-up is by invite code. The demo needs none.' : 'For students.'}>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Field label="Full name" name="name" autoComplete="name" required value={form.name} onChange={update} />
         <Field label="Email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update} />
-        <Field label="Password (min 8 characters)" name="password" type="password" autoComplete="new-password" required value={form.password} onChange={update} />
-        {config.inviteRequired && (
-          <Field label="Invite code (sign-up is invite-only; the demo needs none)" name="inviteCode" autoComplete="off" required value={form.inviteCode} onChange={update} />
-        )}
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded-md bg-slate-900 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
-        >
-          {busy ? 'Creating account…' : 'Sign up'}
-        </button>
+        <Field label="Password" hint="At least 8 characters" name="password" type="password" autoComplete="new-password" required value={form.password} onChange={update} />
+        {config.inviteRequired && <Field label="Invite code" name="inviteCode" autoComplete="off" required value={form.inviteCode} onChange={update} />}
+        {error && <p className="text-sm text-error" role="alert">{error}</p>}
+        <Button type="submit" variant="primary" disabled={busy} className="w-full">
+          {busy ? 'Creating account…' : 'Create account'}
+        </Button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-500">
+      <p className="text-center text-sm text-ash">
         Already have an account?{' '}
-        <Link to="/login" className="font-medium text-slate-900 underline">
+        <Link to="/login" className="font-semibold">
           Log in
         </Link>
       </p>
-      <DemoButton />
+      {config.demo && (
+        <>
+          <Divider>or</Divider>
+          <DemoButton note={false} />
+        </>
+      )}
     </AuthCard>
   );
 }

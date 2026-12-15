@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { AuthCard, Field } from '../components/AuthForm.jsx';
+import { AuthCard, Divider, Field } from '../components/AuthForm.jsx';
 import DemoButton from '../components/DemoButton.jsx';
+import { Button } from '../components/ui/index.jsx';
 
 export default function Login() {
-  const { user, login } = useAuth();
+  const { user, login, config } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
@@ -31,27 +32,29 @@ export default function Login() {
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  // The demo is THE primary action on this page (Phase 7, B6); without a demo, logging in is.
   return (
-    <AuthCard title="Log in" subtitle="Adaptive interview prep: evidence-based scores and Bayesian skill mastery">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Field label="Email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update} />
+    <AuthCard title="Welcome" subtitle={config.demo ? 'Try it straight away, or log in to your account.' : 'Log in to your account.'}>
+      {config.demo && (
+        <>
+          <DemoButton variant="primary" />
+          <Divider>or log in</Divider>
+        </>
+      )}
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@college.edu" required value={form.email} onChange={update} />
         <Field label="Password" name="password" type="password" autoComplete="current-password" required value={form.password} onChange={update} />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded-md bg-slate-900 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-60"
-        >
+        {error && <p className="text-sm text-error" role="alert">{error}</p>}
+        <Button type="submit" variant={config.demo ? 'outline' : 'primary'} disabled={busy} className="w-full">
           {busy ? 'Logging in…' : 'Log in'}
-        </button>
+        </Button>
       </form>
-      <p className="mt-4 text-center text-sm text-slate-500">
-        New here?{' '}
-        <Link to="/signup" className="font-medium text-slate-900 underline">
+      <p className="text-center text-sm text-ash">
+        {config.inviteRequired ? 'Have an invite code? ' : 'New here? '}
+        <Link to="/signup" className="font-semibold">
           Create an account
         </Link>
       </p>
-      <DemoButton />
     </AuthCard>
   );
 }

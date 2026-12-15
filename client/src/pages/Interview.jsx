@@ -13,23 +13,23 @@ function MasteryBars({ adaptive }) {
   if (!adaptive) return null;
   const stopped = new Set((adaptive.stopped || []).map((s) => s.skill));
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+    <div className="rounded-card border border-line bg-card p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-ash-page">
         Your target skills · {adaptive.goal === 'assess' ? 'assessment' : 'practice'}
       </p>
       <ul className="mt-2 space-y-1.5">
         {adaptive.targets.map((t) => (
           <li key={t.skill} className="flex items-center gap-2 text-xs">
-            <span className="w-28 shrink-0 truncate text-slate-700" title={t.name}>{t.name}</span>
-            <div className="relative h-2 flex-1 rounded bg-slate-100">
-              <div className={`absolute inset-y-0 left-0 rounded ${t.status === 'mastered' ? 'bg-green-600' : 'bg-slate-600'}`} style={{ width: pct(t.pNow) }} />
-              <div className="absolute -inset-y-0.5 w-px bg-green-600" style={{ left: '95%' }} title="mastered at 95%" />
+            <span className="w-28 shrink-0 truncate text-ink" title={t.name}>{t.name}</span>
+            <div className="relative h-2 flex-1 rounded bg-flour">
+              <div className={`absolute inset-y-0 left-0 rounded ${t.status === 'mastered' ? 'bg-sage' : 'bg-masala'}`} style={{ width: pct(t.pNow) }} />
+              <div className="absolute -inset-y-0.5 w-px bg-sage" style={{ left: '95%' }} title="mastered at 95%" />
             </div>
-            <span className="w-24 shrink-0 text-right tabular-nums text-slate-700">
+            <span className="w-24 shrink-0 text-right tabular-nums text-ink">
               {pct(t.pNow)}
-              {stopped.has(t.skill) && <span className="ml-1 text-amber-700">· study first</span>}
-              {t.status === 'mastered' && <span className="ml-1 text-green-700">· done</span>}
-              {t.status === 'confirming' && <span className="ml-1 text-sky-700" title="Above 95 %. One confirming question in your next practice session decides.">· likely mastered, not yet confirmed</span>}
+              {stopped.has(t.skill) && <span className="ml-1 text-warn">· study first</span>}
+              {t.status === 'mastered' && <span className="ml-1 text-sage-ink">· done</span>}
+              {t.status === 'confirming' && <span className="ml-1 text-masala" title="Above 95 %. One confirming question in your next practice session decides.">· likely mastered, not yet confirmed</span>}
             </span>
           </li>
         ))}
@@ -101,33 +101,33 @@ function LiveQuestion({ id, payload, onUpdate }) {
   const busyText = !adaptive ? 'The interviewer is thinking…' : 'Sending…';
   const done = Math.max(0, question.number - (kind === 'main' ? 1 : 0));
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="rounded-card border border-line bg-card p-6">
       <div className="flex items-center justify-between text-sm">
-        <span className="text-slate-500">
-          {heading} · <span className="font-medium text-slate-700">{adaptive ? question.skill : CATEGORY_LABEL[question.category]}</span>
+        <span className="text-ash-page">
+          {heading} · <span className="font-medium text-ink">{adaptive ? question.skill : CATEGORY_LABEL[question.category]}</span>
         </span>
         <span
-          className={`tabular-nums rounded px-2 py-0.5 font-medium ${low ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-700'}`}
+          className={`tabular-nums rounded px-2 py-0.5 font-medium ${low ? 'bg-card text-warn ring-1 ring-warn' : 'bg-flour text-ink'}`}
           aria-live={low ? 'polite' : 'off'}
         >
           {mmss(left)}
         </span>
       </div>
-      <div className="mt-2 h-1 overflow-hidden rounded bg-slate-100">
-        <div className="h-full rounded bg-slate-700" style={{ width: `${(done / max) * 100}%` }} />
+      <div className="mt-2 h-1 overflow-hidden rounded bg-flour">
+        <div className="h-full rounded bg-masala" style={{ width: `${(done / max) * 100}%` }} />
       </div>
 
       {kind === 'followup' && question.quote && (
-        <p className="mt-5 border-l-2 border-slate-300 pl-3 text-sm italic text-slate-500">You wrote: “{question.quote}”</p>
+        <p className="mt-5 border-l-2 border-line pl-3 text-sm italic text-ash-page">You wrote: “{question.quote}”</p>
       )}
-      <p className={`${kind === 'followup' && question.quote ? 'mt-2' : 'mt-5'} whitespace-pre-line text-lg text-slate-900`}>{question.text}</p>
+      <p className={`${kind === 'followup' && question.quote ? 'mt-2' : 'mt-5'} whitespace-pre-line text-lg text-ink`}>{question.text}</p>
       {kind === 'retry' && question.hint && (
-        <p className="mt-3 rounded-md bg-sky-50 px-3 py-2 text-sm text-sky-900">
+        <p className="mt-3 rounded-btn bg-mocha/40 px-3 py-2 text-sm text-masala">
           <span className="font-medium">Hint:</span> {question.hint}
         </p>
       )}
       {question.reason && (
-        <p className="mt-2 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        <p className="mt-2 rounded-btn bg-flour px-3 py-2 text-xs text-ash-page">
           <span className="font-medium">Why this question?</span> {question.reason}
         </p>
       )}
@@ -140,31 +140,31 @@ function LiveQuestion({ id, payload, onUpdate }) {
         maxLength={5000}
         autoFocus
         placeholder={kind === 'retry' ? 'Improve or rewrite your first answer…' : 'Type your answer here…'}
-        className="mt-4 w-full rounded-md border border-slate-300 px-3 py-2 outline-none focus:border-slate-500 focus:ring-1 focus:ring-slate-500"
+        className="mt-4 w-full rounded-btn border border-mocha bg-white px-3.5 py-2.5 outline-none focus:border-masala focus:ring-1 focus:ring-masala"
       />
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-error">{error}</p>}
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
           onClick={() => send('submit')}
           disabled={sending || !text.trim()}
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+          className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50"
         >
           {sending ? (adaptive ? 'Scoring…' : 'Saving…') : 'Submit answer'}
         </button>
         <button
           onClick={() => window.confirm('Skip this question? It will be scored as 0 and you cannot come back to it.') && send('skip')}
           disabled={sending}
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
         >
           Skip
         </button>
         {sending ? (
-          <span className="text-xs text-slate-500" role="status" aria-live="polite">
+          <span className="text-xs text-ash-page" role="status" aria-live="polite">
             {busyText} {waited}s
           </span>
         ) : (
-          <span className="text-xs text-slate-500">When the timer ends, what you have typed is submitted automatically.</span>
+          <span className="text-xs text-ash-page">When the timer ends, what you have typed is submitted automatically.</span>
         )}
       </div>
     </div>
@@ -177,12 +177,12 @@ function Working({ work, onRetry }) {
   const failed = work.job?.status === 'failed';
   const quota = work.job?.status === 'waiting_quota';
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" role="status" aria-live="polite">
-      {!failed && !quota && <div className="mb-3 h-1 overflow-hidden rounded bg-slate-100"><div className="h-full w-1/3 animate-pulse rounded bg-slate-500" /></div>}
-      <p className={`text-sm ${failed ? 'text-red-700' : 'text-slate-700'}`}>{work.message}</p>
-      {!failed && !quota && <p className="mt-1 text-xs text-slate-500">{waited}s · you can leave this page; the work continues on the server.</p>}
+    <div className="rounded-card border border-line bg-card p-6" role="status" aria-live="polite">
+      {!failed && !quota && <div className="mb-3 h-1 overflow-hidden rounded bg-flour"><div className="h-full w-1/3 animate-pulse rounded bg-masala" /></div>}
+      <p className={`text-sm ${failed ? 'text-error' : 'text-ink'}`}>{work.message}</p>
+      {!failed && !quota && <p className="mt-1 text-xs text-ash-page">{waited}s · you can leave this page; the work continues on the server.</p>}
       {work.canRetry && (
-        <button onClick={onRetry} className="mt-3 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+        <button onClick={onRetry} className="mt-3 rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
           Try again now
         </button>
       )}
@@ -206,42 +206,42 @@ function RetryOffer({ id, offer, onUpdate }) {
     }
   }
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
+    <div className="rounded-card border border-line bg-card p-6">
+      <p className="text-xs font-medium uppercase tracking-wide text-ash-page">
         {offer.skill} · {offer.level}
       </p>
-      <p className="mt-2 text-slate-900">{offer.questionText}</p>
-      <p className="mt-4 text-lg text-slate-900">
+      <p className="mt-2 text-ink">{offer.questionText}</p>
+      <p className="mt-4 text-lg text-ink">
         Score <b>{offer.score}</b>
         {offer.scoreMin != null && offer.scoreMax != null && offer.scoreMax > offer.scoreMin && (
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-ash-page">
             {' '}
             (range {offer.scoreMin}–{offer.scoreMax})
           </span>
         )}
       </p>
-      <p className="mt-1 text-sm text-slate-600">
+      <p className="mt-1 text-sm text-ash-page">
         Try once more with a hint, or see the full feedback now? The feedback shows the key points and the model answer, so it comes after your second attempt.
       </p>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-error">{error}</p>}
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           onClick={() => choose(true)}
           disabled={!!busy}
           autoFocus
-          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+          className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50"
         >
           {busy === 'retry' ? 'Preparing…' : 'Try again with a hint'}
         </button>
         <button
           onClick={() => choose(false)}
           disabled={!!busy}
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
         >
           {busy === 'feedback' ? 'Loading…' : 'See the feedback'}
         </button>
       </div>
-      <p className="mt-3 text-xs text-slate-500">A hinted second attempt counts as weaker evidence of mastery than an unaided answer.</p>
+      <p className="mt-3 text-xs text-ash-page">A hinted second attempt counts as weaker evidence of mastery than an unaided answer.</p>
     </div>
   );
 }
@@ -271,16 +271,16 @@ function PracticeFeedback({ id, result, next, onNext }) {
   return (
     <div className="space-y-3">
       {gain != null && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className={`text-2xl font-semibold ${gain > 0 ? 'text-green-700' : 'text-slate-800'}`}>
+        <div className="rounded-card border border-line bg-card p-4">
+          <p className={`text-2xl font-semibold ${gain > 0 ? 'text-sage-ink' : 'text-ink'}`}>
             Second attempt {gain > 0 ? '+' : ''}
             {gain} points
           </p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ash-page">
             {first.evaluation.score} → {second.evaluation.score} with the hint.
           </p>
           {gain > 0 && masteryLow && (
-            <p className="mt-1 text-sm text-slate-700">
+            <p className="mt-1 text-sm text-ink">
               Mastery stays low because your first, unaided answer counts fully, while an answer given after a hint counts only half and is
               easier to get right without knowing the topic.
             </p>
@@ -291,19 +291,19 @@ function PracticeFeedback({ id, result, next, onNext }) {
         <AnswerCard key={it.index} sessionId={id} it={it} />
       ))}
       {changes.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm shadow-sm">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Mastery change{second ? ' (both attempts)' : ''}</p>
+        <div className="rounded-card border border-line bg-card p-4 text-sm">
+          <p className="text-xs font-medium uppercase tracking-wide text-ash-page">Mastery change{second ? ' (both attempts)' : ''}</p>
           <ul className="mt-1">
             {changes.map((m) => (
-              <li key={m.skill} className="tabular-nums text-slate-700">
+              <li key={m.skill} className="tabular-nums text-ink">
                 {m.name}:{' '}
                 {m.beforeLearning != null && (
-                  <span className="text-slate-500" title="Seeing feedback counts as a small learning step before your next answer">
+                  <span className="text-ash-page" title="Seeing feedback counts as a small learning step before your next answer">
                     {pct(m.beforeLearning)} + learning from feedback ={' '}
                   </span>
                 )}
                 {pct(m.before)} → <b>{pct(m.after)}</b>{' '}
-                <span className={m.after > m.before ? 'text-green-700' : 'text-red-700'}>
+                <span className={m.after > m.before ? 'text-sage-ink' : 'text-ash'}>
                   ({m.after > m.before ? '+' : ''}
                   {Math.round((m.after - m.before) * 100)})
                 </span>
@@ -312,8 +312,8 @@ function PracticeFeedback({ id, result, next, onNext }) {
           </ul>
         </div>
       )}
-      {result.ended && <p className="text-sm text-slate-700">{result.ended}</p>}
-      <button onClick={onNext} autoFocus className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+      {result.ended && <p className="text-sm text-ink">{result.ended}</p>}
+      <button onClick={onNext} autoFocus className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
         {done ? 'See session results' : 'Next question'}
       </button>
     </div>
@@ -415,11 +415,11 @@ export default function Interview() {
     }
   }
 
-  if (error) return <p className="text-sm text-red-600">{error}</p>;
+  if (error) return <p className="text-sm text-error">{error}</p>;
   if (summary) {
     return (
       <div className="space-y-4">
-        <button onClick={() => navigate('/')} className="text-sm text-slate-500 hover:text-slate-900">← Dashboard</button>
+        <button onClick={() => navigate('/')} className="text-sm text-ash-page hover:text-ink">← Journey</button>
         <InterviewResults interview={summary} />
       </div>
     );
@@ -444,8 +444,8 @@ export default function Interview() {
     return (
       <div className="space-y-3">
         <RetryOffer id={id} offer={offer} onUpdate={handleUpdate} />
-        <div className="flex justify-end text-xs text-slate-500">
-          <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
+        <div className="flex justify-end text-xs text-ash-page">
+          <button onClick={abandon} className="hover:text-ink">Abandon session</button>
         </div>
       </div>
     );
@@ -455,23 +455,23 @@ export default function Interview() {
       <div className="space-y-3">
         <Working work={working.work} onRetry={retryStep} />
         <MasteryBars adaptive={working.adaptive} />
-        <div className="flex justify-between text-xs text-slate-500">
-          <Link to="/" className="hover:text-slate-900">Leave for now</Link>
-          <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
+        <div className="flex justify-between text-xs text-ash-page">
+          <Link to="/" className="hover:text-ink">Leave for now</Link>
+          <button onClick={abandon} className="hover:text-ink">Abandon session</button>
         </div>
       </div>
     );
   }
-  if (!live) return <p className="text-sm text-slate-500">Loading…</p>;
+  if (!live) return <p className="text-sm text-ash-page">Loading…</p>;
 
   return (
     <div className="space-y-3">
       {/* key = question index: a fresh component (empty answer box, new timer) per question */}
       <LiveQuestion key={live.question.index} id={id} payload={live} onUpdate={handleUpdate} />
       <MasteryBars adaptive={live.adaptive} />
-      <div className="flex justify-between text-xs text-slate-500">
-        <Link to="/" className="hover:text-slate-900">Leave for now (the timer keeps running)</Link>
-        <button onClick={abandon} className="hover:text-red-700">Abandon session</button>
+      <div className="flex justify-between text-xs text-ash-page">
+        <Link to="/" className="hover:text-ink">Leave for now (the timer keeps running)</Link>
+        <button onClick={abandon} className="hover:text-ink">Abandon session</button>
       </div>
     </div>
   );

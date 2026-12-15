@@ -13,31 +13,31 @@ export default function SetupCheck() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-900">Placement Readiness Platform</h1>
-        <p className="mt-1 text-sm text-slate-500">Setup check</p>
+    <main className="min-h-screen bg-flour flex items-center justify-center p-6">
+      <div className="w-full max-w-md rounded-card border border-line bg-card p-6">
+        <h1 className="text-3xl">MasteryLens</h1>
+        <p className="mt-1 text-sm text-ash-page">Setup check</p>
 
         <ul className="mt-6 space-y-3 text-sm">
           <li className="flex justify-between">
             <span>Client (React + Tailwind)</span>
-            <span className="font-medium text-green-600">running</span>
+            <span className="font-medium text-sage-ink">running</span>
           </li>
           <li className="flex justify-between">
             <span>Server (Express)</span>
-            <span className={health ? 'font-medium text-green-600' : 'font-medium text-red-600'}>
+            <span className={health ? 'font-medium text-sage-ink' : 'font-medium text-error'}>
               {health ? 'running' : error ? 'not reachable' : 'checking…'}
             </span>
           </li>
           <li className="flex justify-between">
             <span>Database (MongoDB)</span>
-            <span className={health?.database === 'connected' ? 'font-medium text-green-600' : 'font-medium text-amber-600'}>
+            <span className={health?.database === 'connected' ? 'font-medium text-sage-ink' : 'font-medium text-warn'}>
               {health ? health.database : '—'}
             </span>
           </li>
         </ul>
 
-        {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-4 text-sm text-error">{error}</p>}
       </div>
     </main>
   );

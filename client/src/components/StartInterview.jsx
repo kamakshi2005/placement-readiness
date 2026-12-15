@@ -64,8 +64,8 @@ export default function StartInterview({ analysisId }) {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="font-semibold text-slate-900">Practise for this job</h2>
+    <div className="rounded-card border border-line bg-card p-5">
+      <h2 className="text-xl">Practise for this job</h2>
 
       {!busy && (
         <fieldset className="mt-3 grid gap-2 sm:grid-cols-3">
@@ -75,18 +75,18 @@ export default function StartInterview({ analysisId }) {
             .map(([key, t]) => (
             <label
               key={key}
-              className={`cursor-pointer rounded-lg border p-3 text-sm ${type === key ? 'border-slate-900 bg-slate-50' : 'border-slate-200 hover:bg-slate-50'}`}
+              className={`cursor-pointer rounded-btn border p-3 text-sm ${type === key ? 'border-masala bg-flour' : 'border-line hover:bg-flour'}`}
             >
               <input type="radio" name="type" value={key} checked={type === key} onChange={() => setType(key)} className="sr-only" />
-              <span className="font-medium text-slate-900">{t.label}</span>
-              <span className="mt-1 block text-xs text-slate-500">{t.text}</span>
+              <span className="font-medium text-ink">{t.label}</span>
+              <span className="mt-1 block text-xs text-ash-page">{t.text}</span>
             </label>
           ))}
         </fieldset>
       )}
 
       {user.isDemo && !busy && (
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-ash-page">
           Demo: adaptive practice and assessment on the existing question bank, up to 10 answers per day. Fixed interviews and new analyses
           are turned off to save the shared free AI quota; the dashboard has a scored fixed interview to look at.
         </p>
@@ -95,15 +95,15 @@ export default function StartInterview({ analysisId }) {
       {!adaptive && !inStudy && !busy && (
         <div className="mt-4 flex flex-wrap gap-4 text-sm">
           <label className="flex items-center gap-2">
-            <span className="text-slate-600">Focus (after your first interview)</span>
-            <select value={mode} onChange={(e) => setMode(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1">
+            <span className="text-ash-page">Focus (after your first interview)</span>
+            <select value={mode} onChange={(e) => setMode(e.target.value)} className="rounded-btn border border-line px-2 py-1">
               <option value="gap">My skill gaps</option>
               <option value="general">General (all JD skills)</option>
             </select>
           </label>
           <label className="flex items-center gap-2">
-            <span className="text-slate-600">Length</span>
-            <select value={preset} onChange={(e) => setPreset(e.target.value)} className="rounded-md border border-slate-300 px-2 py-1">
+            <span className="text-ash-page">Length</span>
+            <select value={preset} onChange={(e) => setPreset(e.target.value)} className="rounded-btn border border-line px-2 py-1">
               <option value="standard">Standard — 8 questions (up to 23 min)</option>
               <option value="study">Short — 6 questions (up to 17 min)</option>
             </select>
@@ -112,7 +112,7 @@ export default function StartInterview({ analysisId }) {
       )}
 
       {error && (
-        <p className="mt-3 text-sm text-red-600">
+        <p className="mt-3 text-sm text-error">
           {error}{' '}
           {openId && (
             <Link to={`/interview/${openId}`} className="font-medium underline">
@@ -135,7 +135,7 @@ export default function StartInterview({ analysisId }) {
             }
           />
         ) : (
-          <button onClick={start} className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800">
+          <button onClick={start} className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
             Start {TYPES[type].label.toLowerCase()}
           </button>
         )}

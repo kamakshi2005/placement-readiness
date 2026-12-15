@@ -33,46 +33,46 @@ export default function StudyGroupsAdmin() {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-semibold text-slate-900">Study groups</h1>
-        <p className="mt-1 text-sm text-slate-500">
+      <div className="rounded-card border border-line bg-card p-6">
+        <h1 className="text-3xl">Study groups</h1>
+        <p className="mt-1 text-sm text-ash-page">
           Group A practises with general interviews, Group B with targeted practice. Both take the same baseline and
           post-test. Students in a group always get the short study preset (4 technical, 1 project, 1 HR).
         </p>
         {users && (
-          <p className="mt-2 text-sm text-slate-700">
+          <p className="mt-2 text-sm text-ink">
             Group A: <b>{n('A')}</b> · Group B: <b>{n('B')}</b> · Not in study: <b>{n(null)}</b>
           </p>
         )}
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {!users && !error && <p className="text-sm text-slate-500">Loading…</p>}
+      {error && <p className="text-sm text-error">{error}</p>}
+      {!users && !error && <p className="text-sm text-ash-page">Loading…</p>}
 
       {users?.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-card border border-line bg-card">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-600">
+              <thead className="bg-flour text-ash-page">
                 <tr>
                   <th className="px-4 py-2 font-medium">Student</th>
                   <th className="px-4 py-2 font-medium">Group</th>
                   <th className="px-4 py-2 font-medium">Completed: baseline / practice / post-test</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {users.map((u) => (
                   <tr key={u._id}>
                     <td className="px-4 py-2">
-                      <div className="font-medium text-slate-900">{u.name}</div>
-                      <div className="text-xs text-slate-500">{u.email}</div>
+                      <div className="font-medium text-ink">{u.name}</div>
+                      <div className="text-xs text-ash-page">{u.email}</div>
                     </td>
                     <td className="px-4 py-2">
                       <select
                         value={u.studyGroup ?? ''}
                         disabled={saving === u._id}
                         onChange={(e) => setGroup(u, e.target.value)}
-                        className="rounded-md border border-slate-300 px-2 py-1"
+                        className="rounded-btn border border-line px-2 py-1"
                         aria-label={`Study group for ${u.name}`}
                       >
                         <option value="">Not in study</option>
@@ -80,7 +80,7 @@ export default function StudyGroupsAdmin() {
                         <option value="B">B — targeted practice</option>
                       </select>
                     </td>
-                    <td className="px-4 py-2 tabular-nums text-slate-700">
+                    <td className="px-4 py-2 tabular-nums text-ink">
                       {u.completed.baseline} / {u.completed.practice} / {u.completed.posttest}
                     </td>
                   </tr>
@@ -90,7 +90,7 @@ export default function StudyGroupsAdmin() {
           </div>
         </div>
       )}
-      {users?.length === 0 && <p className="text-sm text-slate-500">No students have signed up yet.</p>}
+      {users?.length === 0 && <p className="text-sm text-ash-page">No students have signed up yet.</p>}
     </div>
   );
 }
