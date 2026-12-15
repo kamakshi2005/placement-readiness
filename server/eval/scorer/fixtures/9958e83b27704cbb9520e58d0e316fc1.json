@@ -1,0 +1,58 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "TypeScript acts like a strict traffic cop for your data before it even hits the road, whereas plain JavaScript just lets every vehicle crash into each other"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "catching those silly shape mismatches early during translation saves you from those embarrassing midnight production panics"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "you get this super helpful smart-autocomplete buddy that basically reads your mind and stops you from mixing up text with numbers"
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "my uncle actually has this amazing old radio collection from the nineteen-sixties that he repairs on weekends",
+      "explanation": "Includes irrelevant personal anecdotes that detract from the technical discussion."
+     }
+    ],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 2,
+    "strengths": [
+     "Uses creative analogies to explain static versus dynamic typing",
+     "Successfully touches on all required key points"
+    ],
+    "improvements": [
+     "Avoid irrelevant personal stories and off-topic analogies",
+     "Use precise technical terminology instead of informal descriptions",
+     "Expand on the underlying mechanics of how compile-time checks improve maintainability"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:23.210Z"
+  }
+ ]
+}

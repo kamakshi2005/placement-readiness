@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "makes our applications much more reliable and robust"
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Using TypeScript guarantees high performance and better software quality",
+      "explanation": "TypeScript itself does not guarantee high performance since it compiles down to standard JavaScript, which runs similarly at runtime."
+     }
+    ],
+    "correctness": 1,
+    "depth": 1,
+    "clarity": 3,
+    "strengths": [
+     "Expresses enthusiasm and practical awareness of TypeScript adoption in the industry."
+    ],
+    "improvements": [
+     "Explain how static typing differs from JavaScript's dynamic typing.",
+     "Discuss compile-time error detection versus runtime errors.",
+     "Mention specific tooling benefits like IDE autocompletion."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:21.473Z"
+  }
+ ]
+}

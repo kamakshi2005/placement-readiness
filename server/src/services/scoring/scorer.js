@@ -39,13 +39,13 @@ function seededShuffle(arr, seedText) {
 }
 
 /** One scoring run with one rubric variant. Returns the run, with every quote verified. */
-async function scoringRun({ variant, question, reference, answer, seedKey }) {
+async function scoringRun({ variant, question, reference, answer, seedKey, promptVersion }) {
   // Variant A keeps the original key-point order; B and C shuffle it (seeded per answer + variant)
   const kpOrdered = variant === 'A' ? reference.keyPoints : seededShuffle(reference.keyPoints, `${seedKey}|${variant}`);
   const t = Date.now();
   const { data: raw, meta } = await generateJSON({
     task: TASK_FOR_VARIANT[variant],
-    prompt: buildScoringPrompt(variant, { question, reference: { ...reference, keyPoints: kpOrdered }, answer }),
+    prompt: buildScoringPrompt(variant, { question, reference: { ...reference, keyPoints: kpOrdered }, answer }, promptVersion),
     schema: scoringSchema(variant),
     temperature: RUN_TEMPERATURE,
   });
@@ -103,8 +103,8 @@ async function scoringRun({ variant, question, reference, answer, seedKey }) {
  * (via evaluateAnswer) and directly by the validation script.
  * @returns everything an AnswerEvaluation needs except ids/version
  */
-export async function scoreAnswerText({ question, reference, answer, seedKey }) {
-  const args = { question, reference, answer, seedKey };
+export async function scoreAnswerText({ question, reference, answer, seedKey, promptVersion = SCORING_PROMPT_VERSION }) {
+  const args = { question, reference, answer, seedKey, promptVersion };
   // runs 1 and 2 in parallel (A and B)
   const runs = await Promise.all(RUN_VARIANTS.slice(0, MIN_RUNS).map((variant) => scoringRun({ ...args, variant })));
   if (MAX_RUNS > MIN_RUNS && needThirdRun(runs)) {
@@ -158,7 +158,7 @@ export async function scoreAnswerText({ question, reference, answer, seedKey }) 
     config: {
       runModels: Object.fromEntries(Object.entries(TASK_FOR_VARIANT).map(([v, t]) => [v, modelsForTask(t)[0]])),
       embedModel,
-      promptVersion: SCORING_PROMPT_VERSION,
+      promptVersion,
       temperature: RUN_TEMPERATURE,
       weights: WEIGHTS,
       minRuns: MIN_RUNS,

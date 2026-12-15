@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-15",
+  "added": 1,
+  "rejected": [
+    {
+      "text": "Reflog tracks HEAD updates across actions even for unreachable commits.",
+      "why": "duplicate: This is a restatement of the existing point about reflog tracking HEAD updates."
+    },
+    {
+      "text": "Stashing prevents cluttering commit history with half-finished work.",
+      "why": "duplicate: This is a restatement of the existing point about avoiding formal commits for incomplete work."
+    },
+    {
+      "text": "Closures duplicate function instances per object while classes share prototype methods.",
+      "why": "duplicate: This is a restatement of the existing points regarding memory usage and prototype sharing."
+    },
+    {
+      "text": "Context values changing force all consuming components to re-render.",
+      "why": "duplicate: This is a restatement of the existing point about re-renders in context consumers."
+    },
+    {
+      "text": "Modular routers require careful tracking of base paths to avoid routing conflicts.",
+      "why": "duplicate: This is a restatement of the existing point about trade-offs in path mounting structures."
+    },
+    {
+      "text": "Complex type aliases built with heavy intersections degrade type-checking performance because the compiler must resolve deeply nested structures.",
+      "why": "not in the reference answer: This is a narrower restatement of the existing point regarding compiler performance and complex intersections."
+    },
+    {
+      "text": "AWS Lambda is preferred for unpredictable spikes because it scales instantly to zero without requiring manual provisioning or cluster capacity planning.",
+      "why": "duplicate: This is already covered by the existing point regarding scalability characteristics and instant elasticity."
+    },
+    {
+      "text": "Running Jest with the runInBand flag helps isolate tests executed in parallel to detect state leakage across files.",
+      "why": "duplicate: This is already covered by the existing point regarding cross-test state pollution and serial execution."
+    },
+    {
+      "text": "Availability Zones operate with independent power, networking, and cooling to prevent correlated infrastructure failures.",
+      "why": "duplicate: This is a supporting detail of the existing point about replication across multiple Availability Zones."
+    },
+    {
+      "text": "Developers inspect generated diffs to verify whether UI discrepancies represent bugs or intended component updates.",
+      "why": "duplicate: This is already implied by the existing point regarding identifying regressions and updating snapshots."
+    }
+  ],
+  "results": [
+    {
+      "_id": "6b0bd24bedaf4be038b8aec0",
+      "skill": "git",
+      "level": "hard",
+      "question": "How would you recover a commit that was lost after executing a hard reset on your branch?",
+      "before": [
+        "Use Git reflog to view the history of HEAD pointer changes.",
+        "Identify the commit hash prior to the accidental reset.",
+        "Restore the commit by creating a new branch or checking out that hash."
+      ],
+      "after": [
+        "Use Git reflog to view the history of HEAD pointer changes.",
+        "Identify the commit hash prior to the accidental reset.",
+        "Restore the commit by creating a new branch or checking out that hash."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Reflog tracks HEAD updates across actions even for unreachable commits.",
+          "why": "duplicate: This is a restatement of the existing point about reflog tracking HEAD updates."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b0bd294edaf4be038b8aecf",
+      "skill": "git",
+      "level": "medium",
+      "question": "How does the git stash command help a developer who needs to switch branches while working on an incomplete task?",
+      "before": [
+        "Temporarily saves uncommitted changes without creating a formal commit.",
+        "Resets working directory to match the clean HEAD commit state.",
+        "Restores stored modifications when returning to the original branch."
+      ],
+      "after": [
+        "Temporarily saves uncommitted changes without creating a formal commit.",
+        "Resets working directory to match the clean HEAD commit state.",
+        "Restores stored modifications when returning to the original branch."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Stashing prevents cluttering commit history with half-finished work.",
+          "why": "duplicate: This is a restatement of the existing point about avoiding formal commits for incomplete work."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b123612baea3f9becb64477",
+      "skill": "javascript",
+      "level": "hard",
+      "question": "What are the main trade-offs between using Closures versus ES6 Classes for data privacy in JavaScript?",
+      "before": [
+        "Closures offer complete variable encapsulation but increase memory usage per instance.",
+        "ES6 classes share methods via prototype, optimizing memory consumption.",
+        "ES6 private fields provide syntactical privacy while maintaining prototype method sharing."
+      ],
+      "after": [
+        "Closures offer complete variable encapsulation but increase memory usage per instance.",
+        "ES6 classes share methods via prototype, optimizing memory consumption.",
+        "ES6 private fields provide syntactical privacy while maintaining prototype method sharing."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Closures duplicate function instances per object while classes share prototype methods.",
+          "why": "duplicate: This is a restatement of the existing points regarding memory usage and prototype sharing."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b123612baea3f9becb6447d",
+      "skill": "react",
+      "level": "medium",
+      "question": "How does the useEffect hook handle component side effects and cleanup in React functional components?",
+      "before": [
+        "Executes side effects post-render based on a dependency array.",
+        "Uses a returned cleanup function to prevent memory leaks and clear resources.",
+        "Handles lifecycle stages like mount, update, and unmount deterministically."
+      ],
+      "after": [
+        "Executes side effects post-render based on a dependency array.",
+        "Uses a returned cleanup function to prevent memory leaks and clear resources.",
+        "Handles lifecycle stages like mount, update, and unmount deterministically.",
+        "Cleanup runs before re-execution on re-renders and before unmounting."
+      ],
+      "added": [
+        "k4"
+      ],
+      "rejected": [],
+      "stillMissing": 0
+    },
+    {
+      "_id": "6b123612baea3f9becb64480",
+      "skill": "react",
+      "level": "hard",
+      "question": "What are the trade-offs of using React Context versus Redux for global state management in large application architectures?",
+      "before": [
+        "React Context causes re-renders in all consumers, making high-frequency updates costly.",
+        "Redux offers fine-grained selector optimizations and predictable state updates.",
+        "Redux adds setup complexity and bundle size compared to native React Context."
+      ],
+      "after": [
+        "React Context causes re-renders in all consumers, making high-frequency updates costly.",
+        "Redux offers fine-grained selector optimizations and predictable state updates.",
+        "Redux adds setup complexity and bundle size compared to native React Context."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Context values changing force all consuming components to re-render.",
+          "why": "duplicate: This is a restatement of the existing point about re-renders in context consumers."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b123632baea3f9becb6449b",
+      "skill": "express.js",
+      "level": "hard",
+      "question": "What are the trade-offs between using standard Express routing versus breaking an application into modular Express Router instances?",
+      "before": [
+        "Modular Routers improve maintainability and domain separation compared to monolithic routing.",
+        "Express Router allows scoping middleware and path prefixes to specific modules.",
+        "Modular routing introduces trade-offs like managing multiple files and path mounting structures."
+      ],
+      "after": [
+        "Modular Routers improve maintainability and domain separation compared to monolithic routing.",
+        "Express Router allows scoping middleware and path prefixes to specific modules.",
+        "Modular routing introduces trade-offs like managing multiple files and path mounting structures."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Modular routers require careful tracking of base paths to avoid routing conflicts.",
+          "why": "duplicate: This is a restatement of the existing point about trade-offs in path mounting structures."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b12364cbaea3f9becb644ad",
+      "skill": "typescript",
+      "level": "hard",
+      "question": "What trade-offs should you consider when choosing between interfaces and type aliases for defining public API data contracts in a large TypeScript library?",
+      "before": [
+        "Interfaces allow declaration merging for open extensibility, whereas type aliases cannot be reopened.",
+        "Interfaces offer better compiler performance through internal caching compared to complex type alias intersections.",
+        "Type aliases excel at representing unions, primitives, tuples, and mapped types that interfaces cannot model."
+      ],
+      "after": [
+        "Interfaces allow declaration merging for open extensibility, whereas type aliases cannot be reopened.",
+        "Interfaces offer better compiler performance through internal caching compared to complex type alias intersections.",
+        "Type aliases excel at representing unions, primitives, tuples, and mapped types that interfaces cannot model."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Complex type aliases built with heavy intersections degrade type-checking performance because the compiler must resolve deeply nested structures.",
+          "why": "not in the reference answer: This is a narrower restatement of the existing point regarding compiler performance and complex intersections."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b1274cb7ec96e4f6e5f0efd",
+      "skill": "aws",
+      "level": "hard",
+      "question": "How would you choose between AWS Lambda and Amazon ECS for hosting a microservice architecture with unpredictable traffic spikes?",
+      "before": [
+        "Evaluation of workload execution length and connection lifecycle.",
+        "Scalability characteristics including cold start latency versus auto-scaling provision delays.",
+        "Cost trade-offs between continuous baseline compute and serverless pay-per-request models."
+      ],
+      "after": [
+        "Evaluation of workload execution length and connection lifecycle.",
+        "Scalability characteristics including cold start latency versus auto-scaling provision delays.",
+        "Cost trade-offs between continuous baseline compute and serverless pay-per-request models."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "AWS Lambda is preferred for unpredictable spikes because it scales instantly to zero without requiring manual provisioning or cluster capacity planning.",
+          "why": "duplicate: This is already covered by the existing point regarding scalability characteristics and instant elasticity."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b1274cb7ec96e4f6e5f0f06",
+      "skill": "jest",
+      "level": "hard",
+      "question": "How would you debug flaky asynchronous unit tests in Jest that fail intermittently in continuous integration environments?",
+      "before": [
+        "Identifying unhandled promises, missing returns, or improper async/await usage.",
+        "Preventing cross-test state pollution using proper lifecycle hooks and mock resets.",
+        "Controlling non-deterministic time-dependent logic using fake timers or serial execution."
+      ],
+      "after": [
+        "Identifying unhandled promises, missing returns, or improper async/await usage.",
+        "Preventing cross-test state pollution using proper lifecycle hooks and mock resets.",
+        "Controlling non-deterministic time-dependent logic using fake timers or serial execution."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Running Jest with the runInBand flag helps isolate tests executed in parallel to detect state leakage across files.",
+          "why": "duplicate: This is already covered by the existing point regarding cross-test state pollution and serial execution."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b1274cb7ec96e4f6e5f0efa",
+      "skill": "aws",
+      "level": "medium",
+      "question": "How does Amazon S3 guarantee high availability and durability for stored object data across regions?",
+      "before": [
+        "Automatic replication across multiple Availability Zones within a region.",
+        "Data corruption detection and self-healing mechanisms using redundancy.",
+        "Cross-Region Replication for geographic fault tolerance."
+      ],
+      "after": [
+        "Automatic replication across multiple Availability Zones within a region.",
+        "Data corruption detection and self-healing mechanisms using redundancy.",
+        "Cross-Region Replication for geographic fault tolerance."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Availability Zones operate with independent power, networking, and cooling to prevent correlated infrastructure failures.",
+          "why": "duplicate: This is a supporting detail of the existing point about replication across multiple Availability Zones."
+        }
+      ],
+      "stillMissing": 1
+    },
+    {
+      "_id": "6b1274cb7ec96e4f6e5f0f03",
+      "skill": "jest",
+      "level": "medium",
+      "question": "How does snapshot testing work in Jest to detect unintended user interface changes?",
+      "before": [
+        "Serializing component output into a saved reference snapshot file.",
+        "Comparing newly rendered output against saved snapshots during test runs.",
+        "Highlighting diffs to identify accidental structural or visual regressions."
+      ],
+      "after": [
+        "Serializing component output into a saved reference snapshot file.",
+        "Comparing newly rendered output against saved snapshots during test runs.",
+        "Highlighting diffs to identify accidental structural or visual regressions."
+      ],
+      "added": [],
+      "rejected": [
+        {
+          "text": "Developers inspect generated diffs to verify whether UI discrepancies represent bugs or intended component updates.",
+          "why": "duplicate: This is already implied by the existing point regarding identifying regressions and updating snapshots."
+        }
+      ],
+      "stillMissing": 1
+    }
+  ],
+  "sample": [
+    "6b12364cbaea3f9becb644ad",
+    "6b123612baea3f9becb64480",
+    "6b1274cb7ec96e4f6e5f0f06",
+    "6b123612baea3f9becb64477",
+    "6b123612baea3f9becb6447d",
+    "6b0bd294edaf4be038b8aecf",
+    "6b0bd24bedaf4be038b8aec0",
+    "6b1274cb7ec96e4f6e5f0efa",
+    "6b1274cb7ec96e4f6e5f0f03",
+    "6b123632baea3f9becb6449b"
+  ]
+}

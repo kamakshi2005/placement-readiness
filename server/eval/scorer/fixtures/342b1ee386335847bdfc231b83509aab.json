@@ -1,0 +1,51 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 0,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "Uses professional terminology regarding security protocols."
+    ],
+    "improvements": [
+     "Explain delegated authorization directly.",
+     "Mention the use of access tokens and scopes.",
+     "Address the core purpose of OAuth 2.0 without relying on generic filler."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:14.843Z"
+  }
+ ]
+}

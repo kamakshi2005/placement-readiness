@@ -52,6 +52,56 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:22.397Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I prioritize learning only the core basics essential for the target feature"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I immediately build a minimal working prototype to validate my practical knowledge."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "If I encounter any bugs, I refer to official guides or ask senior colleagues for advice."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Technically, JavaScript is a statically typed language compiled directly to machine code",
+      "explanation": "JavaScript is dynamically typed and typically interpreted or JIT compiled, making this statement factually incorrect."
+     }
+    ],
+    "correctness": 2,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Clearly covers all key points with a structured approach.",
+     "Good explanation of building a prototype and consulting colleagues."
+    ],
+    "improvements": [
+     "Avoid inserting unrelated technical misconceptions (e.g., about JavaScript).",
+     "Provide a specific concrete example from a past project to add more depth."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:16.875Z"
   }
  ]
 }

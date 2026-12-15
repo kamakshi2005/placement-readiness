@@ -30,7 +30,7 @@ const questionSchema = new mongoose.Schema(
     // Phase 3 (adaptive sessions): the bank item and WHY it was chosen
     itemId: { type: mongoose.Schema.Types.ObjectId, ref: 'Item' },
     selection: {
-      type: { goal: String, reason: String, infoGain: Number, predictedSuccess: Number, pBefore: Number },
+      type: { goal: String, reason: String, details: String, infoGain: Number, predictedSuccess: Number, pBefore: Number },
       default: undefined,
     },
     // Phase 4: follow-ups and retries are questions of their own, inserted right after their main

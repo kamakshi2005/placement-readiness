@@ -1,0 +1,59 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 acts as a framework for delegated authorization."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "It lets external applications access user accounts without requiring passwords."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "The identity provider grants access tokens for authentication purposes."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "Specific scopes are used to limit the extent of permitted access."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Identifies all four core concepts accurately",
+     "Clear and concise sentence structure"
+    ],
+    "improvements": [
+     "Elaborate more on how tokens and scopes interact during the authorization flow",
+     "Provide a practical example of delegated authorization to increase depth"
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:56:03.629Z"
+  }
+ ]
+}

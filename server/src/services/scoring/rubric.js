@@ -75,6 +75,17 @@ ${SHARED_RULES}`;
 
 const TEXT = { A: VARIANT_A, B: VARIANT_B, C: VARIANT_C };
 
+// Prompt s3 (Phase 7, B2): depth is judged AGAINST THE REFERENCE ANSWER. Live test: a 4-sentence answer that
+// named each of 3 key points got 98/100 (depth 4). Same rule for all three wordings; HR keeps its own reading.
+const DEPTH_VS_REFERENCE = `How to judge depth (this overrides the depth levels above):
+- Compare the answer's explanation with the REFERENCE answer, for the stated difficulty.
+- depth 4 only if the answer explains how/why at least as fully as the reference (mechanisms, reasons,
+  examples or trade-offs); depth 3 if it explains most of the reference's reasoning.
+- An answer that only NAMES or states each key point, about one sentence per point, without explaining
+  how or why, gets depth 1, or 2 if it adds a little reasoning, even when every key point is covered.
+- For an easy question the reference itself is short, so a short correct explanation can still reach 3-4.
+- Length alone is not depth: padding, repetition and off-topic text earn nothing.`;
+
 // Repeated AFTER the answer (prompt s2): models give most weight to what they read last, so the
 // candidate's text must not be the final instruction they see.
 const AFTER_ANSWER = `End of the candidate's answer. Now score it exactly as instructed above.
@@ -129,9 +140,10 @@ export function scoringSchema(variant) {
  * @param reference { answer, keyPoints: [{id, text}] } — keyPoints already in this run's order
  * @param answer    the student's answer text
  */
-export function buildScoringPrompt(variant, { question, reference, answer }) {
+export function buildScoringPrompt(variant, { question, reference, answer }, version = 's2') {
+  const depthRule = version === 's3' && question.category !== 'hr' ? `\n${DEPTH_VS_REFERENCE}\n` : '';
   return `${TEXT[variant]}
-${question.category === 'hr' ? `\n${HR_NOTE}\n` : ''}
+${question.category === 'hr' ? `\n${HR_NOTE}\n` : ''}${depthRule}
 Question (${question.category}, difficulty: ${question.difficulty}${question.skills?.length ? `, skills: ${question.skills.join(', ')}` : ''}):
 ${question.text}
 

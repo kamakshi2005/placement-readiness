@@ -23,11 +23,15 @@ export const ADAPTIVE = {
 
 // Item bank
 export const BANK = {
-  promptVersion: 'b3', // item-writing prompt (b2: + one hint per key point; b3: hints name a concept/step, no metaphors)
+  promptVersion: 'b4', // item-writing prompt (b2: + one hint per key point; b3: hints name a concept/step, no metaphors; b4: ≥ 4 key points for medium/hard)
   rubricVersion: 'd1', // difficulty rubric below
-  checkPromptVersion: 'c2', // quality-check prompt (c2: + hint-leak check)
+  checkPromptVersion: 'c3', // quality check (c2: + hint-leak check; c3: key-point minimum per level, MIN_KEY_POINTS)
   skillsPerBatch: 3, // one flash call writes up to 3 skills × 3 levels = 9 items
 };
+
+// Phase 7 (B2): fewest key points an item may have, per level. With 3 key points one sentence per point gave
+// full coverage (live: 98/100 for 4 sentences); harder questions must test more than naming three facts.
+export const MIN_KEY_POINTS = { easy: 3, medium: 4, hard: 4 };
 
 // Difficulty rubric given to the item writer AND the quality checker (version BANK.rubricVersion)
 export const DIFFICULTY_RUBRIC = {

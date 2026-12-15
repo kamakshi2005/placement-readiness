@@ -40,7 +40,7 @@ Accounts and secrets are created by Kamakshi; nothing here needs a card. If any 
 ## 4. Smoke test after deployment
 - Open the site cold (after more than 15 min idle): the "Waking up the server…" screen appears, then the login
   page within about 1 minute.
-- **Try the demo** opens the demo dashboard with the analysis, the scored interview and mastery.
+- **Try the demo** opens the Journey (readiness, rounds, practise next) with the sample analysis and interview.
 - One adaptive practice answer returns feedback.
 - Sign-up without the invite code is refused; with the code it works (use an `@example.test` address and delete it
   afterwards on the Account page).
@@ -55,3 +55,35 @@ Open the site 1–2 minutes before you start, so the free server is awake. Check
 `server/demo/seed.json` is built once from **fictional** inputs with the real engine:
 `npm run demo:build -- --live` (about 4–7 flash and ~40 lite requests). It needs `GEMINI_API_KEY` in
 `server/.env`. Re-run it only if the data model changes.
+
+## Updating an existing deployment: Phase 7 (A–C)
+Render and Vercel redeploy by themselves after `git push`. The database needs two commands, run **from your
+own terminal** with the production connection string in the session only (never in `server/.env`):
+
+```powershell
+cd server
+$env:MONGO_URI = Read-Host "Production MONGO_URI"
+npm run migrate:phase7
+npm run seed:demo
+Remove-Item Env:MONGO_URI
+```
+
+- `migrate:phase7` gives older mastery snapshots `domain: technical` (additive, safe to run twice).
+- `seed:demo` updates the 12 demo bank items whose key points were checked by `bank:keypoints` (only items
+  without a back-fill record are touched; statistics stay).
+- Mastery is rebuilt from the stored answers when a student opens the Journey page, so technical numbers drop a
+  little for existing students (the per-answer odds cap). They see a one-time note. No answers change.
+
+### Fixed in Phase 7 (from the first live test, 2026-12-09)
+| Observation | Fix |
+|---|---|
+| "To improve" suggested a point already highlighted green | Feedback lists are rebuilt from the agreed key-point labels; AI lines that contradict them are dropped (`scoring/feedback.js`), also for older answers |
+| 98/100 for a 4-sentence answer to a 3-key-point question | New items need ≥ 4 key points for medium/hard (b4/c3, q3). Prompt s3 (depth vs the reference) was tested and **not adopted** (no effect: brief answers 89 vs 90). See the phase report |
+| JavaScript 9 % → 74 % from one answer | One AI-scored answer can change the odds of "mastered" by at most ×6 (`config/reliability.js`): now 9 % → 37 % |
+| "Why this question?" said easy/40 % for a medium question | The reason is written for the question actually used, in 1–2 sentences, with details behind "More detail" |
+| "1 questions" | `plural()` everywhere |
+| "Admin Admin" in the menu | Name shown once with an admin pill; name editable on the Account page; `seed:admin` no longer defaults to "Admin" |
+| Wide ranges unexplained | "We're still unsure: answer a few more to narrow this." under wide ranges |
+| Demo button not the main button | "Try the demo" is the primary button on the login page |
+
+Still open: local and production share one Gemini key (each admin page counts only its own usage).

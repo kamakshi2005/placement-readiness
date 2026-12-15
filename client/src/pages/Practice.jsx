@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../lib/api.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import StartInterview from '../components/StartInterview.jsx';
+import { Button, Card, Notice, PageHeader, Pill } from '../components/ui/index.jsx';
+
+// Phase 7 (C5): one place to start practising. Aptitude arrives with Part D; Technical = the start box that also
+// stays on the analysis page.
+export default function Practice() {
+  const { user } = useAuth();
+  const [analyses, setAnalyses] = useState(null);
+  const [current, setCurrent] = useState(null);
+  const [chosen, setChosen] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api('/analysis')
+      .then((d) => {
+        setAnalyses(d.analyses);
+        setChosen(d.analyses[0]?._id || '');
+      })
+      .catch((e) => setError(e.message));
+    api('/interviews')
+      .then((d) => setCurrent(d.interviews.find((iv) => iv.status === 'in_progress') || null))
+      .catch(() => {});
+  }, []);
+
+  const analysis = analyses?.find((a) => a._id === chosen);
+  return (
+    <div>
+      <PageHeader title="Practice">Pick a round. The order on your Journey is only a suggestion: practise whatever helps you most today.</PageHeader>
+      {error && <Notice tone="error">{error}</Notice>}
+      {current && (
+        <Notice className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <span>You have an interview in progress: {current.jdTitle || 'Untitled job'}.</span>
+          <Button to={`/interview/${current._id}`} variant="outline" size="sm">
+            Continue it
+          </Button>
+        </Notice>
+      )}
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card id="aptitude" className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl">Aptitude</h2>
+            <Pill tone="outline">Coming soon</Pill>
+          </div>
+          <p className="text-sm text-ash">
+            Eight quantitative topics (percentages, profit and loss, ratios, averages, number system, interest, time and work, speed and
+            distance). Each topic starts with a short, simple explanation, and every answer shows the worked solution. Opens in the next
+            update.
+          </p>
+        </Card>
+
+        <div id="technical" className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-2">
+            <h2 className="text-2xl">Technical</h2>
+            {!analyses && !error && <p className="text-sm text-ash">Loading…</p>}
+            {analyses?.length === 0 && (
+              <>
+                <p className="text-sm text-ash">Technical practice uses the skills from a job description. Start with a resume analysis.</p>
+                {!user.isDemo && (
+                  <Button to="/analyze" variant="primary" className="self-start">
+                    Analyse my resume
+                  </Button>
+                )}
+              </>
+            )}
+            {analyses?.length > 0 && (
+              <label className="text-sm text-ash">
+                Practise for{' '}
+                {analyses.length === 1 ? (
+                  <span className="font-medium text-ink">{analysis?.jdTitle || 'Untitled job'}</span>
+                ) : (
+                  <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="ml-1 rounded-btn border border-mocha bg-white px-2 py-1 text-ink">
+                    {analyses.map((a) => (
+                      <option key={a._id} value={a._id}>
+                        {a.jdTitle || 'Untitled job'} ({new Date(a.createdAt).toLocaleDateString()})
+                      </option>
+                    ))}
+                  </select>
+                )}{' '}
+                · <Link to={`/analysis/${chosen}`}>see its skills</Link>
+              </label>
+            )}
+          </Card>
+          {analysis && <StartInterview key={analysis._id} analysisId={analysis._id} />}
+        </div>
+      </div>
+    </div>
+  );
+}

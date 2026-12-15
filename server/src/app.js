@@ -8,6 +8,7 @@ import analysisRoutes from './routes/analysisRoutes.js';
 import interviewRoutes from './routes/interviewRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import masteryRoutes from './routes/masteryRoutes.js';
+import journeyRoutes from './routes/journeyRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
 import { rejectOperatorKeys, csrfGuard, apiLimiter } from './middleware/security.js';
 
@@ -38,6 +39,7 @@ export function createApp() {
   app.use('/api/interviews', interviewRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/mastery', masteryRoutes);
+  app.use('/api/journey', journeyRoutes);
   app.use('/api/jobs', jobRoutes);
 
   // 404 for unknown API routes

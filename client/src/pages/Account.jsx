@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { plural } from '../lib/format.js';
+import { Button, Field, Notice } from '../components/ui/index.jsx';
 
 // Phase 6: "Delete my data" (analyses, interviews, answers, scores, mastery; the account optionally)
 export default function Account() {
@@ -12,6 +14,21 @@ export default function Account() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(null);
+  const [name, setName] = useState(user.name);
+  const [nameMsg, setNameMsg] = useState(null);
+
+  // Phase 7 (B5): the display name can be changed (the production admin was seeded as "Admin")
+  async function rename(e) {
+    e.preventDefault();
+    setNameMsg(null);
+    try {
+      const r = await api('/auth/me', { method: 'PATCH', body: { name } });
+      setUser(r.user);
+      setNameMsg({ tone: 'success', text: 'Name saved.' });
+    } catch (err) {
+      setNameMsg({ tone: 'error', text: err.message });
+    }
+  }
 
   async function remove(e) {
     e.preventDefault();
@@ -40,6 +57,21 @@ export default function Account() {
         <p className="mt-1 text-sm text-ash-page">
           {user.name} · {user.isDemo ? 'temporary demo account' : user.email}
         </p>
+        {!user.isDemo && (
+          <form onSubmit={rename} className="mt-5 flex max-w-md flex-wrap items-end gap-3">
+            <div className="min-w-[12rem] flex-1">
+              <Field label="Your name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} required />
+            </div>
+            <Button type="submit" variant="outline" disabled={!name.trim() || name.trim() === user.name}>
+              Save name
+            </Button>
+          </form>
+        )}
+        {nameMsg && (
+          <div className="mt-3 max-w-md">
+            <Notice tone={nameMsg.tone}>{nameMsg.text}</Notice>
+          </div>
+        )}
       </div>
 
       <form onSubmit={remove} className="rounded-card border border-error/40 bg-card p-6">
@@ -67,7 +99,7 @@ export default function Account() {
         {error && <p className="mt-2 text-sm text-error">{error}</p>}
         {done && (
           <p className="mt-2 text-sm text-sage-ink">
-            Deleted {done.analyses} analyses, {done.interviews} interviews, {done.answers} answers and {done.mastery} skill records.
+            Deleted {plural(done.analyses, 'analysis', 'analyses')}, {plural(done.interviews, 'interview')}, {plural(done.answers, 'answer')} and {plural(done.mastery, 'skill record')}.
           </p>
         )}
         <button

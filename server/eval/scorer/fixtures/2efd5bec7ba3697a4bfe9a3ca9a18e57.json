@@ -1,0 +1,59 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "this system acts like giving a temporary VIP wristband to outside apps"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "instead of your secret password"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the main gatekeeper gives it a special pass instead of your secret password"
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "This pass has strict boundaries on what rooms the app is allowed to visit and expires quickly"
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 2,
+    "strengths": [
+     "Uses a clear and intuitive analogy to explain the authorization process.",
+     "Correctly identifies all core concepts including tokens and scopes."
+    ],
+    "improvements": [
+     "Avoid irrelevant personal anecdotes to keep the answer concise and professional.",
+     "Use correct technical terminology such as 'access tokens' and 'scopes' instead of metaphors."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:17.409Z"
+  }
+ ]
+}

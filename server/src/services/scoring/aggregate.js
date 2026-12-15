@@ -2,6 +2,7 @@
 // Pure functions (no AI, no database) — unit-tested in test/aggregate.test.js.
 import { WEIGHTS, KP_CREDIT, THIRD_RUN_SCORE_GAP, UNCERTAIN_RANGE } from '../../config/scoring.js';
 import { overlaps, mergeSpans } from './evidence.js';
+import { consistentFeedback } from './feedback.js';
 
 const ORDINAL = { missing: 0, partial: 1, covered: 2 };
 const LABELS = ['missing', 'partial', 'covered'];
@@ -121,8 +122,10 @@ export function aggregateRuns(runs, keyPoints, answer) {
   const split = kps.filter((k) => k.unresolved);
   if (split.length) uncertainReasons.push(`Examiners disagreed on ${split.length === 1 ? 'a key point' : `${split.length} key points`}: ${split.map((k) => `"${k.text}"`).join('; ')}.`);
 
-  // Feedback text from the most representative run (overall closest to the final score)
+  // AI feedback lines from the most representative run (overall closest to the final score); the lists the
+  // student sees are rebuilt from the AGGREGATED labels so they cannot contradict them (Phase 7, feedback.js)
   const rep = runs.reduce((best, r) => (Math.abs(r.overall - score) < Math.abs(best.overall - score) ? r : best), runs[0]);
+  const ai = { strengths: rep.strengths || [], improvements: rep.improvements || [] };
 
   return {
     keyPoints: kps,
@@ -134,6 +137,6 @@ export function aggregateRuns(runs, keyPoints, answer) {
     uncertain: uncertainReasons.length > 0,
     uncertainReasons,
     confidence: scoringConfidence(runs),
-    feedback: { strengths: rep.strengths || [], improvements: rep.improvements || [] },
+    feedback: { ...consistentFeedback({ keyPoints: kps, errors: errorSpans.filter((e) => e.accepted), ai }), ai },
   };
 }

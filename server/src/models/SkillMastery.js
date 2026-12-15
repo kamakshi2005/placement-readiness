@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { DOMAINS } from '../config/domains.js';
 
 // Latest mastery snapshot per student per skill (Phase 2). It is always RE-COMPUTED from the
 // Answer records (services/mastery/masteryService.js), so changing a parameter and recomputing
@@ -8,6 +9,8 @@ const skillMasterySchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     skill: { type: String, required: true }, // canonical name (Module 2 alias map), e.g. "node.js"
     name: String, // display name, e.g. "Node.js"
+    // Phase 7: technical (JD skills) | aptitude ("aptitude:<topic>") | hr; older snapshots: migrate:phase7
+    domain: { type: String, enum: DOMAINS, default: 'technical' },
     prior: Number,
     priorSource: String, // missing | partial | matched | unknown
     p: Number, // P(mastered), continuous evidence model
@@ -28,7 +31,8 @@ const skillMasterySchema = new mongoose.Schema(
         status: String,
         score: Number,
         weight: Number,
-        weightParts: { confidence: Number, share: Number, skipped: Number, repeat: Number, dependent: Number },
+        weightParts: { confidence: Number, share: Number, skipped: Number, repeat: Number, dependent: Number, reliability: Number },
+        cap: Number, // Phase 7: max odds factor of this answer (config/reliability.js)
         // true = learning between interviews; a number = that learning rate (practice: per question)
         learnBefore: mongoose.Schema.Types.Mixed,
         level: String, // question difficulty (Phase 3)

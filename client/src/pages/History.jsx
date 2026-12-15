@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../lib/api.js';
+import { plural } from '../lib/format.js';
+import SkillMasteryPanel from '../components/SkillMasteryPanel.jsx';
+import { Card, Notice, PageHeader, Pill } from '../components/ui/index.jsx';
+
+// Phase 7 (C5): everything you did, newest first, plus how each skill's estimate moved over time.
+const STATUS = { in_progress: ['continue', 'mocha'], completed: ['completed', 'sage'], abandoned: ['ended early', 'outline'] };
+
+export default function History() {
+  const [analyses, setAnalyses] = useState(null);
+  const [interviews, setInterviews] = useState(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api('/analysis')
+      .then((d) => setAnalyses(d.analyses))
+      .catch((e) => setError(e.message));
+    api('/interviews')
+      .then((d) => setInterviews(d.interviews))
+      .catch((e) => setError(e.message));
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader title="History">Your practice sessions, interviews and analyses, newest first, and how each skill's estimate has moved.</PageHeader>
+      {error && <Notice tone="error">{error}</Notice>}
+
+      <Card>
+        <h2 className="text-xl">Sessions and interviews</h2>
+        {!interviews && !error && <p className="mt-3 text-sm text-ash">Loading…</p>}
+        {interviews?.length === 0 && <p className="mt-3 text-sm text-ash">Nothing yet. Your practice sessions will be listed here.</p>}
+        {interviews?.length > 0 && (
+          <ul className="mt-3 divide-y divide-line">
+            {interviews.map((iv) => {
+              const [label, tone] = STATUS[iv.status] || [iv.status, 'outline'];
+              return (
+                <li key={iv._id}>
+                  <Link to={`/interview/${iv._id}`} className="flex items-center justify-between gap-4 rounded-btn px-1 py-3 no-underline hover:bg-flour">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-ink">
+                        {iv.mode === 'adaptive' ? (iv.adaptive?.goal === 'assess' ? 'Technical assessment' : 'Technical practice') : 'Mock interview'} ·{' '}
+                        {iv.jdTitle || 'Untitled job'}
+                      </p>
+                      <p className="text-xs text-ash">
+                        {new Date(iv.createdAt).toLocaleDateString()} · {plural(iv.total, 'question')}
+                        {iv.mode !== 'adaptive' && ` · ${iv.mode === 'gap' ? 'gap-focused' : iv.mode}`}
+                      </p>
+                    </div>
+                    <Pill tone={tone}>{iv.status === 'in_progress' ? `continue (Q${iv.currentIndex + 1})` : label}</Pill>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      <SkillMasteryPanel chart />
+
+      <Card>
+        <h2 className="text-xl">Resume analyses</h2>
+        {analyses?.length === 0 && <p className="mt-3 text-sm text-ash">No analyses yet.</p>}
+        {analyses?.length > 0 && (
+          <ul className="mt-3 divide-y divide-line">
+            {analyses.map((a) => (
+              <li key={a._id}>
+                <Link to={`/analysis/${a._id}`} className="flex items-center justify-between gap-4 rounded-btn px-1 py-3 no-underline hover:bg-flour">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-ink">{a.jdTitle || 'Untitled job'}</p>
+                    <p className="text-xs text-ash">
+                      {new Date(a.createdAt).toLocaleDateString()} · {a.counts.matched} matched · {a.counts.partial} partial · {a.counts.missing} missing
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-sm text-ash">match {a.matchScore}%</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

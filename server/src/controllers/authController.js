@@ -88,6 +88,15 @@ export function me(req, res) {
   res.json({ user: req.user });
 }
 
+// PATCH /api/auth/me {name}  (protected) — Phase 7: change the display name (Account page)
+export async function updateMe(req, res) {
+  const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+  if (!name || name.length > 80) return res.status(400).json({ message: 'Please enter a name (at most 80 characters).' });
+  if (req.user.isDemo) return res.status(403).json({ message: 'The demo account cannot be renamed.' });
+  const user = await User.findByIdAndUpdate(req.user._id, { name }, { new: true, runValidators: true });
+  res.json({ user });
+}
+
 // DELETE /api/auth/me/data  { deleteAccount?: boolean } — "Delete my data" (Phase 6 decision 6)
 // Removes analyses, interviews, answers, evaluations, mastery and jobs; with deleteAccount also the account
 // (and logs out). Admin accounts can delete their data but not the account here.

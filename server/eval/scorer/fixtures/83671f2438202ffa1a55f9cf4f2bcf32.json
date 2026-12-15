@@ -54,6 +54,53 @@
     "modelVersion": "gemini-3.1-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:26.310Z"
+  },
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I hunt for the absolute barebone essentials required to make the machine run right now, ignoring extra fancy features."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly skim through the official guidebook to whip up a messy first-draft model that just barely functions."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Whenever my code refuses to cooperate, I immediately knock on the doors of online forums or ask my seniors for a quick rescue."
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Demonstrates a pragmatic approach to learning under pressure.",
+     "Provides a concrete personal example of learning a new technology under a deadline.",
+     "Clearly identifies the need to balance immediate functionality with learning constraints."
+    ],
+    "improvements": [
+     "Maintain a more professional tone in the personal anecdote.",
+     "Focus the example more on the technical learning process rather than non-technical details like food.",
+     "Briefly mention the post-deadline phase of deepening knowledge to show long-term professional growth."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:46.555Z"
   }
  ]
 }

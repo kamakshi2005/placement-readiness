@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import InterviewResults, { AnswerCard } from '../components/InterviewResults.jsx';
 import { useBusyTimer } from '../components/ProgressPanel.jsx';
+import { plural, masteryText, changeMessage } from '../lib/format.js';
 
 const CATEGORY_LABEL = { technical: 'Technical', project: 'Project', hr: 'HR' };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -127,9 +128,15 @@ function LiveQuestion({ id, payload, onUpdate }) {
         </p>
       )}
       {question.reason && (
-        <p className="mt-2 rounded-btn bg-flour px-3 py-2 text-xs text-ash-page">
-          <span className="font-medium">Why this question?</span> {question.reason}
-        </p>
+        <div className="mt-3 rounded-btn bg-flour px-3.5 py-2.5 text-sm text-ink">
+          <span className="font-semibold text-masala">Why this question?</span> {question.reason}
+          {question.reasonDetails && (
+            <details className="mt-1 text-xs text-ash-page">
+              <summary className="cursor-pointer">More detail</summary>
+              <p className="mt-1">{question.reasonDetails}</p>
+            </details>
+          )}
+        </div>
       )}
 
       <textarea
@@ -274,7 +281,7 @@ function PracticeFeedback({ id, result, next, onNext }) {
         <div className="rounded-card border border-line bg-card p-4">
           <p className={`text-2xl font-semibold ${gain > 0 ? 'text-sage-ink' : 'text-ink'}`}>
             Second attempt {gain > 0 ? '+' : ''}
-            {gain} points
+            {plural(gain, 'point')}
           </p>
           <p className="text-sm text-ash-page">
             {first.evaluation.score} → {second.evaluation.score} with the hint.
@@ -302,7 +309,7 @@ function PracticeFeedback({ id, result, next, onNext }) {
                     {pct(m.beforeLearning)} + learning from feedback ={' '}
                   </span>
                 )}
-                {pct(m.before)} → <b>{pct(m.after)}</b>{' '}
+                {pct(m.before)} → <b>{masteryText(m.after, m.range)}</b>{' '}
                 <span className={m.after > m.before ? 'text-sage-ink' : 'text-ash'}>
                   ({m.after > m.before ? '+' : ''}
                   {Math.round((m.after - m.before) * 100)})
@@ -310,6 +317,10 @@ function PracticeFeedback({ id, result, next, onNext }) {
               </li>
             ))}
           </ul>
+          {/* Phase 7 (addition A): encouraging words for big changes; the numbers above stay as they are */}
+          {changes.map((m) => changeMessage(m.name, m.before, m.after)).filter(Boolean).slice(0, 2).map((t) => (
+            <p key={t} className="mt-2 text-ink">{t}</p>
+          ))}
         </div>
       )}
       {result.ended && <p className="text-sm text-ink">{result.ended}</p>}

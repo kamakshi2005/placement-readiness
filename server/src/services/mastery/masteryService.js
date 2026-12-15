@@ -11,6 +11,7 @@ import { buildEvidence, priorFor } from './evidence.js';
 import { traceSkill, masteryRange } from './bkt.js';
 import { masteryDecision } from './decision.js';
 import { HINT, followUpAffectsMastery } from '../../config/followups.js';
+import { APTITUDE_ENABLED } from '../../config/domains.js';
 import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE, CONFIRM } from '../../config/mastery.js';
 
 /** Near-duplicate test over all question texts: same normalised text, or embedding cosine ≥ cut-off */
@@ -55,6 +56,7 @@ export async function recomputeMastery(userId) {
       user: userId,
       skill,
       name: jdName || name, // the JD's wording if the skill came from an analysis
+      domain: 'technical',
       prior,
       priorSource: source,
       p: cont.p,
@@ -70,8 +72,10 @@ export async function recomputeMastery(userId) {
     });
   }
 
-  // replace this student's snapshots (skills no longer present are removed)
-  await SkillMastery.deleteMany({ user: userId, skill: { $nin: docs.map((d) => d.skill) } });
+  // replace this student's snapshots (skills no longer present are removed). Phase 7: ONE pass gathers every
+  // domain's evidence; when aptitude evidence is added (Part D) it must be built above, in this same pass, or this
+  // line would delete the aptitude snapshots (test: mastery keeps non-technical snapshots).
+  await SkillMastery.deleteMany({ user: userId, skill: { $nin: docs.map((d) => d.skill) }, ...(APTITUDE_ENABLED ? {} : { domain: { $in: ['technical', null] } }) });
   if (docs.length) {
     // throwOnValidationError: by default Mongoose 8 bulkWrite SILENTLY SKIPS documents that fail
     // validation — that once lost every mastery snapshot without an error. Fail loudly instead.

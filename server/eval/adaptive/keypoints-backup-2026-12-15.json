@@ -1,0 +1,246 @@
+[
+  {
+    "_id": "6b0bd24bedaf4be038b8aec0",
+    "level": "hard",
+    "text": "How would you recover a commit that was lost after executing a hard reset on your branch?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Use Git reflog to view the history of HEAD pointer changes.",
+        "hint": "Think about the internal Git mechanism that keeps a record of where your branch pointer has been, even after destructive operations.",
+        "hintRewritten": true,
+        "originalHint": "Think about the special local log in Git that tracks every movement of the branch tip pointer."
+      },
+      {
+        "id": "k2",
+        "text": "Identify the commit hash prior to the accidental reset.",
+        "hint": "Consider how you would pinpoint the exact unique identifier associated with your lost work in that log."
+      },
+      {
+        "id": "k3",
+        "text": "Restore the commit by creating a new branch or checking out that hash.",
+        "hint": "Reflect on how to re-attach a detached pointer or point a branch reference back to an isolated commit."
+      }
+    ]
+  },
+  {
+    "_id": "6b0bd294edaf4be038b8aecf",
+    "level": "medium",
+    "text": "How does the git stash command help a developer who needs to switch branches while working on an incomplete task?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Temporarily saves uncommitted changes without creating a formal commit.",
+        "hint": "Think about where uncommitted work goes so your current working tree becomes clean."
+      },
+      {
+        "id": "k2",
+        "text": "Resets working directory to match the clean HEAD commit state.",
+        "hint": "Consider what state your working directory returns to after saving your temporary work."
+      },
+      {
+        "id": "k3",
+        "text": "Restores stored modifications when returning to the original branch.",
+        "hint": "Reflect on how you retrieve your temporarily stored work once you return to your original task."
+      }
+    ]
+  },
+  {
+    "_id": "6b123612baea3f9becb64477",
+    "level": "hard",
+    "text": "What are the main trade-offs between using Closures versus ES6 Classes for data privacy in JavaScript?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Closures offer complete variable encapsulation but increase memory usage per instance.",
+        "hint": "Consider how scoping limits external access to variables inside function bodies."
+      },
+      {
+        "id": "k2",
+        "text": "ES6 classes share methods via prototype, optimizing memory consumption.",
+        "hint": "Think about where methods are stored when creating multiple instances of an object."
+      },
+      {
+        "id": "k3",
+        "text": "ES6 private fields provide syntactical privacy while maintaining prototype method sharing.",
+        "hint": "Focus on recent language features designed for class-based member protection."
+      }
+    ]
+  },
+  {
+    "_id": "6b123612baea3f9becb6447d",
+    "level": "medium",
+    "text": "How does the useEffect hook handle component side effects and cleanup in React functional components?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Executes side effects post-render based on a dependency array.",
+        "hint": "Think about how the second parameter controls when the side effect runs."
+      },
+      {
+        "id": "k2",
+        "text": "Uses a returned cleanup function to prevent memory leaks and clear resources.",
+        "hint": "Consider how to safely teardown active subscriptions or timers before component removal."
+      },
+      {
+        "id": "k3",
+        "text": "Handles lifecycle stages like mount, update, and unmount deterministically.",
+        "hint": "Focus on how functional components mirror traditional class lifecycle behaviors."
+      }
+    ]
+  },
+  {
+    "_id": "6b123612baea3f9becb64480",
+    "level": "hard",
+    "text": "What are the trade-offs of using React Context versus Redux for global state management in large application architectures?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "React Context causes re-renders in all consumers, making high-frequency updates costly.",
+        "hint": "Consider component re-rendering behavior when a provider's value changes."
+      },
+      {
+        "id": "k2",
+        "text": "Redux offers fine-grained selector optimizations and predictable state updates.",
+        "hint": "Think about how custom selectors prevent unnecessary subscriber updates."
+      },
+      {
+        "id": "k3",
+        "text": "Redux adds setup complexity and bundle size compared to native React Context.",
+        "hint": "Focus on the overhead added to developer workflow and initial code setup."
+      }
+    ]
+  },
+  {
+    "_id": "6b123632baea3f9becb6449b",
+    "level": "hard",
+    "text": "What are the trade-offs between using standard Express routing versus breaking an application into modular Express Router instances?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Modular Routers improve maintainability and domain separation compared to monolithic routing.",
+        "hint": "Compare code organization and maintainability differences between single-file handlers and isolated domain files."
+      },
+      {
+        "id": "k2",
+        "text": "Express Router allows scoping middleware and path prefixes to specific modules.",
+        "hint": "Think about how middleware application scope changes when applied to sub-routes versus global instances."
+      },
+      {
+        "id": "k3",
+        "text": "Modular routing introduces trade-offs like managing multiple files and path mounting structures.",
+        "hint": "Consider the potential overhead or tracking challenges introduced when splitting route definitions across multiple files."
+      }
+    ]
+  },
+  {
+    "_id": "6b12364cbaea3f9becb644ad",
+    "level": "hard",
+    "text": "What trade-offs should you consider when choosing between interfaces and type aliases for defining public API data contracts in a large TypeScript library?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Interfaces allow declaration merging for open extensibility, whereas type aliases cannot be reopened.",
+        "hint": "Consider how library consumers can augment existing object contracts without modifying the original library source."
+      },
+      {
+        "id": "k2",
+        "text": "Interfaces offer better compiler performance through internal caching compared to complex type alias intersections.",
+        "hint": "Think about how the TypeScript compiler optimizes shape resolution and evaluation speed during large builds."
+      },
+      {
+        "id": "k3",
+        "text": "Type aliases excel at representing unions, primitives, tuples, and mapped types that interfaces cannot model.",
+        "hint": "Consider how each option handles non-object structures like scalar values or combinations of distinct types."
+      }
+    ]
+  },
+  {
+    "_id": "6b1274cb7ec96e4f6e5f0efd",
+    "level": "hard",
+    "text": "How would you choose between AWS Lambda and Amazon ECS for hosting a microservice architecture with unpredictable traffic spikes?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Evaluation of workload execution length and connection lifecycle.",
+        "hint": "Consider the limitations on maximum runtime duration and connection persistence for serverless functions."
+      },
+      {
+        "id": "k2",
+        "text": "Scalability characteristics including cold start latency versus auto-scaling provision delays.",
+        "hint": "Think about how quickly each platform provisions new capacity during sudden, massive traffic bursts."
+      },
+      {
+        "id": "k3",
+        "text": "Cost trade-offs between continuous baseline compute and serverless pay-per-request models.",
+        "hint": "Compare how cost scales for continuous background processing versus event-driven execution."
+      }
+    ]
+  },
+  {
+    "_id": "6b1274cb7ec96e4f6e5f0f06",
+    "level": "hard",
+    "text": "How would you debug flaky asynchronous unit tests in Jest that fail intermittently in continuous integration environments?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Identifying unhandled promises, missing returns, or improper async/await usage.",
+        "hint": "Think about how Jest determines whether an asynchronous operation has completed before completing a test block."
+      },
+      {
+        "id": "k2",
+        "text": "Preventing cross-test state pollution using proper lifecycle hooks and mock resets.",
+        "hint": "Consider how shared state or leftover mock calls from previous tests can affect subsequent tests."
+      },
+      {
+        "id": "k3",
+        "text": "Controlling non-deterministic time-dependent logic using fake timers or serial execution.",
+        "hint": "Focus on how time-dependent functions like timeouts and intervals can be deterministically controlled."
+      }
+    ]
+  },
+  {
+    "_id": "6b1274cb7ec96e4f6e5f0efa",
+    "level": "medium",
+    "text": "How does Amazon S3 guarantee high availability and durability for stored object data across regions?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Automatic replication across multiple Availability Zones within a region.",
+        "hint": "Consider how data is distributed within a single region across independent data center facilities."
+      },
+      {
+        "id": "k2",
+        "text": "Data corruption detection and self-healing mechanisms using redundancy.",
+        "hint": "Think about the mechanisms used to check data integrity and recover from disk failures."
+      },
+      {
+        "id": "k3",
+        "text": "Cross-Region Replication for geographic fault tolerance.",
+        "hint": "Recall how data can be copied to geographically distant locations for disaster recovery."
+      }
+    ]
+  },
+  {
+    "_id": "6b1274cb7ec96e4f6e5f0f03",
+    "level": "medium",
+    "text": "How does snapshot testing work in Jest to detect unintended user interface changes?",
+    "keyPoints": [
+      {
+        "id": "k1",
+        "text": "Serializing component output into a saved reference snapshot file.",
+        "hint": "Consider how the output structure of a component is captured and saved to disk during the initial test execution."
+      },
+      {
+        "id": "k2",
+        "text": "Comparing newly rendered output against saved snapshots during test runs.",
+        "hint": "Think about the comparison step performed whenever the test suite is executed after code modifications."
+      },
+      {
+        "id": "k3",
+        "text": "Highlighting diffs to identify accidental structural or visual regressions.",
+        "hint": "Focus on how developers distinguish between unexpected code breakages and intended layout updates."
+      }
+    ]
+  }
+]

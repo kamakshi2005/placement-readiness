@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [
+     {
+      "quote": "OAuth 2.0 operates strictly over the UDP transport protocol to minimize token exchange latency.",
+      "explanation": "OAuth 2.0 is a framework that operates at the application layer and typically relies on HTTP/HTTPS over TCP, not UDP."
+     }
+    ],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 serves as a delegated authorization framework"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "allows third-party applications to safely access user resources without needing private login passwords."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the user authenticates with an identity provider, which issues an access token to the requesting app."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "access levels are carefully restricted using defined permissions called scopes"
+      ]
+     }
+    ],
+    "correctness": 2,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Accurately defines the primary purpose of delegated authorization.",
+     "Correctly identifies the role of scopes and access tokens.",
+     "Clear and concise writing style."
+    ],
+    "improvements": [
+     "Remove the incorrect claim regarding the use of the UDP transport protocol.",
+     "Ensure technical statements regarding network layers are verified, as OAuth 2.0 is protocol-agnostic but standardly implemented over TCP/HTTPS."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:52:24.515Z"
+  }
+ ]
+}

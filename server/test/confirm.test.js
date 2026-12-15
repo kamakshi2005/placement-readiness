@@ -60,7 +60,7 @@ test('selection asks the confirming question first (hard), most important skill 
     assert.equal(pick.skill, 'c');
     assert.equal(pick.level, 'hard');
     assert.equal(pick.confirming, true);
-    assert.match(pick.reason, /confirming question/);
+    assert.match(pick.reason, /looks mastered .* lucky streak/);
   }
 });
 
@@ -87,5 +87,5 @@ test('decoupled (default): an assessment does not ask confirming questions; P â‰
   const p = selectNext({ goal: 'practice', skills });
   assert.equal(p.skill, 'c');
   assert.equal(p.confirming, true);
-  assert.match(p.reason, /not yet confirmed/);
+  assert.match(p.reason, /looks mastered/);
 });

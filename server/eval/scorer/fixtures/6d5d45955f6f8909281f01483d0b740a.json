@@ -49,6 +49,52 @@
     "modelVersion": "gemini-3.1-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:48.606Z"
+  },
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I build a small working prototype right away. Testing my code in a minimal setup helps me verify if my approach works"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I rely heavily on official documentation and online developer forums like Stack Overflow",
+       "If I hit any roadblocks, I do not hesitate to ask senior teammates for help"
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear and concise communication style",
+     "Demonstrates a proactive approach to seeking help",
+     "Correctly identifies the value of prototyping for validation"
+    ],
+    "improvements": [
+     "Explicitly mention the strategy of prioritizing core fundamentals over learning the entire technology",
+     "Include a specific example or scenario where this approach was successfully applied",
+     "Discuss the follow-up process of deepening knowledge after the deadline is met"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:43.984Z"
   }
  ]
 }

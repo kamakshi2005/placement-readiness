@@ -14,6 +14,9 @@ import { rng } from './random.js';
 import { masteryDecision } from '../src/services/mastery/decision.js';
 
 export const DECIDED = { hi: 0.95, lo: 0.05 };
+// Phase 5 was run before reliability/caps existed (Phase 7): its studies keep the full-trust update, so the
+// published results reproduce. sim:reliability passes other settings through runAssessment's `update`.
+export const PHASE5_UPDATE = { reliability: 1, maxOddsFactor: Infinity };
 const K = SKILLS.length;
 const IMPORTANCE_W = SKILLS.map((s) => ADAPTIVE.importance[s.importance]);
 const IMPORTANCE_SUM = IMPORTANCE_W.reduce((a, b) => a + b, 0);
@@ -60,7 +63,9 @@ const skillsFor = (p, asked, extra = {}) =>
  *                     Recorded as fmPostNum / declaredPost / brierPost; the assessment itself is unchanged.
  * @returns per-student arrays at each budget + per-step mean Brier + descriptive counts
  */
-export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10, confirmRule = false, postConfirm = false }) {
+export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = null, rangeStudents = 0, rangeBudget = 10, confirmRule = false, postConfirm = false, update = PHASE5_UPDATE, movement = null }) {
+  const W = update.reliability;
+  const CAP = update.maxOddsFactor;
   const maxB = Math.max(...budgets);
   const at = Object.fromEntries(
     budgets.map((b) => [
@@ -110,7 +115,7 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         if (policy === 'adaptive' || policy === 'adaptive-est') {
           const extra = confirmRule ? Object.fromEntries(confirmed.map((c, k) => [k, { confirmed: c }])) : {};
           // confirmRule = the 2026-12-02 version (confirming question INSIDE the assessment)
-          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked, extra), confirmInAssessment: confirmRule });
+          const sel = selectNext({ goal: 'assess', skills: skillsFor(p, asked, extra), confirmInAssessment: confirmRule, update });
           if (sel) pick = { k: SKILLS.findIndex((s) => s.id === sel.skill), level: sel.level };
           else ended = true;
         } else pick = baselinePick(policy, t, r);
@@ -120,8 +125,12 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
         const a = answer(sc, seed, student, pick.k, item, attempt);
         const params = estParams ? estParams.get(item.id) : levelParams(pick.level);
         const pBefore = p[pick.k];
-        p[pick.k] = bayesUpdate(p[pick.k], likelihoods(a.score, params), a.confidence);
-        steps[pick.k].push({ weight: a.confidence, kind: 'main', pBefore, pAfter: p[pick.k] });
+        p[pick.k] = bayesUpdate(p[pick.k], likelihoods(a.score, params), a.confidence * W, CAP);
+        if (movement) {
+          movement.sum += Math.abs(p[pick.k] - pBefore);
+          movement.n++;
+        }
+        steps[pick.k].push({ weight: a.confidence * W, kind: 'main', pBefore, pAfter: p[pick.k] });
         confirmed[pick.k] = masteryDecision(p[pick.k], steps[pick.k]).confirmed;
         asked[pick.k]++;
         evidence[pick.k].push({ score: a.score, weight: a.confidence, level: pick.level, params });
@@ -174,8 +183,8 @@ export function runAssessment({ sc, seed, policy, N, budgets, bank, estParams = 
               const a = answer(sc, seed, student, k, item, attempt);
               const params = estParams ? estParams.get(item.id) : levelParams('hard');
               const pBefore = p2[k];
-              p2[k] = bayesUpdate(p2[k], likelihoods(a.score, params), a.confidence);
-              const st = [...steps[k], { weight: a.confidence, kind: 'main', pBefore, pAfter: p2[k] }];
+              p2[k] = bayesUpdate(p2[k], likelihoods(a.score, params), a.confidence * W, CAP);
+              const st = [...steps[k], { weight: a.confidence * W, kind: 'main', pBefore, pAfter: p2[k] }];
               conf = masteryDecision(p2[k], st).confirmed;
               nAsk++;
             }
@@ -264,6 +273,7 @@ export function runPractice({ sc, seed, policy, N, bank, learning, lift, budget 
           goal: 'practice',
           skills: targets.map((k) => ({ skill: SKILLS[k].id, name: SKILLS[k].id, importance: SKILLS[k].importance, p: p[k], askedThisSession: asked[k], stopped: stopped.has(k) })),
           lastSkill,
+          update: PHASE5_UPDATE,
         });
         if (!sel) break;
         pick = { k: SKILLS.findIndex((s) => s.id === sel.skill), level: sel.level };

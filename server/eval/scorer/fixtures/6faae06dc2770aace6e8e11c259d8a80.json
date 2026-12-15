@@ -41,6 +41,45 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:28:23.923Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "Maintains a confident and positive tone."
+    ],
+    "improvements": [
+     "Provide a specific personal example demonstrating how you learned a new technology.",
+     "Explain the concrete actions taken to get up to speed under a tight deadline, such as reading documentation or building prototypes.",
+     "Avoid generic statements and focus on the technical learning process."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:19.615Z"
   }
  ]
 }

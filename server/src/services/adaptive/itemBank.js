@@ -5,7 +5,7 @@ import Item from '../../models/Item.js';
 import Answer from '../../models/Answer.js';
 import { generateJSON } from '../llm.js';
 import { isMultiPart } from '../questionGenerator.js';
-import { BANK, DIFFICULTY_RUBRIC, LEVELS } from '../../config/adaptive.js';
+import { BANK, DIFFICULTY_RUBRIC, LEVELS, MIN_KEY_POINTS } from '../../config/adaptive.js';
 import { HINT_CHECK_RULES, hintLines, hintVerdictSchema, applyHintVerdicts } from '../followups/hints.js';
 
 const rubricText = LEVELS.map((l) => `- ${l}: ${DIFFICULTY_RUBRIC[l]}`).join('\n');
@@ -34,7 +34,9 @@ Rules:
 - Exactly ONE question, ending with a single "?". Never join two questions with "and"/"or". Under 45 words.
 - Answerable in writing in plain sentences. Do NOT ask the candidate to write code.
 - referenceAnswer: what a strong fresher would say (80-150 words), correct and complete.
-- keyPoints: 3-5 short points a good answer must cover, the MOST IMPORTANT FIRST.
+- keyPoints: short points a good answer must cover, the MOST IMPORTANT FIRST: 3-5 for easy, 4-6 for medium and
+  hard. Each is a distinct idea; for medium and hard include the HOW or WHY (a mechanism, reason or trade-off),
+  not only facts to name.
 - hints: one hint per key point, same order (max 25 words each), shown to a student who missed that point
   before a second attempt: point to the CONCEPT or the STEP to think about, in plain technical words, WITHOUT
   stating the point, its answer or the specific term/fact it is about. No metaphors or analogies.
@@ -100,7 +102,7 @@ ${skills
 /**
  * Combine the code check and the checker's verdict into the stored quality record.
  * An item passes only if it is one question (both checks), the checker reads the SAME level from
- * the rubric, the reference answer is correct, and it has ≥ 3 key points.
+ * the rubric, the reference answer is correct, and it has at least MIN_KEY_POINTS[level] key points (Phase 7).
  * A level mismatch discards the item rather than relabelling it (see Decision log).
  */
 export function judgeQuality(item, verdict, meta = {}) {
@@ -108,13 +110,14 @@ export function judgeQuality(item, verdict, meta = {}) {
   const singleQuestion = codeSingle && verdict?.singleQuestion !== false;
   const levelMatches = verdict?.level === item.level;
   const referenceOk = verdict?.referenceCorrect === true;
-  const enoughKeyPoints = (item.reference?.keyPoints || []).length >= 3;
+  const minKp = MIN_KEY_POINTS[item.level] ?? 3;
+  const enoughKeyPoints = (item.reference?.keyPoints || []).length >= minKp;
   const notes = [
     !codeSingle && 'two-part question (code check)',
     verdict?.singleQuestion === false && 'two-part question (checker)',
     !levelMatches && `checker reads it as ${verdict?.level || '?'}, not ${item.level}`,
     !referenceOk && `reference answer problem: ${verdict?.note || 'not confirmed'}`,
-    !enoughKeyPoints && 'fewer than 3 key points',
+    !enoughKeyPoints && `fewer than ${minKp} key points`,
   ].filter(Boolean);
   const passed = singleQuestion && levelMatches && referenceOk && enoughKeyPoints;
   return {

@@ -70,7 +70,7 @@ function answer(sc, label, mastered, rnd) {
 
 function choose(policy, state, t, rnd) {
   if (policy === 'infogain') {
-    const pick = selectNext({ goal: 'assess', skills: state.map((s) => ({ ...s, importance: 'required' })) });
+    const pick = selectNext({ goal: 'assess', skills: state.map((s) => ({ ...s, importance: 'required' })), update: { reliability: 1, maxOddsFactor: Infinity } }); // Phase 3 setting
     return pick ? { k: state.findIndex((s) => s.skill === pick.skill), level: pick.level } : null;
   }
   if (policy === 'roundrobin') return { k: t % K, level: 'medium' };

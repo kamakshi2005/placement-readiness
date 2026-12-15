@@ -47,6 +47,51 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:30:19.521Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I build a small working prototype right away"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I rely heavily on official documentation and online developer forums like Stack Overflow",
+       "I do not hesitate to ask senior teammates for help to save time"
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear structure and articulate delivery",
+     "Good mention of utilizing documentation and team resources",
+     "Emphasizes practical application via a prototype"
+    ],
+    "improvements": [
+     "Explicitly mention prioritizing core fundamentals over learning everything at once",
+     "Include a follow-up step about refactoring or deepening knowledge after the deadline"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:17.202Z"
   }
  ]
 }

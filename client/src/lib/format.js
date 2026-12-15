@@ -2,7 +2,7 @@
 
 /** "1 question", "3 questions"; irregular plurals via the third argument ("1 summary", "2 summaries") */
 export function plural(n, word, pluralWord = `${word}s`) {
-  return `${n} ${n === 1 ? word : pluralWord}`;
+  return `${n} ${Math.abs(n) === 1 ? word : pluralWord}`;
 }
 
 /** 0.724 -> "72%" */

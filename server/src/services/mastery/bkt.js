@@ -42,11 +42,20 @@ export function likelihoods(score, params, model = 'continuous', curves = CURVES
   return [curveDensity(s, c.mastered), curveDensity(s, c.notMastered)];
 }
 
-/** One tempered Bayes update */
-export function bayesUpdate(p, [lm, ln], w) {
-  const a = p * lm ** w;
-  const b = (1 - p) * ln ** w;
-  return a / (a + b);
+/**
+ * One tempered Bayes update: posterior odds = prior odds × (lm/ln)^w, with the factor capped at
+ * × cap and ÷ cap (Phase 7, config/reliability.js). cap = Infinity (default) = no cap, as before Phase 7.
+ */
+export function bayesUpdate(p, [lm, ln], w, cap = Infinity) {
+  if (cap === Infinity) {
+    const a = p * lm ** w;
+    const b = (1 - p) * ln ** w;
+    return a / (a + b);
+  }
+  if (p <= 0 || p >= 1) return p;
+  const factor = Math.min(cap, Math.max(1 / cap, (lm / ln) ** w));
+  const odds = (p / (1 - p)) * factor;
+  return odds / (1 + odds);
 }
 
 export const learnStep = (p, learn) => p + (1 - p) * learn;
@@ -59,7 +68,7 @@ export const learnStep = (p, learn) => p + (1 - p) * learn;
  *                  viewed the results of an earlier interview -> apply learning first
  * @returns { p, steps: [{ pBefore, pAfter, ... }] }
  */
-export function traceSkill(prior, evidence, { params = PARAMS, model = 'continuous', curves = CURVES } = {}) {
+export function traceSkill(prior, evidence, { params = PARAMS, model = 'continuous', curves = CURVES, cap = Infinity } = {}) {
   let p = prior;
   const steps = [];
   for (const ev of evidence) {
@@ -68,7 +77,8 @@ export function traceSkill(prior, evidence, { params = PARAMS, model = 'continuo
     const pBefore = p;
     if (ev.weight > 0) {
       const lp = levelParams(ev.level, params, curves);
-      p = bayesUpdate(p, likelihoods(ev.score, ev.hinted ? hintedParams(lp) : lp, model, curves), ev.weight);
+      // per-answer cap: the evidence's own (domain) cap if it has one, else the trace's
+      p = bayesUpdate(p, likelihoods(ev.score, ev.hinted ? hintedParams(lp) : lp, model, curves), ev.weight, ev.cap ?? cap);
     }
     steps.push({ ...ev, pBefore, pAfter: p });
   }
@@ -120,7 +130,7 @@ export function seededRandom(seed) {
   };
 }
 
-function percentile(sorted, q) {
+export function percentile(sorted, q) {
   const i = (sorted.length - 1) * (q / 100);
   const lo = Math.floor(i);
   return sorted[lo] + (sorted[Math.ceil(i)] - sorted[lo]) * (i - lo);
@@ -132,20 +142,35 @@ function percentile(sorted, q) {
  * uncertainty dominates -> wide; much consistent evidence -> all sets agree -> narrow.
  */
 export function masteryRange(prior, evidence, { seed = 'x', range = RANGE, curves = CURVES } = {}) {
+  const ps = drawParamSets(seed, range, curves).map((d) => traceWithDraw(prior, evidence, d, curves));
+  ps.sort((a, b) => a - b);
+  return { low: percentile(ps, range.percentiles[0]), high: percentile(ps, range.percentiles[1]) };
+}
+
+/**
+ * The plausible parameter sets behind a range (Phase 7: factored out so a ROUND can use the same draw for all
+ * its skills: if the scorer is really lenient, it is lenient everywhere). Same random sequence as before.
+ * @returns [{ params: { learn, guess, slip, forget }, priorFactor }]
+ */
+export function drawParamSets(seed, range = RANGE, curves = CURVES) {
   const rnd = seededRandom(seed);
   const u = ([lo, hi]) => lo + (hi - lo) * rnd();
   // the uniform part alone puts eps·cut of mastered scores below the cut: slip/guess can't be lower
   const slipRange = [Math.max(range.slip[0], curves.eps * curves.cut + 0.01), range.slip[1]];
   const guessRange = [Math.max(range.guess[0], curves.eps * (1 - curves.cut) + 0.01), range.guess[1]];
-  const ps = [];
+  const draws = [];
   for (let i = 0; i < range.draws; i++) {
     const params = { learn: u(range.learn), guess: u(guessRange), slip: u(slipRange), forget: 0 };
     // round guess/slip so the curve cache gets reused across draws (2 decimals is plenty)
     params.guess = Math.round(params.guess * 100) / 100;
     params.slip = Math.round(params.slip * 100) / 100;
-    const pr = Math.min(0.98, Math.max(0.02, prior * u(range.priorFactor)));
-    ps.push(traceSkill(pr, evidence, { params, curves }).p);
+    draws.push({ params, priorFactor: u(range.priorFactor) });
   }
-  ps.sort((a, b) => a - b);
-  return { low: percentile(ps, range.percentiles[0]), high: percentile(ps, range.percentiles[1]) };
+  return draws;
+}
+
+/** P(mastered) of one skill under one parameter draw */
+export function traceWithDraw(prior, evidence, { params, priorFactor }, curves = CURVES) {
+  const pr = Math.min(0.98, Math.max(0.02, prior * priorFactor));
+  return traceSkill(pr, evidence, { params, curves }).p;
 }

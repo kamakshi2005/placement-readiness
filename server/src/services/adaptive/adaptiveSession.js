@@ -8,7 +8,7 @@ import { recomputeMastery, duplicateChecker } from '../mastery/masteryService.js
 import { priorFor } from '../mastery/evidence.js';
 import { canonicalSkill } from '../skillNames.js';
 import { evaluateAnswer } from '../scoring/evaluateSession.js';
-import { selectNext, needsStudyFirst } from './selection.js';
+import { selectNext, needsStudyFirst, explainPick } from './selection.js';
 import { pickItem, addItemsForSkills, recordItemAnswer, writeItems, checkItems } from './itemBank.js';
 import Item from '../../models/Item.js';
 import AnswerEvaluation from '../../models/AnswerEvaluation.js';
@@ -167,9 +167,8 @@ export async function appendNext(sessionId, analyses) {
       itemId: item._id,
       selection: {
         goal: ad.goal,
-        reason: level === pick.level ? pick.reason : `${pick.reason} (No unused ${pick.level} question was available, so a ${level} one is used.)`,
-        infoGain: pick.infoGain,
-        predictedSuccess: pick.predictedSuccess,
+        // text and numbers for the level ACTUALLY used (Phase 7, B3)
+        ...(({ reason, details, infoGain, predictedSuccess }) => ({ reason, details, infoGain, predictedSuccess }))(explainPick(pick, level)),
         pBefore: pick.p,
       },
     };
@@ -431,8 +430,9 @@ async function finishStep(session, cards, before, analyses, { appended } = {}) {
   // mastery after (appendNext recomputed it). For the skill just answered: "before" = P right before this
   // answer (for a retry: before its FIRST attempt), i.e. AFTER the learning step from feedback seen since the
   // last answer; "beforeLearning" = the stored value before that step ("7 % after learning → 3 %").
-  const post = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p evidence').lean();
+  const post = await SkillMastery.find({ user: session.user, skill: { $in: [...before.keys()] } }).select('skill p range evidence').lean();
   const after = new Map(post.map((d) => [d.skill, d.p]));
+  const rangeAfter = new Map(post.map((d) => [d.skill, d.range]));
   const firstCard = cards[0]?.answer;
   const stepOf = new Map();
   for (const d of post) {
@@ -448,6 +448,7 @@ async function finishStep(session, cards, before, analyses, { appended } = {}) {
       before: step ? step.pBefore : stored,
       beforeLearning: step && step.learnBefore ? stored : undefined,
       after: after.get(t.skill) ?? t.pStart,
+      range: rangeAfter.get(t.skill), // Phase 7: every mastery % is shown with its range
     };
   });
 

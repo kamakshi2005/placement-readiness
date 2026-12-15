@@ -47,6 +47,97 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:30:11.985Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I first focus strictly on the basic concepts required to complete the immediate task instead of trying to master everything."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic proof-of-concept to test my initial understanding and ensure things work."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I check official documentation, search on Stack Overflow, or reach out to senior engineers for quick guidance."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 4,
+    "clarity": 4,
+    "strengths": [
+     "Clearly outlines a structured and pragmatic approach to learning under pressure.",
+     "Mentions building a proof-of-concept to validate understanding quickly.",
+     "Identifies effective resources such as documentation, community forums, and senior mentorship."
+    ],
+    "improvements": [
+     "Could provide a brief real-world example to illustrate the process.",
+     "Could mention how prioritizing technical debt or refactoring is handled after the deadline."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:15.962Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I first focus strictly on the basic concepts required to complete the immediate task instead of trying to master everything."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic proof-of-concept to test my initial understanding and ensure things work."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I check official documentation, search on Stack Overflow, or reach out to senior engineers for quick guidance."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 4,
+    "clarity": 4,
+    "strengths": [
+     "Addresses all key points clearly and directly",
+     "Provides a logical step-by-step learning strategy under pressure",
+     "Shows good professional resource management"
+    ],
+    "improvements": [
+     "Include a brief concrete personal example to add more practical depth"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:56:02.132Z"
   }
  ]
 }

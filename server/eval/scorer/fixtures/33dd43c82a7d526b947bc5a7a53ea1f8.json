@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [
+     {
+      "quote": "OAuth 2.0 is a very critical security protocol",
+      "explanation": "OAuth 2.0 is an authorization framework, not an authentication protocol."
+     }
+    ],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 3,
+    "strengths": [
+     "Professional tone",
+     "Clear sentence structure"
+    ],
+    "improvements": [
+     "Define OAuth 2.0 as an authorization framework rather than a security protocol.",
+     "Explain the core mechanism of delegated authorization.",
+     "Mention the use of access tokens and scopes as the primary tools for limiting access."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:52:24.498Z"
+  }
+ ]
+}

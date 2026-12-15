@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "By finding missing properties or improper data handling during compilation, we avoid breaking the application for end users."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "TypeScript helps us detect silly mistakes and unexpected bugs early in the build phase before we deploy our application live."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "it enhances developer tooling significantly with features like smart autocompletion, instant inline feedback, and smooth code navigation in modern code editors.",
+       "which ultimately improves overall maintainability across large team projects and long-term backend development tasks."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clearly explains the benefit of catching errors before production runtime",
+     "Provides specific details regarding developer tooling and IDE enhancements",
+     "Well-structured and easy to read"
+    ],
+    "improvements": [
+     "Explicitly mention TypeScript's static typing nature compared to JavaScript's dynamic typing"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:23.374Z"
+  }
+ ]
+}

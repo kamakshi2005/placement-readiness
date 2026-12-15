@@ -1,0 +1,3297 @@
+{
+  "meta": {
+    "exploratory": true,
+    "rule": "lowest movement (mean |ΔP| per answer in M0) with Brier@10 in M0 <= base + 0.010 and worst-world false \"mastered\" (10 and 20 questions, decoupled rule) <= base; base = reliability 1.0, no cap. None eligible -> 1.0 + cap 6.",
+    "caveat": "Chosen by simulation under the model's own assumptions, not proven on real students.",
+    "date": "2026-12-15T12:23:43.533Z",
+    "commit": "d6f67671eaa769e6bc6f65b7d3580900fa3ae23c",
+    "N": 5000,
+    "bootstrapResamples": 2000,
+    "quick": false
+  },
+  "table": [
+    {
+      "key": "r0.5-nocap",
+      "movementM0": 0.10552,
+      "brierM0at10": 0.07801,
+      "brierVsBase": {
+        "point": 0.04039,
+        "lo": 0.03828,
+        "hi": 0.0425
+      },
+      "worstFalseMastered": 0.00117,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 15,
+      "allDecidedShareM0": 0.1292,
+      "passesBrier": false,
+      "passesFalseMastery": true,
+      "eligible": false
+    },
+    {
+      "key": "r0.5-cap6",
+      "movementM0": 0.10552,
+      "brierM0at10": 0.07801,
+      "brierVsBase": {
+        "point": 0.04039,
+        "lo": 0.03833,
+        "hi": 0.04253
+      },
+      "worstFalseMastered": 0.00117,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 15,
+      "allDecidedShareM0": 0.1292,
+      "passesBrier": false,
+      "passesFalseMastery": true,
+      "eligible": false
+    },
+    {
+      "key": "r0.6-cap6",
+      "movementM0": 0.11436,
+      "brierM0at10": 0.06193,
+      "brierVsBase": {
+        "point": 0.02431,
+        "lo": 0.02215,
+        "hi": 0.02649
+      },
+      "worstFalseMastered": 0.00327,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 14,
+      "allDecidedShareM0": 0.2514,
+      "passesBrier": false,
+      "passesFalseMastery": true,
+      "eligible": false
+    },
+    {
+      "key": "r0.6-nocap",
+      "movementM0": 0.11491,
+      "brierM0at10": 0.06298,
+      "brierVsBase": {
+        "point": 0.02537,
+        "lo": 0.02351,
+        "hi": 0.02719
+      },
+      "worstFalseMastered": 0.00374,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 14,
+      "allDecidedShareM0": 0.2498,
+      "passesBrier": false,
+      "passesFalseMastery": true,
+      "eligible": false
+    },
+    {
+      "key": "r0.8-cap6",
+      "movementM0": 0.12129,
+      "brierM0at10": 0.04912,
+      "brierVsBase": {
+        "point": 0.01151,
+        "lo": 0.01013,
+        "hi": 0.01284
+      },
+      "worstFalseMastered": 0.00865,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 12,
+      "allDecidedShareM0": 0.4584,
+      "passesBrier": false,
+      "passesFalseMastery": true,
+      "eligible": false
+    },
+    {
+      "key": "r1-cap6",
+      "movementM0": 0.12679,
+      "brierM0at10": 0.04524,
+      "brierVsBase": {
+        "point": 0.00762,
+        "lo": 0.00644,
+        "hi": 0.00891
+      },
+      "worstFalseMastered": 0.01111,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 11,
+      "allDecidedShareM0": 0.5512,
+      "passesBrier": true,
+      "passesFalseMastery": true,
+      "eligible": true
+    },
+    {
+      "key": "r0.8-nocap",
+      "movementM0": 0.12679,
+      "brierM0at10": 0.04508,
+      "brierVsBase": {
+        "point": 0.00746,
+        "lo": 0.00614,
+        "hi": 0.00878
+      },
+      "worstFalseMastered": 0.01029,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 11,
+      "allDecidedShareM0": 0.5108,
+      "passesBrier": true,
+      "passesFalseMastery": true,
+      "eligible": true
+    },
+    {
+      "key": "r1-nocap",
+      "movementM0": 0.136,
+      "brierM0at10": 0.03762,
+      "brierVsBase": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "worstFalseMastered": 0.02386,
+      "worstWorld": "M3a",
+      "medianQuestionsAllDecidedM0": 10,
+      "allDecidedShareM0": 0.705,
+      "passesBrier": true,
+      "passesFalseMastery": true,
+      "eligible": true
+    }
+  ],
+  "chosen": "r1-cap6",
+  "settings": {
+    "r1-nocap": {
+      "setting": {
+        "reliability": 1,
+        "maxOddsFactor": null
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.09467,
+            "accuracy": 0.8784,
+            "falseMastered": 0.00071,
+            "mastered": 0.0852,
+            "decided": 0.29584
+          },
+          "10": {
+            "brier": 0.03762,
+            "accuracy": 0.95512,
+            "falseMastered": 0.00124,
+            "mastered": 0.20516,
+            "decided": 0.76852
+          },
+          "15": {
+            "brier": 0.02198,
+            "accuracy": 0.97208,
+            "falseMastered": 0.00141,
+            "mastered": 0.2522,
+            "decided": 0.90432
+          },
+          "20": {
+            "brier": 0.02093,
+            "accuracy": 0.97312,
+            "falseMastered": 0.00141,
+            "mastered": 0.25408,
+            "decided": 0.90708
+          },
+          "movementPerAnswer": 0.136,
+          "allDecided": {
+            "share": 0.705,
+            "median": 10
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.09809,
+            "accuracy": 0.8752,
+            "falseMastered": 0.00171,
+            "mastered": 0.09104,
+            "decided": 0.29796
+          },
+          "10": {
+            "brier": 0.04511,
+            "accuracy": 0.946,
+            "falseMastered": 0.00342,
+            "mastered": 0.20672,
+            "decided": 0.77048
+          },
+          "15": {
+            "brier": 0.03061,
+            "accuracy": 0.9616,
+            "falseMastered": 0.0036,
+            "mastered": 0.24708,
+            "decided": 0.90756
+          },
+          "20": {
+            "brier": 0.02896,
+            "accuracy": 0.96308,
+            "falseMastered": 0.0036,
+            "mastered": 0.24876,
+            "decided": 0.90716
+          },
+          "movementPerAnswer": 0.13688,
+          "allDecided": {
+            "share": 0.7068,
+            "median": 10
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13211,
+            "accuracy": 0.83008,
+            "falseMastered": 0.00047,
+            "mastered": 0.04552,
+            "decided": 0.29364
+          },
+          "10": {
+            "brier": 0.09126,
+            "accuracy": 0.88824,
+            "falseMastered": 0.00082,
+            "mastered": 0.1108,
+            "decided": 0.7464
+          },
+          "15": {
+            "brier": 0.07306,
+            "accuracy": 0.90768,
+            "falseMastered": 0.00088,
+            "mastered": 0.13624,
+            "decided": 0.86164
+          },
+          "20": {
+            "brier": 0.07102,
+            "accuracy": 0.90924,
+            "falseMastered": 0.00088,
+            "mastered": 0.13724,
+            "decided": 0.86188
+          },
+          "movementPerAnswer": 0.12487,
+          "allDecided": {
+            "share": 0.5456,
+            "median": 10
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.10881,
+            "accuracy": 0.85544,
+            "falseMastered": 0.00041,
+            "mastered": 0.064,
+            "decided": 0.2244
+          },
+          "10": {
+            "brier": 0.05462,
+            "accuracy": 0.93076,
+            "falseMastered": 0.00083,
+            "mastered": 0.16092,
+            "decided": 0.65976
+          },
+          "15": {
+            "brier": 0.03568,
+            "accuracy": 0.95248,
+            "falseMastered": 0.00089,
+            "mastered": 0.20788,
+            "decided": 0.85608
+          },
+          "20": {
+            "brier": 0.03407,
+            "accuracy": 0.95376,
+            "falseMastered": 0.00089,
+            "mastered": 0.21144,
+            "decided": 0.86396
+          },
+          "movementPerAnswer": 0.11802,
+          "allDecided": {
+            "share": 0.5182,
+            "median": 11
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.10468,
+            "accuracy": 0.85952,
+            "falseMastered": 0,
+            "mastered": 0.05252,
+            "decided": 0.26396
+          },
+          "10": {
+            "brier": 0.07731,
+            "accuracy": 0.89884,
+            "falseMastered": 0.00006,
+            "mastered": 0.10148,
+            "decided": 0.68244
+          },
+          "15": {
+            "brier": 0.06857,
+            "accuracy": 0.90836,
+            "falseMastered": 0.00006,
+            "mastered": 0.12296,
+            "decided": 0.81528
+          },
+          "20": {
+            "brier": 0.06753,
+            "accuracy": 0.90928,
+            "falseMastered": 0.00006,
+            "mastered": 0.12456,
+            "decided": 0.81616
+          },
+          "movementPerAnswer": 0.1162,
+          "allDecided": {
+            "share": 0.383,
+            "median": 9
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.12845,
+            "accuracy": 0.835,
+            "falseMastered": 0.00772,
+            "mastered": 0.08916,
+            "decided": 0.26152
+          },
+          "10": {
+            "brier": 0.0843,
+            "accuracy": 0.8974,
+            "falseMastered": 0.01748,
+            "mastered": 0.19672,
+            "decided": 0.63932
+          },
+          "15": {
+            "brier": 0.07245,
+            "accuracy": 0.91052,
+            "falseMastered": 0.02327,
+            "mastered": 0.25928,
+            "decided": 0.79684
+          },
+          "20": {
+            "brier": 0.07143,
+            "accuracy": 0.91144,
+            "falseMastered": 0.02386,
+            "mastered": 0.26476,
+            "decided": 0.7968
+          },
+          "movementPerAnswer": 0.16501,
+          "allDecided": {
+            "share": 0.4712,
+            "median": 11
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.13662,
+            "accuracy": 0.82332,
+            "falseMastered": 0.00065,
+            "mastered": 0.04984,
+            "decided": 0.25968
+          },
+          "10": {
+            "brier": 0.09584,
+            "accuracy": 0.88264,
+            "falseMastered": 0.00106,
+            "mastered": 0.11616,
+            "decided": 0.6778
+          },
+          "15": {
+            "brier": 0.0766,
+            "accuracy": 0.90272,
+            "falseMastered": 0.00124,
+            "mastered": 0.14608,
+            "decided": 0.83036
+          },
+          "20": {
+            "brier": 0.07414,
+            "accuracy": 0.90452,
+            "falseMastered": 0.00129,
+            "mastered": 0.14808,
+            "decided": 0.83208
+          },
+          "movementPerAnswer": 0.13439,
+          "allDecided": {
+            "share": 0.4914,
+            "median": 10
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.07591,
+            "accuracy": 0.91344,
+            "falseMastered": 0.00088,
+            "mastered": 0.04816,
+            "decided": 0.2984
+          },
+          "10": {
+            "brier": 0.03033,
+            "accuracy": 0.96476,
+            "falseMastered": 0.00156,
+            "mastered": 0.11504,
+            "decided": 0.77516
+          },
+          "15": {
+            "brier": 0.01936,
+            "accuracy": 0.97712,
+            "falseMastered": 0.0019,
+            "mastered": 0.1416,
+            "decided": 0.9056
+          },
+          "20": {
+            "brier": 0.0185,
+            "accuracy": 0.97788,
+            "falseMastered": 0.00195,
+            "mastered": 0.14292,
+            "decided": 0.90628
+          },
+          "movementPerAnswer": 0.12632,
+          "allDecided": {
+            "share": 0.7094,
+            "median": 10
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.13818,
+            "accuracy": 0.80104,
+            "falseMastered": 0.00077,
+            "mastered": 0.13444,
+            "decided": 0.29484
+          },
+          "10": {
+            "brier": 0.05788,
+            "accuracy": 0.9286,
+            "falseMastered": 0.00111,
+            "mastered": 0.31976,
+            "decided": 0.71668
+          },
+          "15": {
+            "brier": 0.02759,
+            "accuracy": 0.96472,
+            "falseMastered": 0.00128,
+            "mastered": 0.40736,
+            "decided": 0.87848
+          },
+          "20": {
+            "brier": 0.02562,
+            "accuracy": 0.96656,
+            "falseMastered": 0.00137,
+            "mastered": 0.4122,
+            "decided": 0.88536
+          },
+          "movementPerAnswer": 0.16855,
+          "allDecided": {
+            "share": 0.626,
+            "median": 10
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.09075,
+            "accuracy": 0.89288,
+            "falseMastered": 0.00068,
+            "mastered": 0.03496,
+            "decided": 0.2136
+          },
+          "10": {
+            "brier": 0.04986,
+            "accuracy": 0.93668,
+            "falseMastered": 0.00269,
+            "mastered": 0.08764,
+            "decided": 0.6552
+          },
+          "15": {
+            "brier": 0.03502,
+            "accuracy": 0.95344,
+            "falseMastered": 0.00279,
+            "mastered": 0.1136,
+            "decided": 0.87188
+          },
+          "20": {
+            "brier": 0.03348,
+            "accuracy": 0.95456,
+            "falseMastered": 0.00279,
+            "mastered": 0.11572,
+            "decided": 0.8812
+          },
+          "movementPerAnswer": 0.11456,
+          "allDecided": {
+            "share": 0.5752,
+            "median": 11
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.11807,
+            "accuracy": 0.84772,
+            "falseMastered": 0.00393,
+            "mastered": 0.08612,
+            "decided": 0.28388
+          },
+          "10": {
+            "brier": 0.07705,
+            "accuracy": 0.90632,
+            "falseMastered": 0.00979,
+            "mastered": 0.18384,
+            "decided": 0.71164
+          },
+          "15": {
+            "brier": 0.06807,
+            "accuracy": 0.91616,
+            "falseMastered": 0.01231,
+            "mastered": 0.22608,
+            "decided": 0.85596
+          },
+          "20": {
+            "brier": 0.06704,
+            "accuracy": 0.91708,
+            "falseMastered": 0.01272,
+            "mastered": 0.22816,
+            "decided": 0.8568
+          },
+          "movementPerAnswer": 0.13802,
+          "allDecided": {
+            "share": 0.5716,
+            "median": 10
+          }
+        }
+      }
+    },
+    "r1-cap6": {
+      "setting": {
+        "reliability": 1,
+        "maxOddsFactor": 6
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.10147,
+            "accuracy": 0.86852,
+            "falseMastered": 0.00012,
+            "mastered": 0.04888,
+            "decided": 0.21952
+          },
+          "10": {
+            "brier": 0.04524,
+            "accuracy": 0.94504,
+            "falseMastered": 0.00024,
+            "mastered": 0.1618,
+            "decided": 0.66132
+          },
+          "15": {
+            "brier": 0.02388,
+            "accuracy": 0.96972,
+            "falseMastered": 0.00041,
+            "mastered": 0.21016,
+            "decided": 0.85508
+          },
+          "20": {
+            "brier": 0.02194,
+            "accuracy": 0.97152,
+            "falseMastered": 0.00041,
+            "mastered": 0.21548,
+            "decided": 0.8672
+          },
+          "movementPerAnswer": 0.12679,
+          "allDecided": {
+            "share": 0.5512,
+            "median": 11
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.10411,
+            "accuracy": 0.8656,
+            "falseMastered": 0.00053,
+            "mastered": 0.05456,
+            "decided": 0.22256
+          },
+          "10": {
+            "brier": 0.0518,
+            "accuracy": 0.93696,
+            "falseMastered": 0.0013,
+            "mastered": 0.16528,
+            "decided": 0.66288
+          },
+          "15": {
+            "brier": 0.03415,
+            "accuracy": 0.956,
+            "falseMastered": 0.00136,
+            "mastered": 0.20904,
+            "decided": 0.8614
+          },
+          "20": {
+            "brier": 0.03191,
+            "accuracy": 0.95764,
+            "falseMastered": 0.00136,
+            "mastered": 0.21316,
+            "decided": 0.86868
+          },
+          "movementPerAnswer": 0.12704,
+          "allDecided": {
+            "share": 0.5556,
+            "median": 11
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13655,
+            "accuracy": 0.8214,
+            "falseMastered": 0.00018,
+            "mastered": 0.02552,
+            "decided": 0.22244
+          },
+          "10": {
+            "brier": 0.10198,
+            "accuracy": 0.86996,
+            "falseMastered": 0.00035,
+            "mastered": 0.07532,
+            "decided": 0.65824
+          },
+          "15": {
+            "brier": 0.08444,
+            "accuracy": 0.88916,
+            "falseMastered": 0.00035,
+            "mastered": 0.09616,
+            "decided": 0.81468
+          },
+          "20": {
+            "brier": 0.08164,
+            "accuracy": 0.89128,
+            "falseMastered": 0.00035,
+            "mastered": 0.09732,
+            "decided": 0.81752
+          },
+          "movementPerAnswer": 0.11777,
+          "allDecided": {
+            "share": 0.4064,
+            "median": 10
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.11345,
+            "accuracy": 0.84872,
+            "falseMastered": 0.00006,
+            "mastered": 0.0366,
+            "decided": 0.1808
+          },
+          "10": {
+            "brier": 0.06274,
+            "accuracy": 0.9194,
+            "falseMastered": 0.00018,
+            "mastered": 0.1282,
+            "decided": 0.58916
+          },
+          "15": {
+            "brier": 0.04099,
+            "accuracy": 0.94396,
+            "falseMastered": 0.0003,
+            "mastered": 0.17404,
+            "decided": 0.81252
+          },
+          "20": {
+            "brier": 0.03884,
+            "accuracy": 0.94584,
+            "falseMastered": 0.0003,
+            "mastered": 0.18076,
+            "decided": 0.83044
+          },
+          "movementPerAnswer": 0.11345,
+          "allDecided": {
+            "share": 0.4178,
+            "median": 11
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.10915,
+            "accuracy": 0.8546,
+            "falseMastered": 0,
+            "mastered": 0.02152,
+            "decided": 0.18776
+          },
+          "10": {
+            "brier": 0.08212,
+            "accuracy": 0.89408,
+            "falseMastered": 0,
+            "mastered": 0.07708,
+            "decided": 0.5908
+          },
+          "15": {
+            "brier": 0.06993,
+            "accuracy": 0.90784,
+            "falseMastered": 0,
+            "mastered": 0.10088,
+            "decided": 0.77508
+          },
+          "20": {
+            "brier": 0.0684,
+            "accuracy": 0.90884,
+            "falseMastered": 0,
+            "mastered": 0.10348,
+            "decided": 0.77884
+          },
+          "movementPerAnswer": 0.11051,
+          "allDecided": {
+            "share": 0.2954,
+            "median": 10
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.12676,
+            "accuracy": 0.83296,
+            "falseMastered": 0.0024,
+            "mastered": 0.04064,
+            "decided": 0.17604
+          },
+          "10": {
+            "brier": 0.08047,
+            "accuracy": 0.89908,
+            "falseMastered": 0.0083,
+            "mastered": 0.15124,
+            "decided": 0.52632
+          },
+          "15": {
+            "brier": 0.0596,
+            "accuracy": 0.92376,
+            "falseMastered": 0.01047,
+            "mastered": 0.20412,
+            "decided": 0.72524
+          },
+          "20": {
+            "brier": 0.05655,
+            "accuracy": 0.92732,
+            "falseMastered": 0.01111,
+            "mastered": 0.216,
+            "decided": 0.74324
+          },
+          "movementPerAnswer": 0.14869,
+          "allDecided": {
+            "share": 0.3162,
+            "median": 12
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.13891,
+            "accuracy": 0.81884,
+            "falseMastered": 0.00024,
+            "mastered": 0.02124,
+            "decided": 0.18824
+          },
+          "10": {
+            "brier": 0.1041,
+            "accuracy": 0.86972,
+            "falseMastered": 0.00029,
+            "mastered": 0.08172,
+            "decided": 0.5792
+          },
+          "15": {
+            "brier": 0.08613,
+            "accuracy": 0.88832,
+            "falseMastered": 0.00041,
+            "mastered": 0.10456,
+            "decided": 0.77576
+          },
+          "20": {
+            "brier": 0.08311,
+            "accuracy": 0.89084,
+            "falseMastered": 0.00041,
+            "mastered": 0.10824,
+            "decided": 0.7868
+          },
+          "movementPerAnswer": 0.12544,
+          "allDecided": {
+            "share": 0.3558,
+            "median": 11
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.07824,
+            "accuracy": 0.91,
+            "falseMastered": 0.0001,
+            "mastered": 0.02816,
+            "decided": 0.23452
+          },
+          "10": {
+            "brier": 0.03291,
+            "accuracy": 0.962,
+            "falseMastered": 0.00029,
+            "mastered": 0.0872,
+            "decided": 0.6798
+          },
+          "15": {
+            "brier": 0.01812,
+            "accuracy": 0.97776,
+            "falseMastered": 0.00034,
+            "mastered": 0.11572,
+            "decided": 0.86692
+          },
+          "20": {
+            "brier": 0.01675,
+            "accuracy": 0.97908,
+            "falseMastered": 0.00034,
+            "mastered": 0.11944,
+            "decided": 0.87592
+          },
+          "movementPerAnswer": 0.11891,
+          "allDecided": {
+            "share": 0.5828,
+            "median": 11
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.1497,
+            "accuracy": 0.78128,
+            "falseMastered": 0.00017,
+            "mastered": 0.06224,
+            "decided": 0.18824
+          },
+          "10": {
+            "brier": 0.07813,
+            "accuracy": 0.90088,
+            "falseMastered": 0.00043,
+            "mastered": 0.24092,
+            "decided": 0.58508
+          },
+          "15": {
+            "brier": 0.03594,
+            "accuracy": 0.95424,
+            "falseMastered": 0.00043,
+            "mastered": 0.32744,
+            "decided": 0.7962
+          },
+          "20": {
+            "brier": 0.03142,
+            "accuracy": 0.95836,
+            "falseMastered": 0.00051,
+            "mastered": 0.34148,
+            "decided": 0.81836
+          },
+          "movementPerAnswer": 0.15185,
+          "allDecided": {
+            "share": 0.4228,
+            "median": 12
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.09144,
+            "accuracy": 0.8936,
+            "falseMastered": 0.0001,
+            "mastered": 0.02052,
+            "decided": 0.18148
+          },
+          "10": {
+            "brier": 0.0529,
+            "accuracy": 0.93356,
+            "falseMastered": 0.00098,
+            "mastered": 0.0716,
+            "decided": 0.6016
+          },
+          "15": {
+            "brier": 0.03637,
+            "accuracy": 0.95076,
+            "falseMastered": 0.00108,
+            "mastered": 0.09384,
+            "decided": 0.84192
+          },
+          "20": {
+            "brier": 0.03442,
+            "accuracy": 0.95204,
+            "falseMastered": 0.00108,
+            "mastered": 0.09688,
+            "decided": 0.86056
+          },
+          "movementPerAnswer": 0.11053,
+          "allDecided": {
+            "share": 0.5098,
+            "median": 12
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.11792,
+            "accuracy": 0.8464,
+            "falseMastered": 0.00094,
+            "mastered": 0.04336,
+            "decided": 0.2058
+          },
+          "10": {
+            "brier": 0.07301,
+            "accuracy": 0.90984,
+            "falseMastered": 0.00229,
+            "mastered": 0.14828,
+            "decided": 0.62308
+          },
+          "15": {
+            "brier": 0.05802,
+            "accuracy": 0.92668,
+            "falseMastered": 0.00305,
+            "mastered": 0.1906,
+            "decided": 0.8174
+          },
+          "20": {
+            "brier": 0.05629,
+            "accuracy": 0.92832,
+            "falseMastered": 0.00328,
+            "mastered": 0.1954,
+            "decided": 0.82688
+          },
+          "movementPerAnswer": 0.12732,
+          "allDecided": {
+            "share": 0.469,
+            "median": 11
+          }
+        }
+      }
+    },
+    "r0.8-nocap": {
+      "setting": {
+        "reliability": 0.8,
+        "maxOddsFactor": null
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.10235,
+            "accuracy": 0.86552,
+            "falseMastered": 0.00041,
+            "mastered": 0.06256,
+            "decided": 0.20984
+          },
+          "10": {
+            "brier": 0.04508,
+            "accuracy": 0.94436,
+            "falseMastered": 0.00112,
+            "mastered": 0.16812,
+            "decided": 0.62508
+          },
+          "15": {
+            "brier": 0.02306,
+            "accuracy": 0.9706,
+            "falseMastered": 0.00112,
+            "mastered": 0.2206,
+            "decided": 0.83864
+          },
+          "20": {
+            "brier": 0.02107,
+            "accuracy": 0.97264,
+            "falseMastered": 0.00112,
+            "mastered": 0.22636,
+            "decided": 0.85172
+          },
+          "movementPerAnswer": 0.12679,
+          "allDecided": {
+            "share": 0.5108,
+            "median": 11
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.10439,
+            "accuracy": 0.86204,
+            "falseMastered": 0.00047,
+            "mastered": 0.06132,
+            "decided": 0.2008
+          },
+          "10": {
+            "brier": 0.05139,
+            "accuracy": 0.93668,
+            "falseMastered": 0.00071,
+            "mastered": 0.15744,
+            "decided": 0.6054
+          },
+          "15": {
+            "brier": 0.03237,
+            "accuracy": 0.95836,
+            "falseMastered": 0.00071,
+            "mastered": 0.19916,
+            "decided": 0.82724
+          },
+          "20": {
+            "brier": 0.02954,
+            "accuracy": 0.96096,
+            "falseMastered": 0.00071,
+            "mastered": 0.20316,
+            "decided": 0.83632
+          },
+          "movementPerAnswer": 0.12788,
+          "allDecided": {
+            "share": 0.4728,
+            "median": 11
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13481,
+            "accuracy": 0.8192,
+            "falseMastered": 0.00012,
+            "mastered": 0.02732,
+            "decided": 0.19224
+          },
+          "10": {
+            "brier": 0.09561,
+            "accuracy": 0.87592,
+            "falseMastered": 0.00018,
+            "mastered": 0.07352,
+            "decided": 0.60032
+          },
+          "15": {
+            "brier": 0.07578,
+            "accuracy": 0.89856,
+            "falseMastered": 0.00018,
+            "mastered": 0.09684,
+            "decided": 0.79052
+          },
+          "20": {
+            "brier": 0.07299,
+            "accuracy": 0.9012,
+            "falseMastered": 0.00018,
+            "mastered": 0.09856,
+            "decided": 0.79704
+          },
+          "movementPerAnswer": 0.11711,
+          "allDecided": {
+            "share": 0.3576,
+            "median": 11
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.11604,
+            "accuracy": 0.84468,
+            "falseMastered": 0.00006,
+            "mastered": 0.0282,
+            "decided": 0.12636
+          },
+          "10": {
+            "brier": 0.06689,
+            "accuracy": 0.91364,
+            "falseMastered": 0.00006,
+            "mastered": 0.08932,
+            "decided": 0.46976
+          },
+          "15": {
+            "brier": 0.04309,
+            "accuracy": 0.94212,
+            "falseMastered": 0.00012,
+            "mastered": 0.12756,
+            "decided": 0.73468
+          },
+          "20": {
+            "brier": 0.04003,
+            "accuracy": 0.94504,
+            "falseMastered": 0.00012,
+            "mastered": 0.13336,
+            "decided": 0.76332
+          },
+          "movementPerAnswer": 0.1092,
+          "allDecided": {
+            "share": 0.2692,
+            "median": 12
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.10617,
+            "accuracy": 0.85676,
+            "falseMastered": 0,
+            "mastered": 0.04808,
+            "decided": 0.208
+          },
+          "10": {
+            "brier": 0.07014,
+            "accuracy": 0.908,
+            "falseMastered": 0.00006,
+            "mastered": 0.12196,
+            "decided": 0.64664
+          },
+          "15": {
+            "brier": 0.05763,
+            "accuracy": 0.92296,
+            "falseMastered": 0.00006,
+            "mastered": 0.15052,
+            "decided": 0.83004
+          },
+          "20": {
+            "brier": 0.05631,
+            "accuracy": 0.92412,
+            "falseMastered": 0.00006,
+            "mastered": 0.15272,
+            "decided": 0.83472
+          },
+          "movementPerAnswer": 0.10316,
+          "allDecided": {
+            "share": 0.4278,
+            "median": 10
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.12682,
+            "accuracy": 0.83244,
+            "falseMastered": 0.00281,
+            "mastered": 0.05704,
+            "decided": 0.1682
+          },
+          "10": {
+            "brier": 0.07972,
+            "accuracy": 0.89852,
+            "falseMastered": 0.00743,
+            "mastered": 0.155,
+            "decided": 0.483
+          },
+          "15": {
+            "brier": 0.05935,
+            "accuracy": 0.9222,
+            "falseMastered": 0.00947,
+            "mastered": 0.2172,
+            "decided": 0.69192
+          },
+          "20": {
+            "brier": 0.05716,
+            "accuracy": 0.92424,
+            "falseMastered": 0.01029,
+            "mastered": 0.23068,
+            "decided": 0.71108
+          },
+          "movementPerAnswer": 0.15068,
+          "allDecided": {
+            "share": 0.2652,
+            "median": 12
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.13797,
+            "accuracy": 0.81704,
+            "falseMastered": 0.00024,
+            "mastered": 0.02608,
+            "decided": 0.15764
+          },
+          "10": {
+            "brier": 0.10142,
+            "accuracy": 0.87052,
+            "falseMastered": 0.00041,
+            "mastered": 0.07264,
+            "decided": 0.50732
+          },
+          "15": {
+            "brier": 0.08291,
+            "accuracy": 0.88988,
+            "falseMastered": 0.00053,
+            "mastered": 0.09636,
+            "decided": 0.73468
+          },
+          "20": {
+            "brier": 0.07907,
+            "accuracy": 0.893,
+            "falseMastered": 0.00053,
+            "mastered": 0.10012,
+            "decided": 0.74944
+          },
+          "movementPerAnswer": 0.12464,
+          "allDecided": {
+            "share": 0.2774,
+            "median": 12
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.0807,
+            "accuracy": 0.90832,
+            "falseMastered": 0.00044,
+            "mastered": 0.03408,
+            "decided": 0.20132
+          },
+          "10": {
+            "brier": 0.03443,
+            "accuracy": 0.95996,
+            "falseMastered": 0.00078,
+            "mastered": 0.09356,
+            "decided": 0.63212
+          },
+          "15": {
+            "brier": 0.01873,
+            "accuracy": 0.97684,
+            "falseMastered": 0.00083,
+            "mastered": 0.12528,
+            "decided": 0.8462
+          },
+          "20": {
+            "brier": 0.01742,
+            "accuracy": 0.97816,
+            "falseMastered": 0.00083,
+            "mastered": 0.12952,
+            "decided": 0.85824
+          },
+          "movementPerAnswer": 0.11859,
+          "allDecided": {
+            "share": 0.537,
+            "median": 12
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.14842,
+            "accuracy": 0.77724,
+            "falseMastered": 0.00034,
+            "mastered": 0.09212,
+            "decided": 0.2014
+          },
+          "10": {
+            "brier": 0.07317,
+            "accuracy": 0.90492,
+            "falseMastered": 0.00034,
+            "mastered": 0.2534,
+            "decided": 0.5614
+          },
+          "15": {
+            "brier": 0.03215,
+            "accuracy": 0.95928,
+            "falseMastered": 0.00034,
+            "mastered": 0.35436,
+            "decided": 0.7946
+          },
+          "20": {
+            "brier": 0.0276,
+            "accuracy": 0.9638,
+            "falseMastered": 0.00034,
+            "mastered": 0.36888,
+            "decided": 0.81988
+          },
+          "movementPerAnswer": 0.15364,
+          "allDecided": {
+            "share": 0.4162,
+            "median": 12
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.09287,
+            "accuracy": 0.89468,
+            "falseMastered": 0.0002,
+            "mastered": 0.0158,
+            "decided": 0.1132
+          },
+          "10": {
+            "brier": 0.05511,
+            "accuracy": 0.93216,
+            "falseMastered": 0.00049,
+            "mastered": 0.04756,
+            "decided": 0.47536
+          },
+          "15": {
+            "brier": 0.0362,
+            "accuracy": 0.95192,
+            "falseMastered": 0.00059,
+            "mastered": 0.06248,
+            "decided": 0.7666
+          },
+          "20": {
+            "brier": 0.03345,
+            "accuracy": 0.95404,
+            "falseMastered": 0.00059,
+            "mastered": 0.065,
+            "decided": 0.8026
+          },
+          "movementPerAnswer": 0.10715,
+          "allDecided": {
+            "share": 0.351,
+            "median": 13
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.12061,
+            "accuracy": 0.84112,
+            "falseMastered": 0.00164,
+            "mastered": 0.05888,
+            "decided": 0.18796
+          },
+          "10": {
+            "brier": 0.07688,
+            "accuracy": 0.90256,
+            "falseMastered": 0.00428,
+            "mastered": 0.14444,
+            "decided": 0.56844
+          },
+          "15": {
+            "brier": 0.0633,
+            "accuracy": 0.91804,
+            "falseMastered": 0.00568,
+            "mastered": 0.189,
+            "decided": 0.77936
+          },
+          "20": {
+            "brier": 0.06194,
+            "accuracy": 0.91892,
+            "falseMastered": 0.00592,
+            "mastered": 0.19364,
+            "decided": 0.79016
+          },
+          "movementPerAnswer": 0.12844,
+          "allDecided": {
+            "share": 0.3846,
+            "median": 11
+          }
+        }
+      }
+    },
+    "r0.8-cap6": {
+      "setting": {
+        "reliability": 0.8,
+        "maxOddsFactor": 6
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.10787,
+            "accuracy": 0.85616,
+            "falseMastered": 0,
+            "mastered": 0.0458,
+            "decided": 0.20444
+          },
+          "10": {
+            "brier": 0.04912,
+            "accuracy": 0.93948,
+            "falseMastered": 0.00018,
+            "mastered": 0.14244,
+            "decided": 0.58168
+          },
+          "15": {
+            "brier": 0.02425,
+            "accuracy": 0.9692,
+            "falseMastered": 0.00018,
+            "mastered": 0.19484,
+            "decided": 0.81744
+          },
+          "20": {
+            "brier": 0.02155,
+            "accuracy": 0.97192,
+            "falseMastered": 0.00018,
+            "mastered": 0.20448,
+            "decided": 0.83928
+          },
+          "movementPerAnswer": 0.12129,
+          "allDecided": {
+            "share": 0.4584,
+            "median": 12
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.1095,
+            "accuracy": 0.85364,
+            "falseMastered": 0.00053,
+            "mastered": 0.04996,
+            "decided": 0.19748
+          },
+          "10": {
+            "brier": 0.05523,
+            "accuracy": 0.93116,
+            "falseMastered": 0.001,
+            "mastered": 0.15028,
+            "decided": 0.5876
+          },
+          "15": {
+            "brier": 0.0341,
+            "accuracy": 0.95548,
+            "falseMastered": 0.001,
+            "mastered": 0.197,
+            "decided": 0.82708
+          },
+          "20": {
+            "brier": 0.03132,
+            "accuracy": 0.95768,
+            "falseMastered": 0.001,
+            "mastered": 0.20424,
+            "decided": 0.84408
+          },
+          "movementPerAnswer": 0.12153,
+          "allDecided": {
+            "share": 0.4812,
+            "median": 12
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.1379,
+            "accuracy": 0.81328,
+            "falseMastered": 0.00006,
+            "mastered": 0.01996,
+            "decided": 0.20864
+          },
+          "10": {
+            "brier": 0.1001,
+            "accuracy": 0.86924,
+            "falseMastered": 0.00018,
+            "mastered": 0.0644,
+            "decided": 0.57856
+          },
+          "15": {
+            "brier": 0.08087,
+            "accuracy": 0.89148,
+            "falseMastered": 0.00018,
+            "mastered": 0.08368,
+            "decided": 0.7814
+          },
+          "20": {
+            "brier": 0.07784,
+            "accuracy": 0.89392,
+            "falseMastered": 0.00018,
+            "mastered": 0.08632,
+            "decided": 0.7914
+          },
+          "movementPerAnswer": 0.11262,
+          "allDecided": {
+            "share": 0.3326,
+            "median": 11
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.11679,
+            "accuracy": 0.8426,
+            "falseMastered": 0.00006,
+            "mastered": 0.02804,
+            "decided": 0.1404
+          },
+          "10": {
+            "brier": 0.06697,
+            "accuracy": 0.91128,
+            "falseMastered": 0.00012,
+            "mastered": 0.10844,
+            "decided": 0.49608
+          },
+          "15": {
+            "brier": 0.04197,
+            "accuracy": 0.94148,
+            "falseMastered": 0.00018,
+            "mastered": 0.15156,
+            "decided": 0.76
+          },
+          "20": {
+            "brier": 0.03889,
+            "accuracy": 0.9444,
+            "falseMastered": 0.00018,
+            "mastered": 0.1612,
+            "decided": 0.79288
+          },
+          "movementPerAnswer": 0.10675,
+          "allDecided": {
+            "share": 0.3308,
+            "median": 12
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.1167,
+            "accuracy": 0.84056,
+            "falseMastered": 0,
+            "mastered": 0.02188,
+            "decided": 0.1704
+          },
+          "10": {
+            "brier": 0.08385,
+            "accuracy": 0.88892,
+            "falseMastered": 0,
+            "mastered": 0.06852,
+            "decided": 0.51568
+          },
+          "15": {
+            "brier": 0.06873,
+            "accuracy": 0.90676,
+            "falseMastered": 0,
+            "mastered": 0.0922,
+            "decided": 0.74056
+          },
+          "20": {
+            "brier": 0.06693,
+            "accuracy": 0.90808,
+            "falseMastered": 0,
+            "mastered": 0.09584,
+            "decided": 0.75136
+          },
+          "movementPerAnswer": 0.10437,
+          "allDecided": {
+            "share": 0.2406,
+            "median": 11
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.12949,
+            "accuracy": 0.82752,
+            "falseMastered": 0.00164,
+            "mastered": 0.0374,
+            "decided": 0.15048
+          },
+          "10": {
+            "brier": 0.08308,
+            "accuracy": 0.8946,
+            "falseMastered": 0.00626,
+            "mastered": 0.13552,
+            "decided": 0.45432
+          },
+          "15": {
+            "brier": 0.05914,
+            "accuracy": 0.92416,
+            "falseMastered": 0.00819,
+            "mastered": 0.188,
+            "decided": 0.66688
+          },
+          "20": {
+            "brier": 0.05513,
+            "accuracy": 0.92836,
+            "falseMastered": 0.00865,
+            "mastered": 0.2064,
+            "decided": 0.70248
+          },
+          "movementPerAnswer": 0.14089,
+          "allDecided": {
+            "share": 0.2402,
+            "median": 13
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.13936,
+            "accuracy": 0.8148,
+            "falseMastered": 0.00006,
+            "mastered": 0.018,
+            "decided": 0.1578
+          },
+          "10": {
+            "brier": 0.10332,
+            "accuracy": 0.86684,
+            "falseMastered": 0.00018,
+            "mastered": 0.07124,
+            "decided": 0.4992
+          },
+          "15": {
+            "brier": 0.08345,
+            "accuracy": 0.88972,
+            "falseMastered": 0.00018,
+            "mastered": 0.09464,
+            "decided": 0.73272
+          },
+          "20": {
+            "brier": 0.07981,
+            "accuracy": 0.89284,
+            "falseMastered": 0.00018,
+            "mastered": 0.0998,
+            "decided": 0.7546
+          },
+          "movementPerAnswer": 0.11905,
+          "allDecided": {
+            "share": 0.278,
+            "median": 12
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.08313,
+            "accuracy": 0.90656,
+            "falseMastered": 0.0001,
+            "mastered": 0.02428,
+            "decided": 0.2054
+          },
+          "10": {
+            "brier": 0.03598,
+            "accuracy": 0.95976,
+            "falseMastered": 0.00024,
+            "mastered": 0.07792,
+            "decided": 0.59864
+          },
+          "15": {
+            "brier": 0.01815,
+            "accuracy": 0.97868,
+            "falseMastered": 0.00024,
+            "mastered": 0.1092,
+            "decided": 0.83244
+          },
+          "20": {
+            "brier": 0.01631,
+            "accuracy": 0.98044,
+            "falseMastered": 0.00029,
+            "mastered": 0.11488,
+            "decided": 0.85076
+          },
+          "movementPerAnswer": 0.11437,
+          "allDecided": {
+            "share": 0.4982,
+            "median": 12
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.15647,
+            "accuracy": 0.75972,
+            "falseMastered": 0.00017,
+            "mastered": 0.05996,
+            "decided": 0.17336
+          },
+          "10": {
+            "brier": 0.08407,
+            "accuracy": 0.88936,
+            "falseMastered": 0.00026,
+            "mastered": 0.21608,
+            "decided": 0.51452
+          },
+          "15": {
+            "brier": 0.0376,
+            "accuracy": 0.95268,
+            "falseMastered": 0.00026,
+            "mastered": 0.30356,
+            "decided": 0.74768
+          },
+          "20": {
+            "brier": 0.03147,
+            "accuracy": 0.95924,
+            "falseMastered": 0.00034,
+            "mastered": 0.32724,
+            "decided": 0.78792
+          },
+          "movementPerAnswer": 0.14405,
+          "allDecided": {
+            "share": 0.3392,
+            "median": 12
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.09401,
+            "accuracy": 0.89316,
+            "falseMastered": 0.00005,
+            "mastered": 0.01548,
+            "decided": 0.12312
+          },
+          "10": {
+            "brier": 0.05599,
+            "accuracy": 0.92952,
+            "falseMastered": 0.00059,
+            "mastered": 0.06016,
+            "decided": 0.50184
+          },
+          "15": {
+            "brier": 0.03638,
+            "accuracy": 0.9504,
+            "falseMastered": 0.00059,
+            "mastered": 0.08072,
+            "decided": 0.78748
+          },
+          "20": {
+            "brier": 0.03374,
+            "accuracy": 0.95244,
+            "falseMastered": 0.00059,
+            "mastered": 0.08596,
+            "decided": 0.82684
+          },
+          "movementPerAnswer": 0.10483,
+          "allDecided": {
+            "share": 0.409,
+            "median": 13
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.12296,
+            "accuracy": 0.83684,
+            "falseMastered": 0.00059,
+            "mastered": 0.04072,
+            "decided": 0.18336
+          },
+          "10": {
+            "brier": 0.07624,
+            "accuracy": 0.90344,
+            "falseMastered": 0.0017,
+            "mastered": 0.13472,
+            "decided": 0.54836
+          },
+          "15": {
+            "brier": 0.0588,
+            "accuracy": 0.92364,
+            "falseMastered": 0.0024,
+            "mastered": 0.17752,
+            "decided": 0.775
+          },
+          "20": {
+            "brier": 0.0568,
+            "accuracy": 0.9252,
+            "falseMastered": 0.00281,
+            "mastered": 0.18612,
+            "decided": 0.79552
+          },
+          "movementPerAnswer": 0.12143,
+          "allDecided": {
+            "share": 0.381,
+            "median": 12
+          }
+        }
+      }
+    },
+    "r0.6-nocap": {
+      "setting": {
+        "reliability": 0.6,
+        "maxOddsFactor": null
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.11108,
+            "accuracy": 0.85148,
+            "falseMastered": 0.00012,
+            "mastered": 0.03452,
+            "decided": 0.112
+          },
+          "10": {
+            "brier": 0.06298,
+            "accuracy": 0.91976,
+            "falseMastered": 0.00018,
+            "mastered": 0.12228,
+            "decided": 0.43864
+          },
+          "15": {
+            "brier": 0.02885,
+            "accuracy": 0.96424,
+            "falseMastered": 0.00018,
+            "mastered": 0.16036,
+            "decided": 0.6746
+          },
+          "20": {
+            "brier": 0.02445,
+            "accuracy": 0.96948,
+            "falseMastered": 0.00018,
+            "mastered": 0.17464,
+            "decided": 0.74616
+          },
+          "movementPerAnswer": 0.11491,
+          "allDecided": {
+            "share": 0.2498,
+            "median": 14
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.11286,
+            "accuracy": 0.8504,
+            "falseMastered": 0.00006,
+            "mastered": 0.03296,
+            "decided": 0.09832
+          },
+          "10": {
+            "brier": 0.06625,
+            "accuracy": 0.91416,
+            "falseMastered": 0.00006,
+            "mastered": 0.11264,
+            "decided": 0.39028
+          },
+          "15": {
+            "brier": 0.03569,
+            "accuracy": 0.95432,
+            "falseMastered": 0.00006,
+            "mastered": 0.14612,
+            "decided": 0.62108
+          },
+          "20": {
+            "brier": 0.03139,
+            "accuracy": 0.96024,
+            "falseMastered": 0.00006,
+            "mastered": 0.1562,
+            "decided": 0.67724
+          },
+          "movementPerAnswer": 0.11767,
+          "allDecided": {
+            "share": 0.1682,
+            "median": 13
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13619,
+            "accuracy": 0.8112,
+            "falseMastered": 0,
+            "mastered": 0.0114,
+            "decided": 0.07984
+          },
+          "10": {
+            "brier": 0.10181,
+            "accuracy": 0.8592,
+            "falseMastered": 0.00006,
+            "mastered": 0.04076,
+            "decided": 0.36804
+          },
+          "15": {
+            "brier": 0.07334,
+            "accuracy": 0.89628,
+            "falseMastered": 0.00006,
+            "mastered": 0.05336,
+            "decided": 0.58928
+          },
+          "20": {
+            "brier": 0.06713,
+            "accuracy": 0.90176,
+            "falseMastered": 0.00006,
+            "mastered": 0.05828,
+            "decided": 0.6662
+          },
+          "movementPerAnswer": 0.11109,
+          "allDecided": {
+            "share": 0.1362,
+            "median": 14
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.12157,
+            "accuracy": 0.84032,
+            "falseMastered": 0,
+            "mastered": 0.01176,
+            "decided": 0.03532
+          },
+          "10": {
+            "brier": 0.08481,
+            "accuracy": 0.88812,
+            "falseMastered": 0,
+            "mastered": 0.0534,
+            "decided": 0.241
+          },
+          "15": {
+            "brier": 0.04809,
+            "accuracy": 0.94076,
+            "falseMastered": 0,
+            "mastered": 0.07064,
+            "decided": 0.40032
+          },
+          "20": {
+            "brier": 0.03827,
+            "accuracy": 0.9538,
+            "falseMastered": 0,
+            "mastered": 0.07944,
+            "decided": 0.53304
+          },
+          "movementPerAnswer": 0.10204,
+          "allDecided": {
+            "share": 0.0448,
+            "median": 16
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.12117,
+            "accuracy": 0.839,
+            "falseMastered": 0,
+            "mastered": 0.04332,
+            "decided": 0.20244
+          },
+          "10": {
+            "brier": 0.09178,
+            "accuracy": 0.88684,
+            "falseMastered": 0.00006,
+            "mastered": 0.10576,
+            "decided": 0.62712
+          },
+          "15": {
+            "brier": 0.08702,
+            "accuracy": 0.89716,
+            "falseMastered": 0.00006,
+            "mastered": 0.1268,
+            "decided": 0.84296
+          },
+          "20": {
+            "brier": 0.08672,
+            "accuracy": 0.89748,
+            "falseMastered": 0.00006,
+            "mastered": 0.12896,
+            "decided": 0.85192
+          },
+          "movementPerAnswer": 0.08848,
+          "allDecided": {
+            "share": 0.4636,
+            "median": 11
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.13196,
+            "accuracy": 0.82472,
+            "falseMastered": 0.00076,
+            "mastered": 0.02832,
+            "decided": 0.06468
+          },
+          "10": {
+            "brier": 0.09697,
+            "accuracy": 0.87288,
+            "falseMastered": 0.00292,
+            "mastered": 0.10996,
+            "decided": 0.28356
+          },
+          "15": {
+            "brier": 0.06521,
+            "accuracy": 0.91752,
+            "falseMastered": 0.00339,
+            "mastered": 0.15236,
+            "decided": 0.43928
+          },
+          "20": {
+            "brier": 0.05856,
+            "accuracy": 0.9256,
+            "falseMastered": 0.00374,
+            "mastered": 0.17556,
+            "decided": 0.51352
+          },
+          "movementPerAnswer": 0.13315,
+          "allDecided": {
+            "share": 0.0488,
+            "median": 14
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.13613,
+            "accuracy": 0.815,
+            "falseMastered": 0.00006,
+            "mastered": 0.01152,
+            "decided": 0.0746
+          },
+          "10": {
+            "brier": 0.10019,
+            "accuracy": 0.8624,
+            "falseMastered": 0.00018,
+            "mastered": 0.04628,
+            "decided": 0.35028
+          },
+          "15": {
+            "brier": 0.07461,
+            "accuracy": 0.89336,
+            "falseMastered": 0.00018,
+            "mastered": 0.05812,
+            "decided": 0.56284
+          },
+          "20": {
+            "brier": 0.0689,
+            "accuracy": 0.89932,
+            "falseMastered": 0.00018,
+            "mastered": 0.06256,
+            "decided": 0.6348
+          },
+          "movementPerAnswer": 0.11224,
+          "allDecided": {
+            "share": 0.1062,
+            "median": 14
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.08571,
+            "accuracy": 0.90464,
+            "falseMastered": 0.00005,
+            "mastered": 0.02096,
+            "decided": 0.11712
+          },
+          "10": {
+            "brier": 0.04607,
+            "accuracy": 0.94732,
+            "falseMastered": 0.0001,
+            "mastered": 0.071,
+            "decided": 0.47272
+          },
+          "15": {
+            "brier": 0.0228,
+            "accuracy": 0.97268,
+            "falseMastered": 0.00015,
+            "mastered": 0.09328,
+            "decided": 0.7086
+          },
+          "20": {
+            "brier": 0.01984,
+            "accuracy": 0.97648,
+            "falseMastered": 0.00015,
+            "mastered": 0.10224,
+            "decided": 0.77192
+          },
+          "movementPerAnswer": 0.1071,
+          "allDecided": {
+            "share": 0.3138,
+            "median": 14
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.16469,
+            "accuracy": 0.74384,
+            "falseMastered": 0,
+            "mastered": 0.05076,
+            "decided": 0.10524
+          },
+          "10": {
+            "brier": 0.10003,
+            "accuracy": 0.85624,
+            "falseMastered": 0,
+            "mastered": 0.18684,
+            "decided": 0.40212
+          },
+          "15": {
+            "brier": 0.04555,
+            "accuracy": 0.9392,
+            "falseMastered": 0,
+            "mastered": 0.25284,
+            "decided": 0.61868
+          },
+          "20": {
+            "brier": 0.03362,
+            "accuracy": 0.95592,
+            "falseMastered": 0,
+            "mastered": 0.28096,
+            "decided": 0.69376
+          },
+          "movementPerAnswer": 0.13153,
+          "allDecided": {
+            "share": 0.18,
+            "median": 14
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.09764,
+            "accuracy": 0.89448,
+            "falseMastered": 0,
+            "mastered": 0.0054,
+            "decided": 0.0244
+          },
+          "10": {
+            "brier": 0.07337,
+            "accuracy": 0.91988,
+            "falseMastered": 0.0001,
+            "mastered": 0.02644,
+            "decided": 0.19476
+          },
+          "15": {
+            "brier": 0.04381,
+            "accuracy": 0.95108,
+            "falseMastered": 0.0001,
+            "mastered": 0.03604,
+            "decided": 0.3644
+          },
+          "20": {
+            "brier": 0.03512,
+            "accuracy": 0.96124,
+            "falseMastered": 0.0001,
+            "mastered": 0.03896,
+            "decided": 0.49924
+          },
+          "movementPerAnswer": 0.10385,
+          "allDecided": {
+            "share": 0.0328,
+            "median": 16
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.12452,
+            "accuracy": 0.8328,
+            "falseMastered": 0.00047,
+            "mastered": 0.0348,
+            "decided": 0.09988
+          },
+          "10": {
+            "brier": 0.08176,
+            "accuracy": 0.89172,
+            "falseMastered": 0.00164,
+            "mastered": 0.11452,
+            "decided": 0.40732
+          },
+          "15": {
+            "brier": 0.05445,
+            "accuracy": 0.92528,
+            "falseMastered": 0.00205,
+            "mastered": 0.14792,
+            "decided": 0.626
+          },
+          "20": {
+            "brier": 0.05047,
+            "accuracy": 0.92972,
+            "falseMastered": 0.00211,
+            "mastered": 0.16032,
+            "decided": 0.6866
+          },
+          "movementPerAnswer": 0.11329,
+          "allDecided": {
+            "share": 0.1814,
+            "median": 13
+          }
+        }
+      }
+    },
+    "r0.6-cap6": {
+      "setting": {
+        "reliability": 0.6,
+        "maxOddsFactor": 6
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.11099,
+            "accuracy": 0.85188,
+            "falseMastered": 0.00006,
+            "mastered": 0.0274,
+            "decided": 0.09812
+          },
+          "10": {
+            "brier": 0.06193,
+            "accuracy": 0.92176,
+            "falseMastered": 0.00018,
+            "mastered": 0.11396,
+            "decided": 0.4284
+          },
+          "15": {
+            "brier": 0.02702,
+            "accuracy": 0.9678,
+            "falseMastered": 0.00018,
+            "mastered": 0.15232,
+            "decided": 0.67504
+          },
+          "20": {
+            "brier": 0.02216,
+            "accuracy": 0.97348,
+            "falseMastered": 0.00018,
+            "mastered": 0.1688,
+            "decided": 0.74976
+          },
+          "movementPerAnswer": 0.11436,
+          "allDecided": {
+            "share": 0.2514,
+            "median": 14
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.11609,
+            "accuracy": 0.84652,
+            "falseMastered": 0,
+            "mastered": 0.023,
+            "decided": 0.07572
+          },
+          "10": {
+            "brier": 0.06648,
+            "accuracy": 0.91512,
+            "falseMastered": 0,
+            "mastered": 0.10976,
+            "decided": 0.38016
+          },
+          "15": {
+            "brier": 0.03296,
+            "accuracy": 0.95932,
+            "falseMastered": 0,
+            "mastered": 0.15004,
+            "decided": 0.6308
+          },
+          "20": {
+            "brier": 0.02773,
+            "accuracy": 0.9662,
+            "falseMastered": 0,
+            "mastered": 0.16548,
+            "decided": 0.70056
+          },
+          "movementPerAnswer": 0.11878,
+          "allDecided": {
+            "share": 0.1836,
+            "median": 14
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13167,
+            "accuracy": 0.82156,
+            "falseMastered": 0.00006,
+            "mastered": 0.00948,
+            "decided": 0.06624
+          },
+          "10": {
+            "brier": 0.09592,
+            "accuracy": 0.87068,
+            "falseMastered": 0.00006,
+            "mastered": 0.03912,
+            "decided": 0.35028
+          },
+          "15": {
+            "brier": 0.0667,
+            "accuracy": 0.90896,
+            "falseMastered": 0.00006,
+            "mastered": 0.05124,
+            "decided": 0.58292
+          },
+          "20": {
+            "brier": 0.0604,
+            "accuracy": 0.9158,
+            "falseMastered": 0.00006,
+            "mastered": 0.05632,
+            "decided": 0.66092
+          },
+          "movementPerAnswer": 0.11294,
+          "allDecided": {
+            "share": 0.123,
+            "median": 14
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.11846,
+            "accuracy": 0.85032,
+            "falseMastered": 0,
+            "mastered": 0.00888,
+            "decided": 0.02596
+          },
+          "10": {
+            "brier": 0.08125,
+            "accuracy": 0.9006,
+            "falseMastered": 0,
+            "mastered": 0.05616,
+            "decided": 0.22668
+          },
+          "15": {
+            "brier": 0.04209,
+            "accuracy": 0.95656,
+            "falseMastered": 0,
+            "mastered": 0.07752,
+            "decided": 0.3946
+          },
+          "20": {
+            "brier": 0.03161,
+            "accuracy": 0.97108,
+            "falseMastered": 0,
+            "mastered": 0.08892,
+            "decided": 0.53328
+          },
+          "movementPerAnswer": 0.10372,
+          "allDecided": {
+            "share": 0.0402,
+            "median": 15
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.14147,
+            "accuracy": 0.81052,
+            "falseMastered": 0,
+            "mastered": 0.03812,
+            "decided": 0.22636
+          },
+          "10": {
+            "brier": 0.12619,
+            "accuracy": 0.84204,
+            "falseMastered": 0.00006,
+            "mastered": 0.09136,
+            "decided": 0.64096
+          },
+          "15": {
+            "brier": 0.12084,
+            "accuracy": 0.85176,
+            "falseMastered": 0.00006,
+            "mastered": 0.10576,
+            "decided": 0.83792
+          },
+          "20": {
+            "brier": 0.12045,
+            "accuracy": 0.85192,
+            "falseMastered": 0.00006,
+            "mastered": 0.10756,
+            "decided": 0.846
+          },
+          "movementPerAnswer": 0.08429,
+          "allDecided": {
+            "share": 0.4586,
+            "median": 11
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.13611,
+            "accuracy": 0.81728,
+            "falseMastered": 0.00058,
+            "mastered": 0.01968,
+            "decided": 0.0488
+          },
+          "10": {
+            "brier": 0.10556,
+            "accuracy": 0.85732,
+            "falseMastered": 0.00228,
+            "mastered": 0.09936,
+            "decided": 0.26368
+          },
+          "15": {
+            "brier": 0.07596,
+            "accuracy": 0.89784,
+            "falseMastered": 0.00298,
+            "mastered": 0.14076,
+            "decided": 0.41988
+          },
+          "20": {
+            "brier": 0.06869,
+            "accuracy": 0.907,
+            "falseMastered": 0.00327,
+            "mastered": 0.16828,
+            "decided": 0.50536
+          },
+          "movementPerAnswer": 0.13382,
+          "allDecided": {
+            "share": 0.0442,
+            "median": 15
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.12791,
+            "accuracy": 0.82912,
+            "falseMastered": 0.00006,
+            "mastered": 0.01004,
+            "decided": 0.07108
+          },
+          "10": {
+            "brier": 0.08912,
+            "accuracy": 0.8814,
+            "falseMastered": 0.00012,
+            "mastered": 0.04416,
+            "decided": 0.3496
+          },
+          "15": {
+            "brier": 0.06177,
+            "accuracy": 0.91648,
+            "falseMastered": 0.00018,
+            "mastered": 0.05888,
+            "decided": 0.57184
+          },
+          "20": {
+            "brier": 0.05692,
+            "accuracy": 0.92124,
+            "falseMastered": 0.00018,
+            "mastered": 0.06324,
+            "decided": 0.645
+          },
+          "movementPerAnswer": 0.11264,
+          "allDecided": {
+            "share": 0.1146,
+            "median": 14
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.08599,
+            "accuracy": 0.90528,
+            "falseMastered": 0,
+            "mastered": 0.01628,
+            "decided": 0.10796
+          },
+          "10": {
+            "brier": 0.04623,
+            "accuracy": 0.94704,
+            "falseMastered": 0.00015,
+            "mastered": 0.06564,
+            "decided": 0.4614
+          },
+          "15": {
+            "brier": 0.02256,
+            "accuracy": 0.97392,
+            "falseMastered": 0.0002,
+            "mastered": 0.08596,
+            "decided": 0.70264
+          },
+          "20": {
+            "brier": 0.01942,
+            "accuracy": 0.97736,
+            "falseMastered": 0.0002,
+            "mastered": 0.0944,
+            "decided": 0.76752
+          },
+          "movementPerAnswer": 0.10733,
+          "allDecided": {
+            "share": 0.2934,
+            "median": 14
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.16405,
+            "accuracy": 0.74656,
+            "falseMastered": 0,
+            "mastered": 0.03508,
+            "decided": 0.0864
+          },
+          "10": {
+            "brier": 0.09983,
+            "accuracy": 0.85908,
+            "falseMastered": 0.00017,
+            "mastered": 0.16964,
+            "decided": 0.38352
+          },
+          "15": {
+            "brier": 0.04489,
+            "accuracy": 0.94204,
+            "falseMastered": 0.00017,
+            "mastered": 0.23896,
+            "decided": 0.60688
+          },
+          "20": {
+            "brier": 0.03197,
+            "accuracy": 0.9604,
+            "falseMastered": 0.00017,
+            "mastered": 0.27088,
+            "decided": 0.68984
+          },
+          "movementPerAnswer": 0.12996,
+          "allDecided": {
+            "share": 0.1738,
+            "median": 14
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.10039,
+            "accuracy": 0.8948,
+            "falseMastered": 0,
+            "mastered": 0.00404,
+            "decided": 0.01588
+          },
+          "10": {
+            "brier": 0.07353,
+            "accuracy": 0.92424,
+            "falseMastered": 0.0001,
+            "mastered": 0.02684,
+            "decided": 0.18016
+          },
+          "15": {
+            "brier": 0.04254,
+            "accuracy": 0.95824,
+            "falseMastered": 0.0001,
+            "mastered": 0.03976,
+            "decided": 0.34748
+          },
+          "20": {
+            "brier": 0.03308,
+            "accuracy": 0.97036,
+            "falseMastered": 0.0001,
+            "mastered": 0.04504,
+            "decided": 0.49816
+          },
+          "movementPerAnswer": 0.10596,
+          "allDecided": {
+            "share": 0.0278,
+            "median": 15
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.11953,
+            "accuracy": 0.84244,
+            "falseMastered": 0.00023,
+            "mastered": 0.02216,
+            "decided": 0.08416
+          },
+          "10": {
+            "brier": 0.07791,
+            "accuracy": 0.90108,
+            "falseMastered": 0.00117,
+            "mastered": 0.10208,
+            "decided": 0.3928
+          },
+          "15": {
+            "brier": 0.04965,
+            "accuracy": 0.93588,
+            "falseMastered": 0.00141,
+            "mastered": 0.1384,
+            "decided": 0.61952
+          },
+          "20": {
+            "brier": 0.04531,
+            "accuracy": 0.9416,
+            "falseMastered": 0.00164,
+            "mastered": 0.15768,
+            "decided": 0.68936
+          },
+          "movementPerAnswer": 0.11338,
+          "allDecided": {
+            "share": 0.179,
+            "median": 13
+          }
+        }
+      }
+    },
+    "r0.5-nocap": {
+      "setting": {
+        "reliability": 0.5,
+        "maxOddsFactor": null
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.11619,
+            "accuracy": 0.8476,
+            "falseMastered": 0,
+            "mastered": 0.02144,
+            "decided": 0.05116
+          },
+          "10": {
+            "brier": 0.07801,
+            "accuracy": 0.89824,
+            "falseMastered": 0.00006,
+            "mastered": 0.09488,
+            "decided": 0.35836
+          },
+          "15": {
+            "brier": 0.03491,
+            "accuracy": 0.95916,
+            "falseMastered": 0.00006,
+            "mastered": 0.11884,
+            "decided": 0.53652
+          },
+          "20": {
+            "brier": 0.02663,
+            "accuracy": 0.96944,
+            "falseMastered": 0.00006,
+            "mastered": 0.13312,
+            "decided": 0.66164
+          },
+          "movementPerAnswer": 0.10552,
+          "allDecided": {
+            "share": 0.1292,
+            "median": 15
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.12005,
+            "accuracy": 0.84564,
+            "falseMastered": 0,
+            "mastered": 0.01784,
+            "decided": 0.03792
+          },
+          "10": {
+            "brier": 0.08143,
+            "accuracy": 0.89528,
+            "falseMastered": 0.00006,
+            "mastered": 0.08996,
+            "decided": 0.3152
+          },
+          "15": {
+            "brier": 0.04028,
+            "accuracy": 0.95164,
+            "falseMastered": 0.00006,
+            "mastered": 0.11632,
+            "decided": 0.499
+          },
+          "20": {
+            "brier": 0.03199,
+            "accuracy": 0.96404,
+            "falseMastered": 0.00006,
+            "mastered": 0.128,
+            "decided": 0.59276
+          },
+          "movementPerAnswer": 0.10881,
+          "allDecided": {
+            "share": 0.085,
+            "median": 14
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13641,
+            "accuracy": 0.81432,
+            "falseMastered": 0,
+            "mastered": 0.00632,
+            "decided": 0.02956
+          },
+          "10": {
+            "brier": 0.10774,
+            "accuracy": 0.84928,
+            "falseMastered": 0,
+            "mastered": 0.02812,
+            "decided": 0.2944
+          },
+          "15": {
+            "brier": 0.07459,
+            "accuracy": 0.89572,
+            "falseMastered": 0,
+            "mastered": 0.03412,
+            "decided": 0.45416
+          },
+          "20": {
+            "brier": 0.0659,
+            "accuracy": 0.90524,
+            "falseMastered": 0,
+            "mastered": 0.03732,
+            "decided": 0.58112
+          },
+          "movementPerAnswer": 0.10324,
+          "allDecided": {
+            "share": 0.0586,
+            "median": 15
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.12563,
+            "accuracy": 0.84228,
+            "falseMastered": 0,
+            "mastered": 0.00488,
+            "decided": 0.00864
+          },
+          "10": {
+            "brier": 0.09624,
+            "accuracy": 0.87672,
+            "falseMastered": 0,
+            "mastered": 0.0338,
+            "decided": 0.17252
+          },
+          "15": {
+            "brier": 0.05556,
+            "accuracy": 0.93964,
+            "falseMastered": 0,
+            "mastered": 0.04492,
+            "decided": 0.26164
+          },
+          "20": {
+            "brier": 0.04051,
+            "accuracy": 0.9598,
+            "falseMastered": 0,
+            "mastered": 0.05004,
+            "decided": 0.40832
+          },
+          "movementPerAnswer": 0.09336,
+          "allDecided": {
+            "share": 0.0084,
+            "median": 17
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.13492,
+            "accuracy": 0.81836,
+            "falseMastered": 0.00006,
+            "mastered": 0.03108,
+            "decided": 0.15016
+          },
+          "10": {
+            "brier": 0.12094,
+            "accuracy": 0.8446,
+            "falseMastered": 0.00006,
+            "mastered": 0.08712,
+            "decided": 0.53708
+          },
+          "15": {
+            "brier": 0.11282,
+            "accuracy": 0.8618,
+            "falseMastered": 0.00006,
+            "mastered": 0.09852,
+            "decided": 0.80488
+          },
+          "20": {
+            "brier": 0.11276,
+            "accuracy": 0.8622,
+            "falseMastered": 0.00006,
+            "mastered": 0.10024,
+            "decided": 0.82964
+          },
+          "movementPerAnswer": 0.08048,
+          "allDecided": {
+            "share": 0.3846,
+            "median": 12
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.13485,
+            "accuracy": 0.82332,
+            "falseMastered": 0.00012,
+            "mastered": 0.01672,
+            "decided": 0.02736
+          },
+          "10": {
+            "brier": 0.11023,
+            "accuracy": 0.85236,
+            "falseMastered": 0.00094,
+            "mastered": 0.08148,
+            "decided": 0.209
+          },
+          "15": {
+            "brier": 0.07599,
+            "accuracy": 0.90484,
+            "falseMastered": 0.00111,
+            "mastered": 0.11288,
+            "decided": 0.3064
+          },
+          "20": {
+            "brier": 0.06429,
+            "accuracy": 0.92148,
+            "falseMastered": 0.00117,
+            "mastered": 0.13212,
+            "decided": 0.40012
+          },
+          "movementPerAnswer": 0.11999,
+          "allDecided": {
+            "share": 0.0136,
+            "median": 16
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.1348,
+            "accuracy": 0.81904,
+            "falseMastered": 0,
+            "mastered": 0.00612,
+            "decided": 0.03084
+          },
+          "10": {
+            "brier": 0.10362,
+            "accuracy": 0.85764,
+            "falseMastered": 0.00006,
+            "mastered": 0.03168,
+            "decided": 0.29556
+          },
+          "15": {
+            "brier": 0.07231,
+            "accuracy": 0.89912,
+            "falseMastered": 0.00012,
+            "mastered": 0.03836,
+            "decided": 0.45268
+          },
+          "20": {
+            "brier": 0.0648,
+            "accuracy": 0.90716,
+            "falseMastered": 0.00012,
+            "mastered": 0.04132,
+            "decided": 0.57596
+          },
+          "movementPerAnswer": 0.10262,
+          "allDecided": {
+            "share": 0.0572,
+            "median": 15
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.09038,
+            "accuracy": 0.90216,
+            "falseMastered": 0,
+            "mastered": 0.01244,
+            "decided": 0.05128
+          },
+          "10": {
+            "brier": 0.05896,
+            "accuracy": 0.93412,
+            "falseMastered": 0,
+            "mastered": 0.05308,
+            "decided": 0.381
+          },
+          "15": {
+            "brier": 0.02808,
+            "accuracy": 0.96832,
+            "falseMastered": 0.00005,
+            "mastered": 0.06548,
+            "decided": 0.56556
+          },
+          "20": {
+            "brier": 0.02227,
+            "accuracy": 0.97496,
+            "falseMastered": 0.00005,
+            "mastered": 0.07312,
+            "decided": 0.68464
+          },
+          "movementPerAnswer": 0.09965,
+          "allDecided": {
+            "share": 0.1578,
+            "median": 15
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.17367,
+            "accuracy": 0.73432,
+            "falseMastered": 0,
+            "mastered": 0.02924,
+            "decided": 0.0506
+          },
+          "10": {
+            "brier": 0.11775,
+            "accuracy": 0.82412,
+            "falseMastered": 0,
+            "mastered": 0.13876,
+            "decided": 0.32364
+          },
+          "15": {
+            "brier": 0.05886,
+            "accuracy": 0.92288,
+            "falseMastered": 0,
+            "mastered": 0.18564,
+            "decided": 0.48408
+          },
+          "20": {
+            "brier": 0.03837,
+            "accuracy": 0.95172,
+            "falseMastered": 0,
+            "mastered": 0.2096,
+            "decided": 0.59852
+          },
+          "movementPerAnswer": 0.1188,
+          "allDecided": {
+            "share": 0.0838,
+            "median": 15
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.10374,
+            "accuracy": 0.89432,
+            "falseMastered": 0,
+            "mastered": 0.0022,
+            "decided": 0.00448
+          },
+          "10": {
+            "brier": 0.08249,
+            "accuracy": 0.91628,
+            "falseMastered": 0.00005,
+            "mastered": 0.016,
+            "decided": 0.12296
+          },
+          "15": {
+            "brier": 0.05062,
+            "accuracy": 0.95096,
+            "falseMastered": 0.00005,
+            "mastered": 0.0224,
+            "decided": 0.22968
+          },
+          "20": {
+            "brier": 0.03865,
+            "accuracy": 0.96584,
+            "falseMastered": 0.00005,
+            "mastered": 0.02412,
+            "decided": 0.38036
+          },
+          "movementPerAnswer": 0.0953,
+          "allDecided": {
+            "share": 0.0064,
+            "median": 17
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.12422,
+            "accuracy": 0.8362,
+            "falseMastered": 0.00023,
+            "mastered": 0.02288,
+            "decided": 0.05028
+          },
+          "10": {
+            "brier": 0.09045,
+            "accuracy": 0.88132,
+            "falseMastered": 0.00053,
+            "mastered": 0.08944,
+            "decided": 0.33876
+          },
+          "15": {
+            "brier": 0.05631,
+            "accuracy": 0.9258,
+            "falseMastered": 0.00076,
+            "mastered": 0.11424,
+            "decided": 0.51256
+          },
+          "20": {
+            "brier": 0.04844,
+            "accuracy": 0.93528,
+            "falseMastered": 0.00082,
+            "mastered": 0.13136,
+            "decided": 0.622
+          },
+          "movementPerAnswer": 0.10389,
+          "allDecided": {
+            "share": 0.0988,
+            "median": 15
+          }
+        }
+      }
+    },
+    "r0.5-cap6": {
+      "setting": {
+        "reliability": 0.5,
+        "maxOddsFactor": 6
+      },
+      "worlds": {
+        "M0": {
+          "5": {
+            "brier": 0.11619,
+            "accuracy": 0.8476,
+            "falseMastered": 0,
+            "mastered": 0.02144,
+            "decided": 0.05116
+          },
+          "10": {
+            "brier": 0.07801,
+            "accuracy": 0.89824,
+            "falseMastered": 0.00006,
+            "mastered": 0.09488,
+            "decided": 0.35836
+          },
+          "15": {
+            "brier": 0.03491,
+            "accuracy": 0.95916,
+            "falseMastered": 0.00006,
+            "mastered": 0.11884,
+            "decided": 0.53652
+          },
+          "20": {
+            "brier": 0.02663,
+            "accuracy": 0.96944,
+            "falseMastered": 0.00006,
+            "mastered": 0.13312,
+            "decided": 0.66164
+          },
+          "movementPerAnswer": 0.10552,
+          "allDecided": {
+            "share": 0.1292,
+            "median": 15
+          }
+        },
+        "M1a": {
+          "5": {
+            "brier": 0.12005,
+            "accuracy": 0.84564,
+            "falseMastered": 0,
+            "mastered": 0.01784,
+            "decided": 0.03792
+          },
+          "10": {
+            "brier": 0.08143,
+            "accuracy": 0.89528,
+            "falseMastered": 0.00006,
+            "mastered": 0.08996,
+            "decided": 0.3152
+          },
+          "15": {
+            "brier": 0.04028,
+            "accuracy": 0.95164,
+            "falseMastered": 0.00006,
+            "mastered": 0.11632,
+            "decided": 0.499
+          },
+          "20": {
+            "brier": 0.03199,
+            "accuracy": 0.96404,
+            "falseMastered": 0.00006,
+            "mastered": 0.128,
+            "decided": 0.59276
+          },
+          "movementPerAnswer": 0.10881,
+          "allDecided": {
+            "share": 0.085,
+            "median": 14
+          }
+        },
+        "M1b": {
+          "5": {
+            "brier": 0.13641,
+            "accuracy": 0.81432,
+            "falseMastered": 0,
+            "mastered": 0.00632,
+            "decided": 0.02956
+          },
+          "10": {
+            "brier": 0.10774,
+            "accuracy": 0.84928,
+            "falseMastered": 0,
+            "mastered": 0.02812,
+            "decided": 0.2944
+          },
+          "15": {
+            "brier": 0.07459,
+            "accuracy": 0.89572,
+            "falseMastered": 0,
+            "mastered": 0.03412,
+            "decided": 0.45416
+          },
+          "20": {
+            "brier": 0.0659,
+            "accuracy": 0.90524,
+            "falseMastered": 0,
+            "mastered": 0.03732,
+            "decided": 0.58112
+          },
+          "movementPerAnswer": 0.10324,
+          "allDecided": {
+            "share": 0.0586,
+            "median": 15
+          }
+        },
+        "M2a": {
+          "5": {
+            "brier": 0.12563,
+            "accuracy": 0.84228,
+            "falseMastered": 0,
+            "mastered": 0.00488,
+            "decided": 0.00864
+          },
+          "10": {
+            "brier": 0.09624,
+            "accuracy": 0.87672,
+            "falseMastered": 0,
+            "mastered": 0.0338,
+            "decided": 0.17252
+          },
+          "15": {
+            "brier": 0.05556,
+            "accuracy": 0.93964,
+            "falseMastered": 0,
+            "mastered": 0.04492,
+            "decided": 0.26164
+          },
+          "20": {
+            "brier": 0.04051,
+            "accuracy": 0.9598,
+            "falseMastered": 0,
+            "mastered": 0.05004,
+            "decided": 0.40832
+          },
+          "movementPerAnswer": 0.09336,
+          "allDecided": {
+            "share": 0.0084,
+            "median": 17
+          }
+        },
+        "M2b": {
+          "5": {
+            "brier": 0.13492,
+            "accuracy": 0.81836,
+            "falseMastered": 0.00006,
+            "mastered": 0.03108,
+            "decided": 0.15016
+          },
+          "10": {
+            "brier": 0.12094,
+            "accuracy": 0.8446,
+            "falseMastered": 0.00006,
+            "mastered": 0.08712,
+            "decided": 0.53708
+          },
+          "15": {
+            "brier": 0.11282,
+            "accuracy": 0.8618,
+            "falseMastered": 0.00006,
+            "mastered": 0.09852,
+            "decided": 0.80488
+          },
+          "20": {
+            "brier": 0.11276,
+            "accuracy": 0.8622,
+            "falseMastered": 0.00006,
+            "mastered": 0.10024,
+            "decided": 0.82964
+          },
+          "movementPerAnswer": 0.08048,
+          "allDecided": {
+            "share": 0.3846,
+            "median": 12
+          }
+        },
+        "M3a": {
+          "5": {
+            "brier": 0.13485,
+            "accuracy": 0.82332,
+            "falseMastered": 0.00012,
+            "mastered": 0.01672,
+            "decided": 0.02736
+          },
+          "10": {
+            "brier": 0.11023,
+            "accuracy": 0.85236,
+            "falseMastered": 0.00094,
+            "mastered": 0.08148,
+            "decided": 0.209
+          },
+          "15": {
+            "brier": 0.07599,
+            "accuracy": 0.90484,
+            "falseMastered": 0.00111,
+            "mastered": 0.11288,
+            "decided": 0.3064
+          },
+          "20": {
+            "brier": 0.06429,
+            "accuracy": 0.92148,
+            "falseMastered": 0.00117,
+            "mastered": 0.13212,
+            "decided": 0.40012
+          },
+          "movementPerAnswer": 0.11999,
+          "allDecided": {
+            "share": 0.0136,
+            "median": 16
+          }
+        },
+        "M3b": {
+          "5": {
+            "brier": 0.1348,
+            "accuracy": 0.81904,
+            "falseMastered": 0,
+            "mastered": 0.00612,
+            "decided": 0.03084
+          },
+          "10": {
+            "brier": 0.10362,
+            "accuracy": 0.85764,
+            "falseMastered": 0.00006,
+            "mastered": 0.03168,
+            "decided": 0.29556
+          },
+          "15": {
+            "brier": 0.07231,
+            "accuracy": 0.89912,
+            "falseMastered": 0.00012,
+            "mastered": 0.03836,
+            "decided": 0.45268
+          },
+          "20": {
+            "brier": 0.0648,
+            "accuracy": 0.90716,
+            "falseMastered": 0.00012,
+            "mastered": 0.04132,
+            "decided": 0.57596
+          },
+          "movementPerAnswer": 0.10262,
+          "allDecided": {
+            "share": 0.0572,
+            "median": 15
+          }
+        },
+        "M4a": {
+          "5": {
+            "brier": 0.09038,
+            "accuracy": 0.90216,
+            "falseMastered": 0,
+            "mastered": 0.01244,
+            "decided": 0.05128
+          },
+          "10": {
+            "brier": 0.05896,
+            "accuracy": 0.93412,
+            "falseMastered": 0,
+            "mastered": 0.05308,
+            "decided": 0.381
+          },
+          "15": {
+            "brier": 0.02808,
+            "accuracy": 0.96832,
+            "falseMastered": 0.00005,
+            "mastered": 0.06548,
+            "decided": 0.56556
+          },
+          "20": {
+            "brier": 0.02227,
+            "accuracy": 0.97496,
+            "falseMastered": 0.00005,
+            "mastered": 0.07312,
+            "decided": 0.68464
+          },
+          "movementPerAnswer": 0.09965,
+          "allDecided": {
+            "share": 0.1578,
+            "median": 15
+          }
+        },
+        "M4b": {
+          "5": {
+            "brier": 0.17367,
+            "accuracy": 0.73432,
+            "falseMastered": 0,
+            "mastered": 0.02924,
+            "decided": 0.0506
+          },
+          "10": {
+            "brier": 0.11775,
+            "accuracy": 0.82412,
+            "falseMastered": 0,
+            "mastered": 0.13876,
+            "decided": 0.32364
+          },
+          "15": {
+            "brier": 0.05886,
+            "accuracy": 0.92288,
+            "falseMastered": 0,
+            "mastered": 0.18564,
+            "decided": 0.48408
+          },
+          "20": {
+            "brier": 0.03837,
+            "accuracy": 0.95172,
+            "falseMastered": 0,
+            "mastered": 0.2096,
+            "decided": 0.59852
+          },
+          "movementPerAnswer": 0.1188,
+          "allDecided": {
+            "share": 0.0838,
+            "median": 15
+          }
+        },
+        "M6": {
+          "5": {
+            "brier": 0.10374,
+            "accuracy": 0.89432,
+            "falseMastered": 0,
+            "mastered": 0.0022,
+            "decided": 0.00448
+          },
+          "10": {
+            "brier": 0.08249,
+            "accuracy": 0.91628,
+            "falseMastered": 0.00005,
+            "mastered": 0.016,
+            "decided": 0.12296
+          },
+          "15": {
+            "brier": 0.05062,
+            "accuracy": 0.95096,
+            "falseMastered": 0.00005,
+            "mastered": 0.0224,
+            "decided": 0.22968
+          },
+          "20": {
+            "brier": 0.03865,
+            "accuracy": 0.96584,
+            "falseMastered": 0.00005,
+            "mastered": 0.02412,
+            "decided": 0.38036
+          },
+          "movementPerAnswer": 0.0953,
+          "allDecided": {
+            "share": 0.0064,
+            "median": 17
+          }
+        },
+        "M7": {
+          "5": {
+            "brier": 0.12422,
+            "accuracy": 0.8362,
+            "falseMastered": 0.00023,
+            "mastered": 0.02288,
+            "decided": 0.05028
+          },
+          "10": {
+            "brier": 0.09045,
+            "accuracy": 0.88132,
+            "falseMastered": 0.00053,
+            "mastered": 0.08944,
+            "decided": 0.33876
+          },
+          "15": {
+            "brier": 0.05631,
+            "accuracy": 0.9258,
+            "falseMastered": 0.00076,
+            "mastered": 0.11424,
+            "decided": 0.51256
+          },
+          "20": {
+            "brier": 0.04844,
+            "accuracy": 0.93528,
+            "falseMastered": 0.00082,
+            "mastered": 0.13136,
+            "decided": 0.622
+          },
+          "movementPerAnswer": 0.10389,
+          "allDecided": {
+            "share": 0.0988,
+            "median": 15
+          }
+        }
+      }
+    }
+  }
+}

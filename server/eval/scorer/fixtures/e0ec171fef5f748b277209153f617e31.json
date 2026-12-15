@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Standard JavaScript relies on dynamic typing, whereas TypeScript introduces static type checking during development."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "This allows us to catch type mismatches and missing properties during compilation before deploying to production, preventing unexpected runtime exceptions."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "It also improves developer tooling with intelligent autocomplete and refactoring assistance in IDEs, which simplifies codebase maintainability over time."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Additionally, TypeScript emits standalone WebAssembly binaries directly into the browser to speed up execution.",
+      "explanation": "TypeScript compiles to JavaScript, not standalone WebAssembly binaries."
+     }
+    ],
+    "correctness": 2,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Accurately covers all key points about static typing, compile-time error detection, and developer tooling.",
+     "Well-structured and clear writing."
+    ],
+    "improvements": [
+     "Remove incorrect claims about TypeScript compiling to WebAssembly binaries.",
+     "Ensure technical statements about compilation targets are accurate."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:20.924Z"
+  }
+ ]
+}

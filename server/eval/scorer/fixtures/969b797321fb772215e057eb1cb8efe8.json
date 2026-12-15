@@ -47,6 +47,51 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:16.954Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I never try to swallow the whole ocean at once. Instead, I hunt for the absolute barebone essentials required to make the machine run right now"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly skim through the official guidebook to whip up a messy first-draft model that just barely functions."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Whenever my code refuses to cooperate, I immediately knock on the doors of online forums or ask my seniors for a quick rescue."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Uses engaging and clear analogies to illustrate the strategy",
+     "Addresses all key points regarding prioritization, prototyping, and seeking help"
+    ],
+    "improvements": [
+     "Keep the personal anecdote more professional and concise",
+     "Mention how knowledge is consolidated after the tight deadline passes"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:23.124Z"
   }
  ]
 }

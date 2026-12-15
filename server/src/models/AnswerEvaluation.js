@@ -92,6 +92,9 @@ const answerEvaluationSchema = new mongoose.Schema(
       strengths: [String],
       improvements: [String],
       jdGaps: [String], // "This job asks for X — your answer didn't show: …"
+      // Phase 7: the representative run's own lines; strengths/improvements above are rebuilt from the
+      // aggregated key-point labels (scoring/feedback.js) so they cannot contradict them
+      ai: { strengths: [String], improvements: [String] },
     },
     refSimilarity: Number, // embedding cosine to the reference answer (reported, not scored)
     quoteStats: { returned: Number, verified: Number, fuzzy: Number, dropped: Number },

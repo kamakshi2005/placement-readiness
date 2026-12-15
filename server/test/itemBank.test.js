@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { judgeQuality } from '../src/services/adaptive/itemBank.js';
 
-const item = (text, level = 'medium', nKp = 3) => ({
+const item = (text, level = 'medium', nKp = 4) => ({
   text,
   level,
   reference: { answer: 'ref', keyPoints: Array.from({ length: nKp }, (_, i) => ({ id: `k${i + 1}`, text: `p${i}` })) },

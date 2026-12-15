@@ -1,0 +1,54 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "TypeScript uses static type checking instead of standard JavaScript dynamic typing."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "It catches type errors and bugs at compile time before production runtime."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "This system improves code maintainability and developer tooling."
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately identifies all key points.",
+     "Concise and professional tone.",
+     "Excellent clarity and correct use of terminology."
+    ],
+    "improvements": [
+     "Expand on the 'why' by explaining how static typing prevents specific common runtime errors.",
+     "Include examples of how developer tooling (like IDE autocomplete) specifically aids reliability.",
+     "Elaborate on the trade-off or benefit of self-documenting code in larger codebases."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:35.182Z"
+  }
+ ]
+}

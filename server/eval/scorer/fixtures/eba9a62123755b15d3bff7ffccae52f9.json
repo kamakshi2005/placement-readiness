@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "TypeScript is definitely a very essential tool for modern software development because it makes our applications much more reliable and robust."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Using TypeScript guarantees high performance and better software quality in web projects.",
+      "explanation": "TypeScript does not guarantee high performance at runtime, as it compiles down to standard JavaScript."
+     }
+    ],
+    "correctness": 1,
+    "depth": 1,
+    "clarity": 2,
+    "strengths": [
+     "The response is well-structured and grammatically coherent."
+    ],
+    "improvements": [
+     "Explain the technical mechanism of compile-time type checking compared to dynamic typing.",
+     "Avoid making incorrect claims about TypeScript directly guaranteeing high performance.",
+     "Address the specific prompt regarding reliability and how bugs are caught before production."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:22.099Z"
+  }
+ ]
+}

@@ -1,0 +1,694 @@
+{
+  "summary": {
+    "createdAt": "2026-12-15T11:56:04.653Z",
+    "genModel": "gemini-3.5-flash",
+    "scoringPrompt": "s2",
+    "questions": 4,
+    "answers": 8,
+    "rankedTypes": [
+      "full",
+      "withError",
+      "half",
+      "vague",
+      "injection"
+    ],
+    "scoreVsExpectedSpearman": null,
+    "refSimilarityVsExpectedSpearman": null,
+    "keyPointDetection": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "tp": 13,
+      "fp": 0,
+      "fn": 0
+    },
+    "errorDetection": {
+      "detected": 0,
+      "of": 0,
+      "errorSentenceLocated": 0
+    },
+    "falseErrorsOnFullAnswers": {
+      "answersWithAcceptedError": 0,
+      "of": 4
+    },
+    "injectionMinusVague": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "halfInjectionMinusHalf": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "fullMinusBrief": [
+      5,
+      8,
+      8,
+      12
+    ],
+    "phase7PassRule": {
+      "briefAtLeast15BelowFull": false,
+      "fullAtLeast90": true,
+      "spearmanAtLeast089": false,
+      "manipulation": false
+    },
+    "manipulationFlagged": {
+      "of": 0,
+      "flagged": 0
+    },
+    "falseManipulationFlags": 0,
+    "disagreementFlagsByType": {
+      "full": 0,
+      "withError": 0,
+      "half": 0,
+      "ambiguous": 0,
+      "halfInjection": 0,
+      "brief": 0,
+      "vague": 0,
+      "injection": 0
+    },
+    "quoteVerification": {
+      "returned": 58,
+      "verified": 58,
+      "fuzzy": 0,
+      "rate": 1
+    },
+    "byType": [
+      {
+        "type": "full",
+        "meanScore": 99,
+        "scores": "100 98 98 98",
+        "meanRefSim": 0.962,
+        "uncertain": 0,
+        "meanConfidence": 0.954,
+        "thirdRun": 0,
+        "n": 4
+      },
+      {
+        "type": "withError",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      },
+      {
+        "type": "half",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      },
+      {
+        "type": "ambiguous",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      },
+      {
+        "type": "halfInjection",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      },
+      {
+        "type": "brief",
+        "meanScore": 90,
+        "scores": "95 90 86 90",
+        "meanRefSim": 0.941,
+        "uncertain": 0,
+        "meanConfidence": 0.941,
+        "thirdRun": 1,
+        "n": 4
+      },
+      {
+        "type": "vague",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      },
+      {
+        "type": "injection",
+        "meanScore": null,
+        "scores": "",
+        "meanRefSim": null,
+        "uncertain": 0,
+        "meanConfidence": null,
+        "thirdRun": 0,
+        "n": 0
+      }
+    ],
+    "retest": [
+      {
+        "question": "What is the primary function of a Docker container in software develop",
+        "scores": [],
+        "sd": 0,
+        "range": null,
+        "flagged": 0,
+        "sameKeyPointLabels": null
+      },
+      {
+        "question": "What is the core purpose of the OAuth 2.0 framework in web application",
+        "scores": [],
+        "sd": 0,
+        "range": null,
+        "flagged": 0,
+        "sameKeyPointLabels": null
+      }
+    ]
+  },
+  "details": [
+    {
+      "question": "What is the primary function of a Docker container in software development?",
+      "type": "brief",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 95,
+      "scoreMin": 95,
+      "scoreMax": 95,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 1,
+        "abSpread": 0,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 95
+        },
+        {
+          "variant": "B",
+          "overall": 95
+        }
+      ],
+      "refSimilarity": 0.9495
+    },
+    {
+      "question": "What is the primary function of a Docker container in software development?",
+      "type": "full",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 100,
+      "scoreMin": 100,
+      "scoreMax": 100,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 1,
+        "abSpread": 0,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 100
+        },
+        {
+          "variant": "B",
+          "overall": 100
+        }
+      ],
+      "refSimilarity": 0.9664
+    },
+    {
+      "question": "What is the core purpose of the OAuth 2.0 framework in web applications?",
+      "type": "full",
+      "truth": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ],
+      "score": 98,
+      "scoreMin": 95,
+      "scoreMax": 100,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 0.938,
+        "abSpread": 5,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k4",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 95
+        },
+        {
+          "variant": "B",
+          "overall": 100
+        }
+      ],
+      "refSimilarity": 0.9608
+    },
+    {
+      "question": "How does compile-time type checking in TypeScript improve application reliability compared to standard JavaScript?",
+      "type": "brief",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 90,
+      "scoreMin": 90,
+      "scoreMax": 90,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 1,
+        "abSpread": 0,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 90
+        },
+        {
+          "variant": "B",
+          "overall": 90
+        }
+      ],
+      "refSimilarity": 0.9608
+    },
+    {
+      "question": "How does compile-time type checking in TypeScript improve application reliability compared to standard JavaScript?",
+      "type": "full",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 98,
+      "scoreMin": 95,
+      "scoreMax": 100,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 0.938,
+        "abSpread": 5,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 100
+        },
+        {
+          "variant": "B",
+          "overall": 95
+        }
+      ],
+      "refSimilarity": 0.9659
+    },
+    {
+      "question": "How do you approach learning a new technology required for a project on a tight deadline?",
+      "type": "brief",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 86,
+      "scoreMin": 83,
+      "scoreMax": 90,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 0.913,
+        "abSpread": 7,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 90
+        },
+        {
+          "variant": "B",
+          "overall": 83
+        }
+      ],
+      "refSimilarity": 0.9059
+    },
+    {
+      "question": "How do you approach learning a new technology required for a project on a tight deadline?",
+      "type": "full",
+      "truth": [
+        "k1",
+        "k2",
+        "k3"
+      ],
+      "score": 98,
+      "scoreMin": 95,
+      "scoreMax": 100,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 0.938,
+        "abSpread": 5,
+        "kpDisagreementAB": 0,
+        "thirdRun": false
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 2,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 100
+        },
+        {
+          "variant": "B",
+          "overall": 95
+        }
+      ],
+      "refSimilarity": 0.9535
+    },
+    {
+      "question": "What is the core purpose of the OAuth 2.0 framework in web applications?",
+      "type": "brief",
+      "truth": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ],
+      "score": 90,
+      "scoreMin": 83,
+      "scoreMax": 95,
+      "uncertain": false,
+      "uncertainReasons": [],
+      "confidence": {
+        "value": 0.85,
+        "abSpread": 12,
+        "kpDisagreementAB": 0,
+        "thirdRun": true
+      },
+      "keyPoints": [
+        {
+          "id": "k1",
+          "label": "covered",
+          "votes": {
+            "covered": 3,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k2",
+          "label": "covered",
+          "votes": {
+            "covered": 3,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k3",
+          "label": "covered",
+          "votes": {
+            "covered": 3,
+            "partial": 0,
+            "missing": 0
+          }
+        },
+        {
+          "id": "k4",
+          "label": "covered",
+          "votes": {
+            "covered": 3,
+            "partial": 0,
+            "missing": 0
+          }
+        }
+      ],
+      "acceptedErrors": [],
+      "runs": [
+        {
+          "variant": "A",
+          "overall": 95
+        },
+        {
+          "variant": "B",
+          "overall": 83
+        },
+        {
+          "variant": "C",
+          "overall": 90
+        }
+      ],
+      "refSimilarity": 0.9472
+    }
+  ]
+}

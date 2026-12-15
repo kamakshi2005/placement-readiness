@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import { plural, masteryText, rangeHint } from '../lib/format.js';
 
 const STATUS = {
   not_yet: { label: 'not yet', cls: 'border border-line bg-card text-ash' },
@@ -23,10 +24,36 @@ function weightNote(e) {
   if (w.share < 1) notes.push('question tested 2 skills');
   if (w.skipped < 1) notes.push('skipped (counted as 0, half weight)');
   if (w.repeat < 1) notes.push('repeat of a question you had seen the answer to');
+  if (w.reliability != null && w.reliability < 1) notes.push(`AI-scored, trusted ×${w.reliability}`);
+  // Phase 7: one AI-scored answer can change the odds of "mastered" by at most × / ÷ cap
+  const odds = (p) => p / (1 - p);
+  if (e.cap && e.pBefore > 0 && e.pBefore < 1 && e.pAfter > 0 && e.pAfter < 1) {
+    const f = odds(e.pAfter) / odds(e.pBefore);
+    if (Math.abs(Math.log(f)) >= Math.log(e.cap) - 1e-6 && !e.learnBefore) notes.push(`capped: one answer moves the odds at most ×${e.cap}`);
+  }
   return notes.length ? notes.join(' · ') : 'full weight';
 }
 
-function SkillRow({ s, masteredAt }) {
+/** Small line chart of the estimate after each answer (starting estimate first). Plain SVG, chart colour. */
+function Sparkline({ s }) {
+  const pts = [s.prior, ...s.evidence.map((e) => e.pAfter)];
+  if (pts.length < 2) return null;
+  const W = 160;
+  const H = 36;
+  const x = (i) => (i / (pts.length - 1)) * (W - 4) + 2;
+  const y = (p) => H - 2 - p * (H - 4);
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0" role="img" aria-label={`${s.name}: ${pts.map((p) => pct(p)).join(', ')}`}>
+      <line x1="2" x2={W - 2} y1={y(0.95)} y2={y(0.95)} className="stroke-sage" strokeDasharray="3 3" strokeWidth="1" />
+      <polyline points={pts.map((p, i) => `${x(i)},${y(p)}`).join(' ')} fill="none" className="stroke-chart" strokeWidth="2" strokeLinejoin="round" />
+      {pts.map((p, i) => (
+        <circle key={i} cx={x(i)} cy={y(p)} r="2.5" className="fill-chart" />
+      ))}
+    </svg>
+  );
+}
+
+function SkillRow({ s, masteredAt, chart }) {
   const [open, setOpen] = useState(false);
   const st = STATUS[s.status];
   return (
@@ -36,13 +63,14 @@ function SkillRow({ s, masteredAt }) {
           <span className="font-medium text-ink">{s.name}</span>
           <span className={`rounded px-2 py-0.5 text-xs font-medium ${st.cls}`}>{st.label}</span>
         </div>
-        <span className="text-sm text-ink">
-          <b>{pct(s.p)}</b> likely mastered <span className="text-ash-page">(range {pct(s.range.low)}–{pct(s.range.high)})</span>
+        <span className="flex items-center gap-3 text-sm text-ink">
+          {chart && <Sparkline s={s} />}
+          <b>{masteryText(s.p, s.range)}</b>
         </span>
       </div>
 
       {/* bar: filled = P(mastered); outlined band = range; tick = mastery threshold */}
-      <div className="relative mt-2 h-2.5 rounded bg-flour" aria-hidden="true">
+      <div className="relative mt-2 h-2.5 rounded bg-track" aria-hidden="true">
         <div className="absolute inset-y-0 left-0 rounded bg-masala" style={{ width: pct(s.p) }} />
         <div
           className="absolute -inset-y-0.5 rounded border border-masala"
@@ -51,9 +79,10 @@ function SkillRow({ s, masteredAt }) {
         <div className="absolute -inset-y-1 w-px bg-sage" style={{ left: pct(masteredAt) }} title={`mastered at ${pct(masteredAt)}`} />
       </div>
 
+      {rangeHint(s) && <p className="mt-1 text-xs text-ash">{rangeHint(s)}</p>}
       <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-ash-page">
         <span>
-          Based on {s.answers} answer{s.answers === 1 ? '' : 's'}
+          Based on {plural(s.answers, 'answer')}
           {s.uncertainAnswers > 0 && `, ${s.uncertainAnswers} with a less certain score`} · started at {pct(s.prior)} ({PRIOR_SOURCE[s.priorSource]})
         </span>
         <button onClick={() => setOpen((o) => !o)} className="font-medium text-ash-page hover:text-ink" aria-expanded={open}>
@@ -76,7 +105,7 @@ function SkillRow({ s, masteredAt }) {
   );
 }
 
-export default function SkillMasteryPanel() {
+export default function SkillMasteryPanel({ chart = false }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
@@ -98,7 +127,7 @@ export default function SkillMasteryPanel() {
       </p>
       <ul className="mt-2 divide-y divide-line">
         {data.skills.map((s) => (
-          <SkillRow key={s.skill} s={s} masteredAt={data.masteredAt} />
+          <SkillRow key={s.skill} s={s} masteredAt={data.masteredAt} chart={chart} />
         ))}
       </ul>
     </div>

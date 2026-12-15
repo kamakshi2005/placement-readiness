@@ -20,13 +20,16 @@
     "sim:mastery": "node scripts/simulateMastery.js",
     "sim:adaptive": "node scripts/simulateAdaptive.js",
     "bank:hints": "node scripts/backfillHints.js",
+    "bank:keypoints": "node scripts/backfillKeyPoints.js",
     "sim:scaffold": "node scripts/simulateScaffolding.js",
     "sim:study": "node sim/runStudy.js",
     "sim:charts": "node sim/charts.js",
     "sim:confirm": "node sim/runConfirm.js",
     "sim:decoupled": "node sim/runDecoupled.js",
+    "sim:reliability": "node sim/runReliability.js",
     "demo:build": "node scripts/buildDemoSeed.js",
     "seed:demo": "node scripts/seedDemo.js",
+    "migrate:phase7": "node scripts/migratePhase7.js",
     "test:coverage": "node --test --experimental-test-coverage test/"
   },
   "dependencies": {

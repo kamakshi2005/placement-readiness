@@ -5900,6 +5900,35 @@
     "$date": {
      "$numberLong": "1796371659422"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Evaluation of workload execution length and connection lifecycle.",
+     "Scalability characteristics including cold start latency versus auto-scaling provision delays.",
+     "Cost trade-offs between continuous baseline compute and serverless pay-per-request models."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "AWS Lambda is preferred for unpredictable spikes because it scales instantly to zero without requiring manual provisioning or cluster capacity planning.",
+      "why": "duplicate: This is already covered by the existing point regarding scalability characteristics and instant elasticity."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335791736"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aef3f78f3cea11bb7b3"
+    }
    }
   },
   {
@@ -5991,6 +6020,35 @@
    "updatedAt": {
     "$date": {
      "$numberLong": "1796371659422"
+    }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Automatic replication across multiple Availability Zones within a region.",
+     "Data corruption detection and self-healing mechanisms using redundancy.",
+     "Cross-Region Replication for geographic fault tolerance."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Availability Zones operate with independent power, networking, and cooling to prevent correlated infrastructure failures.",
+      "why": "duplicate: This is a supporting detail of the existing point about replication across multiple Availability Zones."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335791822"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aef3f78f3cea11bb7b7"
     }
    }
   },
@@ -6375,6 +6433,35 @@
     "$date": {
      "$numberLong": "1796355634007"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Modular Routers improve maintainability and domain separation compared to monolithic routing.",
+     "Express Router allows scoping middleware and path prefixes to specific modules.",
+     "Modular routing introduces trade-offs like managing multiple files and path mounting structures."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Modular routers require careful tracking of base paths to avoid routing conflicts.",
+      "why": "duplicate: This is a restatement of the existing point about trade-offs in path mounting structures."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786314"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7ab"
+    }
    }
   },
   {
@@ -6658,6 +6745,35 @@
     "$date": {
      "$numberLong": "1795936843134"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Use Git reflog to view the history of HEAD pointer changes.",
+     "Identify the commit hash prior to the accidental reset.",
+     "Restore the commit by creating a new branch or checking out that hash."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Reflog tracks HEAD updates across actions even for unreachable commits.",
+      "why": "duplicate: This is a restatement of the existing point about reflog tracking HEAD updates."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786086"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7a1"
+    }
    }
   },
   {
@@ -6847,6 +6963,35 @@
     "$date": {
      "$numberLong": "1795938202558"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Temporarily saves uncommitted changes without creating a formal commit.",
+     "Resets working directory to match the clean HEAD commit state.",
+     "Restores stored modifications when returning to the original branch."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Stashing prevents cluttering commit history with half-finished work.",
+      "why": "duplicate: This is a restatement of the existing point about avoiding formal commits for incomplete work."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786146"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7a3"
+    }
    }
   },
   {
@@ -7033,6 +7178,35 @@
     "$date": {
      "$numberLong": "1796355602703"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Closures offer complete variable encapsulation but increase memory usage per instance.",
+     "ES6 classes share methods via prototype, optimizing memory consumption.",
+     "ES6 private fields provide syntactical privacy while maintaining prototype method sharing."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Closures duplicate function instances per object while classes share prototype methods.",
+      "why": "duplicate: This is a restatement of the existing points regarding memory usage and prototype sharing."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786189"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7a5"
+    }
    }
   },
   {
@@ -7060,6 +7234,11 @@
       "id": "k3",
       "text": "Improves performance and memory efficiency by reducing the total number of event listeners.",
       "hint": "Focus on the architectural benefit regarding browser resource allocation and DOM memory overhead."
+     },
+     {
+      "id": "k4",
+      "text": "Describe how this technique supports handling future child elements added dynamically.",
+      "hint": "Consider what happens when new elements are added to the DOM after the listener is attached."
      }
     ],
     "_id": {
@@ -7124,6 +7303,32 @@
    "updatedAt": {
     "$date": {
      "$numberLong": "1796355602702"
+    }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k1",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Uses event bubbling to handle events at a common ancestor element.",
+     "Identifies the actual target element using the event target property.",
+     "Improves performance and memory efficiency by reducing the total number of event listeners."
+    ],
+    "added": [
+     "k4"
+    ],
+    "rejected": [],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335730107"
+     }
+    },
+    "_id": {
+     "$oid": "6b212ab26462158905c3760e"
     }
    }
   },
@@ -7309,6 +7514,35 @@
     "$date": {
      "$numberLong": "1796371659422"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Identifying unhandled promises, missing returns, or improper async/await usage.",
+     "Preventing cross-test state pollution using proper lifecycle hooks and mock resets.",
+     "Controlling non-deterministic time-dependent logic using fake timers or serial execution."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Running Jest with the runInBand flag helps isolate tests executed in parallel to detect state leakage across files.",
+      "why": "duplicate: This is already covered by the existing point regarding cross-test state pollution and serial execution."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335791781"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aef3f78f3cea11bb7b5"
+    }
    }
   },
   {
@@ -7400,6 +7634,35 @@
    "updatedAt": {
     "$date": {
      "$numberLong": "1796371659422"
+    }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Serializing component output into a saved reference snapshot file.",
+     "Comparing newly rendered output against saved snapshots during test runs.",
+     "Highlighting diffs to identify accidental structural or visual regressions."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Developers inspect generated diffs to verify whether UI discrepancies represent bugs or intended component updates.",
+      "why": "duplicate: This is already implied by the existing point regarding identifying regressions and updating snapshots."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335791866"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aef3f78f3cea11bb7b9"
     }
    }
   },
@@ -8171,6 +8434,35 @@
     "$date": {
      "$numberLong": "1796355602703"
     }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "React Context causes re-renders in all consumers, making high-frequency updates costly.",
+     "Redux offers fine-grained selector optimizations and predictable state updates.",
+     "Redux adds setup complexity and bundle size compared to native React Context."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Context values changing force all consuming components to re-render.",
+      "why": "duplicate: This is a restatement of the existing point about re-renders in context consumers."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786272"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7a9"
+    }
    }
   },
   {
@@ -8198,6 +8490,11 @@
       "id": "k3",
       "text": "Handles lifecycle stages like mount, update, and unmount deterministically.",
       "hint": "Focus on how functional components mirror traditional class lifecycle behaviors."
+     },
+     {
+      "id": "k4",
+      "text": "Cleanup runs before re-execution on re-renders and before unmounting.",
+      "hint": "Think about the exact timing of when the cleanup logic executes during component updates."
      }
     ],
     "_id": {
@@ -8262,6 +8559,32 @@
    "updatedAt": {
     "$date": {
      "$numberLong": "1796355602703"
+    }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Executes side effects post-render based on a dependency array.",
+     "Uses a returned cleanup function to prevent memory leaks and clear resources.",
+     "Handles lifecycle stages like mount, update, and unmount deterministically."
+    ],
+    "added": [
+     "k4"
+    ],
+    "rejected": [],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335786233"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aea3f78f3cea11bb7a7"
     }
    }
   },
@@ -9244,6 +9567,35 @@
    "updatedAt": {
     "$date": {
      "$numberLong": "1796355660061"
+    }
+   },
+   "keyPointBackfill": {
+    "promptVersion": "k2",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite",
+    "check": {
+     "model": "gemini-3.1-flash-lite",
+     "modelVersion": "gemini-3.1-flash-lite"
+    },
+    "before": [
+     "Interfaces allow declaration merging for open extensibility, whereas type aliases cannot be reopened.",
+     "Interfaces offer better compiler performance through internal caching compared to complex type alias intersections.",
+     "Type aliases excel at representing unions, primitives, tuples, and mapped types that interfaces cannot model."
+    ],
+    "added": [],
+    "rejected": [
+     {
+      "text": "Complex type aliases built with heavy intersections degrade type-checking performance because the compiler must resolve deeply nested structures.",
+      "why": "not in the reference answer: This is a narrower restatement of the existing point regarding compiler performance and complex intersections."
+     }
+    ],
+    "at": {
+     "$date": {
+      "$numberLong": "1797335791695"
+     }
+    },
+    "_id": {
+     "$oid": "6b212aef3f78f3cea11bb7b1"
     }
    }
   },

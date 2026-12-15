@@ -56,6 +56,60 @@
     "modelVersion": "gemini-3.1-flash-lite"
    },
    "recordedAt": "2026-11-23T09:28:21.950Z"
+  },
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 is basically an open standard used for delegated authorization in modern web applications."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "enable third-party applications to access a user's resources from a service without needing the user's actual login passwords."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the user authenticates directly with the central identity provider, which then generates and issues an access token to the client app."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "it restricts what data or actions the application can perform by utilizing specific permissions known as scopes"
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 4,
+    "clarity": 4,
+    "strengths": [
+     "Covers all required key points accurately.",
+     "Uses precise technical terminology correctly.",
+     "Concise and well-structured explanation."
+    ],
+    "improvements": [
+     "Mention the concept of token expiration for added depth.",
+     "Briefly explain the role of the authorization server vs resource server.",
+     "Provide a concrete real-world example to illustrate the concept."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:55:59.825Z"
   }
  ]
 }

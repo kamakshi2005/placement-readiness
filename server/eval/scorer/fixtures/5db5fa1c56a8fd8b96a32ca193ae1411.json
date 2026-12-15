@@ -49,6 +49,100 @@
     "modelVersion": "gemini-3.1-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:02.243Z"
+  },
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I first focus strictly on the basic concepts required to complete the immediate task instead of trying to master everything."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic proof-of-concept to test my initial understanding and ensure things work."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "If I face any issues or get stuck along the way, I check official documentation, search on Stack Overflow, or reach out to senior engineers"
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear and concise structure",
+     "Addresses all required key points effectively",
+     "Professional tone appropriate for an interview setting"
+    ],
+    "improvements": [
+     "Provide a specific real-world example to demonstrate the process in action",
+     "Elaborate on how the 'deeper details' are prioritized after the deadline",
+     "Mention how trade-offs are managed when choosing which features to include in the proof-of-concept"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:53:36.132Z"
+  },
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I first focus strictly on the basic concepts required to complete the immediate task instead of trying to master everything."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic proof-of-concept to test my initial understanding and ensure things work."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "If I face any issues or get stuck along the way, I check official documentation, search on Stack Overflow, or reach out to senior engineers"
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear and concise structure",
+     "Addresses all required key points effectively",
+     "Professional and pragmatic approach to time management"
+    ],
+    "improvements": [
+     "Provide a specific example of a technology recently learned under a deadline",
+     "Elaborate on the criteria used to determine what constitutes 'core' functionality",
+     "Mention how you document the learning process for future team knowledge sharing"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:56:03.610Z"
   }
  ]
 }

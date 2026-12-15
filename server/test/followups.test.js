@@ -5,6 +5,8 @@ import { probeAllowed, checkProbe, followUpQuestion, probePrompt, declarativeCla
 import { leaksKeyPoint, chooseHint, applyHintVerdicts, contentWords } from '../src/services/followups/hints.js';
 import { hintedParams, levelParams, likelihoods, bayesUpdate, traceSkill } from '../src/services/mastery/bkt.js';
 import { buildEvidence } from '../src/services/mastery/evidence.js';
+// the parts below are tested at full trust; reliability + cap have their own test (Phase 7)
+const FULL = { reliability: 1, maxOddsFactor: Infinity };
 import { retryEligible } from '../src/services/adaptive/adaptiveSession.js';
 import { keyPointsWithIds } from '../src/services/adaptive/itemBank.js';
 import { withSessionLock } from '../src/services/sessionLock.js';
@@ -221,14 +223,14 @@ test('evidence: retry × 0.5 and hinted, no learning step before it; follow-ups 
     ans(2, 60),
     ans(3, 50),
   ];
-  const off = buildEvidence({ sessions, answers, followUpsCount: false }).get('docker').evidence;
+  const off = buildEvidence({ reliability: FULL, sessions, answers, followUpsCount: false }).get('docker').evidence;
   assert.deepEqual(off.map((e) => e.kind), ['main', 'retry', 'main']);
   const retry = off[1];
   assert.equal(retry.weight, WEIGHTS.retry);
   assert.equal(retry.hinted, true);
   assert.equal(retry.learnBefore, false);
   assert.equal(off[2].learnBefore, 0.05); // the next main question: feedback was seen in between
-  const on = buildEvidence({ sessions, answers, followUpsCount: true }).get('docker').evidence;
+  const on = buildEvidence({ reliability: FULL, sessions, answers, followUpsCount: true }).get('docker').evidence;
   const fu = on.find((e) => e.kind === 'followup');
   assert.equal(fu.weight, WEIGHTS.followUp);
   assert.equal(fu.hinted, true); // a "missing" follow-up names the area

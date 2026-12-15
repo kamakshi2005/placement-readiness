@@ -1,0 +1,51 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Using TypeScript guarantees high performance and better software quality in web projects.",
+      "explanation": "TypeScript does not guarantee high performance; it is a compile-time type system and is compiled down to standard JavaScript, which runs with the same JavaScript engine performance."
+     }
+    ],
+    "correctness": 0,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "The text is fluent and well-structured from a grammatical standpoint."
+    ],
+    "improvements": [
+     "Address the actual technical question by explaining static typing versus dynamic typing.",
+     "Discuss compile-time error detection and how it prevents runtime bugs.",
+     "Avoid making incorrect claims about TypeScript directly guaranteeing high performance."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:10.604Z"
+  }
+ ]
+}

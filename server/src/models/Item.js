@@ -49,6 +49,21 @@ const itemSchema = new mongoose.Schema(
       default: undefined,
     },
 
+    // Phase 7 (B2): key points added to an older item below MIN_KEY_POINTS (npm run bank:keypoints)
+    keyPointBackfill: {
+      type: {
+        promptVersion: String, // k1
+        model: String,
+        modelVersion: String,
+        check: { model: String, modelVersion: String },
+        before: [String], // the key point texts before the back-fill
+        added: [String], // ids of the key points added
+        rejected: [{ _id: false, text: String, why: String }],
+        at: Date,
+      },
+      default: undefined,
+    },
+
     // answer statistics (raw sums so they can be combined; difficulty estimation later)
     stats: {
       n: { type: Number, default: 0 },

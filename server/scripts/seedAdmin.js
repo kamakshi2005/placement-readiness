@@ -4,7 +4,9 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import User from '../src/models/User.js';
 
-const { MONGO_URI, ADMIN_NAME = 'Admin', ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+const { MONGO_URI, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+// Phase 7 (B5): no 'Admin' default name (the menu showed "Admin Admin"); fall back to the e-mail's local part
+const ADMIN_NAME = process.env.ADMIN_NAME || String(ADMIN_EMAIL || '').split('@')[0];
 
 if (!MONGO_URI || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
   console.error('Set MONGO_URI, ADMIN_EMAIL and ADMIN_PASSWORD in server/.env first.');

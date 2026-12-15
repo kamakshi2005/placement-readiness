@@ -22,11 +22,14 @@
 //  - Phase 4: a probing follow-up (kind 'followup') counts only if FOLLOWUP_AFFECTS_MASTERY=true, then
 //    weight × WEIGHTS.followUp; a 'missing' follow-up names the area, so it is also read as hinted
 //  - Phase 4: no learning step right before a retry or a follow-up (they come before any feedback)
+//  - Phase 7: interview answers are TECHNICAL evidence: weight × the technical reliability, and one answer
+//    can change the odds of "mastered" by at most × / ÷ maxOddsFactor (config/reliability.js)
 // ASSUMPTION: answers within one interview are independent evidence (documented in CLAUDE.md).
 import { canonicalSkill } from '../skillNames.js';
 import { PRIORS, WEIGHTS } from '../../config/mastery.js';
 import { ADAPTIVE } from '../../config/adaptive.js';
 import { followUpAffectsMastery } from '../../config/followups.js';
+import { reliabilityFor } from '../../config/reliability.js';
 
 const time = (d) => (d ? new Date(d).getTime() : null);
 
@@ -36,7 +39,7 @@ const time = (d) => (d ? new Date(d).getTime() : null);
  * @param isNearDuplicate (textA, textB) => boolean
  * @returns Map canonicalSkill -> { name, evidence: [{ score, weight, weightParts, session, learnBefore, … }] }
  */
-export function buildEvidence({ sessions, answers, isNearDuplicate = () => false, followUpsCount = followUpAffectsMastery() }) {
+export function buildEvidence({ sessions, answers, isNearDuplicate = () => false, followUpsCount = followUpAffectsMastery(), reliability = reliabilityFor('technical') }) {
   const ordered = [...sessions].sort((a, b) => time(a.createdAt) - time(b.createdAt));
   const answersBySession = new Map();
   for (const a of answers) {
@@ -69,8 +72,9 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
         repeat: repeat ? WEIGHTS.nearDuplicate : 1,
         // Phase 4: correlated with the main answer just before it
         dependent: kind === 'retry' ? WEIGHTS.retry : kind === 'followup' ? WEIGHTS.followUp : 1,
+        reliability: reliability.reliability, // Phase 7: how far AI-scored evidence is trusted
       };
-      const weight = parts.confidence * parts.share * parts.skipped * parts.repeat * parts.dependent;
+      const weight = parts.confidence * parts.share * parts.skipped * parts.repeat * parts.dependent * parts.reliability;
       const hinted = kind === 'retry' || (kind === 'followup' && q.followUp?.purpose === 'missing');
       const score = a.status === 'skipped' ? 0 : a.score ?? 0;
 
@@ -95,6 +99,8 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
           score,
           weight,
           weightParts: parts,
+          domain: 'technical',
+          cap: reliability.maxOddsFactor,
           learnBefore,
           level: q.difficulty,
           kind,

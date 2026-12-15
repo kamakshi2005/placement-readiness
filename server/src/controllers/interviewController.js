@@ -12,6 +12,7 @@ import SkillMastery from '../models/SkillMastery.js';
 import { probeAllowed, writeProbe, followUpQuestion } from '../services/followups/probe.js';
 import { withSessionLock } from '../services/sessionLock.js';
 import { followUpAffectsMastery } from '../config/followups.js';
+import { consistentFeedback } from '../services/scoring/feedback.js';
 
 const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
@@ -56,7 +57,16 @@ function evaluationView(e) {
     keyPoints: e.keyPoints,
     errors: (e.errorSpans || []).filter((x) => x.accepted), // only majority-confirmed errors are shown
     dimensions: e.dimensions,
-    feedback: e.feedback,
+    // rebuilt on every read, so evaluations stored before Phase 7 are consistent too (their lists were AI-only)
+    feedback: e.feedback && {
+      ...consistentFeedback({
+        keyPoints: e.keyPoints || [],
+        errors: (e.errorSpans || []).filter((x) => x.accepted),
+        // old evaluations have no `ai` lines (or empty defaults): their stored lists ARE the AI lines
+        ai: e.feedback.ai?.strengths?.length || e.feedback.ai?.improvements?.length ? e.feedback.ai : e.feedback,
+      }),
+      jdGaps: e.feedback.jdGaps || [],
+    },
     refSimilarity: e.refSimilarity,
     runs: (e.runs || []).map((r) => ({ variant: r.variant, overall: r.overall })),
     version: e.version,
@@ -235,7 +245,7 @@ async function currentPayload(session, { retry = false } = {}) {
         ...liveQuestion(q),
         ...numbering(session, q),
         ...(firstAnswer != null && { firstAnswer }),
-        ...(session.mode === 'adaptive' && { reason: q.selection?.reason, skill: q.skills[0] }),
+        ...(session.mode === 'adaptive' && { reason: q.selection?.reason, reasonDetails: q.selection?.details, skill: q.skills[0] }),
       },
       remainingSec: Math.max(0, Math.round(q.timeLimitSec - elapsed)),
       ...(await adaptiveExtras(session)),

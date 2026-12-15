@@ -1,0 +1,56 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "TypeScript helps us detect silly mistakes and unexpected bugs early in the build phase",
+       "By finding missing properties or improper data handling during compilation"
+      ]
+     },
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "during compilation"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "enhances developer tooling significantly with features like smart autocompletion",
+       "improves overall maintainability across large team projects and long-term backend development tasks"
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Clearly explains the benefits of compile-time error detection",
+     "Highlights developer tooling and IDE enhancements accurately",
+     "Well-structured and easy to read"
+    ],
+    "improvements": [
+     "Explicitly contrast static typing in TypeScript with dynamic typing in standard JavaScript",
+     "Provide more mechanistic detail on how the TypeScript compiler evaluates types",
+     "Deepen the explanation beyond stating benefits to include underlying reasons"
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:12.783Z"
+  }
+ ]
+}

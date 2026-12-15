@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { entropy, expectedInfoGain, predictedSuccess, practiceLevel, selectNext, needsStudyFirst } from '../src/services/adaptive/selection.js';
+import { entropy, expectedInfoGain, predictedSuccess, practiceLevel, selectNext, needsStudyFirst, explainPick } from '../src/services/adaptive/selection.js';
 
 test('entropy: 1 bit at 0.5, 0 at certainty', () => {
   assert.equal(entropy(0.5), 1);
@@ -39,7 +39,7 @@ test('practice: weakest required skill first, never the same skill twice in a ro
   assert.equal(selectNext({ goal: 'practice', skills, lastSkill: 'docker' }).skill, 'git');
   // if only the last skill remains, it may be asked again
   assert.equal(selectNext({ goal: 'practice', skills: [sk('docker', 0.2)], lastSkill: 'docker' }).skill, 'docker');
-  assert.match(selectNext({ goal: 'practice', skills }).reason, /docker: estimated mastery 20 %/);
+  assert.match(selectNext({ goal: 'practice', skills }).reason, /docker is your weakest required skill right now \(estimated 20 %\)/);
 });
 
 test('skips mastered, stopped and capped skills; null when nothing is left', () => {
@@ -53,7 +53,7 @@ test('assessment: prefers the more uncertain and the required skill', () => {
   assert.equal(pick.skill, 'unsure');
   const imp = selectNext({ goal: 'assess', skills: [sk('req', 0.4), sk('nice', 0.5, { importance: 'nice_to_have' })] });
   assert.equal(imp.skill, 'req');
-  assert.ok(imp.infoGain > 0 && /bits of information/.test(imp.reason));
+  assert.ok(imp.infoGain > 0 && /bits/.test(imp.details) && /tells us the most/.test(imp.reason));
 });
 
 test('study-first nudge: 3 answers this session and still below 40 %', () => {
@@ -65,8 +65,23 @@ test('study-first nudge: 3 answers this session and still below 40 %', () => {
 test('practice reason: correct article, and no 70 % promise when it is out of reach', () => {
   const weak = selectNext({ goal: 'practice', skills: [sk('docker', 0.15)] });
   assert.match(weak.reason, /An easy question/);
-  assert.match(weak.reason, /easiest level available/);
-  assert.doesNotMatch(weak.reason, /70/);
+  assert.match(weak.details, /challenging/);
+  assert.doesNotMatch(weak.reason + weak.details, /70/);
   const mid = selectNext({ goal: 'practice', skills: [sk('docker', 0.75)] });
-  assert.match(mid.reason, /close to the ~70 %/);
+  assert.match(mid.details, /close to the ~70 %/);
+});
+
+test('Phase 7 B3: the reason describes the level ACTUALLY used, in at most 2 short sentences', () => {
+  const pick = selectNext({ goal: 'practice', skills: [sk('javascript', 0.09)] });
+  assert.equal(pick.level, 'easy');
+  const used = explainPick(pick, 'medium'); // no unused easy item: a medium one is used
+  assert.match(used.reason, /A medium question \(no unused easy question was left\)/);
+  assert.equal(used.predictedSuccess, predictedSuccess(0.09, 'medium'));
+  assert.match(used.reason, new RegExp(`about a ${Math.round(used.predictedSuccess * 100)} % chance`));
+  assert.doesNotMatch(used.reason, /easy question gives/); // the old contradiction
+  for (const goal of ['practice', 'assess']) {
+    const r = selectNext({ goal, skills: [sk('docker', 0.3), sk('git', 0.6)] }).reason;
+    assert.ok(r.split(/[.!?](\s|$)/).filter((x) => x && x.trim()).length <= 2, r);
+    assert.ok(r.length < 200, r);
+  }
 });

@@ -1,0 +1,18 @@
+{
+ "kind": "generate",
+ "task": "eval",
+ "promptStart": "You write an example interview answer, in the voice of an Indian fresher, for testing a scoring system.\nWrite ONE brief answer: exactly one short, correct sentence per key point below (4 sentences in all),\neach simply STATING that point in your own words, with NO explanation of how or why, no exampl",
+ "responses": [
+  {
+   "data": {
+    "answer": "OAuth 2.0 acts as a framework for delegated authorization. It lets external applications access user accounts without requiring passwords. The identity provider grants access tokens for authentication purposes. Specific scopes are used to limit the extent of permitted access."
+   },
+   "meta": {
+    "task": "eval",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:52:13.211Z"
+  }
+ ]
+}

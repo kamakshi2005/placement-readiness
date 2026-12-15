@@ -1,0 +1,99 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I focus only on the essential basics required for the current task."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic prototype to make sure the concept works."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I consult the official guides and my senior team members whenever I face any roadblocks."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Identifies all key strategies mentioned in the reference",
+     "Uses clear and concise language",
+     "Directly addresses the core components of learning under a tight deadline"
+    ],
+    "improvements": [
+     "Provide a concrete personal example from past experience to add depth",
+     "Mention handling post-deadline refinement or learning best practices",
+     "Expand slightly on how sub-goals are broken down"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:21.386Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I focus only on the essential basics required for the current task."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly build a basic prototype to make sure the concept works."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I consult the official guides and my senior team members whenever I face any roadblocks."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Covers all key points clearly and concisely",
+     "Professional and sound approach to tight deadlines"
+    ],
+    "improvements": [
+     "Add a concrete personal example from past experience",
+     "Mention following up with best practices after the immediate deadline is met"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:56:02.124Z"
+  }
+ ]
+}

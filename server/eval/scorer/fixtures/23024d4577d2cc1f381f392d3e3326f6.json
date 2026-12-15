@@ -1,0 +1,54 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "TypeScript uses static type checking instead of standard JavaScript dynamic typing."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "It catches type errors and bugs at compile time before production runtime."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "This system improves code maintainability and developer tooling."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Identifies all key points accurately",
+     "Uses clear and precise technical terminology",
+     "Well-structured and concise response"
+    ],
+    "improvements": [
+     "Expand on why and how compile-time type checking prevents runtime errors",
+     "Include examples of trade-offs or specific IDE tooling benefits",
+     "Provide more detail on how static typing compares to dynamic typing"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:56:00.900Z"
+  }
+ ]
+}

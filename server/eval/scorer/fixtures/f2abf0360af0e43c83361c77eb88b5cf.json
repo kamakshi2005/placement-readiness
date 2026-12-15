@@ -1,0 +1,18 @@
+{
+ "kind": "generate",
+ "task": "eval",
+ "promptStart": "You write an example interview answer, in the voice of an Indian fresher, for testing a scoring system.\nWrite ONE brief answer: exactly one short, correct sentence per key point below (3 sentences in all),\neach simply STATING that point in your own words, with NO explanation of how or why, no exampl",
+ "responses": [
+  {
+   "data": {
+    "answer": "A Docker container packages the application together with all its necessary dependencies into a single portable unit. It helps maintain the exact same environment consistency across development, testing, and production stages. Unlike traditional virtual machines, containers share the host operating system kernel directly."
+   },
+   "meta": {
+    "task": "eval",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:52:11.335Z"
+  }
+ ]
+}

@@ -47,6 +47,53 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:14.597Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "When learning a new skill quickly, I rely heavily on official documentation and online developer forums like Stack Overflow to get my bearings."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I build a small working prototype right away."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I rely heavily on official documentation and online developer forums like Stack Overflow to get my bearings.",
+       "I do not hesitate to ask senior teammates for help to save time."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Identifies reliable learning resources like documentation and community forums",
+     "Emphasizes practical application through a working prototype",
+     "Shows willingness to seek mentorship to overcome blockers"
+    ],
+    "improvements": [
+     "Mention how you balance initial speed with refactoring code later for long-term maintainability",
+     "Add a brief specific example from a past project to increase depth"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:19.633Z"
   }
  ]
 }

@@ -54,6 +54,58 @@
     "modelVersion": "gemini-3.5-flash-lite"
    },
    "recordedAt": "2026-11-23T09:29:19.727Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "open standard used for delegated authorization"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "enable third-party applications to access a user's resources from a service without needing the user's actual login passwords"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "generates and issues an access token to the client app"
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "restricts what data or actions the application can perform by utilizing specific permissions known as scopes"
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Accurately captures all key points from the reference answer",
+     "Uses precise technical terminology",
+     "Well-structured and easy to read"
+    ],
+    "improvements": [
+     "Could add examples like Google or GitHub login to increase depth"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:55:58.805Z"
   }
  ]
 }

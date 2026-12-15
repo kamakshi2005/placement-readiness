@@ -1,0 +1,52 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "rely heavily on official documentation and online developer forums like Stack Overflow",
+       "ask senior teammates for help to save time"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I build a small working prototype right away"
+      ]
+     },
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear and structured writing style",
+     "Mentions practical steps such as using official documentation, community forums, and seeking mentorship",
+     "Describes building a prototype to validate understanding"
+    ],
+    "improvements": [
+     "Explicitly mention prioritizing core fundamentals or the minimum viable feature set required for the immediate deadline",
+     "Include a concrete personal example or outcome from a past project to add more depth"
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-15T11:54:21.313Z"
+  }
+ ]
+}

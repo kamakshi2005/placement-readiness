@@ -4,7 +4,9 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Layout from './components/Layout.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
-import Dashboard from './pages/Dashboard.jsx';
+import Journey from './pages/Journey.jsx';
+import Practice from './pages/Practice.jsx';
+import History from './pages/History.jsx';
 import AdminHome from './pages/AdminHome.jsx';
 import Analyze from './pages/Analyze.jsx';
 import AnalysisDetail from './pages/AnalysisDetail.jsx';
@@ -30,7 +32,9 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Journey />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/history" element={<History />} />
             <Route path="/analyze" element={<Analyze />} />
             <Route path="/analysis/:id" element={<AnalysisDetail />} />
             <Route path="/interview/:id" element={<Interview />} />

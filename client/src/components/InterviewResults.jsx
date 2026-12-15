@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
+import { plural, masteryText, changeMessage } from '../lib/format.js';
 
 const CATEGORY_LABEL = { technical: 'Technical', project: 'Project', hr: 'HR' };
 const SOURCE_LABEL = {
@@ -306,7 +307,7 @@ export function AdaptiveSummary({ a }) {
                 <td className="pr-6 text-ink">{t.name}</td>
                 <td className="pr-6 tabular-nums text-ash-page">{pctTxt(t.pStart)}</td>
                 <td className="tabular-nums text-ink">
-                  {pctTxt(t.pNow)}{' '}
+                  {masteryText(t.pNow, t.range)}{' '}
                   {Math.abs(d) >= 0.01 && <span className={d > 0 ? 'text-sage-ink' : 'text-ash'}>({d > 0 ? '+' : ''}{Math.round(d * 100)})</span>}
                   {t.status === 'mastered' && <span className="ml-1 text-xs text-sage-ink">mastered</span>}
                   {t.status === 'confirming' && <span className="ml-1 text-xs text-masala">likely mastered, not yet confirmed</span>}
@@ -315,6 +316,15 @@ export function AdaptiveSummary({ a }) {
             );
           })}
         </tbody>
+        {a.targets.some((t) => changeMessage(t.name, t.pStart, t.pNow)) && (
+          <tfoot>
+            <tr>
+              <td colSpan={3} className="pt-3 text-sm text-ink">
+                {a.targets.map((t) => changeMessage(t.name, t.pStart, t.pNow)).filter(Boolean).slice(0, 3).join(' ')}
+              </td>
+            </tr>
+          </tfoot>
+        )}
       </table>
       {a.stopped?.length > 0 && (
         <ul className="list-disc space-y-0.5 pl-5 text-xs text-masala">
@@ -367,7 +377,7 @@ export default function InterviewResults({ interview }) {
         <p className="mt-1 text-sm text-ash-page">
           Attempt {interview.attemptNumber} ·{' '}
           {interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
-          {data.items.filter((it) => (it.kind || 'main') === 'main').length} questions
+          {plural(data.items.filter((it) => (it.kind || 'main') === 'main').length, 'question')}
           {data.items.some((it) => it.kind === 'followup') && ` + ${data.items.filter((it) => it.kind === 'followup').length} follow-up(s)`}
           {data.items.some((it) => it.kind === 'retry') && ` + ${data.items.filter((it) => it.kind === 'retry').length} second attempt(s)`}
         </p>
