@@ -1,0 +1,51 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clearly explains the packaging of code and dependencies.",
+     "Accurately contrasts containers with traditional virtual machines regarding the OS kernel.",
+     "Well-structured and easy to read."
+    ],
+    "improvements": [
+     "Mention how containers ensure consistency across different environments like development and production.",
+     "Include the benefit of portability across various servers."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:46:47.841Z"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "TypeScript acts like a strict traffic cop for your data before it even hits the road, whereas plain JavaScript just lets every vehicle crash"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "catching those silly shape mismatches early during translation saves you from those embarrassing midnight production panics."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "you get this super helpful smart-autocomplete buddy that basically reads your mind and stops you from mixing up text with numbers."
+      ]
+     }
+    ],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 2,
+    "strengths": [
+     "Correctly identifies the benefit of catching errors before production.",
+     "Correctly identifies the advantage of IDE tooling (autocomplete).",
+     "Uses clear analogies to explain the difference between static and dynamic typing."
+    ],
+    "improvements": [
+     "Remove irrelevant personal anecdotes to improve professional tone and focus.",
+     "Use precise technical terminology (e.g., static vs dynamic typing) rather than purely metaphorical language.",
+     "Explicitly mention the role of the compiler in the type-checking process."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:47:27.516Z"
+  }
+ ]
+}

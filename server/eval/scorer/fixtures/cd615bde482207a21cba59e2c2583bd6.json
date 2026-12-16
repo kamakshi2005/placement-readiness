@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "TypeScript uses static type checking instead of standard JavaScript dynamic typing."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "It catches type errors and bugs at compile time before production runtime."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "This system improves code maintainability and developer tooling."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Identifies all key points clearly and directly",
+     "Uses precise technical terminology matching the reference",
+     "Well structured and easy to read"
+    ],
+    "improvements": [
+     "Provide specific examples of how compile-time type checking catches errors",
+     "Elaborate on the mechanism of IDE autocomplete and self-documenting code"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:28.385Z"
+  }
+ ]
+}

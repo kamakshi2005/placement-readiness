@@ -1,0 +1,49 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "makes our applications much more reliable and robust"
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "Writes in clear and coherent English",
+     "Expresses a general positive view of TypeScript"
+    ],
+    "improvements": [
+     "Explain how static typing differs from JavaScript dynamic typing",
+     "Describe how compilation catches bugs before production",
+     "Discuss specific developer tooling and maintainability benefits"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:34.501Z"
+  }
+ ]
+}

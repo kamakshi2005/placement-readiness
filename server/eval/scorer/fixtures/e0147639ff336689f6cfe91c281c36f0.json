@@ -1,0 +1,51 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [
+     {
+      "quote": "I handle it with complete confidence and strong dedication.",
+      "explanation": "The candidate talks about personal traits rather than explaining an actionable approach to learning a new technology."
+     }
+    ],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "Maintains a confident and positive tone."
+    ],
+    "improvements": [
+     "Describe specific steps taken to learn a new technology.",
+     "Provide a concrete personal example with actions and outcomes.",
+     "Explain how you handle blockers or consult documentation under tight deadlines."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:58.987Z"
+  }
+ ]
+}

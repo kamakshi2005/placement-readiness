@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "TypeScript uses static type checking instead of standard JavaScript dynamic typing."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "partial",
+      "evidence": [
+       "It catches type errors and bugs at compile time before production runtime."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "This system improves code maintainability and developer tooling."
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 1,
+    "clarity": 3,
+    "strengths": [
+     "Accurately identifies the core technical difference between TypeScript and JavaScript.",
+     "Concise and easy to read."
+    ],
+    "improvements": [
+     "Explain how static typing works in practice, such as defining types for function parameters.",
+     "Provide an example of a type-related error that TypeScript would catch compared to JavaScript.",
+     "Elaborate on why these features lead to better reliability, such as preventing runtime null reference errors."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:47:30.269Z"
+  }
+ ]
+}

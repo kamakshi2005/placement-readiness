@@ -1,0 +1,63 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 acts as a framework for delegated authorization."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "It lets external applications access user accounts without requiring passwords."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "The identity provider grants access tokens for authentication purposes."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "Specific scopes are used to limit the extent of permitted access."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "The identity provider grants access tokens for authentication purposes.",
+      "explanation": "Access tokens are used for authorization, not authentication."
+     }
+    ],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Identifies delegated authorization correctly",
+     "Clear and concise structure"
+    ],
+    "improvements": [
+     "Clarify that access tokens are used for authorization rather than authentication"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:47:31.796Z"
+  }
+ ]
+}

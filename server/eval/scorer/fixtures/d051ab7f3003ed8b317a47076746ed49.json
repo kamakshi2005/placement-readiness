@@ -1,0 +1,56 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "delegated authorization framework"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "issues access tokens to the requesting application"
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately identifies OAuth 2.0 as a delegated authorization framework.",
+     "Clearly explains the role of the identity provider and access tokens.",
+     "Writing is concise, professional, and easy to understand."
+    ],
+    "improvements": [
+     "Mention that third-party applications can gain access without exposing user credentials.",
+     "Include the concept of scopes for restricting access levels."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:52:20.595Z"
+  }
+ ]
+}

@@ -31,7 +31,7 @@ export const domainOfSkill = (skill) => (String(skill).startsWith('aptitude:') ?
 export const APTITUDE = {
   prior: 0.2, // the resume says nothing about aptitude
   guess: 0.25,
-  slip: { easy: 0.05, medium: 0.1, hard: 0.15 },
+  slip: { easy: 0.08, medium: 0.1, hard: 0.15 }, // easy 0.05 -> 0.08 (Kamakshi, 2026-12-16): a wrong easy answer divided the odds by 15
   learnPerQuestion: 0.05, // the worked solution after each answer is feedback (as in technical practice)
   range: { draws: 200, percentiles: [10, 90], priorFactor: [0.5, 2], learn: [0.02, 0.1], guess: [0.2, 0.35], slip: [0.03, 0.2] },
 };

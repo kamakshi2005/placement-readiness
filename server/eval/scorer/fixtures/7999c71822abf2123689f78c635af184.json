@@ -1,0 +1,52 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I build a small working prototype right away."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "rely heavily on official documentation and online developer forums like Stack Overflow",
+       "ask senior teammates for help to save time."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Clear and structured approach to learning under pressure.",
+     "Mentions practical steps like prototyping and consulting documentation.",
+     "Recognizes the value of leveraging team mentorship."
+    ],
+    "improvements": [
+     "Mention how you filter out non-essential features to focus on core deliverables.",
+     "Include a brief real-world example from a past project."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:49:59.854Z"
+  }
+ ]
+}

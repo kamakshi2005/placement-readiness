@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I prioritize learning only the core basics essential for the target feature"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I immediately build a minimal working prototype to validate my practical knowledge."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I refer to official guides or ask senior colleagues for advice."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Technically, JavaScript is a statically typed language compiled directly to machine code",
+      "explanation": "JavaScript is a dynamically typed, interpreted or JIT-compiled language, making this statement factually incorrect and irrelevant to the strategy."
+     }
+    ],
+    "correctness": 2,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Clearly covers all key strategic points for learning under tight deadlines",
+     "Describes concrete actions like building a prototype and consulting colleagues"
+    ],
+    "improvements": [
+     "Avoid injecting irrelevant technical facts that are factually incorrect",
+     "Maintain focus strictly on the personal approach and strategy rather than language definitions"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:30.696Z"
+  }
+ ]
+}

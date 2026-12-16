@@ -86,7 +86,7 @@ function Countdown({ seconds, onZero }) {
   return <span className={left <= 10 ? 'font-semibold text-masala' : ''}>{`${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} left`}</span>;
 }
 
-function Question({ id, view, onDone }) {
+function Question({ id, view, onDone, onView }) {
   const q = view.current;
   const [choice, setChoice] = useState(null);
   const [feedback, setFeedback] = useState(null);
@@ -112,6 +112,41 @@ function Question({ id, view, onDone }) {
   );
 
   const answered = !!feedback;
+  const timed = !!view.settings.timer;
+
+  // Timed sessions: the topic card comes first, on its own; the question (and its clock) starts when it is closed
+  if (q.waitingForCard)
+    return (
+      <>
+        <PageHeader back={{ to: '/', label: 'Journey' }} title={`Aptitude · question ${q.number} of ${q.total}`}>
+          The timer starts when you close the card.
+        </PageHeader>
+        <div className="mx-auto flex max-w-2xl flex-col gap-4">
+          <p className="text-sm text-ash-page">
+            {q.cardFirst === 'simpler' ? "Two tricky ones in a row: here's the idea explained another way." : `New topic: ${q.topicName}. Take your time with the card; the clock is stopped.`}
+          </p>
+          <TopicCard card={q.card} simpler={simpler} onSimpler={() => setSimpler(true)} />
+          {error && <Notice tone="error">{error}</Notice>}
+          <Button
+            variant="primary"
+            className="self-end"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                onView(await api(`/aptitude/sessions/${id}/start`, { method: 'POST', body: { index: q.index } }), simpler);
+              } catch (e) {
+                setError(e.message);
+                setBusy(false);
+              }
+            }}
+          >
+            {`Start the question (${q.timeLimitSec} s)`}
+          </Button>
+        </div>
+      </>
+    );
+
   const optionClass = (i) => {
     if (!answered) return choice === i ? 'border-masala bg-flour ring-1 ring-masala' : 'border-line bg-white hover:border-mocha';
     if (i === feedback.correctIndex) return 'border-sage bg-sage-tint text-sage-ink';
@@ -191,11 +226,16 @@ function Question({ id, view, onDone }) {
             </div>
           )}
         </Card>
-        <div className={q.cardFirst ? 'order-first lg:order-none' : ''}>
-          {q.cardFirst === 'card' && !answered && <p className="mb-2 text-sm text-ash-page">New topic: a quick look at the card first helps.</p>}
-          {q.cardFirst === 'simpler' && !answered && <p className="mb-2 text-sm text-ash-page">Two tricky ones in a row: here's the idea explained another way.</p>}
-          <TopicCard card={q.card} simpler={simpler} onSimpler={() => setSimpler(true)} highlight={!!q.cardFirst && !answered} />
-        </div>
+        {timed && !answered ? (
+          // the clock is running: the card comes back after you answer (it was shown before the question)
+          <p className="text-sm text-ash-page">The topic card is hidden while the clock runs; it is back as soon as you answer.</p>
+        ) : (
+          <div className={q.cardFirst && !timed ? 'order-first lg:order-none' : ''}>
+            {q.cardFirst === 'card' && !answered && <p className="mb-2 text-sm text-ash-page">New topic: a quick look at the card first helps.</p>}
+            {q.cardFirst === 'simpler' && !answered && <p className="mb-2 text-sm text-ash-page">Two tricky ones in a row: here's the idea explained another way.</p>}
+            <TopicCard card={q.card} simpler={simpler} onSimpler={() => setSimpler(true)} highlight={!!q.cardFirst && !answered && !timed} />
+          </div>
+        )}
       </div>
       {!answered && (
         <EndSession id={id} onEnded={onDone} />
@@ -325,5 +365,6 @@ export default function Aptitude() {
   if (!view) return <p className="text-ash-page">Loading…</p>;
   if (view.status === 'completed') return <Results r={view.results} />;
   if (!view.current) return <p className="text-ash-page">Loading…</p>;
-  return <Question key={view.current.index} id={id} view={view} onDone={load} />;
+  // key includes waitingForCard, so starting a timed question re-mounts it (fresh "shown" time for the answer)
+  return <Question key={`${view.current.index}-${!!view.current.waitingForCard}`} id={id} view={view} onDone={load} onView={setView} />;
 }

@@ -1,0 +1,60 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I hunt for the absolute barebone essentials required to make the machine run right now, ignoring extra fancy features."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly skim through the official guidebook to whip up a messy first-draft model that just barely functions."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "I immediately knock on the doors of online forums or ask my seniors for a quick rescue."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "we just connected random wires until the motor spun",
+      "explanation": "Describing a trial-and-error approach involving random wiring is unprofessional and indicates a lack of technical methodology."
+     }
+    ],
+    "correctness": 2,
+    "depth": 2,
+    "clarity": 3,
+    "strengths": [
+     "Clear, practical strategy for time-constrained learning.",
+     "Good articulation of the 'minimal viable' mindset.",
+     "Engaging and conversational tone."
+    ],
+    "improvements": [
+     "Avoid describing unprofessional or reckless technical practices like connecting random wires.",
+     "Shift focus from the anecdotal 'college fest' story to a relevant professional project experience.",
+     "Include a follow-up step about refining the code or learning the technology properly after the deadline."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:49:55.211Z"
+  }
+ ]
+}

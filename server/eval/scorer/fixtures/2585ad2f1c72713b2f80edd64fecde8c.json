@@ -1,0 +1,51 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Docker is a very popular and essential technology",
+      "explanation": "The candidate talks about Docker in general rather than answering the specific question about the primary function of a Docker container."
+     }
+    ],
+    "correctness": 0,
+    "depth": 0,
+    "clarity": 1,
+    "strengths": [
+     "The answer is grammatically correct and flows well."
+    ],
+    "improvements": [
+     "Address the specific question asked about the primary function of a Docker container.",
+     "Explain what a container contains, such as code and dependencies.",
+     "Mention how containers ensure environment consistency and share the host OS kernel."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:46:32.402Z"
+  }
+ ]
+}

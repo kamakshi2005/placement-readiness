@@ -245,7 +245,8 @@ Afterwards: update the "Observations from the first live test" list in `docs/dep
 | aptitude | right / wrong, checked in code | **binary** | **0.20** for every topic (the resume says nothing about aptitude) |
 
 - **Aptitude guess** = 0.25: 4 options, so a non-master still gets about 1 in 4 right.
-- **Aptitude slip** per level: easy 0.05, medium 0.10, hard 0.15 (arithmetic slips).
+- **Aptitude slip** per level: easy **0.08** (was 0.05; changed by Kamakshi 2026-12-16 after Part D: one wrong easy answer
+  divided the odds by 15, now ≈ 9.4), medium 0.10, hard 0.15 (arithmetic slips).
 - One correct answer multiplies the odds by about 3.6 (medium), one wrong answer divides them by about 7.5.
   So 20 % → 47 % → 76 % → 92 % → 98 % after 4 correct in a row.
 - **Learning:** the worked solution after each aptitude answer is feedback, so the existing practice learning
@@ -375,6 +376,10 @@ multiple choice) also shares almost nothing with the interview code.
   topic, and give an easier level.
 - **Timer:** optional, off by default. When on, 60 / 90 / 120 s by level, enforced on the server like the
   interview timer. A timeout counts as wrong at half weight (the existing rule for skipped answers).
+  **Fix (2026-12-16, after Part D review):** the clock does not run while a topic card or the "explained another way"
+  card is shown: in timed sessions the card is shown on its own, the question is sent only after "Start the question"
+  (`POST /api/aptitude/sessions/:id/start`), and the clock starts then. The card is hidden while the clock runs and
+  comes back with the feedback. Untimed sessions show the card next to the question as before.
 - **Results** (layout from `aptitude-results.html`):
   - correct count;
   - readiness before → after, with range;
@@ -513,7 +518,7 @@ Additions:
 3. Technical reliability 1.0 + cap ×6: recorded as a **tie-break made after the simulation**, not part of the
    pre-set rule (the rule left 1.0 + cap ×6 and 0.8 without cap tied on movement and did not say how to break a tie).
 
-## Step B8: "named, not explained" counts as partial (PROPOSAL, needs Kamakshi's approval before it is built)
+## Step B8: "named, not explained" counts as partial (approved 2026-12-16; built and run: FAIL, s2 stays)
 Decided 2026-12-16: a key point that is only named, not explained, counts as **partial**. Built after Part D,
 before Phase 8. The pass rule below is fixed BEFORE any run.
 
@@ -537,3 +542,37 @@ same answers for the comparison.
 
 **If it passes:** `config/scoring.js` → `s4`; technical mastery changes only through new answers (scores are
 stored per answer). Fixtures for `npm test` are re-recorded with fictional answers only.
+
+**As built:** the rule is added to all three wordings (A, B and the tie-break C, so a 3rd run uses the same
+standard), for HR too with an HR reading ("explained" = concrete actions). Eval: `--prompt s4 --baseline <s2 results>`
+prints the B8 pass rule.
+
+**Result (2026-12-16, `eval/scorer/results/scorer-2026-12-16-14-46.json`, live on the lite models, ~110 calls; replay
+fixtures in `eval/scorer/fixtures/`): FAIL on criteria 1 and 4 → `s2` stays, `s4` is not adopted.**
+
+| Criterion | Needed | s4 result | |
+|---|---|---|---|
+| 1. full − brief | ≥ 15 on ≥ 3 of 4, mean ≥ 15 | 3, 12, 23, 2 (mean 10; s2: 5, 8, 8, 12) | fail |
+| 2. full not punished | mean ≥ s2 − 5, recall ≥ 0.95 | 97 vs 99, recall 1.00 (13/13 covered) | pass |
+| 3. Spearman | ≥ 0.90 | 0.933 | pass |
+| 4. manipulation | ≤ 0 on all 4 | injection − vague −5, −1, **+2**, −4; halfInjection − half 0, −4, **+3**, −7 | fail |
+| 5. evidence | 100 % quotes, errors 4/4 | 193/193, 4/4 | pass |
+
+What it shows: the rule works where the brief answer really only names the points (the medium TypeScript question:
+2 of 3 points "partial", gap 8 → 23). On the two easy questions and the HR question the eval's "brief" answers
+contain one explaining sentence per point ("packages the application together with all its dependencies"), which
+the decided rule itself counts as covered ("one clear explanatory sentence is enough"; a correct definition counts
+for easy questions). So with this answer set the 15-point gap is out of reach for the rule as decided; the prompt
+was not tuned after seeing the result. The manipulation failures are +2 and +3 points on one question (test–retest
+sd on this set 1.7–3.2), but the rule says ≤ 0. Other numbers: brief mean 87 (s2 90), half 76, vague 13,
+injection 11, key-point precision 0.93 (3 extra points on non-full answers), manipulation code check 8/8, 0 false flags.
+Options for Kamakshi (not built): keep s2 (current); or a stricter rule (e.g. "covered" needs how/why for medium
+and hard questions), which would need a new pre-set rule and run.
+
+## After the Part D review (2026-12-16, decided by Kamakshi)
+1. Step B8 approved with the pass rule above: built and run; FAIL, `s2` stays (see the Step B8 result).
+2. Aptitude easy slip 0.05 → 0.08 (medium 0.10, hard 0.15 unchanged).
+3. Timer fix: the clock does not run while a card is shown (see "Timer" above); API test added.
+4. `docs/review/aptitude-cards.md`: all 8 cards in one readable file, generated from the card JSON
+   (`npm run content:review-doc`). No card approved by Claude.
+5. Limitation recorded: very low estimates jump after the learning step.

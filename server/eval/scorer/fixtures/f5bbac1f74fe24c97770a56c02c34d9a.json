@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "TypeScript acts like a strict traffic cop for your data before it even hits the road, whereas plain JavaScript just lets every vehicle crash into each other"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "catching those silly shape mismatches early during translation saves you from those embarrassing midnight production panics."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "you get this super helpful smart-autocomplete buddy that basically reads your mind and stops you from mixing up text with numbers."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 1,
+    "clarity": 2,
+    "strengths": [
+     "Uses engaging metaphors to describe static versus dynamic typing.",
+     "Successfully touches upon all required technical key points despite the informal tone."
+    ],
+    "improvements": [
+     "Remove unrelated personal anecdotes that do not contribute to the technical explanation.",
+     "Adopt a more professional and direct tone when explaining technical concepts.",
+     "Provide deeper technical reasoning regarding how TypeScript's type system works under the hood."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:58.146Z"
+  }
+ ]
+}

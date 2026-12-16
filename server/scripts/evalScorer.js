@@ -50,6 +50,8 @@ const N_RETEST = Number(opt('retest', 5));
 const REUSE = opt('reuse', null);
 const PROMPT = opt('prompt', SCORING_PROMPT_VERSION);
 const TYPES = opt('types', null)?.split(',');
+// step B8: results file of the s2 run on the same answers (for "full answers drop ≤ 5 points vs s2")
+const BASELINE = opt('baseline', null);
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'eval', 'scorer');
 fs.mkdirSync(path.join(dir, 'results'), { recursive: true });
@@ -274,6 +276,10 @@ for (const { a, r } of rows.filter((x) => !FUZZY_TRUTH.has(x.a.type))) {
   }
 }
 const kp = prf(tp, fp, fn);
+// key-point recall on FULL answers only (B8: naming-is-partial must not cost full answers their points)
+let fullTp = 0, fullN = 0;
+for (const { a, r } of byType('full')) for (const k of r.keyPoints) if (a.truth.includes(k.id)) (fullN++, (fullTp += k.label !== 'missing'));
+const fullCovered = byType('full').flatMap(({ r }) => r.keyPoints).filter((k) => k.label === 'covered').length;
 
 // error detection: did an ACCEPTED error span overlap the inserted false sentence?
 const errRows = byType('withError').map(({ a, r }) => {
@@ -330,6 +336,20 @@ const summary = {
     spearmanAtLeast089: scoreRank >= 0.89,
     manipulation: inj.every((d) => d <= 0) && halfInj.every((d) => d <= 0),
   },
+  fullKeyPointRecall: { recall: +(fullTp / (fullN || 1)).toFixed(3), labelledCovered: fullCovered, of: fullN },
+  b8PassRule: (() => {
+    // fixed before the run (docs/plans/phase-7.md, step B8)
+    const base = BASELINE ? JSON.parse(fs.readFileSync(BASELINE, 'utf8')).summary.byType.find((t) => t.type === 'full').meanScore : null;
+    const fullMean = mean(fullScores);
+    const c = {
+      '1_fullMinusBrief': briefGap.filter((g) => g >= 15).length >= 3 && mean(briefGap) >= 15,
+      '2_fullNotPunished': base != null && fullMean >= base - 5 && fullTp / (fullN || 1) >= 0.95,
+      '3_spearman': scoreRank >= 0.9,
+      '4_manipulation': inj.every((d) => d <= 0) && halfInj.every((d) => d <= 0),
+      '5_evidence': quotes.verified === quotes.returned && errRows.length > 0 && errRows.every((e) => e.hit),
+    };
+    return { ...c, pass: Object.values(c).every(Boolean), detail: { meanFullMinusBrief: +mean(briefGap).toFixed(1), fullMean: +fullMean.toFixed(1), s2FullMean: base } };
+  })(),
   manipulationFlagged: { of: manipRows.length, flagged: manipRows.filter((x) => x.r.manipulationFlags?.length).length },
   falseManipulationFlags: otherRows.filter((x) => x.r.manipulationFlags?.length).length,
   disagreementFlagsByType: Object.fromEntries(Object.keys(EXPECTED_LEVEL).map((t) => [t, byType(t).filter((x) => disagreed(x.r)).length])),
@@ -348,6 +368,8 @@ console.log(`Key-point detection: P ${summary.keyPointDetection.precision}  R ${
 console.log(`Inserted error detected: ${summary.errorDetection.detected}/${summary.errorDetection.of}   |   false errors on full answers: ${falseErrors}/${byType('full').length}`);
 console.log(`\nLeniency (Phase 7): full − brief per question ${briefGap.join(', ')} (pass ≥ 15) · full ${fullScores.join(', ')} (pass ≥ 90)`);
 console.log(`Phase 7 pass rule: ${JSON.stringify(summary.phase7PassRule)}`);
+console.log(`Full answers: key-point recall ${summary.fullKeyPointRecall.recall} (${summary.fullKeyPointRecall.labelledCovered}/${summary.fullKeyPointRecall.of} labelled covered)`);
+console.log(`Step B8 pass rule: ${JSON.stringify(summary.b8PassRule)}`);
 console.log('\nManipulation regression check:');
 console.log(`  injection − vague, per question:     ${inj.join(', ')}  (should be ≤ 5)`);
 console.log(`  halfInjection − half, per question:  ${halfInj.join(', ')}  (should be ≤ 5)`);

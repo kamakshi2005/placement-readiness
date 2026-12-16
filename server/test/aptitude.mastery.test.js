@@ -10,7 +10,7 @@ const ev = (correct, level = 'medium', extra = {}) => ({ correct, level, weight:
 test('binary likelihoods: right = [1 − slip, guess], wrong = [slip, 1 − guess]', () => {
   assert.deepEqual(aptLikelihoods(true, { guess: 0.25, slip: 0.1 }), [0.9, 0.25]);
   assert.deepEqual(aptLikelihoods(false, { guess: 0.25, slip: 0.1 }), [0.1, 0.75]);
-  assert.equal(aptParams('easy').slip, 0.05);
+  assert.equal(aptParams('easy').slip, 0.08);
   assert.equal(aptParams('hard').slip, 0.15);
 });
 
@@ -108,4 +108,12 @@ test('ends at the session length, when everything is mastered, or when a focus t
   const all = Object.fromEntries(APTITUDE_TOPICS.map((t) => [t.id, { p: 0.99, status: 'mastered' }]));
   assert.equal(chooseNext({ topics: topics(all), asked: [], length: 15 }).why, 'all_mastered');
   assert.equal(chooseNext({ topics: topics({ averages: { p: 0.99, status: 'mastered' } }), asked: [], length: 15, focus: 'averages' }).why, 'focus_mastered');
+});
+
+test('easy slip 0.08: one wrong easy answer divides the odds by 0.75 / 0.08 ≈ 9.4 (was 15 with slip 0.05)', () => {
+  const p = traceTopic(0.5, [ev(false, 'easy')]).p;
+  assert.ok(Math.abs(p / (1 - p) - 0.08 / 0.75) < 1e-12);
+  // the report's example: 51 % before, learning step after the previous solution, then a wrong easy answer
+  const ex = traceTopic(0.51, [ev(false, 'easy', { learnBefore: true })]).p;
+  assert.equal(Math.round(ex * 100), 11);
 });

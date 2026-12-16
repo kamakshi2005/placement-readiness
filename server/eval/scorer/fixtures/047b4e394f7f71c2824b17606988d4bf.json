@@ -1,0 +1,271 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Accurately explains the technical packaging of a Docker container.",
+     "Correctly contrasts containers with traditional virtual machines regarding OS kernel sharing.",
+     "Very clear and well-structured writing style."
+    ],
+    "improvements": [
+     "Mention how containers ensure environment consistency to solve the 'it works on my machine' problem.",
+     "Include the benefit of portability across different servers."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:46:25.042Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Accurately explains what a container package contains",
+     "Clear distinction from traditional virtual machines regarding kernel sharing",
+     "Well-structured and easy to read"
+    ],
+    "improvements": [
+     "Mention how containers ensure consistency across different environments to address the primary function fully"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:50:49.600Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Accurately explains the package contents and lightweight nature",
+     "Clear distinction between containers and traditional virtual machines regarding the OS kernel"
+    ],
+    "improvements": [
+     "Include the primary function of ensuring consistency across different environments"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:50:55.461Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 4,
+    "strengths": [
+     "Accurately describes the package contents and lightweight nature",
+     "Clear explanation of the architectural difference compared to virtual machines",
+     "Well-structured and easy to read"
+    ],
+    "improvements": [
+     "Mention environment consistency and solving the 'it works on my machine' issue"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:51:20.907Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurate technical definition of a container.",
+     "Correct comparison with virtual machines.",
+     "Clear and concise language."
+    ],
+    "improvements": [
+     "Explicitly mention the primary function of ensuring environment consistency.",
+     "Explain the 'it works on my machine' problem that containers solve.",
+     "Connect the technical architecture to the benefit of portability across environments."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:51:30.979Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "Docker container is essentially a lightweight executable package which bundles the application code along with all system dependencies and libraries required for execution."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Unlike traditional virtual machines which require their own full guest operating system, Docker containers directly share the underlying host operating system kernel."
+      ]
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurate technical explanation of container architecture.",
+     "Clear distinction between containers and virtual machines.",
+     "Concise and well-structured response."
+    ],
+    "improvements": [
+     "Explicitly mention the role of containers in ensuring environment consistency.",
+     "Explain the 'it works on my machine' problem that containers solve.",
+     "Connect the technical architecture to the benefit of portability across development and production."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:51:31.943Z"
+  }
+ ]
+}

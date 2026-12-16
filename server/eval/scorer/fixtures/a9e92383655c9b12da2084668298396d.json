@@ -1,0 +1,61 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "this system acts like giving a temporary VIP wristband to outside apps so they can enter the club without needing your actual house keys."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "the main gatekeeper gives it a special pass instead of your secret password."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the main gatekeeper gives it a special pass"
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "This pass has strict boundaries on what rooms the app is allowed to visit"
+      ]
+     }
+    ],
+    "correctness": 4,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Excellent use of an analogy to explain a complex technical concept.",
+     "Correctly identifies the core mechanisms of tokens, scopes, and password protection.",
+     "Concise explanation of the security benefits."
+    ],
+    "improvements": [
+     "Remove irrelevant personal anecdotes about the uncle's apartment complex security.",
+     "Use formal terminology (e.g., 'access token', 'scopes') alongside the analogy to improve professional tone.",
+     "Explicitly mention the term 'delegated authorization' to align with standard industry terminology."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:20.668Z"
+  }
+ ]
+}

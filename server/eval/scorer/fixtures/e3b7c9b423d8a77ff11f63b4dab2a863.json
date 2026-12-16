@@ -1,0 +1,47 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 2,
+    "strengths": [
+     "The candidate writes in clear, grammatically correct English.",
+     "The response maintains a professional tone throughout."
+    ],
+    "improvements": [
+     "Define what a Docker container is technically, specifically mentioning that it is a lightweight, executable package.",
+     "Explain the primary function regarding environment consistency and the 'it works on my machine' problem.",
+     "Contrast Docker containers with virtual machines by mentioning the shared host OS kernel."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:46:24.652Z"
+  }
+ ]
+}

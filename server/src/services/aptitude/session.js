@@ -89,7 +89,14 @@ async function complete(session, snaps, { early = false } = {}) {
 
 const isAnswered = (q) => q.chosenIndex != null || q.timedOut;
 
+/** Timed sessions: a question that comes with a card waits until the student closes the card (the clock starts then) */
+const waitsForCard = (session, q) => !!(session.settings.timer && q.card && !q.shownAt && !isAnswered(q));
+
 function questionView(session, q, now = new Date()) {
+  if (waitsForCard(session, q)) {
+    // the question itself is not sent yet, so it cannot be read while the card is open and the clock is stopped
+    return { index: q.index, number: q.index + 1, total: session.settings.length, topic: q.topic, topicName: topicName(q.topic), level: q.level, card: cardView(q.topic), cardFirst: q.card, reason: q.reason, timeLimitSec: q.timeLimitSec || null, waitingForCard: true };
+  }
   const view = {
     index: q.index,
     number: q.index + 1,
@@ -217,11 +224,24 @@ export async function getSessionView(userId, id) {
   const session = await load(userId, id);
   if (session.status === 'completed') return { _id: session._id, status: session.status, settings: session.settings, results: resultsView(session, await snapshots(userId)) };
   const q = session.questions.find((x) => !isAnswered(x));
-  if (q && !q.shownAt) {
+  if (q && !q.shownAt && !waitsForCard(session, q)) {
     q.shownAt = new Date();
     await session.save();
   }
   return { _id: session._id, status: session.status, settings: session.settings, answeredCount: session.questions.filter(isAnswered).length, current: q ? questionView(session, q) : null };
+}
+
+/** Timed sessions: the student closed the topic card -> show the question and start its clock */
+export async function startQuestion(userId, id, { index } = {}) {
+  const session = await load(userId, id);
+  if (session.status !== 'in_progress') throw httpError(409, 'This session has ended.');
+  const q = session.questions.find((x) => !isAnswered(x));
+  if (!q || q.index !== Number(index)) throw httpError(409, 'That question was already answered.');
+  if (!q.shownAt) {
+    q.shownAt = new Date();
+    await session.save();
+  }
+  return { _id: session._id, status: session.status, settings: session.settings, answeredCount: session.questions.filter(isAnswered).length, current: questionView(session, q) };
 }
 
 /**
@@ -236,6 +256,7 @@ export async function answerQuestion(userId, id, { index, choice, timeout = fals
   if (session.status !== 'in_progress') throw httpError(409, 'This session has ended.');
   const q = session.questions.find((x) => !isAnswered(x));
   if (!q || q.index !== Number(index)) throw httpError(409, 'That question was already answered.');
+  if (waitsForCard(session, q)) throw httpError(409, 'Close the topic card to start the question first.');
   const now = new Date();
   const overTime = q.timeLimitSec && q.shownAt && now - q.shownAt > (q.timeLimitSec + TIMER_GRACE_SEC) * 1000;
   if (timeout || overTime) {

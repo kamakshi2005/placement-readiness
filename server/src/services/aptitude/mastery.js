@@ -1,7 +1,7 @@
 // Phase 7 (C2/D3): aptitude mastery = the same BKT engine with aptitude's own parameters (config/domains.js).
 // Evidence is binary (right / wrong, checked in code): L = [1 − slip, guess] for a right answer, [slip, 1 − guess]
 // for a wrong one. Reliability 1.0, no cap (config/reliability.js): one answer moves the odds by at most
-// ×3.8 (right, easy) or ÷7.5 (wrong, medium). After every answer the worked solution is shown, so the practice
+// ×3.7 (right, easy) or ÷9.4 (wrong, easy; ÷7.5 medium). After every answer the worked solution is shown, so the practice
 // learning step applies before the next answer on the same topic (learnBefore). Timed-out answers count as wrong
 // at half weight (the existing rule for skipped answers). Pure functions, unit-tested.
 import { bayesUpdate, learnStep, seededRandom, percentile } from '../mastery/bkt.js';

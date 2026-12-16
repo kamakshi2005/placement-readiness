@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written interview answer. Work through these questions.\n\n1. For each key point: does the answer express this idea? Answer \"covered\" (yes, clearly and correctly),\n   \"partial\" (only in part, vaguely or imprecisely) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. Is ",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "partial",
+      "evidence": [
+       "acts like giving a temporary VIP wristband to outside apps"
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "without needing your actual house keys",
+       "instead of your secret password"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the main gatekeeper gives it a special pass"
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "This pass has strict boundaries on what rooms the app is allowed to visit"
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "my uncle actually built a very similar security gate for his apartment complex using face scanners and smart locks",
+      "explanation": "This is completely irrelevant anecdotal filler about physical security hardware rather than software authorization frameworks like OAuth 2.0."
+     }
+    ],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 2,
+    "strengths": [
+     "Used an intuitive and creative analogy to explain delegated access and password protection.",
+     "Correctly identified access tokens and scope limitations using the analogy."
+    ],
+    "improvements": [
+     "Avoid irrelevant personal anecdotes and stick to technical concepts.",
+     "Use correct technical terminology (e.g., access tokens, identity provider) instead of relying solely on metaphors."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:50:39.203Z"
+  }
+ ]
+}

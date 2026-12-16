@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [
+     {
+      "quote": "OAuth 2.0 operates strictly over the UDP transport protocol",
+      "explanation": "OAuth 2.0 is an application-layer framework that relies on HTTP/HTTPS (TCP), not UDP."
+     }
+    ],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 serves as a delegated authorization framework"
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the user authenticates with an identity provider, which issues an access token to the requesting app."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "allows third-party applications to safely access user resources without needing private login passwords."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "covered",
+      "evidence": [
+       "access levels are carefully restricted using defined permissions called scopes, so the application only gets necessary permissions"
+      ]
+     }
+    ],
+    "correctness": 2,
+    "depth": 3,
+    "clarity": 3,
+    "strengths": [
+     "Accurately identifies the core purpose of delegated authorization.",
+     "Correctly explains the role of access tokens and scopes.",
+     "Concise and well-structured explanation."
+    ],
+    "improvements": [
+     "Remove the incorrect claim regarding the transport protocol (UDP).",
+     "Clarify that OAuth 2.0 operates over standard HTTP/HTTPS protocols."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:46:31.145Z"
+  }
+ ]
+}

@@ -97,6 +97,7 @@ test('a full session: two wrong in a row re-teaches with the simpler card; finis
 test('timer: an answer after the limit counts as timed out (wrong, half weight); timeout without a choice works', async () => {
   const { c } = await student(app);
   const s = await c.post('/api/aptitude/sessions').send({ length: 5, timer: true });
+  await c.post(`/api/aptitude/sessions/${s.body._id}/start`).send({ index: 0 }); // close the topic card
   const v = (await c.get(`/api/aptitude/sessions/${s.body._id}`)).body.current;
   assert.ok([60, 90, 120].includes(v.timeLimitSec));
   await AptitudeSession.updateOne({ _id: s.body._id }, { $set: { 'questions.0.shownAt': new Date(Date.now() - (v.timeLimitSec + 30) * 1000) } });
@@ -171,4 +172,33 @@ test('readiness before / after on the results page starts from the existing apti
   await c.post(`/api/aptitude/sessions/${second.body._id}/end`);
   const r2 = (await c.get(`/api/aptitude/sessions/${second.body._id}`)).body.results;
   assert.ok(Math.abs(r2.readinessBefore.value - after1) < 1e-9, 'the second session starts where the first ended');
+});
+
+test('timer: the clock does not run while the topic card is shown; the question is sent only after the card is closed', async () => {
+  const { c } = await student(app);
+  const s = await c.post('/api/aptitude/sessions').send({ length: 5, timer: true });
+  const id = s.body._id;
+  const v = (await c.get(`/api/aptitude/sessions/${id}`)).body.current;
+  assert.equal(v.cardFirst, 'card');
+  assert.equal(v.waitingForCard, true);
+  assert.equal('stem' in v || 'options' in v, false, 'question hidden while the card is open');
+  assert.equal((await AptitudeSession.findById(id).lean()).questions[0].shownAt, undefined, 'clock not started');
+  assert.equal((await c.post(`/api/aptitude/sessions/${id}/answer`).send({ index: 0, choice: 0 })).status, 409, 'cannot answer before starting');
+  // reading the card for a long time costs nothing: pretend the session was created 10 minutes ago
+  await AptitudeSession.updateOne({ _id: id }, { $set: { createdAt: new Date(Date.now() - 600000) } });
+  const started = (await c.post(`/api/aptitude/sessions/${id}/start`).send({ index: 0 })).body.current;
+  assert.ok(started.stem && started.options.length === 4);
+  assert.equal(started.secondsLeft, started.timeLimitSec, 'full time after closing the card');
+  const a = await c.post(`/api/aptitude/sessions/${id}/answer`).send({ index: 0, choice: await right(id, 0) });
+  assert.equal(a.body.timedOut, false);
+  assert.equal(a.body.correct, true);
+  // the next question on the same topic has no card: shown (and timed) at once
+  const next = (await c.get(`/api/aptitude/sessions/${id}`)).body.current;
+  assert.equal(next.cardFirst, null);
+  assert.ok(next.stem && !next.waitingForCard);
+  // untimed sessions show the question next to the card straight away
+  const { c: c2 } = await student(app);
+  const u = await c2.post('/api/aptitude/sessions').send({ length: 5 });
+  const uv = (await c2.get(`/api/aptitude/sessions/${u.body._id}`)).body.current;
+  assert.ok(uv.stem && !uv.waitingForCard);
 });

@@ -5,7 +5,7 @@ import { asyncHandler } from '../utils/asyncHandler.js';
 import { APTITUDE_TOPICS } from '../config/domains.js';
 import { cardView } from '../services/aptitude/cards.js';
 import { DEMO, takeDemoAnswer } from '../services/demo.js';
-import { startSession, getSessionView, answerQuestion, endSession, listSessions, summaryView, LENGTHS, TIME_LIMIT } from '../services/aptitude/session.js';
+import { startSession, getSessionView, startQuestion, answerQuestion, endSession, listSessions, summaryView, LENGTHS, TIME_LIMIT } from '../services/aptitude/session.js';
 import AptitudeSession from '../models/AptitudeSession.js';
 
 const router = Router();
@@ -45,6 +45,7 @@ router.post('/sessions', send(async (req, res) => {
   return { _id: s._id };
 }));
 router.get('/sessions/:id', send(async (req) => getSessionView(req.user._id, req.params.id)));
+router.post('/sessions/:id/start', send(async (req) => startQuestion(req.user._id, req.params.id, req.body || {})));
 router.post('/sessions/:id/answer', demoLimit, send(async (req) => answerQuestion(req.user._id, req.params.id, req.body || {})));
 router.post('/sessions/:id/end', send(async (req) => {
   const s = await endSession(req.user._id, req.params.id);

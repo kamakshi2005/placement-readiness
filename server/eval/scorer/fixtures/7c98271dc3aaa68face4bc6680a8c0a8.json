@@ -1,0 +1,305 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the flow relies on a central identity provider that authenticates the user and subsequently issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately defines the core purpose as delegated authorization.",
+     "Correctly identifies the role of the identity provider and access tokens."
+    ],
+    "improvements": [
+     "Mention that OAuth prevents the sharing of user passwords with third-party applications.",
+     "Explain the concept of scopes for limiting access permissions."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:49:44.576Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "In modern web development, OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "subsequently issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 2,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately identifies OAuth as a delegated authorization framework.",
+     "Clear and professional explanation of the token issuance process.",
+     "Well-structured and easy to read."
+    ],
+    "improvements": [
+     "Mention that third-party applications gain access without exposing user credentials.",
+     "Explain the concept of scopes and how they restrict access levels."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:51:34.247Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the flow relies on a central identity provider that authenticates the user and subsequently issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Clear and accurate definition of delegated authorization.",
+     "Correct identification of the role of the identity provider.",
+     "Professional and concise language."
+    ],
+    "improvements": [
+     "Explain the security benefit regarding not sharing user passwords.",
+     "Mention the concept of scopes to define granular access permissions.",
+     "Provide a concrete example of a real-world use case."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:51:57.252Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "In modern web development, OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "subsequently issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 2,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately identifies OAuth 2.0 as a delegated authorization framework.",
+     "Correctly mentions the role of access tokens issued by an identity provider.",
+     "Very clear and professional writing style."
+    ],
+    "improvements": [
+     "Mention that OAuth prevents exposing user credentials to third-party applications.",
+     "Explain the concept of scopes and how they restrict access levels."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:52:02.745Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "the flow relies on a central identity provider that authenticates the user and subsequently issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 4,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurate definition of the framework's primary role.",
+     "Clear explanation of the token issuance flow.",
+     "Professional and concise terminology."
+    ],
+    "improvements": [
+     "Mention that the framework prevents the need to share user passwords.",
+     "Explain the concept of scopes for restricting access levels.",
+     "Provide a practical example of the framework in use."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:52:04.514Z"
+  },
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "OAuth 2.0 is primarily implemented as a delegated authorization framework."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "issues access tokens to the requesting application."
+      ]
+     },
+     {
+      "id": "k4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "errors": [],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 4,
+    "strengths": [
+     "Accurately identifies OAuth 2.0 as a delegated authorization framework",
+     "Clear and professional technical phrasing",
+     "Correctly mentions the role of identity providers and access tokens"
+    ],
+    "improvements": [
+     "Mention that third-party applications gain access without exposing user credentials",
+     "Explain the concept of scopes for restricting permissions"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:52:22.031Z"
+  }
+ ]
+}

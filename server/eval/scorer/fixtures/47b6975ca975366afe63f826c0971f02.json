@@ -1,0 +1,59 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second examiner. You have not seen any other examiner's marks.\nFirst look for factually incorrect statements in the candidate's answer, then check coverage, then rate it.\n\nerrors: each incorrect statement, quoted from the answer, with a one-line explanation of why it is wrong.\n",
+ "responses": [
+  {
+   "data": {
+    "errors": [
+     {
+      "quote": "we just connected random wires until the motor spun",
+      "explanation": "Describing a trial-and-error approach to electronics with 'random wires' suggests a lack of professional technical methodology."
+     }
+    ],
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "covered",
+      "evidence": [
+       "I hunt for the absolute barebone essentials required to make the machine run right now, ignoring extra fancy features."
+      ]
+     },
+     {
+      "id": "k2",
+      "label": "covered",
+      "evidence": [
+       "I quickly skim through the official guidebook to whip up a messy first-draft model that just barely functions."
+      ]
+     },
+     {
+      "id": "k3",
+      "label": "covered",
+      "evidence": [
+       "Whenever my code refuses to cooperate, I immediately knock on the doors of online forums or ask my seniors for a quick rescue."
+      ]
+     }
+    ],
+    "correctness": 3,
+    "depth": 2,
+    "clarity": 3,
+    "strengths": [
+     "Clear articulation of a pragmatic strategy for tight deadlines.",
+     "Demonstrates proactive use of resources when blocked.",
+     "Provides a concrete personal example of working under pressure."
+    ],
+    "improvements": [
+     "Refine the personal example to focus on professional engineering practices rather than 'random' trial-and-error.",
+     "Avoid overly casual language like 'swallow the whole ocean' or 'knock on the doors' to maintain a professional tone.",
+     "Elaborate on the post-deadline phase, such as how you ensure the 'messy' prototype is refactored into production-quality code."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:47:36.757Z"
+  }
+ ]
+}

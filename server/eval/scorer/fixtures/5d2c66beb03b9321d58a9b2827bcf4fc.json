@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an interview examiner. Score the candidate's answer against the reference.\n\nFor EACH key point decide:\n- \"covered\": the answer states it clearly and correctly\n- \"partial\": the answer touches on it, but vaguely, incompletely or with imprecise wording\n- \"missing\": the answer does not address i",
+ "responses": [
+  {
+   "data": {
+    "keyPoints": [
+     {
+      "id": "k1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "k3",
+      "label": "partial",
+      "evidence": [
+       "It helps team members write cleaner code and follow proper coding standards across the entire project."
+      ]
+     }
+    ],
+    "errors": [
+     {
+      "quote": "Using TypeScript guarantees high performance",
+      "explanation": "TypeScript is a development-time tool and does not guarantee runtime performance improvements; it is transpiled to JavaScript."
+     }
+    ],
+    "correctness": 1,
+    "depth": 0,
+    "clarity": 3,
+    "strengths": [
+     "Clear and professional tone",
+     "Understands the general value of TypeScript in enterprise environments"
+    ],
+    "improvements": [
+     "Explain the technical mechanism of static type checking versus dynamic typing",
+     "Describe how catching errors at compile time prevents runtime crashes",
+     "Discuss specific developer tooling benefits like IDE autocomplete and refactoring support"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite",
+    "fallbackFrom": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-16T14:48:25.584Z"
+  }
+ ]
+}

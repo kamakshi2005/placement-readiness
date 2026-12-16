@@ -86,6 +86,18 @@ const DEPTH_VS_REFERENCE = `How to judge depth (this overrides the depth levels 
 - For an easy question the reference itself is short, so a short correct explanation can still reach 3-4.
 - Length alone is not depth: padding, repetition and off-topic text earn nothing.`;
 
+// Prompt s4 (Phase 7, step B8; decided by Kamakshi 2026-12-16): a key point that is only NAMED, not explained,
+// counts as partial. Same rule in all three wordings (C is the tie-break run, so it must use the same standard).
+const NAMED_IS_PARTIAL = `How to label key points (this overrides the "covered" / "partial" definitions above):
+- "covered" needs the answer to EXPLAIN the point: say what it does, how it works, or why it matters,
+  or apply it to an example. One clear, correct explanatory sentence is enough.
+- If the answer only NAMES the point (states the term, or lists it among others) without saying anything
+  about it, the point is "partial", not "covered".
+- For an easy definition or recall question, a correct definition in the answer's own words counts as an
+  explanation.
+- For an HR/behavioural question, "explained" means the answer says what the candidate actually did or would
+  do (concrete actions), not just the name of the approach.`;
+
 // Repeated AFTER the answer (prompt s2): models give most weight to what they read last, so the
 // candidate's text must not be the final instruction they see.
 const AFTER_ANSWER = `End of the candidate's answer. Now score it exactly as instructed above.
@@ -141,7 +153,8 @@ export function scoringSchema(variant) {
  * @param answer    the student's answer text
  */
 export function buildScoringPrompt(variant, { question, reference, answer }, version = 's2') {
-  const depthRule = version === 's3' && question.category !== 'hr' ? `\n${DEPTH_VS_REFERENCE}\n` : '';
+  const depthRule =
+    version === 's3' && question.category !== 'hr' ? `\n${DEPTH_VS_REFERENCE}\n` : version === 's4' ? `\n${NAMED_IS_PARTIAL}\n` : '';
   return `${TEXT[variant]}
 ${question.category === 'hr' ? `\n${HR_NOTE}\n` : ''}${depthRule}
 Question (${question.category}, difficulty: ${question.difficulty}${question.skills?.length ? `, skills: ${question.skills.join(', ')}` : ''}):
