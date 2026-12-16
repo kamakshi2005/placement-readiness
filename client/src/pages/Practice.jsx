@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import StartInterview from '../components/StartInterview.jsx';
-import { Button, Card, Notice, PageHeader, Pill } from '../components/ui/index.jsx';
+import StartAptitude from '../components/StartAptitude.jsx';
+import { Button, Card, Notice, PageHeader } from '../components/ui/index.jsx';
 
-// Phase 7 (C5): one place to start practising. Aptitude arrives with Part D; Technical = the start box that also
-// stays on the analysis page.
+// Phase 7 (C5/D3): one place to start practising: Aptitude (no AI, instant) and Technical (the start box that also
+// stays on the analysis page).
 export default function Practice() {
   const { user } = useAuth();
   const [analyses, setAnalyses] = useState(null);
@@ -40,17 +41,17 @@ export default function Practice() {
         </Notice>
       )}
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card id="aptitude" className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
+        <div id="aptitude" className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-2">
             <h2 className="text-2xl">Aptitude</h2>
-            <Pill tone="outline">Coming soon</Pill>
-          </div>
-          <p className="text-sm text-ash">
-            Eight quantitative topics (percentages, profit and loss, ratios, averages, number system, interest, time and work, speed and
-            distance). Each topic starts with a short, simple explanation, and every answer shows the worked solution. Opens in the next
-            update.
-          </p>
-        </Card>
+            <p className="text-sm text-ash">
+              Eight quantitative topics (percentages, profit and loss, ratios, averages, number system, interest, time and work, speed and
+              distance). Each topic starts with a short, simple explanation, and every answer shows the worked solution. Answers are
+              checked exactly, so your estimates firm up quickly.
+            </p>
+          </Card>
+          <StartAptitude />
+        </div>
 
         <div id="technical" className="flex flex-col gap-3">
           <Card className="flex flex-col gap-2">

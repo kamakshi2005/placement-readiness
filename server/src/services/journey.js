@@ -15,14 +15,16 @@ import { drawParamSets, traceWithDraw, percentile } from './mastery/bkt.js';
 import { PRIORS, RANGE, MASTERED_AT } from '../config/mastery.js';
 import { ADAPTIVE } from '../config/adaptive.js';
 import { APTITUDE_TOPICS, APTITUDE_ENABLED, aptitudeKey } from '../config/domains.js';
+import { drawAptitudeParams, traceWithAptDraw } from './aptitude/mastery.js';
 
 export const WIN_DAYS = 14;
 export const WIN_UP = 0.15;
 export const CAPTION = "Based on Aptitude and Technical; your resume sets Technical's starting point.";
 
-// How each domain re-traces a skill under one parameter draw (aptitude is registered in Part D)
+// How each domain re-traces a skill under one parameter draw (shared across the round's skills)
 const MODELS = {
   technical: { draws: (seed) => drawParamSets(seed), trace: (prior, evidence, d) => traceWithDraw(prior, evidence, d) },
+  aptitude: { draws: (seed) => drawAptitudeParams(seed), trace: (prior, evidence, d) => traceWithAptDraw(prior, evidence, d) },
 };
 export function registerDomainModel(domain, model) {
   MODELS[domain] = model;

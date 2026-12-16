@@ -30,7 +30,8 @@
     "demo:build": "node scripts/buildDemoSeed.js",
     "seed:demo": "node scripts/seedDemo.js",
     "migrate:phase7": "node scripts/migratePhase7.js",
-    "test:coverage": "node --test --experimental-test-coverage test/"
+    "test:coverage": "node --test --experimental-test-coverage test/",
+    "content:approve": "node scripts/approveContent.js"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

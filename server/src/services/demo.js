@@ -19,10 +19,12 @@ import Answer from '../models/Answer.js';
 import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import SkillMastery from '../models/SkillMastery.js';
 import DemoUsage from '../models/DemoUsage.js';
+import { seedDemoAptitude } from './aptitude/demoAptitude.js';
 import { deleteUserData } from './userData.js';
 import { dayKey } from './aiQuota.js';
 
-export const DEMO = { ttlHours: 24, answersPerDay: 10, accountsPerIpPerDay: 5 };
+// aptitude answers cost no AI calls: their limit is only an abuse guard
+export const DEMO = { ttlHours: 24, answersPerDay: 10, aptitudeAnswersPerDay: 100, accountsPerIpPerDay: 5 };
 
 const SEED_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'demo', 'seed.json');
 const { EJSON } = mongoose.mongo.BSON;
@@ -78,6 +80,7 @@ export async function createDemoUser() {
     demoExpiresAt: new Date(Date.now() + DEMO.ttlHours * 3600_000),
   });
   await copySeedTo(user._id);
+  await seedDemoAptitude(user._id); // Phase 7: sample aptitude progress (no AI)
   return user;
 }
 
@@ -92,13 +95,14 @@ export async function cleanupDemoUsers(now = new Date()) {
  * Count one demo answer for this visitor IP; false when today's limit is used up.
  * (Counted per IP, not per account: a new demo account must not reset the limit.)
  */
-export async function takeDemoAnswer(ip) {
+export async function takeDemoAnswer(ip, kind = 'interview') {
   // the IP is not stored as such: a keyed hash is enough to count per visitor
   const ipHash = crypto.createHmac('sha256', process.env.JWT_SECRET || 'demo').update(String(ip)).digest('hex').slice(0, 24);
   const key = `${dayKey()}|${ipHash}`;
-  const doc = await DemoUsage.findOneAndUpdate({ key }, { $inc: { answers: 1 }, $setOnInsert: { day: dayKey() } }, { upsert: true, new: true });
-  if (doc.answers > DEMO.answersPerDay) {
-    await DemoUsage.updateOne({ key }, { $inc: { answers: -1 } });
+  const [field, limit] = kind === 'aptitude' ? ['aptitudeAnswers', DEMO.aptitudeAnswersPerDay] : ['answers', DEMO.answersPerDay];
+  const doc = await DemoUsage.findOneAndUpdate({ key }, { $inc: { [field]: 1 }, $setOnInsert: { day: dayKey() } }, { upsert: true, new: true });
+  if (doc[field] > limit) {
+    await DemoUsage.updateOne({ key }, { $inc: { [field]: -1 } });
     return false;
   }
   return true;

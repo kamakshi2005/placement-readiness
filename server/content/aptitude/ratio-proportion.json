@@ -1,0 +1,38 @@
+{
+  "id": "ratio-proportion",
+  "title": "Ratio & Proportion",
+  "formulas": [
+    {
+      "text": "To share a total in the ratio a : b, the first part = total × a ÷ (a + b)",
+      "fn": "shareOf"
+    }
+  ],
+  "simple": "A ratio says how many parts each one gets. In 2 : 3 there are 2 + 3 = 5 parts in all. Find how much one part is worth, then multiply.",
+  "worked": {
+    "question": "Riya and Aman share ₹1,200 in the ratio 2 : 3. How much does Riya get?",
+    "steps": [
+      "Total parts = 2 + 3 = 5.",
+      "One part = 1200 ÷ 5 = ₹240.",
+      "Riya has 2 parts: 2 × 240 = 480.",
+      "Riya gets ₹480."
+    ],
+    "answer": "₹480",
+    "check": {
+      "fn": "shareOf",
+      "args": [
+        1200,
+        2,
+        3
+      ],
+      "expected": 480
+    }
+  },
+  "traps": [
+    "Divide by the TOTAL number of parts (a + b), not by one side of the ratio.",
+    "If the same amount is added to both numbers, the ratio changes: work with the actual numbers, not the ratio."
+  ],
+  "simpler": "Think of the money as 5 equal envelopes. Each envelope holds 1200 ÷ 5 = ₹240. Riya takes 2 envelopes: ₹480.",
+  "review": {
+    "status": "needs_review"
+  }
+}

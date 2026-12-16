@@ -70,13 +70,29 @@ test('recent wins: up ≥ 15 points or mastered within 14 days; older evidence i
 
 test('buildJourney: aptitude "coming soon" until Part D, readiness = Technical only, HR not yet', () => {
   const analysis = { _id: 'a1', matchScore: 66, results: [{ jdSkill: 'SQL', canonical: 'sql', importance: 'required', status: 'missing' }] };
-  const j = buildJourney({ userId: 'u', analysis, snapshots: [{ skill: 'sql', name: 'SQL', domain: 'technical', prior: 0.15, p: 0.55, answers: 1, status: 'developing', evidence: [ev(85, new Date(), { pBefore: 0.15, pAfter: 0.55 })] }] });
+  const j = buildJourney({ userId: 'u', analysis, aptitudeEnabled: false, snapshots: [{ skill: 'sql', name: 'SQL', domain: 'technical', prior: 0.15, p: 0.55, answers: 1, status: 'developing', evidence: [ev(85, new Date(), { pBefore: 0.15, pAfter: 0.55 })] }] });
   assert.deepEqual(j.rounds.map((r) => [r.id, r.status]), [['resume', 'done'], ['aptitude', 'coming_soon'], ['technical', 'in_progress'], ['hr', 'not_yet']]);
   assert.deepEqual(j.readiness.counted, ['technical']);
   assert.equal(j.readiness.notCounted, "HR isn't attempted yet, so it isn't counted. Aptitude opens in the next update.");
   assert.equal(j.readiness.caption, "Based on Aptitude and Technical; your resume sets Technical's starting point.");
   assert.ok(!('evidence' in j.technical[0]) && !('perDraw' in j.rounds[2].summary)); // no raw logs in the payload
   assert.match(j.nextStep.text, /practise SQL; it's your lowest at 55%/);
+});
+
+test('buildJourney with aptitude open (Part D): aptitude round counted, shared-draw range, readiness = mean of both', () => {
+  const analysis = { _id: 'a1', results: [{ jdSkill: 'SQL', canonical: 'sql', importance: 'required', status: 'missing' }] };
+  const apt = { skill: 'aptitude:percentages', name: 'Percentages', domain: 'aptitude', prior: 0.2, p: 0.47, answers: 1, status: 'developing', evidence: [{ correct: true, level: 'medium', weight: 1, pBefore: 0.2, pAfter: 0.47, at: new Date() }] };
+  const tech = { skill: 'sql', name: 'SQL', domain: 'technical', prior: 0.15, p: 0.55, answers: 1, status: 'developing', evidence: [ev(85, new Date(), { pBefore: 0.15, pAfter: 0.55 })] };
+  const j = buildJourney({ userId: 'u', analysis, aptitudeEnabled: true, snapshots: [tech, apt] });
+  const a = j.rounds.find((r) => r.id === 'aptitude');
+  assert.equal(a.status, 'in_progress');
+  assert.equal(a.summary.practised, 1);
+  assert.equal(a.summary.total, 8);
+  assert.ok(Math.abs(a.summary.value - (0.47 + 7 * 0.2) / 8) < 1e-9, 'unpractised topics count at the prior');
+  assert.ok(a.summary.range.low < a.summary.value && a.summary.value < a.summary.range.high);
+  assert.deepEqual(j.readiness.counted, ['aptitude', 'technical']);
+  assert.ok(Math.abs(j.readiness.value - (a.summary.value + 0.55) / 2) < 1e-9);
+  assert.equal(j.readiness.notCounted, "HR isn't attempted yet, so it isn't counted.");
 });
 
 test('next step: no analysis -> resume; nothing practised -> start technical; confirming first', () => {

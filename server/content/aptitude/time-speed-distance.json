@@ -1,0 +1,45 @@
+{
+  "id": "time-speed-distance",
+  "title": "Time, Speed & Distance",
+  "formulas": [
+    {
+      "text": "Distance = speed × time, so time = distance ÷ speed",
+      "fn": "timeTaken"
+    },
+    {
+      "text": "km/h to m/s: multiply by 5/18",
+      "fn": "kmphToMps"
+    },
+    {
+      "text": "Same distance there at x and back at y: average speed = 2xy ÷ (x + y)",
+      "fn": "averageSpeedTwoWays"
+    }
+  ],
+  "simple": "Speed tells you how far you go in one unit of time. Keep the units the same everywhere: km with hours, metres with seconds.",
+  "worked": {
+    "question": "A cyclist rides to a town at 12 km/h and back at 18 km/h. What is the average speed for the whole trip?",
+    "steps": [
+      "The distance is the same both ways, so use 2xy ÷ (x + y).",
+      "2 × 12 × 18 = 432 and 12 + 18 = 30.",
+      "432 ÷ 30 = 14.4.",
+      "The average speed is 14.4 km/h."
+    ],
+    "answer": "14.4 km/h",
+    "check": {
+      "fn": "averageSpeedTwoWays",
+      "args": [
+        12,
+        18
+      ],
+      "expected": 14.4
+    }
+  },
+  "traps": [
+    "Average speed is NOT (x + y) ÷ 2 when the distances are equal: you spend longer at the slower speed.",
+    "A train crossing a platform travels its own length PLUS the platform length."
+  ],
+  "simpler": "Pick an easy distance, say 36 km. Going takes 36 ÷ 12 = 3 hours, coming back 36 ÷ 18 = 2 hours. 72 km in 5 hours = 14.4 km/h.",
+  "review": {
+    "status": "needs_review"
+  }
+}

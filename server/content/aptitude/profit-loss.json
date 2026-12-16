@@ -1,0 +1,49 @@
+{
+  "id": "profit-loss",
+  "title": "Profit & Loss",
+  "formulas": [
+    {
+      "text": "Profit % = (selling price − cost price) ÷ cost price × 100",
+      "fn": "profitPercent"
+    },
+    {
+      "text": "Selling price = cost price × (1 + profit % ÷ 100)",
+      "fn": "sellingPrice"
+    },
+    {
+      "text": "Cost price = selling price ÷ (1 + profit % ÷ 100)",
+      "fn": "costFromSelling"
+    },
+    {
+      "text": "Price after a discount = marked price × (1 − discount % ÷ 100)",
+      "fn": "priceAfterDiscount"
+    }
+  ],
+  "simple": "The cost price is what the shopkeeper paid; the selling price is what the customer pays. Profit or loss is the difference, and the percentage is always worked out on the cost price.",
+  "worked": {
+    "question": "A shopkeeper buys a lamp for ₹600 and sells it for ₹750. What is the profit percentage?",
+    "steps": [
+      "Profit = 750 − 600 = ₹150.",
+      "Profit % = 150 ÷ 600 × 100.",
+      "150 ÷ 600 = 0.25, and 0.25 × 100 = 25.",
+      "The profit is 25 %."
+    ],
+    "answer": "25 %",
+    "check": {
+      "fn": "profitPercent",
+      "args": [
+        600,
+        750
+      ],
+      "expected": 25
+    }
+  },
+  "traps": [
+    "Profit % is on the cost price. Dividing by the selling price gives a smaller, wrong number.",
+    "A discount is on the marked price, a profit is on the cost price: never add or subtract the two percentages directly."
+  ],
+  "simpler": "Ask: \"How much did the shopkeeper gain for every ₹100 they spent?\" Here ₹600 brought in ₹150, so every ₹100 brought in ₹25: that is 25 %.",
+  "review": {
+    "status": "needs_review"
+  }
+}

@@ -7,6 +7,7 @@ const demoUsageSchema = new mongoose.Schema(
     key: { type: String, required: true, unique: true }, // "<day>|<hash of ip>"
     day: String,
     answers: { type: Number, default: 0 },
+    aptitudeAnswers: { type: Number, default: 0 }, // Phase 7: aptitude answers need no AI, so a separate, generous limit
     createdAt: { type: Date, default: Date.now, expires: 2 * 24 * 3600 },
   },
   { versionKey: false }

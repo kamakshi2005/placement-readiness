@@ -1,0 +1,46 @@
+{
+  "id": "simple-compound-interest",
+  "title": "Simple & Compound Interest",
+  "formulas": [
+    {
+      "text": "Simple interest = principal × rate × time ÷ 100",
+      "fn": "simpleInterest"
+    },
+    {
+      "text": "Compound amount = principal × (1 + rate ÷ 100)^time",
+      "fn": "compoundAmount"
+    },
+    {
+      "text": "Compound interest = compound amount − principal",
+      "fn": "compoundInterest"
+    }
+  ],
+  "simple": "Simple interest is paid on the original amount only, the same every year. Compound interest is paid on the interest too, so it grows faster each year.",
+  "worked": {
+    "question": "What is the compound interest on ₹5,000 at 10 % a year for 2 years?",
+    "steps": [
+      "After year 1: 5000 + 10 % of 5000 = 5000 + 500 = ₹5,500.",
+      "After year 2: 5500 + 10 % of 5500 = 5500 + 550 = ₹6,050.",
+      "Interest = 6050 − 5000 = 1050.",
+      "The compound interest is ₹1,050."
+    ],
+    "answer": "₹1,050",
+    "check": {
+      "fn": "compoundInterest",
+      "args": [
+        5000,
+        10,
+        2
+      ],
+      "expected": 1050
+    }
+  },
+  "traps": [
+    "Read whether the question asks for the INTEREST or the AMOUNT (principal + interest).",
+    "Rate per year and time in years must match: 6 months is 0.5 years."
+  ],
+  "simpler": "Simple interest is like a fixed pocket-money amount every year. Compound interest is like adding last year's pocket money to your savings before working out this year's.",
+  "review": {
+    "status": "needs_review"
+  }
+}

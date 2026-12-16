@@ -11,11 +11,15 @@ const STATUS = { in_progress: ['continue', 'mocha'], completed: ['completed', 's
 export default function History() {
   const [analyses, setAnalyses] = useState(null);
   const [interviews, setInterviews] = useState(null);
+  const [aptitude, setAptitude] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     api('/analysis')
       .then((d) => setAnalyses(d.analyses))
+      .catch((e) => setError(e.message));
+    api('/aptitude/sessions')
+      .then((d) => setAptitude(d.sessions))
       .catch((e) => setError(e.message));
     api('/interviews')
       .then((d) => setInterviews(d.interviews))
@@ -24,7 +28,7 @@ export default function History() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="History">Your practice sessions, interviews and analyses, newest first, and how each skill's estimate has moved.</PageHeader>
+      <PageHeader title="History">Your aptitude sessions, technical practice, interviews and analyses, newest first, and how each skill's estimate has moved.</PageHeader>
       {error && <Notice tone="error">{error}</Notice>}
 
       <Card>
@@ -53,6 +57,29 @@ export default function History() {
                 </li>
               );
             })}
+          </ul>
+        )}
+      </Card>
+
+      <Card>
+        <h2 className="text-xl">Aptitude sessions</h2>
+        {aptitude?.length === 0 && <p className="mt-3 text-sm text-ash">No aptitude sessions yet.</p>}
+        {aptitude?.length > 0 && (
+          <ul className="mt-3 divide-y divide-line">
+            {aptitude.map((s) => (
+              <li key={s._id}>
+                <Link to={`/aptitude/${s._id}`} className="flex items-center justify-between gap-4 rounded-btn px-1 py-3 no-underline hover:bg-flour">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-ink">Aptitude · {s.topics.join(', ') || (s.focus ? 'one topic' : 'just started')}</p>
+                    <p className="text-xs text-ash">
+                      {new Date(s.createdAt).toLocaleDateString()} ·{' '}
+                      {s.status === 'in_progress' ? `${s.answered} of ${s.total} answered` : `${s.correct} of ${plural(s.answered, 'answer')} right`}
+                    </p>
+                  </div>
+                  <Pill tone={s.status === 'in_progress' ? 'mocha' : 'sage'}>{s.status === 'in_progress' ? 'continue' : 'completed'}</Pill>
+                </Link>
+              </li>
+            ))}
           </ul>
         )}
       </Card>

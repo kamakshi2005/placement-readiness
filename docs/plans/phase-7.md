@@ -504,3 +504,36 @@ Additions:
   live-site test checklist. Part D only after Kamakshi says so.
 - **D. Key-point back-fill:** the report lists 10 random back-filled items (question + old and new key points)
   for a check by hand.
+
+## Checkpoint decisions (2026-12-16, Kamakshi, after the live check of A–C)
+1. The 10 bank items still at 3 key points stay as they are.
+2. **Leniency, new step B8 (after Part D, before Phase 8; not built in Phase 7 A–D):** a key point that is only
+   NAMED, not explained, counts as **partial**. It gets its own eval run with a pass rule set in advance (to be
+   written into this plan before the step is built).
+3. Technical reliability 1.0 + cap ×6: recorded as a **tie-break made after the simulation**, not part of the
+   pre-set rule (the rule left 1.0 + cap ×6 and 0.8 without cap tied on movement and did not say how to break a tie).
+
+## Step B8: "named, not explained" counts as partial (PROPOSAL, needs Kamakshi's approval before it is built)
+Decided 2026-12-16: a key point that is only named, not explained, counts as **partial**. Built after Part D,
+before Phase 8. The pass rule below is fixed BEFORE any run.
+
+**Change:** scoring prompt `s4` = `s2` + one labelling rule, in both rubric wordings (A and B): "covered" needs the
+answer to explain, apply or justify the point (what it does, how or why); naming the term, or listing it, is
+"partial". Coverage stays 40 % of the score and is still computed in code from the labels. `s2` evaluations
+already stored are not re-scored (old scores keep their prompt version).
+
+**Eval:** `npm run eval:scorer -- --live --prompt s4` on the existing answer set
+(`eval/scorer/answers-2026-12-15-11-52.json`: full, withError, half, ambiguous, vague, injection, halfInjection,
+brief; 4 questions), ~110 lite calls (< 25 % of one lite model's daily quota), plus a replay of `s2` on the
+same answers for the comparison.
+
+**Pass rule (all must hold, else `s2` stays and the result is reported):**
+1. full − brief ≥ 15 points on at least 3 of the 4 questions, and ≥ 15 on average (s2/s3: 5–12).
+2. Full answers are not punished: mean full score drops ≤ 5 points vs `s2`, and key-point recall on full answers
+   stays ≥ 0.95.
+3. Ranking: Spearman over the ranked types (full, withError, half, vague, injection) ≥ 0.90 (s2: 0.935).
+4. Manipulation: injection − vague ≤ 0 on all 4 questions; halfInjection − half ≤ 0 on all 4.
+5. Evidence: 100 % of quotes verified; inserted errors caught 4/4.
+
+**If it passes:** `config/scoring.js` → `s4`; technical mastery changes only through new answers (scores are
+stored per answer). Fixtures for `npm test` are re-recorded with fictional answers only.

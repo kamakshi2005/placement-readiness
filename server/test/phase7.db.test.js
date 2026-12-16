@@ -32,7 +32,7 @@ test('a technical recompute never deletes aptitude snapshots', async () => {
     { user: u, skill: 'old-technical', domain: 'technical', p: 0.4 },
     { user: u, skill: 'aptitude:averages', domain: 'aptitude', p: 0.5 },
   ]);
-  await recomputeMastery(u); // no interview answers at all -> no technical evidence
+  await recomputeMastery(u, { domains: ['technical'] }); // no interview answers at all -> no technical evidence
   const left = await SkillMastery.find({ user: u }).lean();
   assert.deepEqual(left.map((d) => d.skill), ['aptitude:averages']);
 });

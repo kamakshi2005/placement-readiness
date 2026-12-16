@@ -1,0 +1,41 @@
+{
+  "id": "time-work",
+  "title": "Time & Work",
+  "formulas": [
+    {
+      "text": "Two people together: days = (a × b) ÷ (a + b), where a and b are their days alone",
+      "fn": "daysTogether"
+    },
+    {
+      "text": "Same job, different team size: men × days stays the same (m₁ × d₁ = m₂ × d₂)",
+      "fn": "menDays"
+    }
+  ],
+  "simple": "Think about how much of the job gets done in ONE day. If A takes 12 days, A does 1/12 of the job each day. Add the daily parts, then see how many days make one whole job.",
+  "worked": {
+    "question": "A can finish a job in 12 days and B can finish it in 18 days. Working together, how many days will they take?",
+    "steps": [
+      "In one day A does 1/12 of the job and B does 1/18.",
+      "Together in one day: 1/12 + 1/18 = 3/36 + 2/36 = 5/36 of the job.",
+      "Whole job: 36 ÷ 5 = 7.2.",
+      "Together they take 7.2 days."
+    ],
+    "answer": "7.2 days",
+    "check": {
+      "fn": "daysTogether",
+      "args": [
+        12,
+        18
+      ],
+      "expected": 7.2
+    }
+  },
+  "traps": [
+    "Don't average the days. Two people together are always faster than either one alone, so the answer must be less than the smaller number.",
+    "More workers means FEWER days: multiply men × days, then divide."
+  ],
+  "simpler": "Think of the job as one cake. Each person eats a slice every day. Add the slices to see how much is eaten in a day, then count the days to finish the cake.",
+  "review": {
+    "status": "needs_review"
+  }
+}

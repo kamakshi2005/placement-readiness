@@ -30,6 +30,7 @@ const skillMasterySchema = new mongoose.Schema(
         question: String,
         status: String,
         score: Number,
+        correct: Boolean, // Phase 7: aptitude answers (binary evidence)
         weight: Number,
         weightParts: { confidence: Number, share: Number, skipped: Number, repeat: Number, dependent: Number, reliability: Number },
         cap: Number, // Phase 7: max odds factor of this answer (config/reliability.js)

@@ -7,6 +7,7 @@ import Signup from './pages/Signup.jsx';
 import Journey from './pages/Journey.jsx';
 import Practice from './pages/Practice.jsx';
 import History from './pages/History.jsx';
+import Aptitude from './pages/Aptitude.jsx';
 import AdminHome from './pages/AdminHome.jsx';
 import Analyze from './pages/Analyze.jsx';
 import AnalysisDetail from './pages/AnalysisDetail.jsx';
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/" element={<Journey />} />
             <Route path="/practice" element={<Practice />} />
             <Route path="/history" element={<History />} />
+            <Route path="/aptitude/:id" element={<Aptitude />} />
             <Route path="/analyze" element={<Analyze />} />
             <Route path="/analysis/:id" element={<AnalysisDetail />} />
             <Route path="/interview/:id" element={<Interview />} />

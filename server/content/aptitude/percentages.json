@@ -1,0 +1,45 @@
+{
+  "id": "percentages",
+  "title": "Percentages",
+  "formulas": [
+    {
+      "text": "p % of x = (p ÷ 100) × x",
+      "fn": "percentOf"
+    },
+    {
+      "text": "Percentage change = (new − old) ÷ old × 100",
+      "fn": "percentChange"
+    },
+    {
+      "text": "Two changes in a row, a % then b %: net change = a + b + (a × b) ÷ 100 (use a minus sign for a decrease)",
+      "fn": "successiveChange"
+    }
+  ],
+  "simple": "\"Per cent\" means \"out of 100\". 20 % of something means 20 out of every 100 parts. To find a percentage of a number, turn the percentage into a fraction of 100 and multiply.",
+  "worked": {
+    "question": "A shirt costs ₹800 and its price goes up by 15 %. By how many rupees does it go up?",
+    "steps": [
+      "15 % means 15 out of every 100.",
+      "15 ÷ 100 = 0.15.",
+      "0.15 × 800 = 120.",
+      "The price goes up by ₹120."
+    ],
+    "answer": "₹120",
+    "check": {
+      "fn": "percentOf",
+      "args": [
+        15,
+        800
+      ],
+      "expected": 120
+    }
+  },
+  "traps": [
+    "A percentage change is always measured from the OLD value, not the new one.",
+    "Up 20 % and then down 20 % is not back to the start: it ends 4 % lower."
+  ],
+  "simpler": "Find 1 % first by dividing by 100, then multiply by how many per cent you need. 1 % of 800 is 8, so 15 % is 15 × 8 = 120.",
+  "review": {
+    "status": "needs_review"
+  }
+}

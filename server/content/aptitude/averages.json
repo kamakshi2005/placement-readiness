@@ -1,0 +1,42 @@
+{
+  "id": "averages",
+  "title": "Averages",
+  "formulas": [
+    {
+      "text": "Average = sum of the values ÷ number of values",
+      "fn": "average"
+    },
+    {
+      "text": "If one value is added and the average of n values changes from A to B, the new value = (n + 1) × B − n × A",
+      "fn": "addedValue"
+    }
+  ],
+  "simple": "The average is the \"fair share\": if everything were shared out equally, each would get the average. So the sum is always average × count.",
+  "worked": {
+    "question": "The average of 5 numbers is 20. A sixth number is added and the average becomes 22. What is the sixth number?",
+    "steps": [
+      "Sum of the 5 numbers = 5 × 20 = 100.",
+      "Sum of all 6 numbers = 6 × 22 = 132.",
+      "The sixth number = 132 − 100 = 32.",
+      "The sixth number is 32."
+    ],
+    "answer": "32",
+    "check": {
+      "fn": "addedValue",
+      "args": [
+        5,
+        20,
+        22
+      ],
+      "expected": 32
+    }
+  },
+  "traps": [
+    "Work with SUMS (average × count), not by adding or subtracting averages.",
+    "The new number is not just the new average: it also had to lift every old value by the same amount."
+  ],
+  "simpler": "The sixth number has to reach the new average (22) and also give 2 extra to each of the 5 old numbers: 22 + 5 × 2 = 32.",
+  "review": {
+    "status": "needs_review"
+  }
+}

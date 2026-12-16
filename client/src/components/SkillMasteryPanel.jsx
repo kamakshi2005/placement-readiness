@@ -13,6 +13,7 @@ const PRIOR_SOURCE = {
   partial: 'a related skill is on your resume',
   matched: 'on your resume',
   unknown: 'not in your resume–JD analysis',
+  aptitude: 'every aptitude topic starts here',
 };
 const pct = (x) => `${Math.round(x * 100)}%`;
 
@@ -22,7 +23,7 @@ function weightNote(e) {
   const notes = [];
   if (w.confidence < 0.995) notes.push(`score confidence ${w.confidence.toFixed(2)}`);
   if (w.share < 1) notes.push('question tested 2 skills');
-  if (w.skipped < 1) notes.push('skipped (counted as 0, half weight)');
+  if (w.skipped < 1) notes.push(e.correct != null ? 'time ran out (counted as wrong, half weight)' : 'skipped (counted as 0, half weight)');
   if (w.repeat < 1) notes.push('repeat of a question you had seen the answer to');
   if (w.reliability != null && w.reliability < 1) notes.push(`AI-scored, trusted ×${w.reliability}`);
   // Phase 7: one AI-scored answer can change the odds of "mastered" by at most × / ÷ cap
@@ -95,7 +96,7 @@ function SkillRow({ s, masteredAt, chart }) {
           {s.evidence.map((e, i) => (
             <li key={i}>
               {e.learnBefore && <div className="text-ash-page">↳ learning since your last interview: {pct(e.pBefore)} before this answer</div>}
-              <span className="font-medium">score {e.score}</span> on "{e.question.length > 90 ? `${e.question.slice(0, 90)}…` : e.question}" — counted ×
+              <span className="font-medium">{e.correct != null ? (e.status === 'timed_out' ? 'time ran out' : e.correct ? 'right' : 'not quite') : `score ${e.score}`}</span> on "{e.question.length > 90 ? `${e.question.slice(0, 90)}…` : e.question}" — counted ×
               {e.weight.toFixed(2)} ({weightNote(e)}) — <span className="tabular-nums">{pct(e.pBefore)} → {pct(e.pAfter)}</span>
             </li>
           ))}
@@ -122,7 +123,7 @@ export default function SkillMasteryPanel({ chart = false }) {
     <div className="rounded-card border border-line bg-card p-6">
       <h2 className="text-xl">Your skills</h2>
       <p className="mt-1 text-xs text-ash-page">
-        How likely it is that you have mastered each skill, from your scored answers (Bayesian Knowledge Tracing). The range
+        How likely it is that you have mastered each skill and aptitude topic, from your answers (Bayesian Knowledge Tracing). The range
         shows how much this depends on the model's assumptions; it narrows as you answer more. Weakest first.
       </p>
       <ul className="mt-2 divide-y divide-line">

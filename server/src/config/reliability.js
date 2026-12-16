@@ -14,7 +14,7 @@
 
 /** Result of `npm run sim:reliability` (eval/sim/results/reliability-*.json); see the rule in that script */
 // sim:reliability 2026-12-15 (N 5000, eval/sim/results/reliability-2026-12-15.json): 1.0 + cap 6 and 0.8 without a cap
-// tied on movement (0.12679); 1.0 + cap 6 chosen because the cap directly bounds one answer's effect (live case
+// tied on movement (0.12679) and the pre-set rule had no tie-break; 1.0 + cap 6 was chosen AFTER the simulation because the cap directly bounds one answer's effect (live case
 // 9 % -> 37 %; reliability 0.8 alone -> 59 %). Brier@10 in M0 +0.0076 [0.0064, 0.0089] vs the Phase 5 engine;
 // worst-world false "mastered" 1.11 % (M3a) vs 2.39 %. 0.6 and 0.5 failed the Brier margin (+0.024 / +0.040).
 export const TECHNICAL_CHOICE = { reliability: 1.0, maxOddsFactor: 6, source: 'sim:reliability 2026-12-15' };

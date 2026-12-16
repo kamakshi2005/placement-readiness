@@ -62,12 +62,18 @@ function RoundCard({ round, index, upNext, j }) {
     );
     action = round.analysisId ? { to: `/analysis/${round.analysisId}`, label: 'View skills' } : { to: '/analyze', label: 'Analyse my resume' };
   } else if (round.id === 'aptitude') {
-    body = (
-      <p className="text-sm text-ash">
-        8 topics: percentages, ratios, time and work and more, each with a short explanation first.
-        {round.status === 'coming_soon' && ' Opens in the next update.'}
-      </p>
-    );
+    body =
+      s?.practised > 0 ? (
+        <>
+          <MasteryBar p={s.value} range={s.range} answers={s.practised} />
+          <p className="text-xs text-ash">{`${s.practised} of ${plural(s.total, 'topic')} practised${s.mastered ? ` · ${s.mastered} mastered` : ''}`}</p>
+        </>
+      ) : (
+        <p className="text-sm text-ash">
+          8 topics: percentages, ratios, time and work and more, each with a short explanation first.
+          {round.status === 'coming_soon' && ' Opens in the next update.'}
+        </p>
+      );
     action = round.status === 'coming_soon' ? null : { to: '/practice#aptitude', label: s?.practised ? 'Continue aptitude' : 'Start aptitude' };
   } else if (round.id === 'technical') {
     body =

@@ -10,6 +10,7 @@ import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import SkillMastery from '../models/SkillMastery.js';
 import Item from '../models/Item.js';
 import Job from '../models/Job.js';
+import AptitudeSession from '../models/AptitudeSession.js';
 
 /** Answers that count towards item statistics: unaided main answers that were reached and scored */
 const COUNTED = { kind: { $in: ['main', null] }, hinted: { $ne: true }, status: { $ne: 'not_reached' }, score: { $type: 'number' } };
@@ -49,6 +50,7 @@ export async function deleteUserData(userId, { deleteAccount = false } = {}) {
     answers: (await Answer.deleteMany({ user })).deletedCount,
     interviews: (await InterviewSession.deleteMany({ user })).deletedCount,
     analyses: (await Analysis.deleteMany({ user })).deletedCount,
+    aptitudeSessions: (await AptitudeSession.deleteMany({ user })).deletedCount,
     mastery: (await SkillMastery.deleteMany({ user })).deletedCount,
     jobs: (await Job.deleteMany({ user })).deletedCount,
   };

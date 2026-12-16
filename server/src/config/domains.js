@@ -7,8 +7,8 @@
 
 export const DOMAINS = ['technical', 'aptitude', 'hr'];
 
-/** Aptitude answers become mastery evidence only once Part D (the aptitude round) is built */
-export const APTITUDE_ENABLED = false;
+/** The aptitude round is open (Part D, 2026-12-16) */
+export const APTITUDE_ENABLED = true;
 
 // The 8 aptitude topics in the RECOMMENDED order (basics first; untouched topics tie at the prior, so this order
 // breaks the tie). Never forced: any topic can be practised at any time.

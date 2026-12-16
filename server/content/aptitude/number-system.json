@@ -1,0 +1,42 @@
+{
+  "id": "number-system",
+  "title": "Number System",
+  "formulas": [
+    {
+      "text": "HCF (highest common factor): the biggest number that divides all of them",
+      "fn": "hcf"
+    },
+    {
+      "text": "LCM (least common multiple): the smallest number all of them divide into",
+      "fn": "lcm"
+    }
+  ],
+  "simple": "Use HCF when you split things into the biggest equal groups. Use LCM when things repeat and you want to know when they line up again (bells, buses, lights).",
+  "worked": {
+    "question": "Three bells ring every 6, 8 and 12 minutes. They ring together now. After how many minutes will they ring together again?",
+    "steps": [
+      "We need the smallest number that 6, 8 and 12 all divide into: the LCM.",
+      "6 = 2 × 3, 8 = 2 × 2 × 2, 12 = 2 × 2 × 3.",
+      "Take the highest power of each prime: 2 × 2 × 2 × 3 = 24.",
+      "They ring together again after 24 minutes."
+    ],
+    "answer": "24 minutes",
+    "check": {
+      "fn": "lcm",
+      "args": [
+        6,
+        8,
+        12
+      ],
+      "expected": 24
+    }
+  },
+  "traps": [
+    "Multiplying the numbers gives A common multiple, but usually not the LEAST one (6 × 8 × 12 = 576).",
+    "\"Leaves the same remainder r\" questions: find the LCM first, then add r."
+  ],
+  "simpler": "List the times each bell rings: 6, 12, 18, 24 … and 8, 16, 24 … and 12, 24 … The first time on all three lists is 24.",
+  "review": {
+    "status": "needs_review"
+  }
+}

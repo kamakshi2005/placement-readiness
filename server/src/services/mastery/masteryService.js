@@ -11,7 +11,8 @@ import { buildEvidence, priorFor } from './evidence.js';
 import { traceSkill, masteryRange } from './bkt.js';
 import { masteryDecision } from './decision.js';
 import { HINT, followUpAffectsMastery } from '../../config/followups.js';
-import { APTITUDE_ENABLED } from '../../config/domains.js';
+import AptitudeSession from '../../models/AptitudeSession.js';
+import { aptitudeSnapshots } from '../aptitude/mastery.js';
 import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE, CONFIRM } from '../../config/mastery.js';
 
 /** Near-duplicate test over all question texts: same normalised text, or embedding cosine ≥ cut-off */
@@ -31,8 +32,47 @@ export async function duplicateChecker(texts) {
   return (a, b) => norm(a) === norm(b) || (vec.has(a) && vec.has(b) && cosine(vec.get(a), vec.get(b)) >= NEAR_DUPLICATE_COSINE);
 }
 
-/** Recompute all skills of one student from scratch and store the snapshots. */
-export async function recomputeMastery(userId) {
+/**
+ * Recompute one student's skills from scratch and store the snapshots.
+ * Phase 7: `domains` = which kinds to recompute (default both). Each domain only replaces ITS OWN snapshots, so a
+ * technical recompute can never delete aptitude snapshots and the other way round (tests in phase7.db.test.js).
+ * An aptitude answer recomputes only aptitude (pure code, a few ms; no embeddings).
+ */
+export async function recomputeMastery(userId, { domains = ['technical', 'aptitude'] } = {}) {
+  const docs = [];
+  if (domains.includes('technical')) docs.push(...(await technicalSnapshots(userId)));
+  if (domains.includes('aptitude')) {
+    const aptSessions = await AptitudeSession.find({ user: userId })
+      .select('createdAt questions.index questions.topic questions.level questions.stem questions.chosenIndex questions.correct questions.timedOut questions.answeredAt')
+      .lean();
+    docs.push(...aptitudeSnapshots(userId, aptSessions));
+  }
+
+  await storeSnapshots(userId, domains, docs);
+  return docs;
+}
+
+/**
+ * Replace this student's snapshots of the given domains with `docs` (skills no longer present are removed).
+ * The delete and the upserts touch disjoint skills, so they run in parallel (one round trip to Atlas).
+ */
+export async function storeSnapshots(userId, domains, docs) {
+  await Promise.all([
+    ...domains.map((domain) =>
+      SkillMastery.deleteMany({ user: userId, skill: { $nin: docs.filter((d) => d.domain === domain).map((d) => d.skill) }, domain: domain === 'technical' ? { $in: ['technical', null] } : domain })
+    ),
+    // throwOnValidationError: by default Mongoose 8 bulkWrite SILENTLY SKIPS documents that fail
+    // validation — that once lost every mastery snapshot without an error. Fail loudly instead.
+    docs.length &&
+      SkillMastery.bulkWrite(
+        docs.map((d) => ({ replaceOne: { filter: { user: userId, skill: d.skill }, replacement: d, upsert: true } })),
+        { throwOnValidationError: true }
+      ),
+  ]);
+}
+
+/** Technical skills (interview answers), Phases 2–7 */
+async function technicalSnapshots(userId) {
   const [sessions, answers, analyses] = await Promise.all([
     // ALL sessions, including the one in progress: adaptive sessions score each answer immediately.
     // (Fixed interviews in progress have no scored answers yet, and only scored answers count.)
@@ -72,17 +112,5 @@ export async function recomputeMastery(userId) {
     });
   }
 
-  // replace this student's snapshots (skills no longer present are removed). Phase 7: ONE pass gathers every
-  // domain's evidence; when aptitude evidence is added (Part D) it must be built above, in this same pass, or this
-  // line would delete the aptitude snapshots (test: mastery keeps non-technical snapshots).
-  await SkillMastery.deleteMany({ user: userId, skill: { $nin: docs.map((d) => d.skill) }, ...(APTITUDE_ENABLED ? {} : { domain: { $in: ['technical', null] } }) });
-  if (docs.length) {
-    // throwOnValidationError: by default Mongoose 8 bulkWrite SILENTLY SKIPS documents that fail
-    // validation — that once lost every mastery snapshot without an error. Fail loudly instead.
-    await SkillMastery.bulkWrite(
-      docs.map((d) => ({ replaceOne: { filter: { user: userId, skill: d.skill }, replacement: d, upsert: true } })),
-      { throwOnValidationError: true }
-    );
-  }
   return docs;
 }

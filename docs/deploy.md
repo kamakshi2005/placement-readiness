@@ -79,7 +79,7 @@ Remove-Item Env:MONGO_URI
 |---|---|
 | "To improve" suggested a point already highlighted green | Feedback lists are rebuilt from the agreed key-point labels; AI lines that contradict them are dropped (`scoring/feedback.js`), also for older answers |
 | 98/100 for a 4-sentence answer to a 3-key-point question | New items need ≥ 4 key points for medium/hard (b4/c3, q3). Prompt s3 (depth vs the reference) was tested and **not adopted** (no effect: brief answers 89 vs 90). See the phase report |
-| JavaScript 9 % → 74 % from one answer | One AI-scored answer can change the odds of "mastered" by at most ×6 (`config/reliability.js`): now 9 % → 37 % |
+| JavaScript 9 % → 74 % from one answer | One AI-scored answer can change the odds of "mastered" by at most ×6 (`config/reliability.js`; chosen by a tie-break after `sim:reliability`): now 9 % → 37 % |
 | "Why this question?" said easy/40 % for a medium question | The reason is written for the question actually used, in 1–2 sentences, with details behind "More detail" |
 | "1 questions" | `plural()` everywhere |
 | "Admin Admin" in the menu | Name shown once with an admin pill; name editable on the Account page; `seed:admin` no longer defaults to "Admin" |
@@ -87,3 +87,19 @@ Remove-Item Env:MONGO_URI
 | Demo button not the main button | "Try the demo" is the primary button on the login page |
 
 Still open: local and production share one Gemini key (each admin page counts only its own usage).
+
+## Phase 7 Part D (aptitude)
+No database step: the `aptitudesessions` collection and its "one in progress per student" index are created by
+Mongoose on first use. Aptitude needs no AI calls. Demo accounts created after the deploy get the sample aptitude
+progress; older demo accounts (≤ 24 h) simply have none.
+
+Topic cards start as drafts. To approve a card after reading it (`server/content/aptitude/<topic>.json`):
+
+```powershell
+cd server
+npm run content:approve -- --list
+npm run content:approve -- percentages
+```
+
+Commit and push the changed card file; the "Draft" note disappears after the next deploy. Editing an approved card
+makes it a draft again (and fails a test until it is re-approved).
