@@ -37,10 +37,14 @@
   },
   "traps": [
     "Read whether the question asks for the INTEREST or the AMOUNT (principal + interest).",
-    "Rate per year and time in years must match: 6 months is 0.5 years."
+    "Rate per year and time in years must match: 6 months is 0.5 years.",
+    "For compound interest paid every 6 months, halve the rate and double the number of periods."
   ],
   "simpler": "Simple interest is like a fixed pocket-money amount every year. Compound interest is like adding last year's pocket money to your savings before working out this year's.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.644Z",
+    "hash": "203d9b4f0036475530d64ec8e89197244ef970e29f8e1dd2195898a34114e313",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

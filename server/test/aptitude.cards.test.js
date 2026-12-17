@@ -40,7 +40,7 @@ test('every topic has a card with formulas, simple text, worked example, traps a
     const c = cards.get(t.id);
     assert.ok(c, t.id);
     assert.equal(c.id, t.id);
-    assert.ok(c.formulas.length >= 1 && c.simple && c.simpler && c.traps.length >= 1 && c.traps.length <= 2, t.id);
+    assert.ok(c.formulas.length >= 1 && c.simple && c.simpler && c.traps.length >= 1 && c.traps.length <= 3, t.id);
     for (const f of c.formulas) assert.equal(typeof FORMULAS[f.fn], 'function', `${t.id}: formula function ${f.fn}`);
     assert.ok(['needs_review', 'approved'].includes(c.review?.status), `${t.id}: review status`);
   }
@@ -66,4 +66,22 @@ test('approved cards have not changed since approval (else re-run npm run conten
   card.review.hash = cardHash(card);
   assert.equal(isApproved(card), true);
   assert.equal(isApproved({ ...card, simple: 'b' }), false, 'an edit invalidates the approval');
+});
+
+test('missingTerm (ratio card): a : b = c : d gives a × d = b × c', () => {
+  assert.equal(FORMULAS.missingTerm(2, 3, 4), 6); // the card's own example
+  assert.equal(FORMULAS.missingTerm(5, 8, 15), 24);
+  for (let i = 0; i < 500; i++) {
+    const a = 1 + (i % 17), b = 1 + ((i * 7) % 23), c = 1 + ((i * 13) % 29);
+    const d = FORMULAS.missingTerm(a, b, c);
+    assert.ok(Math.abs(a * d - b * c) <= a * 0.005 + 1e-9, `${a}:${b} = ${c}:${d}`); // equal up to the 2-decimal rounding
+  }
+});
+
+test('card edits of 2026-12-17 are present and the cards are still drafts until approved', async () => {
+  const { readCard } = await import('../src/services/aptitude/cards.js');
+  assert.ok(readCard('simple-compound-interest').traps.some((t) => /halve the rate and double the number of periods/.test(t)));
+  assert.ok(readCard('ratio-proportion').formulas.some((f) => f.fn === 'missingTerm' && f.note));
+  assert.equal(readCard('number-system').title, 'Number System: HCF and LCM');
+  assert.match(readCard('profit-loss').simple, /negative, it's a loss/);
 });

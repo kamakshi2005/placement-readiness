@@ -9,22 +9,24 @@ All 8 cards must be approved before the Phase 10 real-student study.
 
 Every worked example is recomputed by a test from the formula code (the "check" line).
 
+**Approval record:** Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
+
 | # | Topic | id | Status |
 |---|---|---|---|
-| 1 | Percentages | `percentages` | needs review |
-| 2 | Profit & Loss | `profit-loss` | needs review |
-| 3 | Ratio & Proportion | `ratio-proportion` | needs review |
-| 4 | Averages | `averages` | needs review |
-| 5 | Number System | `number-system` | needs review |
-| 6 | Simple & Compound Interest | `simple-compound-interest` | needs review |
-| 7 | Time & Work | `time-work` | needs review |
-| 8 | Time, Speed & Distance | `time-speed-distance` | needs review |
+| 1 | Percentages | `percentages` | approved 2026-12-17 |
+| 2 | Profit & Loss | `profit-loss` | approved 2026-12-17 |
+| 3 | Ratio & Proportion | `ratio-proportion` | approved 2026-12-17 |
+| 4 | Averages | `averages` | approved 2026-12-17 |
+| 5 | Number System: HCF and LCM | `number-system` | approved 2026-12-17 |
+| 6 | Simple & Compound Interest | `simple-compound-interest` | approved 2026-12-17 |
+| 7 | Time & Work | `time-work` | approved 2026-12-17 |
+| 8 | Time, Speed & Distance | `time-speed-distance` | approved 2026-12-17 |
 
 ---
 
 ## 1. Percentages (`percentages`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -63,7 +65,7 @@ Find 1 % first by dividing by 100, then multiply by how many per cent you need. 
 
 ## 2. Profit & Loss (`profit-loss`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -74,7 +76,7 @@ Find 1 % first by dividing by 100, then multiply by how many per cent you need. 
 
 ### In simple words
 
-The cost price is what the shopkeeper paid; the selling price is what the customer pays. Profit or loss is the difference, and the percentage is always worked out on the cost price.
+The cost price is what the shopkeeper paid; the selling price is what the customer pays. Profit or loss is the difference, and the percentage is always worked out on the cost price. If the answer comes out negative, it's a loss.
 
 ### Worked example
 
@@ -103,11 +105,13 @@ Ask: "How much did the shopkeeper gain for every ₹100 they spent?" Here ₹600
 
 ## 3. Ratio & Proportion (`ratio-proportion`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
 - To share a total in the ratio a : b, the first part = total × a ÷ (a + b)
+- If a : b = c : d, then a × d = b × c  
+  *Cross-multiply: to find a missing number, multiply across and divide. 2 : 3 = 4 : d gives 2 × d = 3 × 4, so d = 6.*
 
 ### In simple words
 
@@ -140,7 +144,7 @@ Think of the money as 5 equal envelopes. Each envelope holds 1200 ÷ 5 = ₹240.
 
 ## 4. Averages (`averages`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -176,9 +180,9 @@ The sixth number has to reach the new average (22) and also give 2 extra to each
 
 ---
 
-## 5. Number System (`number-system`)
+## 5. Number System: HCF and LCM (`number-system`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -216,7 +220,7 @@ List the times each bell rings: 6, 12, 18, 24 … and 8, 16, 24 … and 12, 24 �
 
 ## 6. Simple & Compound Interest (`simple-compound-interest`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -245,6 +249,7 @@ Simple interest is paid on the original amount only, the same every year. Compou
 
 - Read whether the question asks for the INTEREST or the AMOUNT (principal + interest).
 - Rate per year and time in years must match: 6 months is 0.5 years.
+- For compound interest paid every 6 months, halve the rate and double the number of periods.
 
 ### Explained another way
 
@@ -255,7 +260,7 @@ Simple interest is like a fixed pocket-money amount every year. Compound interes
 
 ## 7. Time & Work (`time-work`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 
@@ -293,7 +298,7 @@ Think of the job as one cake. Each person eats a slice every day. Add the slices
 
 ## 8. Time, Speed & Distance (`time-speed-distance`)
 
-**Status:** needs review (shown to students with a "Draft" note)
+**Status:** approved 2026-12-17. Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction.
 
 ### Formulas
 

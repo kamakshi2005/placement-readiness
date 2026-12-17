@@ -1,4 +1,4 @@
-// npm run content:approve -- <topic> [<topic> …]   (or --all, or --list)
+// npm run content:approve -- <topic> [<topic> …] [--note "how it was reviewed"]   (or --all, or --list)
 // Marks aptitude topic cards as reviewed by Kamakshi: stores the date and a hash of the card's text. If the card
 // is edited later, the hash no longer matches: the card shows as "Draft" again and a test fails until it is
 // re-approved. Run it only after reading the card (server/content/aptitude/<topic>.json).
@@ -17,14 +17,17 @@ if (!args.length || args.includes('--list')) {
   if (!args.length) console.log('\nUsage: npm run content:approve -- <topic> [<topic> …] | --all');
   process.exit(0);
 }
-const ids = args.includes('--all') ? APTITUDE_TOPICS.map((t) => t.id) : args;
+const noteAt = args.indexOf('--note');
+const note = noteAt >= 0 ? args[noteAt + 1] : null; // stored with the approval (not part of the hash), shown in the review file
+const rest = noteAt >= 0 ? args.filter((_, i) => i !== noteAt && i !== noteAt + 1) : args;
+const ids = rest.includes('--all') ? APTITUDE_TOPICS.map((t) => t.id) : rest;
 for (const id of ids) {
   if (!APTITUDE_TOPICS.some((t) => t.id === id)) {
     console.error(`Unknown topic "${id}". Topics: ${APTITUDE_TOPICS.map((t) => t.id).join(', ')}`);
     process.exit(1);
   }
   const card = readCard(id);
-  card.review = { status: 'approved', approvedAt: new Date().toISOString(), hash: cardHash(card) };
+  card.review = { status: 'approved', approvedAt: new Date().toISOString(), hash: cardHash(card), ...(note ? { note } : {}) };
   fs.writeFileSync(path.join(CARD_DIR, `${id}.json`), JSON.stringify(card, null, 2) + '\n');
   console.log(`approved ${id}`);
 }

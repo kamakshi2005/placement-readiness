@@ -37,6 +37,9 @@
   ],
   "simpler": "The sixth number has to reach the new average (22) and also give 2 extra to each of the 5 old numbers: 22 + 5 × 2 = 32.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.639Z",
+    "hash": "a28e655b6a0df6087dc8a06c05a80abc70f5e75bee07155f66111f50d6dcac6e",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

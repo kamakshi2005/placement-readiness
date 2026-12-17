@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { startTestApp, stopTestApp, student } from './helpers/testApp.js';
 import AptitudeSession from '../src/models/AptitudeSession.js';
 import SkillMastery from '../src/models/SkillMastery.js';
+import { readCard, isApproved } from '../src/services/aptitude/cards.js';
 
 let app;
 before(async () => {
@@ -25,7 +26,7 @@ test('start → question view without the answer → answer → feedback with so
   assert.equal(q.number, 1);
   assert.equal(q.options.length, 4);
   assert.equal(q.cardFirst, 'card', 'topic card before the first question of a topic');
-  assert.equal(q.card.draft, true, 'cards are drafts until approved');
+  assert.equal(q.card.draft, !isApproved(readCard(q.topic)), 'the Draft note shows exactly when the card is not approved');
   for (const f of SECRET_FIELDS) assert.equal(f in q, false, `${f} must not be sent before answering`);
   assert.doesNotMatch(JSON.stringify(v.body), /solutionSteps|correctIndex|distractorReasons/);
 

@@ -40,6 +40,9 @@
   ],
   "simpler": "Pick an easy distance, say 36 km. Going takes 36 ÷ 12 = 3 hours, coming back 36 ÷ 18 = 2 hours. 72 km in 5 hours = 14.4 km/h.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.648Z",
+    "hash": "d48cccbc43ad2f18be7a7bd81091947de481cffb0869eae34b1f958baea8f757",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

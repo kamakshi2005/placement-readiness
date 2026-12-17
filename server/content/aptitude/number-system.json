@@ -1,6 +1,6 @@
 {
   "id": "number-system",
-  "title": "Number System",
+  "title": "Number System: HCF and LCM",
   "formulas": [
     {
       "text": "HCF (highest common factor): the biggest number that divides all of them",
@@ -37,6 +37,9 @@
   ],
   "simpler": "List the times each bell rings: 6, 12, 18, 24 … and 8, 16, 24 … and 12, 24 … The first time on all three lists is 24.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.640Z",
+    "hash": "17535b5bf35b83b50381b81151014c9ae000c39d072983a21c91a322a7f3e908",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

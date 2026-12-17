@@ -19,7 +19,7 @@
       "fn": "priceAfterDiscount"
     }
   ],
-  "simple": "The cost price is what the shopkeeper paid; the selling price is what the customer pays. Profit or loss is the difference, and the percentage is always worked out on the cost price.",
+  "simple": "The cost price is what the shopkeeper paid; the selling price is what the customer pays. Profit or loss is the difference, and the percentage is always worked out on the cost price. If the answer comes out negative, it's a loss.",
   "worked": {
     "question": "A shopkeeper buys a lamp for ₹600 and sells it for ₹750. What is the profit percentage?",
     "steps": [
@@ -44,6 +44,9 @@
   ],
   "simpler": "Ask: \"How much did the shopkeeper gain for every ₹100 they spent?\" Here ₹600 brought in ₹150, so every ₹100 brought in ₹25: that is 25 %.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.635Z",
+    "hash": "3fa05fa9cbeab2c60691a6db5922347dc0add7119ca1eef9c606ebff51740dd1",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

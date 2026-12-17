@@ -40,6 +40,9 @@
   ],
   "simpler": "Find 1 % first by dividing by 100, then multiply by how many per cent you need. 1 % of 800 is 8, so 15 % is 15 × 8 = 120.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.626Z",
+    "hash": "fe06f7e2e8711ebfa1f4ca2ddb182b56b2c0bed2cf68d47989702d7a4c3e94fd",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

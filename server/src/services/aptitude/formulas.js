@@ -21,6 +21,7 @@ export const FORMULAS = {
   priceAfterDiscount: (mp, discountPct) => round2(mp * (1 - discountPct / 100)),
 
   // Ratio & proportion
+  missingTerm: (a, b, c) => round2((b * c) / a), // a : b = c : d  =>  a × d = b × c  =>  d = b × c ÷ a
   shareOf: (total, part, ...parts) => round2((total * part) / [part, ...parts].reduce((s, x) => s + x, 0)),
 
   // Averages

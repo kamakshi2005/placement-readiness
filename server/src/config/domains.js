@@ -17,7 +17,7 @@ export const APTITUDE_TOPICS = [
   { id: 'profit-loss', name: 'Profit & Loss' },
   { id: 'ratio-proportion', name: 'Ratio & Proportion' },
   { id: 'averages', name: 'Averages' },
-  { id: 'number-system', name: 'Number System' },
+  { id: 'number-system', name: 'Number System: HCF and LCM' },
   { id: 'simple-compound-interest', name: 'Simple & Compound Interest' },
   { id: 'time-work', name: 'Time & Work' },
   { id: 'time-speed-distance', name: 'Time, Speed & Distance' },

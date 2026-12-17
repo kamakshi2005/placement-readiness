@@ -5,6 +5,11 @@
     {
       "text": "To share a total in the ratio a : b, the first part = total × a ÷ (a + b)",
       "fn": "shareOf"
+    },
+    {
+      "text": "If a : b = c : d, then a × d = b × c",
+      "fn": "missingTerm",
+      "note": "Cross-multiply: to find a missing number, multiply across and divide. 2 : 3 = 4 : d gives 2 × d = 3 × 4, so d = 6."
     }
   ],
   "simple": "A ratio says how many parts each one gets. In 2 : 3 there are 2 + 3 = 5 parts in all. Find how much one part is worth, then multiply.",
@@ -33,6 +38,9 @@
   ],
   "simpler": "Think of the money as 5 equal envelopes. Each envelope holds 1200 ÷ 5 = ₹240. Riya takes 2 envelopes: ₹480.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.637Z",
+    "hash": "2b92bdda5babde5a83aa60c3f535d870fec46d4fb79b82a7f8d9183a34c5f2dd",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

@@ -26,6 +26,7 @@ function TopicCard({ card, simpler, onSimpler, highlight }) {
         {card.formulas.map((f) => (
           <li key={f.fn} className="rounded-btn bg-masala-inner px-3 py-2 text-sm text-ondark">
             {f.text}
+            {f.note && <span className="mt-1 block text-[13px] text-ondark-2">{f.note}</span>}
           </li>
         ))}
       </ul>

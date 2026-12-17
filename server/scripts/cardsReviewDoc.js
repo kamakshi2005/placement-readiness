@@ -26,10 +26,12 @@ const lines = [
   '|---|---|---|---|',
 ];
 const cards = APTITUDE_TOPICS.map((t) => readCard(t.id));
+const notes = [...new Set(cards.filter(isApproved).map((c) => c.review.note).filter(Boolean))];
+if (notes.length) lines.splice(lines.indexOf('| # | Topic | id | Status |'), 0, ...notes.map((n) => `**Approval record:** ${n}`), '');
 cards.forEach((c, i) => lines.push(`| ${i + 1} | ${c.title} | \`${c.id}\` | ${isApproved(c) ? `approved ${c.review.approvedAt?.slice(0, 10) || ''}` : 'needs review'} |`));
 cards.forEach((c, i) => {
-  lines.push('', '---', '', `## ${i + 1}. ${c.title} (\`${c.id}\`)`, '', `**Status:** ${isApproved(c) ? 'approved' : 'needs review (shown to students with a "Draft" note)'}`, '');
-  lines.push('### Formulas', '', ...c.formulas.map((f) => `- ${f.text}`), '');
+  lines.push('', '---', '', `## ${i + 1}. ${c.title} (\`${c.id}\`)`, '', `**Status:** ${isApproved(c) ? `approved ${c.review.approvedAt.slice(0, 10)}${c.review.note ? `. ${c.review.note}` : ''}` : 'needs review (shown to students with a "Draft" note)'}`, '');
+  lines.push('### Formulas', '', ...c.formulas.map((f) => `- ${f.text}${f.note ? `  \n  *${f.note}*` : ''}`), '');
   lines.push('### In simple words', '', c.simple, '');
   lines.push('### Worked example', '', `**Question:** ${c.worked.question}`, '', ...c.worked.steps.map((s, k) => `${k + 1}. ${s}`), '', `**Answer:** ${c.worked.answer}`, '');
   lines.push(`<sub>Check: \`${c.worked.check.fn}(${c.worked.check.args.join(', ')})\` = ${c.worked.check.expected}</sub>`, '');

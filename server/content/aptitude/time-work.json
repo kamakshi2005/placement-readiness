@@ -36,6 +36,9 @@
   ],
   "simpler": "Think of the job as one cake. Each person eats a slice every day. Add the slices to see how much is eaten in a day, then count the days to finish the cake.",
   "review": {
-    "status": "needs_review"
+    "status": "approved",
+    "approvedAt": "2026-12-17T07:12:05.646Z",
+    "hash": "d13275c49f617602256a42ca1e33a02dd7e45e2d39d0621bd001d5ad78bd5afb",
+    "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }
