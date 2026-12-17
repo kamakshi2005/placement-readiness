@@ -13,6 +13,10 @@ import { probeAllowed, writeProbe, followUpQuestion } from '../services/followup
 import { withSessionLock } from '../services/sessionLock.js';
 import { followUpAffectsMastery } from '../config/followups.js';
 import { consistentFeedback } from '../services/scoring/feedback.js';
+import Lesson from '../models/Lesson.js';
+import { lessonView } from '../services/teach/lessonWriter.js';
+import { visibleLinks } from '../services/teach/links.js';
+import { closeLesson } from '../services/teach/sessionTeach.js';
 
 const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
@@ -26,6 +30,7 @@ const liveQuestion = (q) => ({
   kind: q.kind || 'main',
   ...(q.kind === 'followup' && { quote: q.followUp?.quote?.text }), // "You wrote: …"
   ...(q.kind === 'retry' && { hint: q.hint?.text }),
+  ...(q.purpose === 'quick_check' && { purpose: 'quick_check' }),
 });
 
 /** Numbering that ignores follow-ups/retries: "Question 3 of 8", "Follow-up to question 3" */
@@ -115,7 +120,7 @@ async function recordAnswer(session, idx, { text, status }) {
 }
 
 /** Save the Answer document for question `idx` (does not move the session on) */
-async function saveAnswer(session, idx, { text, status }) {
+async function saveAnswer(session, idx, { text, status, notLearned = false }) {
   const q = session.questions[idx];
   const now = new Date();
   try {
@@ -143,6 +148,8 @@ async function saveAnswer(session, idx, { text, status }) {
       kind: q.kind || 'main',
       parentIndex: q.parentIndex,
       ...(q.kind === 'retry' && { hinted: true }),
+      ...(q.purpose && { purpose: q.purpose }),
+      ...(status === 'not_reached' && notLearned && { notLearned: true }),
     });
   } catch (e) {
     // Answer already saved (e.g. crash between the two writes last time) -> just advance
@@ -206,6 +213,10 @@ async function maybeInsertFollowUp(session, idx, { text, status }) {
  */
 async function currentPayload(session, { retry = false } = {}) {
   while (session.status === 'in_progress') {
+    // Practice (Phase 8): a lesson (or simpler re-teach) is waiting to be read before the next question
+    if (session.mode === 'adaptive' && session.adaptive?.pendingLesson && session.currentIndex >= session.questions.length) {
+      return { status: 'in_progress', total: session.questions.length, lesson: await pendingLessonView(session), ...(await adaptiveExtras(session)) };
+    }
     // Practice (Phase 4): a hint + second attempt is on offer -> wait for the student's choice
     if (session.mode === 'adaptive' && session.adaptive?.pendingRetry && session.currentIndex >= session.questions.length) {
       // declined: the step job prepares the first attempt's feedback and the next question
@@ -316,6 +327,20 @@ function feedbackCard(session, { answer, evaluation }) {
     answerText: answer.text,
     answerStatus: answer.status,
     evaluation: evaluationView(evaluation?.toObject ? evaluation.toObject() : evaluation),
+  };
+}
+
+/** Practice (Phase 8): the lesson waiting to be read, with what the student can do next */
+async function pendingLessonView(session) {
+  const pl = session.adaptive.pendingLesson;
+  const lesson = await Lesson.findById(pl.lesson).lean();
+  if (!lesson) return null;
+  return {
+    kind: pl.kind, // 'lesson' | 'simpler'
+    offerCheck: !!pl.offerCheck, // "I already know this — check me"
+    skill: pl.skill,
+    name: pl.name,
+    ...lessonView(lesson, { visible: (l) => visibleLinks(l) }),
   };
 }
 
@@ -450,6 +475,43 @@ export async function submitAnswer(req, res) {
     }
     await advanceSession(session, idx);
     return { recorded: status, ...(await currentPayload(session)) };
+  });
+  if (out.stale) return res.status(409).json({ message: 'That question was already answered', current: out.current });
+  res.json(out);
+}
+
+// POST /api/interviews/:id/lesson  { action: 'continue' | 'check_me' } — practice (Phase 8): the student read the
+// waiting lesson and goes on, or (lesson-first skills) asks for the quick check instead
+export async function answerLesson(req, res) {
+  const first = await loadOwnSession(req);
+  if (!first.user.equals(req.user._id)) throw httpError(403, 'Only the student can answer their interview');
+  const out = await withSessionLock(first._id, async () => {
+    const session = await InterviewSession.findById(first._id);
+    if (session.status !== 'in_progress' || !session.adaptive?.pendingLesson) return { stale: true, current: await currentPayload(session) };
+    await closeLesson(session, req.body.action === 'check_me' ? 'check_me' : 'continue');
+    await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
+    return currentPayload(await InterviewSession.findById(session._id)); // queues the step that appends the next question
+  });
+  if (out.stale) return res.status(409).json({ message: 'That lesson was already closed', current: out.current });
+  res.json(out);
+}
+
+// POST /api/interviews/:id/not-learned  { index } — practice (Phase 8, teach-first): "I haven't learned this yet" on
+// a quick check. Stored as not reached (no evidence, no AI call); the lesson comes next.
+export async function notLearnedYet(req, res) {
+  const first = await loadOwnSession(req);
+  if (!first.user.equals(req.user._id)) throw httpError(403, 'Only the student can answer their interview');
+  const out = await withSessionLock(first._id, async () => {
+    const session = await InterviewSession.findById(first._id);
+    const idx = Number(req.body.index);
+    const q = session.questions[idx];
+    if (session.status !== 'in_progress' || idx !== session.currentIndex || !q) return { stale: true, current: await currentPayload(session) };
+    const st = (session.adaptive?.teach || []).find((t) => t.skill === q.canonicalSkills?.[0]);
+    if (q.purpose !== 'quick_check' || st?.arm !== 'teach_first') throw httpError(400, 'This question has no lesson to read first.');
+    await saveAnswer(session, idx, { text: '', status: 'not_reached', notLearned: true });
+    await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
+    await advanceSession(session, idx);
+    return { recorded: 'not_learned', ...(await currentPayload(session)) };
   });
   if (out.stale) return res.status(409).json({ message: 'That question was already answered', current: out.current });
   res.json(out);

@@ -1,5 +1,6 @@
 // Computes and stores every skill's mastery for one student (Phase 2).
 // No generation calls: only embeddings for the near-duplicate check (cached in LlmCache).
+import LessonView from '../../models/LessonView.js';
 import Analysis from '../../models/Analysis.js';
 import InterviewSession from '../../models/InterviewSession.js';
 import Answer from '../../models/Answer.js';
@@ -83,7 +84,9 @@ async function technicalSnapshots(userId) {
 
   // retries repeat their main question's text on purpose: they are discounted by their own rule
   const isNearDuplicate = await duplicateChecker(sessions.flatMap((s) => s.questions.filter((q) => q.kind !== 'retry').map((q) => q.text)));
-  const bySkill = buildEvidence({ sessions, answers, isNearDuplicate });
+  // Phase 8: lessons the student read (learning step before the next answer on the skill)
+  const lessonViews = await LessonView.find({ user: userId, learn: true }).select('skill kind shownAt closedAt learn').lean();
+  const bySkill = buildEvidence({ sessions, answers, isNearDuplicate, lessonViews });
 
   const docs = [];
   for (const [skill, { name, evidence }] of bySkill) {

@@ -218,8 +218,24 @@ export async function addItemsForSkills(skills) {
     await Item.insertMany(checked);
     created += checked.length;
     passed += checked.filter((c) => c.active).length;
+    await markLessonCoverage([...new Set(checked.filter((c) => c.active).map((c) => c.skill))]);
   }
   return { created, passed };
+}
+
+/** Phase 8: new items on a skill that has a lesson are judged for lesson coverage (one lite call per skill).
+ *  Best effort: an unjudged item simply stays unmarked (and is excluded from Phase 10 outcome questions). */
+async function markLessonCoverage(skills) {
+  if (!skills.length) return;
+  const [{ default: Lesson }, { judgeCoverage }] = await Promise.all([import('../../models/Lesson.js'), import('../teach/lessonWriter.js')]);
+  const lessons = await Lesson.find({ skill: { $in: skills }, status: { $in: ['ai_checked', 'approved'] } }).lean();
+  for (const l of lessons) {
+    try {
+      await judgeCoverage(l);
+    } catch (err) {
+      console.warn(`[lesson] coverage for ${l.skill} not judged: ${err.message}`);
+    }
+  }
 }
 
 /**
@@ -227,10 +243,12 @@ export async function addItemsForSkills(skills) {
  * of a question whose answer they have seen; least-used first (spreads answer statistics), then oldest.
  * @param isSeenDuplicate (text) => boolean
  */
-export async function pickItem({ userId, skill, level, excludeIds = [], isSeenDuplicate = () => false }) {
+export async function pickItem({ userId, skill, level, excludeIds = [], isSeenDuplicate = () => false, excludeLessonCovered = false }) {
   const answered = await Answer.distinct('itemId', { user: userId, itemId: { $exists: true } });
   const exclude = [...answered, ...excludeIds].map((x) => new mongoose.Types.ObjectId(String(x)));
-  const candidates = await Item.find({ skill, level, active: true, _id: { $nin: exclude } })
+  // Phase 10 outcome questions: only items JUDGED as not covered by the skill's lesson (unjudged items are out too)
+  const coverage = excludeLessonCovered ? { 'lessonCoverage.covered': false } : {};
+  const candidates = await Item.find({ skill, level, active: true, _id: { $nin: exclude }, ...coverage })
     .select('+reference')
     .sort({ 'stats.n': 1, createdAt: 1 })
     .limit(20)

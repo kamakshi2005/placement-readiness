@@ -13,6 +13,8 @@ import {
   getResults,
   showReference,
   answerRetryOffer,
+  answerLesson,
+  notLearnedYet,
 } from '../controllers/interviewController.js';
 
 const router = Router();
@@ -31,6 +33,8 @@ router.get('/:id', asyncHandler(getInterview));
 router.get('/:id/current', asyncHandler(getCurrent));
 router.post('/:id/answer', aiLimiter, demoAnswerLimit, asyncHandler(submitAnswer));
 router.post('/:id/retry', asyncHandler(answerRetryOffer)); // Phase 4: practice hint + second attempt
+router.post('/:id/lesson', asyncHandler(answerLesson)); // Phase 8: read the lesson -> continue / check me
+router.post('/:id/not-learned', asyncHandler(notLearnedYet)); // Phase 8: "I haven't learned this yet"
 router.post('/:id/abandon', asyncHandler(abandonInterview));
 router.get('/:id/results', asyncHandler(getResults));
 router.post('/:id/answers/:index/reference', asyncHandler(showReference));

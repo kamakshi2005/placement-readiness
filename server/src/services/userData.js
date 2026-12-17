@@ -11,6 +11,8 @@ import SkillMastery from '../models/SkillMastery.js';
 import Item from '../models/Item.js';
 import Job from '../models/Job.js';
 import AptitudeSession from '../models/AptitudeSession.js';
+import LessonView from '../models/LessonView.js';
+import StudyAssignment from '../models/StudyAssignment.js';
 
 /** Answers that count towards item statistics: unaided main answers that were reached and scored */
 const COUNTED = { kind: { $in: ['main', null] }, hinted: { $ne: true }, status: { $ne: 'not_reached' }, score: { $type: 'number' } };
@@ -53,6 +55,8 @@ export async function deleteUserData(userId, { deleteAccount = false } = {}) {
     aptitudeSessions: (await AptitudeSession.deleteMany({ user })).deletedCount,
     mastery: (await SkillMastery.deleteMany({ user })).deletedCount,
     jobs: (await Job.deleteMany({ user })).deletedCount,
+    lessonViews: (await LessonView.deleteMany({ user })).deletedCount,
+    studyAssignments: (await StudyAssignment.deleteMany({ user })).deletedCount,
   };
   counts.itemsRecomputed = await recomputeItemStats(itemIds);
   if (deleteAccount) counts.account = (await User.deleteOne({ _id: user })).deletedCount;

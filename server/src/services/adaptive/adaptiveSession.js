@@ -16,6 +16,7 @@ import { probeAllowed, writeProbe, followUpQuestion } from '../followups/probe.j
 import { ensureHints, chooseHint } from '../followups/hints.js';
 import { RETRY } from '../../config/followups.js';
 import { MASTERED_AT, CONFIRM } from '../../config/mastery.js';
+import { teachActive, createTeach, teachStep, gateForPick, quickCheckReason } from '../teach/sessionTeach.js';
 
 /** The student has used every active item of this (skill, level): write + check fresh ones for all levels */
 async function writeFreshItem(pick) {
@@ -31,11 +32,12 @@ const httpError = (status, message) => Object.assign(new Error(message), { statu
 /** Current P(mastered) per canonical skill for a user (recomputed), falling back to the prior */
 async function masteryMap(userId, analyses) {
   await recomputeMastery(userId);
-  const docs = await SkillMastery.find({ user: userId }).select('skill p confirmed').lean();
+  const docs = await SkillMastery.find({ user: userId }).select('skill p confirmed unaidedAnswers').lean();
   const map = new Map(docs.map((d) => [d.skill, d]));
   const pOf = (skill) => (map.has(skill) ? map.get(skill).p : priorFor(skill, analyses).prior);
   // declared mastered (confirmation rule, decision.js); a skill without a snapshot is never confirmed
   pOf.confirmed = (skill) => !!map.get(skill)?.confirmed;
+  pOf.unaided = (skill) => map.get(skill)?.unaidedAnswers || 0; // Phase 8: earlier unaided answers -> no quick check
   return pOf;
 }
 
@@ -78,7 +80,7 @@ export async function appendNext(sessionId, analyses) {
   const session = await InterviewSession.findById(sessionId).lean();
   const ad = session.adaptive;
   const pOf = await masteryMap(session.user, analyses);
-  const answers = await Answer.find({ session: sessionId, evaluation: { $exists: true } }).select('questionIndex').lean();
+  const answers = await Answer.find({ session: sessionId, evaluation: { $exists: true } }).select('questionIndex score notLearned').lean();
   const answeredIdx = new Set(answers.map((a) => a.questionIndex));
 
   // per-skill state in this session
@@ -119,10 +121,37 @@ export async function appendNext(sessionId, analyses) {
     confirmed: pOf.confirmed(t.skill),
   }));
 
+  // Phase 8 (practice): teach-first. Decide scored quick checks, show a waiting lesson / re-teach, or force the
+  // next question onto a skill (the check after "check me", practice right after a lesson)
+  const teaching = teachActive(session);
+  const teach = teaching ? createTeach(session) : null;
+  const allowWrite = !ad.noWrite;
+  let forced = null;
+  if (teaching) {
+    const answersByIndex = new Map(answers.map((a) => [a.questionIndex, { score: a.score, notLearned: a.notLearned, scored: true }]));
+    const t = await teachStep({ session, teach, pOf, answersByIndex, allowWrite });
+    if (t.lessonPending) return { lessonPending: true };
+    forced = t.forced || null;
+  }
+
   // try the selection; if no item can be found for a skill even after writing new ones, drop it
   for (let attempt = 0; attempt < ad.targets.length; attempt++) {
-    const pick = selectNext({ goal: ad.goal, skills: candidates, lastSkill });
+    let pick = null;
+    let gate = {};
+    if (forced) {
+      const c = candidates.find((x) => x.skill === forced.skill && !x.stopped && x.askedThisSession < ADAPTIVE.maxPerSkill);
+      pick = c ? selectNext({ goal: ad.goal, skills: [c], lastSkill: null }) : null;
+      if (pick) gate = { level: forced.level, purpose: forced.purpose };
+      forced = null; // only once; if it cannot be asked, the normal selection takes over
+    }
+    if (!pick) pick = selectNext({ goal: ad.goal, skills: candidates, lastSkill });
     if (!pick) break;
+    if (teaching && !gate.purpose) {
+      const g = await gateForPick({ pick, teach, session, analyses, pOf, allowWrite });
+      if (g.lessonPending) return { lessonPending: true };
+      gate = { ...gate, ...g };
+    }
+    if (gate.level) pick = { ...pick, level: gate.level };
     const seenForSkill = (text) => seen.some((x) => x.skills.includes(pick.skill) && isNearDup(text, x.text));
     const tryLevels = [pick.level, ...LEVELS.filter((l) => l !== pick.level)];
     let item = null;
@@ -154,8 +183,11 @@ export async function appendNext(sessionId, analyses) {
       continue;
     }
 
+    const explained = (({ reason, details, infoGain, predictedSuccess }) => ({ reason, details, infoGain, predictedSuccess }))(explainPick(pick, level));
+    if (gate.purpose === 'quick_check') explained.reason = quickCheckReason(teach.get(pick.skill), pick.name);
     const question = {
       index: session.questions.length,
+      ...(gate.purpose && { purpose: gate.purpose }),
       category: 'technical',
       skills: [pick.name],
       canonicalSkills: [pick.skill],
@@ -168,14 +200,19 @@ export async function appendNext(sessionId, analyses) {
       selection: {
         goal: ad.goal,
         // text and numbers for the level ACTUALLY used (Phase 7, B3)
-        ...(({ reason, details, infoGain, predictedSuccess }) => ({ reason, details, infoGain, predictedSuccess }))(explainPick(pick, level)),
+        ...explained,
         pBefore: pick.p,
       },
     };
     // $push: never rewrite the questions array (it is loaded without reference answers)
     await InterviewSession.updateOne({ _id: sessionId, 'questions.index': { $ne: question.index } }, { $push: { questions: question } });
+    if (teaching) {
+      if (gate.purpose === 'quick_check') teach.set(pick.skill, { checkIndex: question.index });
+      await teach.save();
+    }
     return { appended: question };
   }
+  if (teaching) await teach.save();
   const allMastered = candidates.every((c) => c.confirmed);
   const allMeasured = ad.goal === 'assess' && !CONFIRM.inAssessment && candidates.every((c) => c.confirmed || c.p >= MASTERED_AT);
   return {
@@ -222,10 +259,11 @@ export async function startAdaptive({ user, analysis, analyses, goal, attemptNum
  * the session (adaptive.lastResult) for the client's next /current poll.
  */
 export async function runAdaptiveStep(sessionId) {
-  const session = await InterviewSession.findById(sessionId).select('status mode user currentIndex adaptive.pendingRetry questions.index').lean();
+  const session = await InterviewSession.findById(sessionId).select('status mode user currentIndex adaptive.pendingRetry adaptive.pendingLesson questions.index').lean();
   if (!session || session.status !== 'in_progress' || session.mode !== 'adaptive') return { skipped: 'not in progress' };
   // only act when the session is waiting for a step (a late duplicate job must not append a 2nd question)
   if (session.currentIndex < session.questions.length) return { skipped: 'a question is already waiting' };
+  if (session.adaptive?.pendingLesson) return { skipped: 'a lesson is waiting for the student' }; // Phase 8
   // the decision comes from the session itself, not the job payload: a declined retry offer -> feedback + next
   const decline = !!session.adaptive?.pendingRetry?.declinedAt;
   const analyses = await Analysis.find({ user: session.user }).select('createdAt results.jdSkill results.canonical results.status').lean();
@@ -290,7 +328,7 @@ async function doAdvance(sessionId, analyses) {
 
   // Phase 4, practice: a weak first attempt may get ONE hint + a second attempt (no feedback yet: the key
   // points would give the second attempt away)
-  if (last && session.adaptive.goal === 'practice') {
+  if (last && session.adaptive.goal === 'practice' && !last.answer.notLearned) {
     const offer = await retryOffer(session, last);
     if (offer) {
       await InterviewSession.updateOne({ _id: sessionId }, { $set: { 'adaptive.pendingRetry': { ...offer, offeredAt: new Date() } } });
@@ -321,7 +359,7 @@ async function doAdvance(sessionId, analyses) {
 
   // feedback cards: a retry is shown together with its first attempt
   const cards = [];
-  if (last) {
+  if (last && !last.answer.notLearned) {
     if (last.question.kind === 'retry') cards.push(await answerWithEvaluation(sessionId, last.question.parentIndex));
     cards.push({ answer: last.answer, evaluation: last.evaluation });
   }
@@ -350,6 +388,7 @@ async function answerWithEvaluation(sessionId, questionIndex) {
  */
 export function retryEligible({ question, answer, evaluation, questions, maxQuestions }) {
   if ((question.kind || 'main') !== 'main' || !question.itemId) return false;
+  if (question.purpose === 'quick_check') return false; // Phase 8: a failed check leads to the lesson instead
   if (!['answered', 'timed_out'].includes(answer.status) || !(answer.text || '').trim()) return false;
   if (!(evaluation.score < RETRY.belowScore)) return false;
   if (!(question.selection?.pBefore < RETRY.belowP)) return false;

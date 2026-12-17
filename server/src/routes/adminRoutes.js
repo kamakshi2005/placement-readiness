@@ -9,6 +9,9 @@ import Item from '../models/Item.js';
 import Job from '../models/Job.js';
 import { usageReport, dayKey, resetInWords } from '../services/aiQuota.js';
 import { llmMode } from '../services/llmRecorder.js';
+import Lesson from '../models/Lesson.js';
+import StudyAssignment from '../models/StudyAssignment.js';
+import { studyArmsOn } from '../config/teach.js';
 
 const router = Router();
 router.use(protect, requireRole('admin')); // every route here is admin-only
@@ -92,6 +95,46 @@ router.patch(
     const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, { studyGroup }, { new: true });
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json({ user });
+  })
+);
+
+// ---------- Phase 8: lessons (review, approve, flag) and study arms ----------
+// GET /api/admin/lessons — every lesson with its check result, links (incl. rejected ones) and item coverage
+router.get(
+  '/lessons',
+  asyncHandler(async (req, res) => {
+    const lessons = await Lesson.find().sort({ skill: 1 }).lean();
+    const coverage = await Item.aggregate([
+      { $match: { active: true } },
+      { $group: { _id: '$skill', items: { $sum: 1 }, covered: { $sum: { $cond: ['$lessonCoverage.covered', 1, 0] } } } },
+    ]);
+    const cov = new Map(coverage.map((c) => [c._id, c]));
+    res.json({
+      lessons: lessons.map((l) => ({ ...l, coverage: { items: cov.get(l.skill)?.items || 0, covered: cov.get(l.skill)?.covered || 0 } })),
+    });
+  })
+);
+
+// POST /api/admin/lessons/:id/approve | /flag { reason } | /unflag — Kamakshi's review (Phase 10 needs approved lessons)
+const lessonAction = (update, allowed) =>
+  asyncHandler(async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'Lesson not found' });
+    const lesson = await Lesson.findOneAndUpdate({ _id: req.params.id, status: { $in: allowed } }, update(req), { new: true });
+    if (!lesson) return res.status(409).json({ message: 'This lesson cannot be changed that way (failed lessons must be rewritten first).' });
+    res.json({ lesson });
+  });
+router.post('/lessons/:id/approve', lessonAction(() => ({ $set: { status: 'approved', approvedAt: new Date() }, $unset: { flaggedReason: 1 } }), ['ai_checked', 'flagged']));
+router.post(
+  '/lessons/:id/flag',
+  lessonAction((req) => ({ $set: { status: 'flagged', flaggedReason: String(req.body.reason || 'flagged by admin').slice(0, 500) }, $unset: { approvedAt: 1 } }), ['ai_checked', 'approved'])
+);
+
+// GET /api/admin/study-arms — the Phase 10 assignment (read-only: arms are never changed)
+router.get(
+  '/study-arms',
+  asyncHandler(async (req, res) => {
+    const rows = await StudyAssignment.find().sort({ user: 1, order: 1 }).populate('user', 'name email').lean();
+    res.json({ on: studyArmsOn(), assignments: rows });
   })
 );
 

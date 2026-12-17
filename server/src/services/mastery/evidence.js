@@ -22,6 +22,8 @@
 //  - Phase 4: a probing follow-up (kind 'followup') counts only if FOLLOWUP_AFFECTS_MASTERY=true, then
 //    weight × WEIGHTS.followUp; a 'missing' follow-up names the area, so it is also read as hinted
 //  - Phase 4: no learning step right before a retry or a follow-up (they come before any feedback)
+//  - Phase 8: a lesson (or simpler re-teach) the student READ (LessonView.learn) between the previous answer on the
+//    skill and this one applies its learning step (TEACH.learn); the larger of that and any feedback step is used
 //  - Phase 7: interview answers are TECHNICAL evidence: weight × the technical reliability, and one answer
 //    can change the odds of "mastered" by at most × / ÷ maxOddsFactor (config/reliability.js)
 // ASSUMPTION: answers within one interview are independent evidence (documented in CLAUDE.md).
@@ -30,6 +32,7 @@ import { PRIORS, WEIGHTS } from '../../config/mastery.js';
 import { ADAPTIVE } from '../../config/adaptive.js';
 import { followUpAffectsMastery } from '../../config/followups.js';
 import { reliabilityFor } from '../../config/reliability.js';
+import { lessonLearnStep } from '../teach/flow.js';
 
 const time = (d) => (d ? new Date(d).getTime() : null);
 
@@ -39,7 +42,12 @@ const time = (d) => (d ? new Date(d).getTime() : null);
  * @param isNearDuplicate (textA, textB) => boolean
  * @returns Map canonicalSkill -> { name, evidence: [{ score, weight, weightParts, session, learnBefore, … }] }
  */
-export function buildEvidence({ sessions, answers, isNearDuplicate = () => false, followUpsCount = followUpAffectsMastery(), reliability = reliabilityFor('technical') }) {
+export function buildEvidence({ sessions, answers, isNearDuplicate = () => false, followUpsCount = followUpAffectsMastery(), reliability = reliabilityFor('technical'), lessonViews = [] }) {
+  const viewsBySkill = new Map();
+  for (const v of lessonViews) {
+    if (!viewsBySkill.has(v.skill)) viewsBySkill.set(v.skill, []);
+    viewsBySkill.get(v.skill).push(v);
+  }
   const ordered = [...sessions].sort((a, b) => time(a.createdAt) - time(b.createdAt));
   const answersBySession = new Map();
   for (const a of answers) {
@@ -89,6 +97,12 @@ export function buildEvidence({ sessions, answers, isNearDuplicate = () => false
           learnBefore = !!prev.resultsViewedAt && time(prev.resultsViewedAt) < time(s.createdAt);
         } else if (prevAnswer && prevAnswer.feedbackShownAt && time(prevAnswer.feedbackShownAt) < askedAt) {
           learnBefore = ADAPTIVE.learnPerQuestion; // practice: feedback seen between the two answers
+        }
+        if (kind === 'main' && viewsBySkill.has(skill)) {
+          const prevAt = prevAnswer ? time(prevAnswer.shownAt) ?? time(prev?.createdAt) : -Infinity;
+          const step = lessonLearnStep(viewsBySkill.get(skill), { after: prevAt, before: askedAt });
+          // `true` = the between-interview rate (0.10, drawn in the ranges): keep it if it is at least as large
+          if (step > 0 && !(learnBefore === true && step <= 0.1)) learnBefore = Math.max(typeof learnBefore === 'number' ? learnBefore : 0, step);
         }
         bySkill.get(skill).evidence.push({
           answer: a._id,

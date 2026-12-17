@@ -34,7 +34,9 @@
     "content:approve": "node scripts/approveContent.js",
     "content:review-doc": "node scripts/cardsReviewDoc.js",
     "lessons:write": "node scripts/writeLessons.js",
-    "lessons:review-doc": "node scripts/lessonsReviewDoc.js"
+    "lessons:review-doc": "node scripts/lessonsReviewDoc.js",
+    "study:blind-sheet": "node scripts/studyBlindSheet.js",
+    "study:blind-compare": "node scripts/studyBlindCompare.js"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

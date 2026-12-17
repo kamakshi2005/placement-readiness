@@ -1,4 +1,5 @@
 // The Express app (Phase 6: separate from index.js, so the API tests can use it without listening on a port).
+import lessonRoutes from './routes/lessonRoutes.js';
 import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -43,6 +44,7 @@ export function createApp() {
   app.use('/api/journey', journeyRoutes);
   app.use('/api/aptitude', aptitudeRoutes);
   app.use('/api/jobs', jobRoutes);
+  app.use('/api/lessons', lessonRoutes);
 
   // 404 for unknown API routes
   app.use('/api', (req, res) => res.status(404).json({ message: 'Route not found' }));
