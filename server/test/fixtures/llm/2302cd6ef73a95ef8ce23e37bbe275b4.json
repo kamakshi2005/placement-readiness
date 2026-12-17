@@ -1,0 +1,32 @@
+{
+ "kind": "generate",
+ "task": "lesson_coverage",
+ "promptStart": "A student read the lesson card below, then may be asked the interview questions listed after it.\nFor EACH question decide which of its key points the lesson TEACHES (states or explains it, so a student could\nanswer that point by recalling the lesson), and whether the question is essentially the less",
+ "responses": [
+  {
+   "data": {
+    "items": [
+     {
+      "id": "q1",
+      "taughtKeyPoints": [
+       "k1",
+       "k2"
+      ],
+      "asExample": false
+     },
+     {
+      "id": "q2",
+      "taughtKeyPoints": [],
+      "asExample": false
+     }
+    ]
+   },
+   "meta": {
+    "task": "lesson_coverage",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-17T08:09:55.373Z"
+  }
+ ]
+}

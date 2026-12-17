@@ -1,0 +1,49 @@
+{
+ "kind": "generate",
+ "task": "lesson",
+ "promptStart": "You write a short lesson card that teaches one technical skill to an Indian MCA/B.Tech fresher who has\nNOT learned it yet, before they practise interview questions on it. Skill: \"Git\".\n\nWrite in plain, simple English (short sentences, define every term the first time). Fresher level: the core idea a",
+ "responses": [
+  {
+   "data": {
+    "what": "Git is a version control system, which is a software tool that records changes to files over time. It allows developers to save snapshots, which are recorded states of their code project at specific moments. With Git, you can track project history and restore previous versions if something breaks.",
+    "why": "In a developer job, Git enables multiple team members to work on the same codebase together without overwriting each other's code. It also keeps a reliable backup of all project changes on servers like GitHub.",
+    "how": [
+     "You initialize a repository, which is a folder tracked by Git, using the command git init.",
+     "You move changed files to a staging area, which is a temporary preparation zone, using git add.",
+     "You save a commit, which is a permanent snapshot with a description, using git commit -m message.",
+     "You upload local commits to a central remote server using the command git push."
+    ],
+    "example": {
+     "kind": "code",
+     "text": "# inside an empty folder where you want to start a project\ngit init\necho \"print('Hello')\" > app.py\ngit add app.py\ngit commit -m \"Add app.py file\"",
+     "language": "bash"
+    },
+    "mistakes": [
+     "Beginners often forget to stage files before committing, causing empty commits. Instead, always run git add before running git commit.",
+     "Beginners often write vague commit messages like fixed bug. Instead, write clear messages describing the exact change, like fixed login form validation."
+    ],
+    "simpler": {
+     "text": "Git saves step-by-step history of your project so you can return to older versions anytime. First, you create or update your code files inside your project folder. Next, you select which files to prepare for saving by running git add. Last, you permanently save that set of changes by running git commit.",
+     "example": "You create a file called script.py and write code inside it. You run git add script.py to prepare it, and git commit to save version one. If you break the code later, Git restores that working version one."
+    },
+    "links": [
+     {
+      "url": "https://git-scm.com/doc"
+     },
+     {
+      "url": "https://www.geeksforgeeks.org/git-tutorial/"
+     },
+     {
+      "url": "https://www.w3schools.com/git/"
+     }
+    ]
+   },
+   "meta": {
+    "task": "lesson",
+    "model": "gemini-3.5-flash",
+    "modelVersion": "gemini-3.6-flash"
+   },
+   "recordedAt": "2026-12-17T08:09:14.914Z"
+  }
+ ]
+}

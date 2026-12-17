@@ -63,6 +63,22 @@ const itemSchema = new mongoose.Schema(
       },
       default: undefined,
     },
+    // Phase 8: does the skill's lesson teach this item? (one lite judgement per lesson version, prompt lv1).
+    // Phase 10 outcome questions exclude lesson-covered items, so a lesson cannot simply be recalled.
+    lessonCoverage: {
+      type: {
+        lesson: mongoose.Schema.Types.ObjectId,
+        lessonVersion: Number,
+        covered: Boolean, // >= half of the key points taught, or the question is the lesson's example
+        asExample: Boolean,
+        taughtKeyPoints: [String], // key point ids the lesson teaches
+        model: String,
+        modelVersion: String,
+        promptVersion: String,
+        at: Date,
+      },
+      default: undefined,
+    },
 
     // answer statistics (raw sums so they can be combined; difficulty estimation later)
     stats: {

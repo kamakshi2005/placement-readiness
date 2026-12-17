@@ -1,6 +1,6 @@
 # Phase 8 plan: Technical teach-first
 
-Status: **PROPOSAL, waiting for Kamakshi's approval.** Nothing in this plan is built yet.
+Status: **APPROVED 2026-12-17 with changes** (see "Approval decisions" at the end; they override the sections above where they differ).
 
 ## Goal
 Today the technical round only measures and practises: a student with a missing skill gets questions on
@@ -80,7 +80,7 @@ and openable later.
 
 **What:** the lesson's *Explained another way* section, shown on its own before the next question on the
 skill: built from one concrete worked example, step by step, no jargon; one everyday comparison is allowed
-but the point must also be stated plainly (the Phase 4 lesson: metaphors alone were vague). Written in the
+(changed while building: NO metaphors, see the decision log). Written in the
 same `lesson` call, so it costs nothing extra. Shown at most once per skill per session; the practice
 level drops one step after it (as in aptitude).
 
@@ -88,7 +88,7 @@ level drops one step after it (as in aptitude).
 
 A link is shown only if **all** of these hold, checked by code, not by the AI:
 1. `https` and the host is on an **allowlist** of documentation/learning sites (`config/linkAllowlist.js`,
-   e.g. developer.mozilla.org, docs.python.org, nodejs.org, react.dev, docs.docker.com, kubernetes.io,
+   e.g. developer.mozilla.org, w3schools.com, geeksforgeeks.org, docs.python.org, nodejs.org, react.dev, docs.docker.com, kubernetes.io,
    git-scm.com, postgresql.org, mongodb.com/docs, learn.microsoft.com, docs.oracle.com, web.dev,
    freecodecamp.org, khanacademy.org; Kamakshi can edit the list).
 2. It **loads**: HTTP GET (5 s timeout, ≤ 2 MB, ≤ 3 redirects, every redirect also on the allowlist),
@@ -208,3 +208,77 @@ H. Live lesson batch (see quota), docs, deploy, report.
    (recommended), like the aptitude cards?
 5. Flash cap for lessons: 6 per day (recommended), with lite as the flagged fallback?
 6. The link allowlist: the list above, or edits?
+
+## Approval decisions (Kamakshi, 2026-12-17): these override the sections above
+
+**0.** Aptitude ratio card trap reworded and re-approved first (done, commit `4e3bff3`).
+
+**1. Assignment: within student, by SKILL GROUP.** Related skills always go to the same arm.
+- **Taxonomy** (`config/skillTaxonomy.js`, versioned `t1`): a fixed list of categories, each with the canonical
+  skills it contains (after the Module 2 alias map):
+  web-frontend (javascript, typescript, html, css, react, angular, vue, next.js, redux, tailwind…),
+  backend (node.js, express.js, rest api, graphql, django, flask, spring boot, microservices…),
+  databases (sql, mysql, postgresql, mongodb, redis, dbms, database design…),
+  devops-cloud (docker, kubernetes, aws, azure, gcp, ci/cd, linux, terraform…),
+  version-control (git, github…), programming-languages (python, java, c, c++, c#, go…),
+  cs-fundamentals (data structures and algorithms, object-oriented programming, operating systems,
+  computer networks, system design…), data-ml (machine learning, deep learning, pandas, numpy, statistics,
+  data analysis, nlp, computer vision…), security (authentication, oauth, jwt, web security…),
+  testing (unit testing, jest, selenium…), mobile (android, kotlin, flutter, react native…), other.
+  JavaScript/React share web-frontend; SQL/MongoDB share databases.
+- **Skills not in the list:** one lite call (`skill_category`, temperature 0, cached in `LlmCache`) picks ONE
+  category from the fixed list (it cannot invent one); "other" is a group of its own per skill. The category
+  is stored with the assignment, so later taxonomy edits never move an assigned skill.
+- **Randomisation:** when a study student first practises, their target skills are mapped to groups; the groups
+  are shuffled with a stored seed and assigned alternately (first = teach-first). A group that appears later
+  (new JD) goes to the arm with fewer groups for that student (tie: seeded coin). One `StudyAssignment` per
+  (user, group): arm, seed, taxonomy version, assignedAt; never changed.
+- Caveat: a student with only one or two groups gets an unbalanced split (or one arm only); Phase 10 analysis
+  must account for this (analyse per group, paired within student where possible).
+
+**2. Quick check, changed:**
+- Resume **MISSING** skill: **no quick check**. The lesson is shown first, with a button
+  **"I already know this — check me"** that gives the quick-check question instead. If the check passes the
+  skip rule, the student goes to practice (no lesson learning step, since they said they knew it); if not, the
+  lesson opens again and the learning step applies when they continue.
+- **MATCHED or PARTIAL** skill (and skills without an analysis status): **quick check first**, with
+  **"I haven't learned this yet"** → lesson (no evidence recorded).
+- **Skip rule: score ≥ 75 AND P ≥ 60 % (both)**, because brief answers are scored leniently (~89).
+- Skills with earlier answers: no check; lesson if P < 40 %.
+- Practice-only arm: no lessons, so missing skills go straight to practice; matched/partial skills still get
+  the same quick-check question (keeps the question flow identical between arms).
+
+**3.** Quick checks count towards the 10-question session limit (and 4 per skill).
+
+**4.** All lessons for the Phase 10 study's skills must be approved (status `approved`) before Phase 10.
+
+**5.** Flash cap: 6 lesson calls per day; past the cap (or when flash is unavailable) lite writes the lesson,
+flagged `lastResort` ("backup model"), to be rewritten by flash later.
+
+**6. Allowlist:** the list in section 4 plus **w3schools.com** and **geeksforgeeks.org**.
+
+## Main risk: scorer leniency can make teach-first look better (added 2026-12-17)
+Lessons teach the same key points the scorer looks for, and brief answers that only name those points score
+about 89 (Phase 7: s3 and s4 both failed to lower that). A teach-first student who recalls the lesson's points
+in a sentence each can score high without real understanding, so **teach-first could look better partly because
+of scorer leniency**, not because the student learned more.
+
+**Phase 10 outcome, designed now (Phase 8 builds what it needs):**
+1. **Outcome questions are DIFFERENT items** from those the lesson's example or points cover. Every bank item on
+   a skill with a lesson gets a **`lessonCovered`** mark: one lite judgement per lesson (task `lesson_coverage`,
+   prompt `lv1`): given the lesson and the skill's items (question + key points), which items does the lesson
+   answer (≥ half of the key points taught, or the question is the lesson's example)? Stored on the item with
+   the lesson version and the per-key-point verdicts; items written later are judged when written (one lite call
+   per batch, only when a lesson exists). Selection gets an `excludeLessonCovered` option (used for outcome
+   questions in Phase 10; practice ignores it). One lite judgement can be wrong in either direction: the
+   human-scored subset (2) also records whether the item was really covered.
+2. **A subset of outcome answers is scored by a person, blind to the arm**, and compared with the AI scores:
+   `npm run study:blind-sheet` exports outcome answers in random order with question, answer and key points
+   only (no arm, no lesson, no AI score) plus a separate key file; `npm run study:blind-compare` reads the filled
+   sheet and reports human vs AI agreement per arm (does the AI over-score teach-first answers more?).
+3. **Compare scores on later unaided questions, not P** (teach-first adds an assumed learning step to P).
+
+## Quota, updated
+Add per lesson: 1 lite `lesson_coverage` call (+1 per later item batch on that skill); per unknown skill:
+1 lite `skill_category` call (cached; study students only). Flash unchanged (cap 6/day).
+

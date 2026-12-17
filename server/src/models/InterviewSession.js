@@ -36,6 +36,8 @@ const questionSchema = new mongoose.Schema(
     // Phase 4: follow-ups and retries are questions of their own, inserted right after their main
     // question (parentIndex), so the timer / refresh / scoring logic works for them unchanged
     kind: { type: String, enum: ['main', 'followup', 'retry'], default: 'main' },
+    // Phase 8: quick_check = the check that decides whether a lesson is needed (practice | quick_check | outcome)
+    purpose: { type: String, enum: ['practice', 'quick_check', 'outcome'], default: undefined },
     parentIndex: Number,
     // probing follow-up: why it was asked and which words of the student's answer it refers to
     followUp: {
@@ -90,6 +92,15 @@ const interviewSessionSchema = new mongoose.Schema(
         lastResult: { type: mongoose.Schema.Types.Mixed, default: undefined },
         // Phase 6 demo: never write new bank items (flash) in this session; use the existing bank only
         noWrite: { type: Boolean, default: undefined },
+        // Phase 8 (practice, teach-first): per-skill teaching state in this session, and a lesson waiting to be
+        // read before the next question. teach: [{ skill, arm, stage, offerCheck, checkIndex, lessonShown,
+        // simplerShown, dropLevel, outcome }] (stage: quick_check | check_requested | needs_lesson | needs_simpler |
+        // lesson_pending | practice)
+        teach: { type: [mongoose.Schema.Types.Mixed], default: undefined },
+        pendingLesson: {
+          type: { skill: String, name: String, kind: String, offerCheck: Boolean, reason: String, lesson: mongoose.Schema.Types.ObjectId, offeredAt: Date },
+          default: undefined,
+        },
       },
       default: undefined,
     },

@@ -1,0 +1,23 @@
+{
+ "kind": "generate",
+ "task": "lesson_check",
+ "promptStart": "You are a strict technical reviewer. Check this lesson card that teaches \"Git\" to a fresher.\nAnswer each question with true or false and list every concrete problem (empty list if none):\n- correct: every statement and the example are factually correct (no wrong claims, no outdated or invented APIs).",
+ "responses": [
+  {
+   "data": {
+    "correct": true,
+    "onSkill": true,
+    "fresherLevel": true,
+    "exampleConsistent": true,
+    "simplerSameIdea": true,
+    "problems": []
+   },
+   "meta": {
+    "task": "lesson_check",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-17T08:09:17.111Z"
+  }
+ ]
+}

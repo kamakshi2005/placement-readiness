@@ -49,6 +49,10 @@ const answerSchema = new mongoose.Schema(
     // at parentIndex; retry = a hinted second attempt at the main question at parentIndex (practice)
     kind: { type: String, enum: ['main', 'followup', 'retry'], default: 'main' },
     parentIndex: Number,
+    // Phase 8: why the question was asked (quick_check = the skip-the-lesson check; outcome = Phase 10 outcome
+    // question). notLearned = the student pressed "I haven't learned this yet" (stored as not_reached: no evidence)
+    purpose: { type: String, enum: ['practice', 'quick_check', 'outcome'], default: undefined },
+    notLearned: Boolean,
     hinted: Boolean, // the student saw a hint before answering (retry)
 
     // The student has seen the model answer for this question. Later phases discount repeat

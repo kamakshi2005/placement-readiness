@@ -32,7 +32,9 @@
     "migrate:phase7": "node scripts/migratePhase7.js",
     "test:coverage": "node --test --experimental-test-coverage test/",
     "content:approve": "node scripts/approveContent.js",
-    "content:review-doc": "node scripts/cardsReviewDoc.js"
+    "content:review-doc": "node scripts/cardsReviewDoc.js",
+    "lessons:write": "node scripts/writeLessons.js",
+    "lessons:review-doc": "node scripts/lessonsReviewDoc.js"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

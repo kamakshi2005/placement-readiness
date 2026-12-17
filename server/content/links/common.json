@@ -1,0 +1,17 @@
+{
+  "javascript": ["https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript"],
+  "html": ["https://developer.mozilla.org/en-US/docs/Web/HTML"],
+  "css": ["https://developer.mozilla.org/en-US/docs/Web/CSS"],
+  "react": ["https://react.dev/learn"],
+  "node.js": ["https://nodejs.org/en/learn/getting-started/introduction-to-nodejs"],
+  "python": ["https://docs.python.org/3/tutorial/index.html"],
+  "git": ["https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"],
+  "docker": ["https://docs.docker.com/get-started/docker-overview/"],
+  "kubernetes": ["https://kubernetes.io/docs/concepts/overview/"],
+  "sql": ["https://www.w3schools.com/sql/"],
+  "mongodb": ["https://www.mongodb.com/docs/manual/introduction/"],
+  "postgresql": ["https://www.postgresql.org/docs/current/tutorial.html"],
+  "typescript": ["https://www.w3schools.com/typescript/"],
+  "java": ["https://www.w3schools.com/java/"],
+  "rest api": ["https://www.geeksforgeeks.org/node-js/rest-api-introduction/"]
+}

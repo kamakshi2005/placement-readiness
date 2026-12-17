@@ -23,6 +23,14 @@ export const TASK_MODELS = {
   // i.e. a DIFFERENT model than the one that wrote them)
   probe: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
   hint: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+  // Phase 8 (teach-first): lessons are written once per skill by flash (capped per day, TEACH.flashLessonsPerDay;
+  // past the cap `lesson_lite` writes it, flagged as backup model), checked by a lite model, and every bank item
+  // of the skill is judged lesson-covered or not (for the Phase 10 outcome questions)
+  lesson: ['gemini-3.5-flash', 'gemini-3.8-flash'],
+  lesson_lite: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+  lesson_check: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'],
+  lesson_coverage: ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite'],
+  skill_category: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'], // study only: unlisted skills -> one category
 };
 
 // Last resort (2026-12-04): used ONLY when every model of the task above is unavailable (overloaded =
@@ -33,6 +41,7 @@ export const TASK_MODELS = {
 export const TASK_LAST_RESORT = {
   extraction: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
   questions: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+  lesson: ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
 };
 
 export function lastResortForTask(task) {
