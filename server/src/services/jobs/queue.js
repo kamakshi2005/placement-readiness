@@ -69,7 +69,7 @@ export async function retryJob(id) {
   return Job.findOneAndUpdate(
     { _id: id, status: { $in: ['failed', 'waiting_quota'] } },
     { $set: { status: 'queued', runAt: new Date(), attempts: 0, lastError: null }, $unset: { finishedAt: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   ).then((j) => {
     wake?.();
     return j;
@@ -87,7 +87,7 @@ export async function claimJob(types, now = new Date()) {
       ],
     },
     { $set: { status: 'running', lockedUntil: new Date(now.getTime() + QUEUE.leaseMs), startedAt: now }, $inc: { attempts: 1 } },
-    { sort: { runAt: 1 }, new: true }
+    { sort: { runAt: 1 }, returnDocument: 'after' }
   );
 }
 

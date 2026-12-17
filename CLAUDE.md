@@ -34,7 +34,7 @@ the adaptive approach beats fixed interviews.
 
 ## Tech stack
 - **Client:** React 18 (Vite), Tailwind CSS 3, React Router 6, Recharts (charts)
-- **Server:** Node.js, Express 4 (ES modules), Mongoose 8, MongoDB Atlas
+- **Server:** Node.js, Express 4 (ES modules), Mongoose 9 (8 until 2026-12-17), MongoDB Atlas
 - **Auth:** JWT + bcryptjs, roles: `student`, `admin`
 - **AI:** Gemini API (free tier): generation + embeddings. All provider calls go through ONE service (`server/src/services/llm.js`) so the provider can be swapped.
 - **Resume parsing:** Multer + pdf-parse
@@ -378,3 +378,5 @@ Design decisions with their reasons. **K** = decided by Kamakshi, **C** = chosen
 | 2026-12-17 | "I haven't learned this yet" only shown where a lesson can follow (teach-first arm + a usable lesson, or writing allowed) | always in teach-first | Live check: a demo session without a Node.js lesson would have shown no lesson after the button | C |
 | 2026-12-17 | Lesson coverage judged by lite (≥ half the key points taught, or the item is the lesson's example); unjudged items count as NOT eligible for outcome questions | unjudged = not covered | A wrong "not covered" would let a taught item into the outcome measure | C |
 | 2026-12-17 | Only 5 demo lessons written today (AWS, Docker, JavaScript, React, SQL); the other 6 demo skills later | all 11 today | Up to 2 flash calls per lesson; 11 lessons could exceed half the 20/day flash limit | C |
+| 2026-12-17 | Mongoose 8.24.12 → 9.13.6 (MongoDB driver 6.20 → 7.9) to clear critical driver advisories (SRV validation, timeout reply leak, OIDC); `{ new: true }` → `{ returnDocument: 'after' }` | stay on 8 (no fixed 6.x driver); `npm audit fix --force` | CI's audit step had been failing since 2026-12-16 unnoticed; all 268 tests pass on 9, app smoke-tested against Atlas | C |
+| 2026-12-17 | Demo-lesson loader drops saved timestamps before the upsert | keep them | They conflicted with Mongoose's own `updatedAt` and blocked loading (found in the smoke test, test added) | C |

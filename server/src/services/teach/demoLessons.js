@@ -12,8 +12,9 @@ export async function loadDemoLessons(file = FILE) {
   if (!fs.existsSync(file)) return { loaded: 0, skipped: 0 };
   const lessons = JSON.parse(fs.readFileSync(file, 'utf8'));
   let loaded = 0;
-  for (const l of lessons) {
-    // upsert with $setOnInsert: an existing lesson for the skill is never touched
+  for (const { _id, __v, createdAt, updatedAt, ...l } of lessons) {
+    // upsert with $setOnInsert: an existing lesson for the skill is never touched. The saved timestamps are
+    // dropped: Mongoose sets its own, and an updatedAt in $setOnInsert conflicts with the one it adds.
     const r = await Lesson.updateOne({ skill: l.skill }, { $setOnInsert: l }, { upsert: true });
     loaded += r.upsertedCount;
   }

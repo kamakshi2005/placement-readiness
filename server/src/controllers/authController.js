@@ -93,7 +93,7 @@ export async function updateMe(req, res) {
   const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
   if (!name || name.length > 80) return res.status(400).json({ message: 'Please enter a name (at most 80 characters).' });
   if (req.user.isDemo) return res.status(403).json({ message: 'The demo account cannot be renamed.' });
-  const user = await User.findByIdAndUpdate(req.user._id, { name }, { new: true, runValidators: true });
+  const user = await User.findByIdAndUpdate(req.user._id, { name }, { returnDocument: 'after', runValidators: true });
   res.json({ user });
 }
 

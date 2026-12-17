@@ -92,7 +92,7 @@ router.patch(
     const { studyGroup } = req.body;
     if (![null, 'A', 'B'].includes(studyGroup)) return res.status(400).json({ message: 'studyGroup must be "A", "B" or null' });
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'User not found' });
-    const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, { studyGroup }, { new: true });
+    const user = await User.findOneAndUpdate({ _id: req.params.id, role: 'student' }, { studyGroup }, { returnDocument: 'after' });
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json({ user });
   })
@@ -119,7 +119,7 @@ router.get(
 const lessonAction = (update, allowed) =>
   asyncHandler(async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).json({ message: 'Lesson not found' });
-    const lesson = await Lesson.findOneAndUpdate({ _id: req.params.id, status: { $in: allowed } }, update(req), { new: true });
+    const lesson = await Lesson.findOneAndUpdate({ _id: req.params.id, status: { $in: allowed } }, update(req), { returnDocument: 'after' });
     if (!lesson) return res.status(409).json({ message: 'This lesson cannot be changed that way (failed lessons must be rewritten first).' });
     res.json({ lesson });
   });

@@ -100,7 +100,7 @@ export async function takeDemoAnswer(ip, kind = 'interview') {
   const ipHash = crypto.createHmac('sha256', process.env.JWT_SECRET || 'demo').update(String(ip)).digest('hex').slice(0, 24);
   const key = `${dayKey()}|${ipHash}`;
   const [field, limit] = kind === 'aptitude' ? ['aptitudeAnswers', DEMO.aptitudeAnswersPerDay] : ['answers', DEMO.answersPerDay];
-  const doc = await DemoUsage.findOneAndUpdate({ key }, { $inc: { [field]: 1 }, $setOnInsert: { day: dayKey() } }, { upsert: true, new: true });
+  const doc = await DemoUsage.findOneAndUpdate({ key }, { $inc: { [field]: 1 }, $setOnInsert: { day: dayKey() } }, { upsert: true, returnDocument: 'after' });
   if (doc[field] > limit) {
     await DemoUsage.updateOne({ key }, { $inc: { [field]: -1 } });
     return false;

@@ -181,7 +181,7 @@ async function createLesson({ skill, name, fetchImpl, rewriteOf }) {
   };
   let saved;
   if (rewriteOf) {
-    saved = await Lesson.findOneAndUpdate({ _id: rewriteOf._id }, { $set: { ...doc, approvedAt: null, flaggedReason: null }, $inc: { version: 1 } }, { new: true }).lean();
+    saved = await Lesson.findOneAndUpdate({ _id: rewriteOf._id }, { $set: { ...doc, approvedAt: null, flaggedReason: null }, $inc: { version: 1 } }, { returnDocument: 'after' }).lean();
   } else {
     try {
       saved = (await Lesson.create(doc)).toObject();
@@ -206,14 +206,14 @@ export async function recheckFailedLesson(lesson) {
   const c = await generateJSON({ task: 'lesson_check', prompt: checkPrompt({ name: lesson.name, content: { ...lesson.content, links: undefined } }), schema: CHECK_SCHEMA });
   const verdict = judgeCheck(c.data, lesson.content);
   const check = { passed: verdict.passed, notes: verdict.notes, attempts: (lesson.check?.attempts || 0) + 1, model: c.meta.model, modelVersion: c.meta.modelVersion, promptVersion: P.check, recheckOf: lesson.check?.promptVersion };
-  const saved = await Lesson.findOneAndUpdate({ _id: lesson._id, status: 'failed' }, { $set: { check, status: verdict.passed ? 'ai_checked' : 'failed' } }, { new: true }).lean();
+  const saved = await Lesson.findOneAndUpdate({ _id: lesson._id, status: 'failed' }, { $set: { check, status: verdict.passed ? 'ai_checked' : 'failed' } }, { returnDocument: 'after' }).lean();
   if (saved?.status === 'ai_checked') await judgeCoverage(saved).catch((e) => console.warn(`[lesson] coverage ${saved.skill}: ${e.message}`));
   return saved;
 }
 
 export async function recheckLinks(lesson, { fetchImpl } = {}) {
   const links = await checkLinks(lesson.links.map((l) => ({ url: l.url, source: l.source })), { skill: lesson.skill, displayNames: [lesson.name], fetchImpl });
-  return Lesson.findOneAndUpdate({ _id: lesson._id }, { $set: { links } }, { new: true }).lean();
+  return Lesson.findOneAndUpdate({ _id: lesson._id }, { $set: { links } }, { returnDocument: 'after' }).lean();
 }
 
 // ---------- lesson coverage of bank items (Phase 10 outcome questions exclude covered items) ----------

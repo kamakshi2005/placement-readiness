@@ -81,7 +81,8 @@ test('demo lessons: loaded for skills without a lesson; an existing lesson is ne
   const file = path.join(os.tmpdir(), `demo-lessons-${Date.now()}.json`);
   fs.writeFileSync(file, JSON.stringify([
     { skill: 'kafka', name: 'Kafka', status: 'ai_checked', content, writer: { model: 'demo' } },
-    { skill: 'graphql', name: 'GraphQL', status: 'ai_checked', content, writer: { model: 'demo' }, links: [] },
+    // as saved by lessons:write --demo: with timestamps (they conflicted with Mongoose's own once)
+    { skill: 'graphql', name: 'GraphQL', status: 'ai_checked', content, writer: { model: 'demo' }, links: [], createdAt: '2026-12-17T08:00:00.000Z', updatedAt: '2026-12-17T08:00:00.000Z', __v: 0 },
   ]));
   assert.deepEqual(await loadDemoLessons(file), { loaded: 1, skipped: 1 });
   assert.equal((await Lesson.findOne({ skill: 'kafka' })).writer.model, 'mine');
