@@ -34,13 +34,13 @@
   },
   "traps": [
     "Divide by the TOTAL number of parts (a + b), not by one side of the ratio.",
-    "If the same amount is added to both numbers, the ratio changes: work with the actual numbers, not the ratio."
+    "If the same amount is added to both numbers, the ratio usually changes (unless it is 1 : 1): work with the actual numbers."
   ],
   "simpler": "Think of the money as 5 equal envelopes. Each envelope holds 1200 ÷ 5 = ₹240. Riya takes 2 envelopes: ₹480.",
   "review": {
     "status": "approved",
-    "approvedAt": "2026-12-17T07:12:05.637Z",
-    "hash": "2b92bdda5babde5a83aa60c3f535d870fec46d4fb79b82a7f8d9183a34c5f2dd",
+    "approvedAt": "2026-12-17T07:54:17.660Z",
+    "hash": "cf053df62c134c647a8009e8fd996bf4e9fa5c2f68b2dde951ea25e8238a0aee",
     "note": "Cards checked by Claude (maths, worked examples, traps) in chat on 17 Dec 2026; approved on Kamakshi's instruction."
   }
 }

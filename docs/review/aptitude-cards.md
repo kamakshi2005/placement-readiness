@@ -133,7 +133,7 @@ A ratio says how many parts each one gets. In 2 : 3 there are 2 + 3 = 5 parts in
 ### Traps
 
 - Divide by the TOTAL number of parts (a + b), not by one side of the ratio.
-- If the same amount is added to both numbers, the ratio changes: work with the actual numbers, not the ratio.
+- If the same amount is added to both numbers, the ratio usually changes (unless it is 1 : 1): work with the actual numbers.
 
 ### Explained another way
 
