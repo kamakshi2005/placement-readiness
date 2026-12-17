@@ -4,6 +4,7 @@ import { api } from '../lib/api.js';
 import InterviewResults, { AnswerCard } from '../components/InterviewResults.jsx';
 import { useBusyTimer } from '../components/ProgressPanel.jsx';
 import { plural, masteryText, changeMessage } from '../lib/format.js';
+import LessonCard from '../components/LessonCard.jsx';
 
 const CATEGORY_LABEL = { technical: 'Technical', project: 'Project', hr: 'HR' };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -90,6 +91,23 @@ function LiveQuestion({ id, payload, onUpdate }) {
     return () => window.removeEventListener('beforeunload', warn);
   }, []);
 
+  // Phase 8: "I haven't learned this yet" on a quick check -> no score, the lesson comes next
+  async function notLearned() {
+    if (sentRef.current) return;
+    sentRef.current = true;
+    setSending(true);
+    setError('');
+    try {
+      onUpdate(await api(`/interviews/${id}/not-learned`, { method: 'POST', body: { index: question.index } }));
+    } catch (err) {
+      if (err.status === 409 && err.data?.current) return onUpdate(err.data.current);
+      sentRef.current = false;
+      setSending(false);
+      setError(err.message);
+    }
+  }
+
+  const quickCheck = question.purpose === 'quick_check';
   const low = left <= 30;
   const max = question.mainTotal;
   const heading =
@@ -97,7 +115,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
       ? `Follow-up to question ${question.number}`
       : kind === 'retry'
         ? `Second attempt · question ${question.number}`
-        : `Question ${question.number} of ${adaptive ? `up to ${max}` : max}`;
+        : `${quickCheck ? 'Quick check · question' : 'Question'} ${question.number} of ${adaptive ? `up to ${max}` : max}`;
   // what the wait after submitting is for (fixed interviews: a follow-up may be written, ≤ 15 s)
   const busyText = !adaptive ? 'The interviewer is thinking…' : 'Sending…';
   const done = Math.max(0, question.number - (kind === 'main' ? 1 : 0));
@@ -166,6 +184,15 @@ function LiveQuestion({ id, payload, onUpdate }) {
         >
           Skip
         </button>
+        {quickCheck && question.notLearnedOffer && (
+          <button
+            onClick={notLearned}
+            disabled={sending}
+            className="rounded-btn px-3 py-3 text-sm font-semibold text-masala underline-offset-2 hover:underline disabled:opacity-50"
+          >
+            I haven’t learned this yet
+          </button>
+        )}
         {sending ? (
           <span className="text-xs text-ash-page" role="status" aria-live="polite">
             {busyText} {waited}s
@@ -253,6 +280,57 @@ function RetryOffer({ id, offer, onUpdate }) {
   );
 }
 
+// ---------------- practice (Phase 8): a lesson or the simpler re-teach, before the next question ----------------
+function PendingLesson({ id, lesson, onUpdate }) {
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  async function choose(action) {
+    setBusy(action);
+    setError('');
+    try {
+      onUpdate(await api(`/interviews/${id}/lesson`, { method: 'POST', body: { action } }));
+    } catch (err) {
+      if (err.status === 409 && err.data?.current) return onUpdate(err.data.current);
+      setBusy('');
+      setError(err.message);
+    }
+  }
+  const simpler = lesson.kind === 'simpler';
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-ink">
+        {simpler
+          ? `That one was hard. Here is ${lesson.name} explained another way; your next question on it is a little easier.`
+          : lesson.offerCheck
+            ? `${lesson.name} looks new for you, so here is a short lesson first. Already know it? Take a quick check instead.`
+            : `Here is a short lesson on ${lesson.name}. Your next question is on it.`}
+      </p>
+      <LessonCard lesson={lesson} kind={lesson.kind} />
+      {error && <p className="text-sm text-error">{error}</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          onClick={() => choose('continue')}
+          disabled={!!busy}
+          autoFocus
+          className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50"
+        >
+          {busy === 'continue' ? 'Preparing…' : 'I’ve read it: next question'}
+        </button>
+        {lesson.offerCheck && (
+          <button
+            onClick={() => choose('check_me')}
+            disabled={!!busy}
+            className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
+          >
+            {busy === 'check_me' ? 'Preparing…' : 'I already know this: check me'}
+          </button>
+        )}
+      </div>
+      <p className="text-xs text-ash-page">No timer while you read. The next question’s timer starts when it appears.</p>
+    </div>
+  );
+}
+
 // ---------------- practice: feedback right after each answer (both attempts after a retry) ----------------
 function PracticeFeedback({ id, result, next, onNext }) {
   const cards = (result.cards || []).map((c) => ({
@@ -305,8 +383,8 @@ function PracticeFeedback({ id, result, next, onNext }) {
               <li key={m.skill} className="tabular-nums text-ink">
                 {m.name}:{' '}
                 {m.beforeLearning != null && (
-                  <span className="text-ash-page" title="Seeing feedback counts as a small learning step before your next answer">
-                    {pct(m.beforeLearning)} + learning from feedback ={' '}
+                  <span className="text-ash-page" title="Reading a lesson or seeing feedback counts as a small learning step before your next answer">
+                    {pct(m.beforeLearning)} + learning from the lesson or feedback ={' '}
                   </span>
                 )}
                 {pct(m.before)} → <b>{masteryText(m.after, m.range)}</b>{' '}
@@ -325,7 +403,7 @@ function PracticeFeedback({ id, result, next, onNext }) {
       )}
       {result.ended && <p className="text-sm text-ink">{result.ended}</p>}
       <button onClick={onNext} autoFocus className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
-        {done ? 'See session results' : 'Next question'}
+        {done ? 'See session results' : next.lesson ? 'Continue' : 'Next question'}
       </button>
     </div>
   );
@@ -337,6 +415,7 @@ export default function Interview() {
   const [live, setLive] = useState(null); // payload from /current while in progress
   const [feedback, setFeedback] = useState(null); // practice: { result, next } shown before the next question
   const [offer, setOffer] = useState(null); // practice: hint + second attempt on offer
+  const [lesson, setLesson] = useState(null); // practice (Phase 8): a lesson waiting to be read
   const [working, setWorking] = useState(null); // Phase 6: { work, adaptive } while a background step runs
   const [summary, setSummary] = useState(null);
   const [error, setError] = useState('');
@@ -352,6 +431,7 @@ export default function Interview() {
     setLive(null);
     setFeedback(null);
     setOffer(null);
+    setLesson(null);
     const { interview } = await api(`/interviews/${id}`);
     setSummary(interview);
     window.scrollTo(0, 0);
@@ -361,8 +441,13 @@ export default function Interview() {
     (payload) => {
       setFeedback(null);
       setOffer(null);
+      setLesson(null);
       setWorking(null);
-      if (payload.status === 'in_progress' && payload.retryOffer) {
+      if (payload.status === 'in_progress' && payload.lesson) {
+        setLive(null);
+        setLesson({ ...payload.lesson, adaptive: payload.adaptive });
+        window.scrollTo(0, 0);
+      } else if (payload.status === 'in_progress' && payload.retryOffer) {
         setLive(null);
         setOffer(payload.retryOffer);
         window.scrollTo(0, 0);
@@ -381,6 +466,7 @@ export default function Interview() {
       if (payload.status === 'in_progress' && payload.working) {
         setLive(null);
         setOffer(null);
+        setLesson(null);
         setFeedback(null);
         setWorking({ work: payload.working, adaptive: payload.adaptive });
         const s = payload.working.job?.status;
@@ -400,6 +486,7 @@ export default function Interview() {
         setWorking(null);
         setLive(null);
         setOffer(null);
+        setLesson(null);
         setFeedback({ result: lr, next: payload });
         window.scrollTo(0, 0);
         return;
@@ -448,6 +535,18 @@ export default function Interview() {
           }}
         />
         <MasteryBars adaptive={feedback.next.adaptive} />
+      </div>
+    );
+  }
+  if (lesson) {
+    return (
+      <div className="space-y-3">
+        <PendingLesson id={id} lesson={lesson} onUpdate={handleUpdate} />
+        <MasteryBars adaptive={lesson.adaptive} />
+        <div className="flex justify-between text-xs text-ash-page">
+          <Link to="/" className="hover:text-ink">Leave for now</Link>
+          <button onClick={abandon} className="hover:text-ink">Abandon session</button>
+        </div>
       </div>
     );
   }

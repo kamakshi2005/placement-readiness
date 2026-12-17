@@ -17,7 +17,7 @@ export const TEACH = {
   linkRecheckDays: 30,
   maxLinks: 3,
   link: { timeoutMs: 5000, maxBytes: 2 * 1024 * 1024, maxRedirects: 3 },
-  prompts: { lesson: 'l1', check: 'lc1', coverage: 'lv1', category: 'sc1' },
+  prompts: { lesson: 'l1', check: 'lc2', coverage: 'lv1', category: 'sc1' },
 };
 
 // Phase 10 study switch: off by default. When on, every study student's skill GROUPS are split between the arms.

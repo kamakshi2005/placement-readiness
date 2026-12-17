@@ -70,7 +70,7 @@ export function codeProblems(c) {
   return p;
 }
 
-const CHECK_SCHEMA = {
+export const CHECK_SCHEMA = {
   type: 'OBJECT',
   properties: {
     correct: { type: 'BOOLEAN' },
@@ -90,8 +90,10 @@ Answer each question with true or false and list every concrete problem (empty l
 - onSkill: it teaches "${name}" itself, not a different skill.
 - fresherLevel: plain words, terms explained, not advanced internals.
 - exampleConsistent: the example matches the explanation and would work / makes sense as written.
-- simplerSameIdea: the "simpler" part explains the SAME core idea more simply, states it plainly, and walks
-  through a concrete technical example (a metaphor instead of the real thing = false).
+- simplerSameIdea: the "simpler" part explains the SAME core idea more simply: it states the idea plainly and
+  then walks through ONE concrete example of the real thing. A step-by-step workflow or a small real scenario
+  counts; code is NOT required. false only if it explains a different idea, or relies on a metaphor or everyday
+  comparison instead of the real thing.
 
 Lesson card (JSON):
 ${JSON.stringify(content, null, 1)}`;
@@ -195,6 +197,18 @@ async function createLesson({ skill, name, fetchImpl, rewriteOf }) {
 /** Rewrite an existing lesson (e.g. a backup-model one, by flash). Status goes back to ai_checked / failed. */
 export async function rewriteLesson(lesson, { fetchImpl } = {}) {
   return createLesson({ skill: lesson.skill, name: lesson.name, fetchImpl, rewriteOf: lesson });
+}
+
+/** Re-run only the AI check (lite) on a FAILED lesson's stored content, e.g. after the check prompt changed.
+ *  The content is unchanged, so no flash call; passes -> ai_checked (+ coverage). */
+export async function recheckFailedLesson(lesson) {
+  if (lesson.status !== 'failed') return lesson;
+  const c = await generateJSON({ task: 'lesson_check', prompt: checkPrompt({ name: lesson.name, content: { ...lesson.content, links: undefined } }), schema: CHECK_SCHEMA });
+  const verdict = judgeCheck(c.data, lesson.content);
+  const check = { passed: verdict.passed, notes: verdict.notes, attempts: (lesson.check?.attempts || 0) + 1, model: c.meta.model, modelVersion: c.meta.modelVersion, promptVersion: P.check, recheckOf: lesson.check?.promptVersion };
+  const saved = await Lesson.findOneAndUpdate({ _id: lesson._id, status: 'failed' }, { $set: { check, status: verdict.passed ? 'ai_checked' : 'failed' } }, { new: true }).lean();
+  if (saved?.status === 'ai_checked') await judgeCoverage(saved).catch((e) => console.warn(`[lesson] coverage ${saved.skill}: ${e.message}`));
+  return saved;
 }
 
 export async function recheckLinks(lesson, { fetchImpl } = {}) {

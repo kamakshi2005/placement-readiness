@@ -69,3 +69,24 @@ test('outcome items: excludeLessonCovered picks only items JUDGED not covered (u
   const none = await pickItem({ userId: user._id, skill: 'redis', level: 'easy', excludeLessonCovered: true, excludeIds: [items[1]._id] });
   assert.equal(none, null);
 });
+
+test('demo lessons: loaded for skills without a lesson; an existing lesson is never overwritten', async () => {
+  const fs = await import('fs');
+  const os = await import('os');
+  const path = await import('path');
+  const { loadDemoLessons } = await import('../src/services/teach/demoLessons.js');
+  const Lesson = (await import('../src/models/Lesson.js')).default;
+  const content = { what: 'w', why: 'y', how: ['a', 'b', 'c'], example: { kind: 'scenario', text: 'e' }, mistakes: ['m'], simpler: { text: 's', example: 'x' } };
+  await Lesson.create({ skill: 'kafka', name: 'Kafka', status: 'approved', content, writer: { model: 'mine' } });
+  const file = path.join(os.tmpdir(), `demo-lessons-${Date.now()}.json`);
+  fs.writeFileSync(file, JSON.stringify([
+    { skill: 'kafka', name: 'Kafka', status: 'ai_checked', content, writer: { model: 'demo' } },
+    { skill: 'graphql', name: 'GraphQL', status: 'ai_checked', content, writer: { model: 'demo' }, links: [] },
+  ]));
+  assert.deepEqual(await loadDemoLessons(file), { loaded: 1, skipped: 1 });
+  assert.equal((await Lesson.findOne({ skill: 'kafka' })).writer.model, 'mine');
+  assert.equal((await Lesson.findOne({ skill: 'graphql' })).status, 'ai_checked');
+  assert.deepEqual(await loadDemoLessons(file), { loaded: 0, skipped: 2 });
+  assert.deepEqual(await loadDemoLessons(path.join(os.tmpdir(), 'nope.json')), { loaded: 0, skipped: 0 });
+  fs.unlinkSync(file);
+});

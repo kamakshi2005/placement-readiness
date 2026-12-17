@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import { plural, masteryText, rangeHint } from '../lib/format.js';
+import LessonCard from './LessonCard.jsx';
 
 const STATUS = {
   not_yet: { label: 'not yet', cls: 'border border-line bg-card text-ash' },
@@ -54,7 +55,37 @@ function Sparkline({ s }) {
   );
 }
 
-function SkillRow({ s, masteredAt, chart }) {
+/** Phase 8: "Open the lesson" for technical skills that have one (not for practice-only study skills) */
+function LessonToggle({ skill }) {
+  const [lesson, setLesson] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState('');
+  async function toggle() {
+    if (!open && !lesson) {
+      try {
+        setLesson((await api(`/lessons/${encodeURIComponent(skill)}`)).lesson);
+      } catch (e) {
+        return setError(e.message);
+      }
+    }
+    setOpen((o) => !o);
+  }
+  return (
+    <>
+      <button onClick={toggle} className="font-medium text-masala hover:text-ink" aria-expanded={open}>
+        {open ? '▾ hide the lesson' : '▸ open the lesson'}
+      </button>
+      {error && <span className="text-error">{error}</span>}
+      {open && lesson && (
+        <div className="mt-2 w-full">
+          <LessonCard lesson={lesson} />
+        </div>
+      )}
+    </>
+  );
+}
+
+function SkillRow({ s, masteredAt, chart, hasLesson }) {
   const [open, setOpen] = useState(false);
   const st = STATUS[s.status];
   return (
@@ -86,16 +117,27 @@ function SkillRow({ s, masteredAt, chart }) {
           Based on {plural(s.answers, 'answer')}
           {s.uncertainAnswers > 0 && `, ${s.uncertainAnswers} with a less certain score`} · started at {pct(s.prior)} ({PRIOR_SOURCE[s.priorSource]})
         </span>
-        <button onClick={() => setOpen((o) => !o)} className="font-medium text-ash-page hover:text-ink" aria-expanded={open}>
-          {open ? '▾ hide why' : '▸ why'}
-        </button>
+        <span className="flex flex-wrap items-center gap-3">
+          <button onClick={() => setOpen((o) => !o)} className="font-medium text-ash-page hover:text-ink" aria-expanded={open}>
+            {open ? '▾ hide why' : '▸ why'}
+          </button>
+        </span>
       </div>
+      {hasLesson && (
+        <div className="mt-1 flex flex-wrap text-xs">
+          <LessonToggle skill={s.skill} />
+        </div>
+      )}
 
       {open && (
         <ol className="mt-2 space-y-1.5 rounded-btn bg-flour p-3 text-xs text-ink">
           {s.evidence.map((e, i) => (
             <li key={i}>
-              {e.learnBefore && <div className="text-ash-page">↳ learning since your last interview: {pct(e.pBefore)} before this answer</div>}
+              {e.learnBefore && (
+                <div className="text-ash-page">
+                  ↳ {e.learnBefore === true ? 'learning since your last interview' : 'learning from feedback or a lesson'}: {pct(e.pBefore)} before this answer
+                </div>
+              )}
               <span className="font-medium">{e.correct != null ? (e.status === 'timed_out' ? 'time ran out' : e.correct ? 'right' : 'not quite') : `score ${e.score}`}</span> on "{e.question.length > 90 ? `${e.question.slice(0, 90)}…` : e.question}" — counted ×
               {e.weight.toFixed(2)} ({weightNote(e)}) — <span className="tabular-nums">{pct(e.pBefore)} → {pct(e.pAfter)}</span>
             </li>
@@ -108,11 +150,19 @@ function SkillRow({ s, masteredAt, chart }) {
 
 export default function SkillMasteryPanel({ chart = false }) {
   const [data, setData] = useState(null);
+  const [lessons, setLessons] = useState(new Set());
   const [error, setError] = useState('');
 
   useEffect(() => {
     api('/mastery?refresh=1')
-      .then(setData)
+      .then((d) => {
+        setData(d);
+        const tech = d.skills.filter((s) => (s.domain || 'technical') === 'technical').map((s) => s.skill);
+        if (tech.length)
+          api(`/lessons?skills=${encodeURIComponent(tech.join(','))}`)
+            .then((r) => setLessons(new Set(r.skills)))
+            .catch(() => {}); // lessons are optional here
+      })
       .catch((e) => setError(e.message));
   }, []);
 
@@ -128,7 +178,7 @@ export default function SkillMasteryPanel({ chart = false }) {
       </p>
       <ul className="mt-2 divide-y divide-line">
         {data.skills.map((s) => (
-          <SkillRow key={s.skill} s={s} masteredAt={data.masteredAt} chart={chart} />
+          <SkillRow key={s.skill} s={s} masteredAt={data.masteredAt} chart={chart} hasLesson={lessons.has(s.skill)} />
         ))}
       </ul>
     </div>

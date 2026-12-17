@@ -130,7 +130,8 @@ test('MATCHED skill: quick check first; "I haven\'t learned this yet" = no evide
   const id = await start(c, analysis._id);
   const s1 = await current(c, id);
   assert.equal(s1.question.purpose, 'quick_check');
-  assert.match(s1.question.reason, /skip its lesson/);
+  assert.match(s1.question.reason, /straight to practice/);
+  assert.equal(s1.question.notLearnedOffer, true);
   const r = await c.post(`/api/interviews/${id}/not-learned`).send({ index: 0 });
   assert.equal(r.status, 200, r.text);
   await drain();
@@ -191,6 +192,45 @@ test('re-teach: a score < 40 after the lesson shows the simpler explanation once
   await c.post(`/api/interviews/${id}/abandon`).send({});
 });
 
+test('re-teach never leads to a HARDER question: with only hard items left, another skill is asked this turn', async () => {
+  const { c, user } = await student(app);
+  const Item = (await import('../src/models/Item.js')).default;
+  await Item.insertMany([1, 2, 3].map((i) => ({ skill: 'kafka', name: 'Kafka', level: 'hard', active: true, text: `Hard Kafka question ${i} ${Math.random()}?`, reference: { answer: 'r', keyPoints: [{ id: 'k1', text: 'a' }, { id: 'k2', text: 'b' }, { id: 'k3', text: 'c' }] } })));
+  await Lesson.create({ skill: 'kafka', name: 'Kafka', status: 'ai_checked', content: content('Kafka'), links: [], writer: { model: 'test', task: 'lesson' }, check: { passed: true } });
+  const analysis = await Analysis.create({
+    user: user._id,
+    jdTitle: 'Kafka role',
+    jdText: 'x'.repeat(200),
+    resumeText: 'fictional',
+    jdSkills: [{ name: 'Kafka', importance: 'required' }, { name: 'SQL', importance: 'required' }],
+    results: [
+      { jdSkill: 'Kafka', canonical: 'kafka', importance: 'required', status: 'missing', method: 'exact' },
+      { jdSkill: 'SQL', canonical: 'sql', importance: 'required', status: 'matched', method: 'exact' },
+    ],
+    matchScore: 50,
+  });
+  const id = await start(c, analysis._id);
+  // like a demo session: the bank cannot grow (a normal session would write an easier Kafka item instead)
+  await InterviewSession.updateOne({ _id: id }, { $set: { 'adaptive.noWrite': true } });
+  assert.equal((await current(c, id)).lesson.skill, 'kafka');
+  const s2 = await lessonAction(c, id, 'continue');
+  assert.equal(s2.question.skill, 'Kafka', 'hard is the only level: the normal fallback');
+  const s3 = await skip(c, id, s2.question.index);
+  assert.equal(s3.lesson.kind, 'simpler');
+  const s4 = await lessonAction(c, id, 'continue');
+  assert.notEqual(s4.question.skill, 'Kafka', 'no easier Kafka question left -> another skill, not a harder one');
+  // SQL is matched -> quick check; in a no-write (demo) session "not learned yet" only appears if SQL has a lesson
+  assert.equal(s4.question.purpose, 'quick_check');
+  assert.equal(s4.question.notLearnedOffer, true, 'SQL has a lesson');
+  await Lesson.updateOne({ skill: 'sql' }, { $set: { status: 'flagged' } });
+  assert.equal((await current(c, id)).question.notLearnedOffer, false, 'no usable lesson + no writing -> no button');
+  assert.equal((await c.post(`/api/interviews/${id}/not-learned`).send({ index: s4.question.index })).status, 400);
+  await Lesson.updateOne({ skill: 'sql' }, { $set: { status: 'ai_checked' } });
+  const st = (await InterviewSession.findById(id).lean()).adaptive.teach.find((t) => t.skill === 'kafka');
+  assert.equal(st.dropLevel, true, 'the next Kafka question will still be easier');
+  await c.post(`/api/interviews/${id}/abandon`).send({});
+});
+
 test('mastery: a lesson the student read adds its learning step before the next answer on the skill', async () => {
   const { c, user } = await student(app);
   const analysis = await sqlOnly(user._id, 'missing');
@@ -232,6 +272,7 @@ test('study arm PRACTICE-ONLY: no lesson anywhere; same quick check for matched 
     assert.equal(s2.question.skill, 'SQL');
     assert.equal(s2.question.purpose, 'quick_check', 'the same check question in both arms');
     assert.doesNotMatch(s2.question.reason, /lesson/i);
+    assert.equal(s2.question.notLearnedOffer, false, 'no "not learned" button in practice-only');
     assert.equal((await c.post(`/api/interviews/${id}/not-learned`).send({ index: 1 })).status, 400);
     const s3 = await skip(c, id, 1);
     assert.equal(s3.lesson, undefined, 'a failed check gives no lesson in practice-only');

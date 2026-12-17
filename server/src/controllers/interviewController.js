@@ -256,6 +256,8 @@ async function currentPayload(session, { retry = false } = {}) {
         ...liveQuestion(q),
         ...numbering(session, q),
         ...(firstAnswer != null && { firstAnswer }),
+        // Phase 8: "I haven't learned this yet" only where a lesson can follow (teach-first arm)
+        ...(q.purpose === 'quick_check' && { notLearnedOffer: await lessonCanFollow(session, q) }),
         ...(session.mode === 'adaptive' && { reason: q.selection?.reason, reasonDetails: q.selection?.details, skill: q.skills[0] }),
       },
       remainingSec: Math.max(0, Math.round(q.timeLimitSec - elapsed)),
@@ -328,6 +330,15 @@ function feedbackCard(session, { answer, evaluation }) {
     answerStatus: answer.status,
     evaluation: evaluationView(evaluation?.toObject ? evaluation.toObject() : evaluation),
   };
+}
+
+/** Phase 8: "I haven't learned this yet" only where a lesson can follow: teach-first arm, and a usable lesson
+ *  exists or can be written (demo sessions cannot write one) */
+async function lessonCanFollow(session, q) {
+  const skill = q.canonicalSkills?.[0];
+  if ((session.adaptive?.teach || []).find((t) => t.skill === skill)?.arm !== 'teach_first') return false;
+  if (!session.adaptive?.noWrite) return true;
+  return !!(await Lesson.exists({ skill, status: { $in: ['ai_checked', 'approved'] } }));
 }
 
 /** Practice (Phase 8): the lesson waiting to be read, with what the student can do next */
@@ -506,8 +517,7 @@ export async function notLearnedYet(req, res) {
     const idx = Number(req.body.index);
     const q = session.questions[idx];
     if (session.status !== 'in_progress' || idx !== session.currentIndex || !q) return { stale: true, current: await currentPayload(session) };
-    const st = (session.adaptive?.teach || []).find((t) => t.skill === q.canonicalSkills?.[0]);
-    if (q.purpose !== 'quick_check' || st?.arm !== 'teach_first') throw httpError(400, 'This question has no lesson to read first.');
+    if (q.purpose !== 'quick_check' || !(await lessonCanFollow(session, q))) throw httpError(400, 'This question has no lesson to read first.');
     await saveAnswer(session, idx, { text: '', status: 'not_reached', notLearned: true });
     await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
     await advanceSession(session, idx);

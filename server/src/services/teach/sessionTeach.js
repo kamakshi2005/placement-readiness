@@ -128,8 +128,13 @@ export async function gateForPick({ pick, teach, session, analyses, pOf, allowWr
     return {};
   }
   if (st.stage === 'practice' && st.dropLevel) {
-    teach.set(k, { dropLevel: false });
-    return { level: easierLevel(pick.level) };
+    // after the simpler re-teach: one level below the last question on the skill (never above the selection's own
+    // choice), and NEVER harder: if no item is left at that level or below, another skill is asked this turn.
+    // The marker stays until such a question was asked (cleared by the caller).
+    const ORDER = ['easy', 'medium', 'hard'];
+    const last = [...session.questions].reverse().find((q) => q.canonicalSkills?.[0] === k)?.difficulty || pick.level;
+    const lower = easierLevel(last);
+    return { level: ORDER.indexOf(lower) <= ORDER.indexOf(pick.level) ? lower : pick.level, capLevel: true };
   }
   return {};
 }
@@ -138,7 +143,7 @@ export async function gateForPick({ pick, teach, session, analyses, pOf, allowWr
 export function quickCheckReason(st, name) {
   if (st?.checkMe) return `Quick check on ${name}: answer well and you go straight to practice.`;
   return st?.arm === 'teach_first'
-    ? `Quick check on ${name}: if your answer shows you already know it, you skip its lesson. Not learned it yet? Say so and read the lesson first.`
+    ? `Quick check on ${name}: if your answer shows you already know it, you go straight to practice.`
     : `A first question to see where you stand on ${name}.`;
 }
 

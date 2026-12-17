@@ -4,6 +4,7 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { visibleLinks } from '../src/services/teach/links.js';
 import mongoose from 'mongoose';
 import Lesson from '../src/models/Lesson.js';
 import Item from '../src/models/Item.js';
@@ -16,7 +17,7 @@ const cov = new Map();
 for (const l of lessons) {
   const items = await Item.find({ skill: l.skill, active: true }).select('lessonCoverage').lean();
   cov.set(l.skill, `${items.filter((i) => i.lessonCoverage?.covered).length}/${items.length}`);
-  L.push(`| ${l.name} (\`${l.skill}\`) v${l.version} | ${l.status} | ${l.writer?.modelVersion || l.writer?.model}${l.writer?.lastResort ? ' (backup)' : ''} | ${l.check?.passed ? 'passed' : 'failed'} | ${(l.links || []).filter((x) => x.ok).length} | ${cov.get(l.skill)} |`);
+  L.push(`| ${l.name} (\`${l.skill}\`) v${l.version} | ${l.status} | ${l.writer?.modelVersion || l.writer?.model}${l.writer?.lastResort ? ' (backup)' : ''} | ${l.check?.passed ? 'passed' : 'failed'} | ${visibleLinks(l.links).length} | ${cov.get(l.skill)} |`);
 }
 for (const l of lessons) {
   const c = l.content || {};
@@ -25,7 +26,8 @@ for (const l of lessons) {
   L.push('**What it is.** ' + c.what, '', '**Why it matters.** ' + c.why, '', '**How it works**', '', ...(c.how || []).map((h) => `- ${h}`), '');
   L.push('**Example**', '', c.example?.kind === 'code' ? ['```' + (c.example.language || ''), c.example.text, '```'].join('\n') : c.example?.text, '');
   L.push('**Common mistakes**', '', ...(c.mistakes || []).map((m) => `- ${m}`), '', '**Explained another way.** ' + (c.simpler?.text || ''), '', `*Worked example:* ${c.simpler?.example || ''}`, '');
-  L.push('**Links**', '', ...(l.links || []).map((x) => `- ${x.ok ? 'shown' : `not shown (${x.reason})`}: ${x.finalUrl || x.url}${x.title ? ` — "${x.title}"` : ''}`), '');
+  const shown = new Set(visibleLinks(l.links).map((x) => x.url));
+  L.push('**Links**', '', ...(l.links || []).map((x) => `- ${shown.has(x.finalUrl || x.url) ? 'shown' : x.ok ? 'checked, not shown (max 3)' : `not shown (${x.reason})`}: ${x.finalUrl || x.url}${x.title ? ` — "${x.title}"` : ''}`), '');
 }
 const out = path.join(root, 'docs/review/lessons.md');
 fs.writeFileSync(out, L.join('\n') + '\n');

@@ -4,6 +4,7 @@ import { createApp } from './app.js';
 import { registerJobHandlers } from './services/jobs/handlers.js';
 import { startWorker, enqueue } from './services/jobs/queue.js';
 import { ensureScoringJobs } from './services/scoring/evaluateSession.js';
+import { loadDemoLessons } from './services/teach/demoLessons.js';
 
 // Tokens can't be signed or checked without a secret, so refuse to start. In production it must be long.
 const secret = process.env.JWT_SECRET || '';
@@ -22,6 +23,9 @@ connectDB().then((connected) => {
     registerJobHandlers();
     startWorker();
     ensureScoringJobs().catch((e) => console.error('[scoring] start-up check failed', e.message));
+    loadDemoLessons()
+      .then((r) => r.loaded && console.log(`[lesson] ${r.loaded} demo lessons loaded`))
+      .catch((e) => console.error('[lesson] demo lessons not loaded', e.message));
     // demo clean-up: now and every hour while the server is awake (the job is deduplicated by its key)
     const cleanup = () => enqueue('demo_cleanup', {}, { key: 'demo_cleanup' }).catch((e) => console.error('[demo] cleanup', e.message));
     cleanup();

@@ -1,0 +1,410 @@
+[
+  {
+    "skill": "aws",
+    "name": "AWS",
+    "version": 1,
+    "status": "ai_checked",
+    "content": {
+      "what": "AWS (Amazon Web Services) is a cloud computing platform provided by Amazon. It allows developers to rent virtual servers, storage, and databases over the internet instead of buying physical hardware.",
+      "why": "Companies use AWS to deploy software applications quickly without managing physical data centers. Knowing AWS helps software developers host websites, store user data, and scale applications easily.",
+      "how": [
+        "You create virtual servers using Amazon EC2 to run your backend application code.",
+        "You store files like images, videos, or documents securely in Amazon S3 buckets.",
+        "You use managed database services like Amazon RDS to store application data without setting up database servers manually.",
+        "You configure security rules and IAM roles to control which users and services can access your cloud resources."
+      ],
+      "example": {
+        "kind": "code",
+        "language": "python",
+        "text": "# Assumes boto3 is installed (pip install boto3) and AWS credentials are configured in ~/.aws/credentials\nimport boto3\n\ns3_client = boto3.client('s3')\ns3_client.upload_file('app.log', 'my-app-logs', 'app.log')\nprint('File uploaded successfully to AWS S3.')"
+      },
+      "mistakes": [
+        "Hardcoding AWS access keys directly inside application source code. Instead, store keys in environment variables or use IAM roles.",
+        "Leaving AWS resources like EC2 instances running when not needed. Instead, stop or delete unused resources to avoid unexpected billing charges."
+      ],
+      "simpler": {
+        "text": "AWS lets you rent computing power and storage over the internet. First, a developer writes a Node.js web server on a local computer. Next, the developer launches an Amazon EC2 virtual machine on AWS and uploads the code. Finally, the developer attaches an Amazon S3 bucket to store uploaded user profile pictures.",
+        "example": "A developer uploads web server code to an Amazon EC2 virtual server and stores images in an Amazon S3 bucket. Users access the website online while AWS runs the hardware."
+      }
+    },
+    "links": [
+      {
+        "url": "https://aws.amazon.com/what-is-aws/",
+        "finalUrl": "https://aws.amazon.com/what-is-aws/",
+        "host": "aws.amazon.com",
+        "ok": false,
+        "reason": "host aws.amazon.com is not on the allowlist",
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:24:36.072Z"
+      },
+      {
+        "url": "https://docs.aws.amazon.com/",
+        "finalUrl": "https://docs.aws.amazon.com/",
+        "host": "docs.aws.amazon.com",
+        "ok": false,
+        "reason": "host docs.aws.amazon.com is not on the allowlist",
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:24:36.073Z"
+      }
+    ],
+    "writer": {
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.6-flash",
+      "promptVersion": "l1",
+      "lastResort": false,
+      "task": "lesson"
+    },
+    "check": {
+      "passed": true,
+      "notes": "",
+      "attempts": 3,
+      "model": "gemini-3.1-flash-lite",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "promptVersion": "lc2",
+      "recheckOf": "lc1"
+    },
+    "createdAt": "2026-12-17T08:24:36.105Z",
+    "updatedAt": "2026-12-17T08:25:52.103Z"
+  },
+  {
+    "skill": "docker",
+    "name": "Docker",
+    "version": 1,
+    "status": "ai_checked",
+    "content": {
+      "what": "Docker is a software platform that packages your application code and all its dependencies into a single unit called a container. A container is a lightweight, isolated environment that runs applications consistently. This ensures your project runs the same way on every computer.",
+      "why": "Developers use Docker so that code works identically across development, testing, and production environments. It eliminates bugs caused by differences in operating systems or installed software versions.",
+      "how": [
+        "Write a file named Dockerfile to list the setup instructions for your application.",
+        "Build a Docker image, which is a packaged blueprint containing your code and dependencies.",
+        "Run the Docker image to launch an isolated container on any system.",
+        "Share images using Docker Hub, a cloud repository for storing and downloading container images."
+      ],
+      "example": {
+        "kind": "code",
+        "language": "dockerfile",
+        "text": "# inside a project directory containing a Node.js file named app.js\nFROM node:18-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"app.js\"]"
+      },
+      "mistakes": [
+        "Saving dynamic application data inside a container without volumes; data is deleted when the container stops. Use Docker volumes to save data permanently on the host system.",
+        "Using very large base images, which makes deployment slow. Use lightweight base images like alpine to keep containers small and fast."
+      ],
+      "simpler": {
+        "text": "Docker ensures an application runs identically on every computer by bundling the program with its software requirements. First, you write instructions for installing your app in a text file. Next, Docker creates a fixed package file from those instructions. Last, anyone running that package file gets an exact copy of your app environment without manual setup.",
+        "example": "A developer creates a web app that requires Node.js version 18. They build a Docker image containing Node.js 18 and their app code. A teammate downloads that image and runs it, starting the application instantly with Node.js 18."
+      }
+    },
+    "links": [
+      {
+        "url": "https://docs.docker.com/get-started/",
+        "finalUrl": "https://docs.docker.com/learn/",
+        "host": "docs.docker.com",
+        "title": "Docker Learn",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:26:39.534Z"
+      },
+      {
+        "url": "https://www.geeksforgeeks.org/docker-tutorial/",
+        "finalUrl": "https://www.geeksforgeeks.org/devops/docker-tutorial/",
+        "host": "www.geeksforgeeks.org",
+        "title": "Docker Tutorial - GeeksforGeeks",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:26:39.539Z"
+      },
+      {
+        "url": "https://docs.docker.com/get-started/docker-overview/",
+        "finalUrl": "https://docs.docker.com/learn/content/what-is-a-container/",
+        "host": "docs.docker.com",
+        "title": "What is a container? | Docker Learn",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "common",
+        "checkedAt": "2026-12-17T08:26:39.543Z"
+      }
+    ],
+    "writer": {
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.6-flash",
+      "promptVersion": "l1",
+      "lastResort": false,
+      "task": "lesson"
+    },
+    "check": {
+      "passed": true,
+      "notes": "",
+      "attempts": 1,
+      "model": "gemini-3.1-flash-lite",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "promptVersion": "lc2"
+    },
+    "createdAt": "2026-12-17T08:26:39.791Z",
+    "updatedAt": "2026-12-17T08:26:39.791Z"
+  },
+  {
+    "skill": "javascript",
+    "name": "JavaScript",
+    "version": 1,
+    "status": "ai_checked",
+    "content": {
+      "what": "JavaScript is a programming language used to make web pages interactive. It runs directly inside web browsers like Google Chrome and Mozilla Firefox. Developers use it to build dynamic websites, web applications, and backend services.",
+      "why": "Every frontend web developer must know JavaScript because it is the default language of the web browser. It allows you to handle user actions, update web page content instantly, and communicate with backend servers.",
+      "how": [
+        "It runs in web browsers alongside HTML and CSS to control web page behavior.",
+        "It uses variables, functions, and events to respond to user input like mouse clicks.",
+        "It fetches data from backend servers using APIs without reloading the entire page.",
+        "It can also run on backend servers using a runtime environment called Node.js."
+      ],
+      "example": {
+        "kind": "code",
+        "language": "javascript",
+        "text": "// Assumes an HTML file with <button id=\"myBtn\">Click me</button>\nconst button = document.getElementById(\"myBtn\");\nbutton.addEventListener(\"click\", function() {\n  alert(\"Button was clicked!\");\n});"
+      },
+      "mistakes": [
+        "Confusing JavaScript with Java: Remember that Java is a compiled language for backend systems, while JavaScript is primarily a scripting language for web pages.",
+        "Modifying HTML elements before the page loads: Place JavaScript tags at the end of HTML body or use DOMContentLoaded events to ensure elements exist before accessing them."
+      ],
+      "simpler": {
+        "text": "JavaScript makes static web pages react to user actions. First, the browser loads the web page elements. Next, JavaScript waits for an event like a button click. Finally, JavaScript updates the page content instantly.",
+        "example": "A user clicks a 'Show Password' button on a login form. JavaScript changes the input field style so the hidden dots turn into readable text."
+      }
+    },
+    "links": [
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+        "host": "developer.mozilla.org",
+        "title": "JavaScript | MDN",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:28:10.076Z"
+      },
+      {
+        "url": "https://www.w3schools.com/js/",
+        "finalUrl": "https://www.w3schools.com/js/",
+        "host": "www.w3schools.com",
+        "title": "JavaScript Tutorial",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:28:10.081Z"
+      },
+      {
+        "url": "https://www.geeksforgeeks.org/javascript/",
+        "finalUrl": "https://www.geeksforgeeks.org/javascript/javascript-tutorial/",
+        "host": "www.geeksforgeeks.org",
+        "title": "JavaScript Tutorial - GeeksforGeeks",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:28:10.085Z"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript",
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript",
+        "host": "developer.mozilla.org",
+        "title": "What is JavaScript? - Learn web development | MDN",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "common",
+        "checkedAt": "2026-12-17T08:28:10.399Z"
+      }
+    ],
+    "writer": {
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.6-flash",
+      "promptVersion": "l1",
+      "lastResort": false,
+      "task": "lesson"
+    },
+    "check": {
+      "passed": true,
+      "notes": "",
+      "attempts": 1,
+      "model": "gemini-3.1-flash-lite",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "promptVersion": "lc2"
+    },
+    "createdAt": "2026-12-17T08:28:10.550Z",
+    "updatedAt": "2026-12-17T08:28:10.550Z"
+  },
+  {
+    "skill": "react",
+    "name": "React",
+    "version": 1,
+    "status": "ai_checked",
+    "content": {
+      "what": "React is a free JavaScript library made by Meta for building user interfaces (UIs) on web applications. A user interface is the section of a website that users see and interact with. React lets developers construct web pages out of small, reusable code blocks called components.",
+      "why": "Most modern tech companies use React to create fast, interactive web applications like dashboards. Learning React helps software freshers qualify for front-end and full-stack developer roles.",
+      "how": [
+        "You write UI elements using JSX, which is a syntax that combines HTML markup with JavaScript logic.",
+        "You break web pages into components, which are independent JavaScript functions that return UI elements.",
+        "You pass data into components using props, which act like custom function arguments.",
+        "You manage dynamic data using state, which automatically refreshes the web screen when data values change."
+      ],
+      "example": {
+        "kind": "code",
+        "language": "jsx",
+        "text": "// Assumes a component file inside a project initialized with create-react-app\nimport React, { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Clicked {count} times\n    </button>\n  );\n}\nexport default Counter;"
+      },
+      "mistakes": [
+        "Modifying state variables directly instead of using the updater function. Fix: Always call the state updater function like setCount to tell React to update the view.",
+        "Forgetting to return JSX from a component function. Fix: Ensure every component function explicitly returns valid JSX element structure."
+      ],
+      "simpler": {
+        "text": "React constructs web displays by running functions that generate screen elements. First, a component function reads input data. Next, the function returns code describing what the screen should show. Last, React updates the web browser screen to match that output whenever data changes.",
+        "example": "A user card function receives a name string as input. It returns code for a heading showing that name. The browser displays an updated heading whenever the input name changes."
+      }
+    },
+    "links": [
+      {
+        "url": "https://react.dev",
+        "finalUrl": "https://react.dev/",
+        "host": "react.dev",
+        "title": "React",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:29:11.551Z"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/React_getting_started",
+        "finalUrl": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_getting_started",
+        "host": "developer.mozilla.org",
+        "title": "Getting started with React - Learn web development | MDN",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:29:11.555Z"
+      },
+      {
+        "url": "https://www.w3schools.com/react/",
+        "finalUrl": "https://www.w3schools.com/react/",
+        "host": "www.w3schools.com",
+        "title": "React Tutorial",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:29:11.558Z"
+      },
+      {
+        "url": "https://www.geeksforgeeks.org/reactjs-tutorial/",
+        "finalUrl": "https://www.geeksforgeeks.org/reactjs-tutorial/",
+        "host": "www.geeksforgeeks.org",
+        "ok": false,
+        "reason": "status 404",
+        "httpStatus": 404,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:29:12.066Z"
+      },
+      {
+        "url": "https://react.dev/learn",
+        "finalUrl": "https://react.dev/learn",
+        "host": "react.dev",
+        "title": "Quick Start – React",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "common",
+        "checkedAt": "2026-12-17T08:29:12.070Z"
+      }
+    ],
+    "writer": {
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.6-flash",
+      "promptVersion": "l1",
+      "lastResort": false,
+      "task": "lesson"
+    },
+    "check": {
+      "passed": true,
+      "notes": "",
+      "attempts": 1,
+      "model": "gemini-3.1-flash-lite",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "promptVersion": "lc2"
+    },
+    "createdAt": "2026-12-17T08:29:13.023Z",
+    "updatedAt": "2026-12-17T08:29:13.023Z"
+  },
+  {
+    "skill": "sql",
+    "name": "SQL",
+    "version": 1,
+    "status": "ai_checked",
+    "content": {
+      "what": "SQL stands for Structured Query Language. It is a standard programming language used to communicate with relational databases, which store data in organized tables. You use SQL to create, read, update, and delete data in a database.",
+      "why": "Almost every modern software application relies on a database to store user and application data. Developers use SQL to retrieve and update this data accurately and efficiently.",
+      "how": [
+        "SQL uses the SELECT statement to retrieve specific data from tables inside a database.",
+        "You filter records using the WHERE clause to get only the rows matching your specified condition.",
+        "The INSERT statement adds new rows of data into an existing database table.",
+        "The UPDATE and DELETE statements modify or remove existing data rows based on given conditions."
+      ],
+      "example": {
+        "kind": "code",
+        "language": "sql",
+        "text": "-- inside a relational database with an existing table called students\nSELECT name, marks\nFROM students\nWHERE marks > 75;"
+      },
+      "mistakes": [
+        "Forgetting the WHERE clause in UPDATE or DELETE commands, which accidentally modifies or deletes all rows in the table. Always test your condition using a SELECT statement before modifying or deleting data.",
+        "Using SELECT * to fetch all columns when only a few are needed, which slows down application performance. Explicitly list only the required column names."
+      ],
+      "simpler": {
+        "text": "SQL is a language used to fetch or change data in database tables. First, you specify the table named students. Next, you add a filter condition to match rows where marks are greater than 75. Last, the database engine processes the request and returns only the matching rows.",
+        "example": "The database receives a query searching the students table for rows where marks exceed 75. It checks the table and returns the matching student names and marks."
+      }
+    },
+    "links": [
+      {
+        "url": "https://www.w3schools.com/sql/",
+        "finalUrl": "https://www.w3schools.com/sql/",
+        "host": "www.w3schools.com",
+        "title": "SQL Tutorial",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "common",
+        "checkedAt": "2026-12-17T08:30:15.063Z"
+      },
+      {
+        "url": "https://www.geeksforgeeks.org/sql-tutorial/",
+        "finalUrl": "https://www.geeksforgeeks.org/sql/sql-tutorial/",
+        "host": "www.geeksforgeeks.org",
+        "title": "SQL Tutorial - GeeksforGeeks",
+        "ok": true,
+        "httpStatus": 200,
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:30:15.068Z"
+      },
+      {
+        "url": "https://dev.mysql.com/doc/refman/8.0/en/introduction.html",
+        "finalUrl": "https://dev.mysql.com/doc/refman/8.0/en/introduction.html",
+        "host": "dev.mysql.com",
+        "ok": false,
+        "reason": "host dev.mysql.com is not on the allowlist",
+        "source": "writer",
+        "checkedAt": "2026-12-17T08:30:15.072Z"
+      }
+    ],
+    "writer": {
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.6-flash",
+      "promptVersion": "l1",
+      "lastResort": false,
+      "task": "lesson"
+    },
+    "check": {
+      "passed": true,
+      "notes": "",
+      "attempts": 1,
+      "model": "gemini-3.1-flash-lite",
+      "modelVersion": "gemini-3.1-flash-lite",
+      "promptVersion": "lc2"
+    },
+    "createdAt": "2026-12-17T08:30:15.719Z",
+    "updatedAt": "2026-12-17T08:30:15.719Z"
+  }
+]

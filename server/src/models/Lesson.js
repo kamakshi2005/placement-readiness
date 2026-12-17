@@ -34,7 +34,7 @@ const lessonSchema = new mongoose.Schema(
     },
     links: [linkSchema], // checked links (ok or not); only ok ones are ever sent to students
     writer: { model: String, modelVersion: String, promptVersion: String, lastResort: Boolean, task: String },
-    check: { passed: Boolean, notes: String, attempts: Number, model: String, modelVersion: String, promptVersion: String },
+    check: { passed: Boolean, notes: String, attempts: Number, model: String, modelVersion: String, promptVersion: String, recheckOf: String },
     approvedAt: Date,
     flaggedReason: String,
   },

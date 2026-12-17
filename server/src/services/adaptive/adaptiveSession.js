@@ -153,7 +153,10 @@ export async function appendNext(sessionId, analyses) {
     }
     if (gate.level) pick = { ...pick, level: gate.level };
     const seenForSkill = (text) => seen.some((x) => x.skills.includes(pick.skill) && isNearDup(text, x.text));
-    const tryLevels = [pick.level, ...LEVELS.filter((l) => l !== pick.level)];
+    // Phase 8: after a re-teach only the easier level or below (from the chosen level downwards)
+    const tryLevels = gate.capLevel
+      ? LEVELS.slice(0, LEVELS.indexOf(pick.level) + 1).reverse()
+      : [pick.level, ...LEVELS.filter((l) => l !== pick.level)];
     let item = null;
     let level = pick.level;
     for (const pass of [0, 1]) {
@@ -208,6 +211,7 @@ export async function appendNext(sessionId, analyses) {
     await InterviewSession.updateOne({ _id: sessionId, 'questions.index': { $ne: question.index } }, { $push: { questions: question } });
     if (teaching) {
       if (gate.purpose === 'quick_check') teach.set(pick.skill, { checkIndex: question.index });
+      if (gate.capLevel) teach.set(pick.skill, { dropLevel: false });
       await teach.save();
     }
     return { appended: question };

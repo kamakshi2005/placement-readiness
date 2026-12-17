@@ -18,7 +18,7 @@ const ADAPTIVE_STEPS = [
 const TYPES = {
   practice: {
     label: 'Adaptive practice',
-    text: 'One question at a time, aimed at your weakest skills. You see your score and feedback after every answer, and the next question adapts. Up to 10 questions.',
+    text: 'One question at a time, aimed at your weakest skills. A skill that is new for you starts with a short lesson; a skill you may know starts with a quick check. You see your score and feedback after every answer, and the next question adapts. Up to 10 questions.',
   },
   assess: {
     label: 'Adaptive assessment',

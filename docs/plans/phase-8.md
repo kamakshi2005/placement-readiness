@@ -1,6 +1,6 @@
 # Phase 8 plan: Technical teach-first
 
-Status: **APPROVED 2026-12-17 with changes** (see "Approval decisions" at the end; they override the sections above where they differ).
+Status: **APPROVED 2026-12-17 with changes; BUILT 2026-12-17** (see "Build record" at the end). (see "Approval decisions" at the end; they override the sections above where they differ).
 
 ## Goal
 Today the technical round only measures and practises: a student with a missing skill gets questions on
@@ -282,3 +282,26 @@ of scorer leniency**, not because the student learned more.
 Add per lesson: 1 lite `lesson_coverage` call (+1 per later item batch on that skill); per unknown skill:
 1 lite `skill_category` call (cached; study students only). Flash unchanged (cap 6/day).
 
+
+## Build record (2026-12-17)
+Built A → H with tests after each part (server 268, client 7). Changes found while building, all logged in
+CLAUDE.md's decision log:
+- **Simpler re-teach: no metaphors.** The first recorded git lesson failed its check because the simpler part was
+  only a metaphor. Writer prompt l1 now asks for: the core idea in one plain sentence, then ONE concrete worked
+  example step by step, no metaphors; code examples state their setup in a first comment line (a git example
+  failed once for a skipped `git remote add`).
+- **Check prompt lc2.** lc1 rejected a good AWS lesson because it read "concrete technical example" as "code".
+  lc2: a step-by-step workflow or small real scenario counts; false only for a different idea or a metaphor
+  instead of the real thing. `lessons:write -- --recheck-failed` re-runs only the (lite) check on a failed
+  lesson's stored content (no flash call).
+- **A re-teach never leads to a harder question.** If no item is left at the easier level or below (demo
+  sessions cannot write items), another skill is asked this turn and the "easier" marker stays for the next
+  question on the skill. "Easier" = one level below the last question on the skill.
+- **"I haven't learned this yet" only where a lesson can follow** (teach-first arm, and a usable lesson exists or
+  can be written); the quick-check reason no longer mentions the button.
+- **Coverage ids:** the coverage prompt numbers items q1, q2, … (database ids changed the replay key every run).
+- Live: 5 demo lessons (AWS, Docker, JavaScript, React, SQL) written with gemini-3.6-flash: 6 flash calls
+  (AWS twice), all passed the check (AWS after the lc2 re-check), 11 links shown (AWS 0: only aws.amazon.com
+  pages were suggested, not on the allowlist), every bank item on these skills judged for coverage. The other
+  6 demo skills (Node.js, Express, REST API, Git, TypeScript, Jest) have no lesson yet:
+  `npm run lessons:write -- --live --demo "Node.js" Express "REST API" Git TypeScript Jest` on another day.
