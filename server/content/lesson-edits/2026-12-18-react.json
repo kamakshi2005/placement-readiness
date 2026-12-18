@@ -1,0 +1,7 @@
+{
+  "skill": "react",
+  "note": "Kamakshi's review, 18 Dec 2026: create-react-app is no longer the recommended setup; use a Vite React project.",
+  "edits": [
+    { "field": "example.text", "find": "inside a project initialized with create-react-app", "replace": "inside a Vite React project" }
+  ]
+}

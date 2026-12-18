@@ -16,6 +16,7 @@ import Lesson from '../src/models/Lesson.js';
 import { ensureLesson, rewriteLesson, flashLessonsToday, recheckFailedLesson } from '../src/services/teach/lessonWriter.js';
 import { canonicalSkill } from '../src/services/skillNames.js';
 import { TEACH } from '../src/config/teach.js';
+import { demoSkills, exportDemoLessons } from '../src/services/teach/demoLessons.js';
 
 defaultScriptMode();
 const args = process.argv.slice(2).filter((a) => !['--live', '--record'].includes(a));
@@ -38,14 +39,12 @@ if (args.includes('--list')) {
   for (const l of await Lesson.find({ status: 'failed' }).lean()) console.log(show(await recheckFailedLesson(l)));
 } else {
   let skills = args.filter((a) => !a.startsWith('--')).map((n) => ({ skill: canonicalSkill(n), name: n }));
-  let demoSkills = [];
+  let demo = [];
   if (args.includes('--demo')) {
-    const seed = JSON.parse(fs.readFileSync(path.join(root, 'demo/seed.json'), 'utf8'));
-    const an = seed.analyses?.[0] || seed.analysis;
-    demoSkills = (an.results || []).map((r) => ({ skill: canonicalSkill(r.canonical || r.jdSkill), name: r.jdSkill }));
+    demo = demoSkills();
     // named skills with --demo: write only those (quota), but save every usable demo lesson
-    if (skills.length) skills = skills.map((s) => demoSkills.find((d) => d.skill === s.skill) || s);
-    else skills = demoSkills;
+    if (skills.length) skills = skills.map((s) => demo.find((d) => d.skill === s.skill) || s);
+    else skills = demo;
   }
   for (const s of skills) {
     const before = await Lesson.findOne({ skill: s.skill }).lean();
@@ -55,10 +54,8 @@ if (args.includes('--list')) {
     if (!l && after?.status === 'failed') console.log('   -> check failed twice: no lesson shown for this skill');
   }
   if (args.includes('--demo')) {
-    const lessons = await Lesson.find({ skill: { $in: demoSkills.map((s) => s.skill) }, status: { $in: ['ai_checked', 'approved'] } }).lean();
-    const out = path.join(root, 'demo/lessons.json');
-    fs.writeFileSync(out, JSON.stringify(lessons.map(({ _id, __v, ...l }) => l), null, 2) + '\n');
-    console.log(`Saved ${lessons.length} lessons to demo/lessons.json (loaded at start-up if missing)`);
+    const n = await exportDemoLessons(demo.map((s) => s.skill));
+    console.log(`Saved ${n} lessons to demo/lessons.json (loaded at start-up: missing or older lessons are replaced)`);
   }
 }
 await mongoose.disconnect();

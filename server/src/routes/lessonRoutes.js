@@ -3,7 +3,7 @@
 import { Router } from 'express';
 import { protect } from '../middleware/auth.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
-import Lesson from '../models/Lesson.js';
+import Lesson, { USABLE_STATUSES } from '../models/Lesson.js';
 import LessonView from '../models/LessonView.js';
 import { canonicalSkill } from '../services/skillNames.js';
 import { lessonView } from '../services/teach/lessonWriter.js';
@@ -13,7 +13,7 @@ import { storedArm } from '../services/teach/study.js';
 const router = Router();
 router.use(protect);
 
-const usable = { status: { $in: ['ai_checked', 'approved'] } };
+const usable = { status: { $in: USABLE_STATUSES } };
 
 // GET /api/lessons — which of these skills have a lesson the student may open: ?skills=a,b,c
 router.get(

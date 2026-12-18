@@ -1,0 +1,9 @@
+{
+  "skill": "docker",
+  "note": "Kamakshi's review, 18 Dec 2026: data is lost when the container is REMOVED, not when it stops; Node 18 -> 20 (the simpler example says Node.js 18 three times and is changed with it, for consistency).",
+  "edits": [
+    { "field": "mistakes.0", "find": "data is deleted when the container stops", "replace": "data is deleted when the container is removed" },
+    { "field": "example.text", "find": "FROM node:18-alpine", "replace": "FROM node:20-alpine" },
+    { "field": "simpler.example", "find": "requires Node.js version 18. They build a Docker image containing Node.js 18 and their app code. A teammate downloads that image and runs it, starting the application instantly with Node.js 18.", "replace": "requires Node.js version 20. They build a Docker image containing Node.js 20 and their app code. A teammate downloads that image and runs it, starting the application instantly with Node.js 20." }
+  ]
+}

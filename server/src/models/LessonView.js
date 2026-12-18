@@ -14,7 +14,7 @@ const lessonViewSchema = new mongoose.Schema(
     source: { type: String, enum: ['session', 'skill_row'], default: 'session' }, // opened mid-session or from the skills list
     shownAt: { type: Date, required: true },
     closedAt: Date,
-    action: { type: String, enum: ['continue', 'check_me', 'closed'] },
+    action: { type: String, enum: ['continue', 'check_me', 'closed', 'skip'] }, // skip = declined a refresher
     learn: { type: Boolean, default: false },
   },
   { timestamps: true }

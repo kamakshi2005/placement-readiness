@@ -70,7 +70,7 @@ test('outcome items: excludeLessonCovered picks only items JUDGED not covered (u
   assert.equal(none, null);
 });
 
-test('demo lessons: loaded for skills without a lesson; an existing lesson is never overwritten', async () => {
+test('demo lessons: loaded for skills without a lesson; an existing lesson at the same version is never overwritten', async () => {
   const fs = await import('fs');
   const os = await import('os');
   const path = await import('path');
@@ -84,10 +84,10 @@ test('demo lessons: loaded for skills without a lesson; an existing lesson is ne
     // as saved by lessons:write --demo: with timestamps (they conflicted with Mongoose's own once)
     { skill: 'graphql', name: 'GraphQL', status: 'ai_checked', content, writer: { model: 'demo' }, links: [], createdAt: '2026-12-17T08:00:00.000Z', updatedAt: '2026-12-17T08:00:00.000Z', __v: 0 },
   ]));
-  assert.deepEqual(await loadDemoLessons(file), { loaded: 1, skipped: 1 });
+  assert.deepEqual(await loadDemoLessons(file), { loaded: 1, updated: 0, skipped: 1 });
   assert.equal((await Lesson.findOne({ skill: 'kafka' })).writer.model, 'mine');
   assert.equal((await Lesson.findOne({ skill: 'graphql' })).status, 'ai_checked');
-  assert.deepEqual(await loadDemoLessons(file), { loaded: 0, skipped: 2 });
-  assert.deepEqual(await loadDemoLessons(path.join(os.tmpdir(), 'nope.json')), { loaded: 0, skipped: 0 });
+  assert.deepEqual(await loadDemoLessons(file), { loaded: 0, updated: 0, skipped: 2 });
+  assert.deepEqual(await loadDemoLessons(path.join(os.tmpdir(), 'nope.json')), { loaded: 0, updated: 0, skipped: 0 });
   fs.unlinkSync(file);
 });

@@ -1,0 +1,15 @@
+{
+  "skill": "aws",
+  "note": "Kamakshi's review, 18 Dec 2026: the app (not the developer) stores pictures in S3; the Python example replaced by a short Node.js example with AWS SDK v3.",
+  "edits": [
+    { "field": "simpler.text", "find": "Finally, the developer attaches an Amazon S3 bucket to store uploaded user profile pictures.", "replace": "Finally, the app stores uploaded profile pictures in an Amazon S3 bucket." },
+    {
+      "field": "example",
+      "set": {
+        "kind": "code",
+        "language": "javascript",
+        "text": "// upload.mjs - assumes Node.js 20, `npm install @aws-sdk/client-s3`,\n// AWS credentials configured on this computer, and an existing bucket\nimport { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';\nimport { readFile } from 'node:fs/promises';\n\nconst s3 = new S3Client({ region: 'ap-south-1' });\nconst photo = await readFile('profile.jpg');\nawait s3.send(new PutObjectCommand({ Bucket: 'my-app-uploads', Key: 'profile.jpg', Body: photo }));\nconsole.log('Uploaded profile.jpg to Amazon S3.');"
+      }
+    }
+  ]
+}

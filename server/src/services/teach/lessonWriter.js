@@ -2,7 +2,7 @@
 // flash is unavailable, flagged as backup model), checked by a lite model plus code rules, links checked by code
 // (links.js), and every bank item of the skill judged lesson-covered or not (for the Phase 10 outcome questions).
 // A lesson is shown only with status ai_checked (note "Written by AI and checked by a second model") or approved.
-import Lesson from '../../models/Lesson.js';
+import Lesson, { USABLE_STATUSES } from '../../models/Lesson.js';
 import Item from '../../models/Item.js';
 import { generateJSON } from '../llm.js';
 import { dayKey } from '../aiQuota.js';
@@ -63,10 +63,10 @@ export function codeProblems(c) {
   if (!c?.example?.text) p.push('missing example');
   if (!c?.simpler?.text || !c?.simpler?.example) p.push('missing the simpler explanation');
   const total = words(c?.what) + words(c?.why) + (c?.how || []).reduce((s, x) => s + words(x), 0) + (c?.mistakes || []).reduce((s, x) => s + words(x), 0) + words(c?.simpler?.text);
-  if (total < 120 || total > 450) p.push(`length ${total} words (expected about 200-350)`);
+  if (total < 120 || total > 450) p.push(`length ${total} words (expected 120-450)`);
   const texts = [c?.what, c?.why, ...(c?.how || []), ...(c?.mistakes || []), c?.simpler?.text, c?.simpler?.example];
   if (texts.some((t) => URL_RE.test(t || ''))) p.push('a URL inside the lesson text (links belong in "links" only)');
-  if (c?.example?.kind === 'code' && String(c.example.text).split('\n').length > 14) p.push('code example longer than 12 lines');
+  if (c?.example?.kind === 'code' && String(c.example.text).split('\n').length > 14) p.push('code example longer than 14 lines');
   return p;
 }
 
@@ -111,9 +111,16 @@ export function judgeCheck(verdict, content) {
 /** How many lessons flash has written today (Pacific day): the cap TEACH.flashLessonsPerDay */
 export async function flashLessonsToday(now = new Date()) {
   const since = new Date(now.getTime() - 30 * 3600 * 1000);
-  const recent = await Lesson.find({ 'writer.task': 'lesson', 'writer.lastResort': { $ne: true }, createdAt: { $gte: since } }).select('createdAt updatedAt').lean();
+  // by writtenAt (when the AI wrote the text): edits, approvals and link checks must not count
+  const recent = await Lesson.find({
+    'writer.task': 'lesson',
+    'writer.lastResort': { $ne: true },
+    $or: [{ writtenAt: { $gte: since } }, { writtenAt: { $exists: false }, createdAt: { $gte: since } }],
+  })
+    .select('writtenAt createdAt')
+    .lean();
   const today = dayKey(now);
-  return recent.filter((l) => dayKey(l.updatedAt || l.createdAt) === today).length;
+  return recent.filter((l) => dayKey(l.writtenAt || l.createdAt) === today).length;
 }
 
 /** Write + check (one rewrite with the reviewer's notes). @returns { content, writer, check, linkCandidates } */
@@ -161,7 +168,7 @@ export async function ensureLesson({ skill, name }, { allowWrite = true, fetchIm
     }
     lesson = await writing.get(skill);
   }
-  if (!lesson || !['ai_checked', 'approved'].includes(lesson.status)) return null;
+  if (!lesson || !USABLE_STATUSES.includes(lesson.status)) return null;
   if ((lesson.links || []).some((l) => needsRecheck(l))) lesson = await recheckLinks(lesson, { fetchImpl });
   return lesson;
 }
@@ -178,10 +185,13 @@ async function createLesson({ skill, name, fetchImpl, rewriteOf }) {
     links,
     writer: r.writer,
     check: r.check,
+    writtenAt: new Date(),
   };
   let saved;
   if (rewriteOf) {
-    saved = await Lesson.findOneAndUpdate({ _id: rewriteOf._id }, { $set: { ...doc, approvedAt: null, flaggedReason: null }, $inc: { version: 1 } }, { returnDocument: 'after' }).lean();
+    saved = await Lesson.findOneAndUpdate(
+      { _id: rewriteOf._id },
+      { $set: { ...doc, approvedAt: null, flaggedReason: null, review: null, edited: null }, $inc: { version: 1 }, $push: { history: historyEntry(rewriteOf, 'rewrite') } }, { returnDocument: 'after' }).lean();
   } else {
     try {
       saved = (await Lesson.create(doc)).toObject();
@@ -279,6 +289,28 @@ export async function judgeCoverage(lesson) {
   return { judged, of: items.length };
 }
 
+/** The current version of a lesson, as kept in its history when it is replaced */
+export function historyEntry(l, replacedBy) {
+  return {
+    version: l.version,
+    status: l.status,
+    content: l.content,
+    links: l.links,
+    writer: l.writer,
+    check: l.check,
+    edited: l.edited,
+    approvedAt: l.approvedAt,
+    review: l.review,
+    replacedAt: new Date(),
+    replacedBy,
+  };
+}
+
+const NOTES = {
+  ai_checked: 'Written by AI and checked by a second model.',
+  edited: 'Written by AI, checked by a second model and corrected by a reviewer.',
+};
+
 /** Lesson view for students: content + checked links only + provenance note. Never the candidates or check notes. */
 export function lessonView(lesson, { visible }) {
   return {
@@ -286,7 +318,7 @@ export function lessonView(lesson, { visible }) {
     name: lesson.name,
     version: lesson.version,
     status: lesson.status,
-    note: lesson.status === 'approved' ? null : 'Written by AI and checked by a second model.',
+    note: NOTES[lesson.status] || null,
     backupModel: !!lesson.writer?.lastResort,
     content: lesson.content,
     links: visible(lesson.links),

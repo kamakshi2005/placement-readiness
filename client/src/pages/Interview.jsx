@@ -284,6 +284,7 @@ function RetryOffer({ id, offer, onUpdate }) {
 function PendingLesson({ id, lesson, onUpdate }) {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const [open, setOpen] = useState(!lesson.refresher); // a refresher is offered first, the lesson shown on request
   async function choose(action) {
     setBusy(action);
     setError('');
@@ -296,12 +297,42 @@ function PendingLesson({ id, lesson, onUpdate }) {
     }
   }
   const simpler = lesson.kind === 'simpler';
+  if (!open) {
+    return (
+      <div className="space-y-3">
+        <div className="rounded-card border border-line bg-card p-5">
+          <h2 className="font-display text-lg text-ink">Want a quick refresher on {lesson.name}?</h2>
+          <p className="mt-1 text-sm text-ash">You have seen this lesson before. Read it again, or go straight to the question.</p>
+        </div>
+        {error && <p className="text-sm text-error">{error}</p>}
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => setOpen(true)}
+            disabled={!!busy}
+            autoFocus
+            className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50"
+          >
+            Show the lesson
+          </button>
+          <button
+            onClick={() => choose('skip')}
+            disabled={!!busy}
+            className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
+          >
+            {busy === 'skip' ? 'Preparing…' : lesson.offerCheck ? 'Go to the question (a quick check)' : 'Go to the question'}
+          </button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-3">
       <p className="text-sm text-ink">
         {simpler
           ? `That one was hard. Here is ${lesson.name} explained another way; your next question on it is a little easier.`
-          : lesson.offerCheck
+          : lesson.reason === 'drop'
+            ? `Your last answers on ${lesson.name} suggest it needs another look, so here is a short lesson. Your next question is on it.`
+            : lesson.offerCheck
             ? `${lesson.name} looks new for you, so here is a short lesson first. Already know it? Take a quick check instead.`
             : `Here is a short lesson on ${lesson.name}. Your next question is on it.`}
       </p>

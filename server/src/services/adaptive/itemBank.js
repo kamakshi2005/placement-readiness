@@ -227,8 +227,8 @@ export async function addItemsForSkills(skills) {
  *  Best effort: an unjudged item simply stays unmarked (and is excluded from Phase 10 outcome questions). */
 async function markLessonCoverage(skills) {
   if (!skills.length) return;
-  const [{ default: Lesson }, { judgeCoverage }] = await Promise.all([import('../../models/Lesson.js'), import('../teach/lessonWriter.js')]);
-  const lessons = await Lesson.find({ skill: { $in: skills }, status: { $in: ['ai_checked', 'approved'] } }).lean();
+  const [{ default: Lesson, USABLE_STATUSES }, { judgeCoverage }] = await Promise.all([import('../../models/Lesson.js'), import('../teach/lessonWriter.js')]);
+  const lessons = await Lesson.find({ skill: { $in: skills }, status: { $in: USABLE_STATUSES } }).lean();
   for (const l of lessons) {
     try {
       await judgeCoverage(l);

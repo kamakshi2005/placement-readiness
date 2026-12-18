@@ -35,6 +35,8 @@
     "content:review-doc": "node scripts/cardsReviewDoc.js",
     "lessons:write": "node scripts/writeLessons.js",
     "lessons:review-doc": "node scripts/lessonsReviewDoc.js",
+    "lessons:edit": "node scripts/editLesson.js",
+    "lessons:approve": "node scripts/approveLesson.js",
     "study:blind-sheet": "node scripts/studyBlindSheet.js",
     "study:blind-compare": "node scripts/studyBlindCompare.js"
   },

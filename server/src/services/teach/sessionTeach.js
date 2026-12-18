@@ -9,6 +9,12 @@
 //   needs_simpler    low score(s) after the lesson: the simpler re-teach is shown before anything else
 //   lesson_pending   a lesson is waiting for the student (pendingLesson)
 //   practice         normal practice (forceNext = the next question is on this skill, right after a lesson)
+//
+// A lesson is shown at most once per skill per session as a first lesson (lessonShown), whatever triggered it.
+// Mid-session drop (2026-12-18): a teach-first skill that STARTED the session at >= 40 % and falls below it gets the
+// lesson once. Refresher (2026-12-18): a first-encounter lesson for a skill whose lesson the student has already
+// seen (an earlier session or History) is offered ("Want a quick refresher?"), not forced; failed checks, "not
+// learned yet", drops and re-teach stay forced.
 import InterviewSession from '../../models/InterviewSession.js';
 import LessonView from '../../models/LessonView.js';
 import { TEACH } from '../../config/teach.js';
@@ -38,9 +44,14 @@ export function statusIn(session, analyses, skill) {
   return (an?.results || []).find((r) => canonicalSkill(r.canonical || r.jdSkill) === skill)?.status;
 }
 
-const pending = (st, kind, lesson, offerCheck = false) => ({
-  'adaptive.pendingLesson': { skill: st.skill, name: st.name, kind, offerCheck, lesson: lesson._id, offeredAt: new Date() },
+const pending = (st, kind, lesson, offerCheck = false, extra = {}) => ({
+  'adaptive.pendingLesson': { skill: st.skill, name: st.name, kind, offerCheck, lesson: lesson._id, offeredAt: new Date(), ...extra },
 });
+
+/** Has this student seen the skill's lesson before (outside this session)? */
+export async function seenLessonBefore(session, skill) {
+  return !!(await LessonView.exists({ user: session.user, skill, kind: 'lesson', session: { $ne: session._id } }));
+}
 
 /**
  * Before choosing the next question: decide scored quick checks, spot re-teach needs, and show a waiting lesson.
@@ -69,6 +80,13 @@ export async function teachStep({ session, teach, pOf, answersByIndex, allowWrit
     if (needsReteach({ arm: st.arm, lessonShown: true, simplerShown: false, scoresAfterLesson: scores })) teach.set(st.skill, { stage: 'needs_simpler' });
   }
 
+  // mid-session drop below 40 %: the lesson once (only for skills that started at or above 40 %)
+  for (const st of teach.states.values()) {
+    if (st.stage !== 'practice' || st.arm !== 'teach_first' || st.lessonShown || st.noLesson) continue;
+    if (!(st.pStart >= TEACH.lessonBelowP) || !(pOf(st.skill) < TEACH.lessonBelowP)) continue;
+    teach.set(st.skill, { stage: 'needs_lesson', dropLesson: true });
+  }
+
   for (const st of teach.states.values()) {
     if (!['needs_lesson', 'needs_simpler'].includes(st.stage)) continue;
     const lesson = await ensureLesson({ skill: st.skill, name: st.name }, { allowWrite });
@@ -77,8 +95,8 @@ export async function teachStep({ session, teach, pOf, answersByIndex, allowWrit
       continue;
     }
     const kind = st.stage === 'needs_simpler' ? 'simpler' : 'lesson';
-    teach.set(st.skill, { stage: 'lesson_pending' });
-    await teach.save(pending(teach.get(st.skill), kind, lesson));
+    teach.set(st.skill, { stage: 'lesson_pending', ...(kind === 'lesson' ? { lessonShown: true } : {}) });
+    await teach.save(pending(teach.get(st.skill), kind, lesson, false, st.dropLesson && kind === 'lesson' ? { reason: 'drop' } : {}));
     return { lessonPending: true };
   }
 
@@ -109,12 +127,13 @@ export async function gateForPick({ pick, teach, session, analyses, pOf, allowWr
     const arm = (await armsFor({ _id: session.user, isDemo: !!session.adaptive?.noWrite }, [k])).get(k);
     const status = statusIn(session, analyses, k);
     const enc = firstEncounter({ arm, status, hasUnaidedAnswers: (pOf.unaided?.(k) || 0) > 0, p: pick.p });
-    teach.set(k, { skill: k, name: pick.name, arm, status: status || null, first: enc.why });
+    teach.set(k, { skill: k, name: pick.name, arm, status: status || null, first: enc.why, pStart: pick.p ?? pOf(k) });
     if (enc.action === 'lesson') {
       const lesson = await ensureLesson({ skill: k, name: pick.name }, { allowWrite });
       if (lesson) {
-        teach.set(k, { stage: 'lesson_pending' });
-        await teach.save(pending(teach.get(k), 'lesson', lesson, enc.offerCheck));
+        const refresher = await seenLessonBefore(session, k);
+        teach.set(k, { stage: 'lesson_pending', lessonShown: true });
+        await teach.save(pending(teach.get(k), 'lesson', lesson, enc.offerCheck, refresher ? { refresher: true } : {}));
         return { lessonPending: true };
       }
       teach.set(k, { stage: 'practice', noLesson: true });
@@ -155,6 +174,7 @@ export async function closeLesson(session, action) {
   const pl = session.adaptive?.pendingLesson;
   if (!pl) return null;
   if (action === 'check_me' && !pl.offerCheck) action = 'continue';
+  if (action === 'skip' && !pl.refresher) action = 'continue'; // only a refresher can be skipped
   const now = new Date();
   const teach = createTeach(session);
   const lesson = await (await import('../../models/Lesson.js')).default.findById(pl.lesson).select('version').lean();
@@ -170,7 +190,8 @@ export async function closeLesson(session, action) {
     action,
     learn: action === 'continue',
   });
-  if (action === 'check_me') teach.set(pl.skill, { stage: 'check_requested' });
+  if (action === 'check_me' || (action === 'skip' && pl.offerCheck)) teach.set(pl.skill, { stage: 'check_requested' });
+  else if (action === 'skip') teach.set(pl.skill, { stage: 'practice', forceNext: true });
   else if (pl.kind === 'simpler') teach.set(pl.skill, { stage: 'practice', simplerShown: true, dropLevel: true, forceNext: true });
   else teach.set(pl.skill, { stage: 'practice', lessonReadAt: now, forceNext: true });
   await InterviewSession.updateOne(

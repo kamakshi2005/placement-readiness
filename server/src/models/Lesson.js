@@ -23,7 +23,8 @@ const lessonSchema = new mongoose.Schema(
     skill: { type: String, required: true }, // canonical
     name: String, // display name
     version: { type: Number, default: 1 }, // +1 on every rewrite (item coverage is judged per version)
-    status: { type: String, enum: ['ai_checked', 'approved', 'flagged', 'failed'], required: true },
+    // edited = a person changed the text after the AI check (shown; not yet approved)
+    status: { type: String, enum: ['ai_checked', 'edited', 'approved', 'flagged', 'failed'], required: true },
     content: {
       what: String,
       why: String,
@@ -36,10 +37,33 @@ const lessonSchema = new mongoose.Schema(
     writer: { model: String, modelVersion: String, promptVersion: String, lastResort: Boolean, task: String },
     check: { passed: Boolean, notes: String, attempts: Number, model: String, modelVersion: String, promptVersion: String, recheckOf: String },
     approvedAt: Date,
+    review: { note: String }, // how the approved version was reviewed (stored with the approval)
     flaggedReason: String,
+    writtenAt: Date, // when the AI last WROTE the text (the flash cap counts these; edits do not)
+    edited: { at: Date, note: String, fromVersion: Number }, // last human edit
+    // earlier versions, kept on every edit or rewrite (newest last)
+    history: [
+      {
+        _id: false,
+        version: Number,
+        status: String,
+        content: mongoose.Schema.Types.Mixed,
+        links: mongoose.Schema.Types.Mixed,
+        writer: mongoose.Schema.Types.Mixed,
+        check: mongoose.Schema.Types.Mixed,
+        edited: mongoose.Schema.Types.Mixed,
+        approvedAt: Date,
+        review: mongoose.Schema.Types.Mixed,
+        replacedAt: Date,
+        replacedBy: String, // 'edit' | 'rewrite' | 'demo-file'
+      },
+    ],
   },
   { timestamps: true }
 );
 lessonSchema.index({ skill: 1 }, { unique: true });
+
+/** Lessons that may be shown to students */
+export const USABLE_STATUSES = ['ai_checked', 'edited', 'approved'];
 
 export default mongoose.model('Lesson', lessonSchema);

@@ -86,6 +86,9 @@ test('link allowlist: host and subdomains only', () => {
   assert.equal(hostAllowed('evilmozilla.org'), false);
   assert.equal(hostAllowed('developer.mozilla.org.evil.com'), false);
   assert.equal(hostAllowed('example.com'), false);
+  // official vendor docs (2026-12-18): exactly these hosts, not their parent sites
+  for (const h of ['docs.aws.amazon.com', 'dev.mysql.com', 'expressjs.com', 'www.typescriptlang.org', 'jestjs.io', 'docs.github.com']) assert.equal(hostAllowed(h), true, h);
+  for (const h of ['aws.amazon.com', 'amazon.com', 'github.com', 'typescriptlang.org', 'mysql.com']) assert.equal(hostAllowed(h), false, h);
 });
 
 test('assignment: first groups alternate (first = teach-first), deterministic, never reassigned', () => {

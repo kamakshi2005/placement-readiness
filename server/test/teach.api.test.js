@@ -192,6 +192,71 @@ test('re-teach: a score < 40 after the lesson shows the simpler explanation once
   await c.post(`/api/interviews/${id}/abandon`).send({});
 });
 
+const scoreAnswer = async (id, userId, index, score) => {
+  const ans = await Answer.findOne({ session: id, questionIndex: index });
+  const ev = await AnswerEvaluation.create({ answer: ans._id, session: id, user: userId, questionIndex: index, version: 1, method: 'auto', autoReason: 'test', score, keyPoints: [], confidence: { value: 1 } });
+  await Answer.updateOne({ _id: ans._id }, { $set: { evaluation: ev._id, score, scoreConfidence: 1 } });
+};
+
+test('refresher: a lesson seen in an earlier session is OFFERED, can be skipped (missing skill -> quick check); a failed check still forces it', async () => {
+  const { c, user } = await student(app);
+  const analysis = await sqlOnly(user._id, 'missing');
+  const id1 = await start(c, analysis._id);
+  const a = await current(c, id1);
+  assert.equal(a.lesson.refresher, false, 'first time: the lesson itself');
+  await lessonAction(c, id1, 'continue');
+  await c.post(`/api/interviews/${id1}/abandon`).send({});
+  await drain();
+
+  const id2 = await start(c, analysis._id);
+  const b = await current(c, id2);
+  assert.equal(b.lesson.skill, 'sql');
+  assert.equal(b.lesson.refresher, true, '"Want a quick refresher?"');
+  assert.ok(b.lesson.content?.what, 'the lesson travels with the offer (shown if the student asks)');
+  const b2 = await lessonAction(c, id2, 'skip');
+  assert.equal(b2.question.purpose, 'quick_check', 'skipping a lesson-first refresher = check me');
+  const v = await LessonView.findOne({ session: id2 }).lean();
+  assert.equal(v.action, 'skip');
+  assert.equal(v.learn, false, 'no learning step for a skipped refresher');
+  const b3 = await skip(c, id2, b2.question.index); // failed check
+  assert.ok(b3.lesson, 'a failed check still shows the lesson');
+  assert.equal(b3.lesson.refresher, false, 'forced, not offered');
+  assert.equal((await c.post(`/api/interviews/${id2}/lesson`).send({ action: 'skip' })).status, 200);
+  assert.equal((await LessonView.findOne({ session: id2 }).sort({ shownAt: -1 }).lean()).action, 'continue', '"skip" on a forced lesson counts as read');
+  await c.post(`/api/interviews/${id2}/abandon`).send({});
+});
+
+test('mid-session drop: a skill that started >= 40 % and falls below it gets the lesson once (reason "drop")', async () => {
+  const { c, user } = await student(app);
+  const analysis = await sqlOnly(user._id, 'matched');
+  const id = await start(c, analysis._id);
+  const s1 = await current(c, id);
+  assert.equal(s1.question.purpose, 'quick_check');
+  await c.post(`/api/interviews/${id}/answer`).send({ index: 0, text: 'A good answer about SQL.', action: 'submit' });
+  await scoreAnswer(id, user._id, 0, 92);
+  await drain();
+  let s = await current(c, id);
+  assert.equal(s.lesson, undefined, 'check passed: no lesson');
+  const st0 = (await InterviewSession.findById(id).lean()).adaptive.teach.find((t) => t.skill === 'sql');
+  assert.ok(st0.pStart >= 0.4, `started at ${st0.pStart}`);
+  for (let k = 0; k < 3 && !s.lesson && s.question; k++) s = await skip(c, id, s.question.index);
+  assert.ok(s.lesson, 'the lesson after the drop');
+  assert.equal(s.lesson.kind, 'lesson');
+  assert.equal(s.lesson.reason, 'drop');
+  assert.equal(s.lesson.refresher, false);
+  s = await lessonAction(c, id, 'continue');
+  for (let k = 0; k < 3 && s.question; k++) {
+    s = await skip(c, id, s.question.index);
+    if (s.lesson) {
+      assert.equal(s.lesson.kind, 'simpler', 'never the full lesson twice in one session');
+      s = await lessonAction(c, id, 'continue');
+    }
+  }
+  const kinds = (await LessonView.find({ session: id }).lean()).map((v) => v.kind);
+  assert.equal(kinds.filter((k) => k === 'lesson').length, 1);
+  await c.post(`/api/interviews/${id}/abandon`).send({});
+});
+
 test('re-teach never leads to a HARDER question: with only hard items left, another skill is asked this turn', async () => {
   const { c, user } = await student(app);
   const Item = (await import('../src/models/Item.js')).default;

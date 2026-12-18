@@ -123,10 +123,10 @@ const lessonAction = (update, allowed) =>
     if (!lesson) return res.status(409).json({ message: 'This lesson cannot be changed that way (failed lessons must be rewritten first).' });
     res.json({ lesson });
   });
-router.post('/lessons/:id/approve', lessonAction(() => ({ $set: { status: 'approved', approvedAt: new Date() }, $unset: { flaggedReason: 1 } }), ['ai_checked', 'flagged']));
+router.post('/lessons/:id/approve', lessonAction((req) => ({ $set: { status: 'approved', approvedAt: new Date(), review: { note: String(req.body.note || 'approved on the admin page').slice(0, 500) } }, $unset: { flaggedReason: 1 } }), ['ai_checked', 'edited', 'flagged']));
 router.post(
   '/lessons/:id/flag',
-  lessonAction((req) => ({ $set: { status: 'flagged', flaggedReason: String(req.body.reason || 'flagged by admin').slice(0, 500) }, $unset: { approvedAt: 1 } }), ['ai_checked', 'approved'])
+  lessonAction((req) => ({ $set: { status: 'flagged', flaggedReason: String(req.body.reason || 'flagged by admin').slice(0, 500) }, $unset: { approvedAt: 1 } }), ['ai_checked', 'edited', 'approved'])
 );
 
 // GET /api/admin/study-arms — the Phase 10 assignment (read-only: arms are never changed)

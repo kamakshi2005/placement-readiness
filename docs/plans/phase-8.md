@@ -305,3 +305,10 @@ CLAUDE.md's decision log:
   pages were suggested, not on the allowlist), every bank item on these skills judged for coverage. The other
   6 demo skills (Node.js, Express, REST API, Git, TypeScript, Jest) have no lesson yet:
   `npm run lessons:write -- --live --demo "Node.js" Express "REST API" Git TypeScript Jest` on another day.
+
+## After Kamakshi's review (2026-12-18)
+- Lesson edits as new versions (`npm run lessons:edit -- server/content/lesson-edits/<file>.json`, the old version kept in `Lesson.history`, status `edited`); approvals with a note (`node scripts/approveLesson.js`). Fixes applied to Docker, JavaScript, React and AWS; all 5 demo lessons approved; `docs/review/lessons.md` regenerated (shows each edit).
+- Allowlist + docs.aws.amazon.com, dev.mysql.com, expressjs.com, www.typescriptlang.org, jestjs.io, docs.github.com.
+- Mid-session drop below 40 % → the lesson once per session (skills that started at ≥ 40 %).
+- Repeated lessons → "Want a quick refresher?" instead of forcing the lesson again.
+- Remaining 6 demo lessons: a later Pacific day, two batches, then regenerate the review file.

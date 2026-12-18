@@ -30,12 +30,12 @@ function Row({ l, onChange }) {
           {l.writer?.lastResort && <span className="text-xs text-ash-page">backup model</span>}
         </span>
         <span className="flex flex-wrap gap-2">
-          {['ai_checked', 'flagged'].includes(l.status) && (
+          {['ai_checked', 'edited', 'flagged'].includes(l.status) && (
             <button disabled={busy} onClick={() => act('approve', {})} className="rounded-btn bg-masala px-3 py-1.5 text-xs font-semibold text-card disabled:opacity-50">
               Approve
             </button>
           )}
-          {['ai_checked', 'approved'].includes(l.status) && (
+          {['ai_checked', 'edited', 'approved'].includes(l.status) && (
             <button
               disabled={busy}
               onClick={() => {

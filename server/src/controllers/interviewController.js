@@ -13,7 +13,7 @@ import { probeAllowed, writeProbe, followUpQuestion } from '../services/followup
 import { withSessionLock } from '../services/sessionLock.js';
 import { followUpAffectsMastery } from '../config/followups.js';
 import { consistentFeedback } from '../services/scoring/feedback.js';
-import Lesson from '../models/Lesson.js';
+import Lesson, { USABLE_STATUSES } from '../models/Lesson.js';
 import { lessonView } from '../services/teach/lessonWriter.js';
 import { visibleLinks } from '../services/teach/links.js';
 import { closeLesson } from '../services/teach/sessionTeach.js';
@@ -338,7 +338,7 @@ async function lessonCanFollow(session, q) {
   const skill = q.canonicalSkills?.[0];
   if ((session.adaptive?.teach || []).find((t) => t.skill === skill)?.arm !== 'teach_first') return false;
   if (!session.adaptive?.noWrite) return true;
-  return !!(await Lesson.exists({ skill, status: { $in: ['ai_checked', 'approved'] } }));
+  return !!(await Lesson.exists({ skill, status: { $in: USABLE_STATUSES } }));
 }
 
 /** Practice (Phase 8): the lesson waiting to be read, with what the student can do next */
@@ -349,6 +349,8 @@ async function pendingLessonView(session) {
   return {
     kind: pl.kind, // 'lesson' | 'simpler'
     offerCheck: !!pl.offerCheck, // "I already know this — check me"
+    refresher: !!pl.refresher, // seen before: "Want a quick refresher?" (can be skipped)
+    reason: pl.reason || null, // 'drop' = P fell below 40 % in this session
     skill: pl.skill,
     name: pl.name,
     ...lessonView(lesson, { visible: (l) => visibleLinks(l) }),
@@ -491,7 +493,7 @@ export async function submitAnswer(req, res) {
   res.json(out);
 }
 
-// POST /api/interviews/:id/lesson  { action: 'continue' | 'check_me' } — practice (Phase 8): the student read the
+// POST /api/interviews/:id/lesson  { action: 'continue' | 'check_me' | 'skip' (refresher only) } — practice (Phase 8): the student read the
 // waiting lesson and goes on, or (lesson-first skills) asks for the quick check instead
 export async function answerLesson(req, res) {
   const first = await loadOwnSession(req);
@@ -499,7 +501,7 @@ export async function answerLesson(req, res) {
   const out = await withSessionLock(first._id, async () => {
     const session = await InterviewSession.findById(first._id);
     if (session.status !== 'in_progress' || !session.adaptive?.pendingLesson) return { stale: true, current: await currentPayload(session) };
-    await closeLesson(session, req.body.action === 'check_me' ? 'check_me' : 'continue');
+    await closeLesson(session, ['check_me', 'skip'].includes(req.body.action) ? req.body.action : 'continue');
     await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
     return currentPayload(await InterviewSession.findById(session._id)); // queues the step that appends the next question
   });

@@ -24,7 +24,7 @@ connectDB().then((connected) => {
     startWorker();
     ensureScoringJobs().catch((e) => console.error('[scoring] start-up check failed', e.message));
     loadDemoLessons()
-      .then((r) => r.loaded && console.log(`[lesson] ${r.loaded} demo lessons loaded`))
+      .then((r) => (r.loaded || r.updated) && console.log(`[lesson] demo lessons: ${r.loaded} loaded, ${r.updated} updated to a newer version`))
       .catch((e) => console.error('[lesson] demo lessons not loaded', e.message));
     // demo clean-up: now and every hour while the server is awake (the job is deduplicated by its key)
     const cleanup = () => enqueue('demo_cleanup', {}, { key: 'demo_cleanup' }).catch((e) => console.error('[demo] cleanup', e.message));

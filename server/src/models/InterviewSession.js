@@ -94,11 +94,12 @@ const interviewSessionSchema = new mongoose.Schema(
         noWrite: { type: Boolean, default: undefined },
         // Phase 8 (practice, teach-first): per-skill teaching state in this session, and a lesson waiting to be
         // read before the next question. teach: [{ skill, arm, stage, offerCheck, checkIndex, lessonShown,
-        // simplerShown, dropLevel, outcome }] (stage: quick_check | check_requested | needs_lesson | needs_simpler |
+        // simplerShown, dropLevel, outcome, pStart (P at the first encounter), dropLesson }] (stage: quick_check | check_requested | needs_lesson | needs_simpler |
         // lesson_pending | practice)
         teach: { type: [mongoose.Schema.Types.Mixed], default: undefined },
         pendingLesson: {
-          type: { skill: String, name: String, kind: String, offerCheck: Boolean, reason: String, lesson: mongoose.Schema.Types.ObjectId, offeredAt: Date },
+          // refresher: the student saw this lesson before -> offered, not forced; reason 'drop' = P fell below 40 % mid-session
+          type: { skill: String, name: String, kind: String, offerCheck: Boolean, refresher: Boolean, reason: String, lesson: mongoose.Schema.Types.ObjectId, offeredAt: Date },
           default: undefined,
         },
       },

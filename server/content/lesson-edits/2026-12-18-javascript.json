@@ -1,0 +1,8 @@
+{
+  "skill": "javascript",
+  "note": "Kamakshi's review, 18 Dec 2026: Show Password changes the input's TYPE (password -> text), not its style; the Java mistake replaced (the old one was inaccurate).",
+  "edits": [
+    { "field": "simpler.example", "find": "JavaScript changes the input field style so the hidden dots turn into readable text.", "replace": "JavaScript changes the input field's type from \"password\" to \"text\", so the hidden dots turn into readable text." },
+    { "field": "mistakes.0", "set": "Thinking Java and JavaScript are related: Java and JavaScript are different languages; the similar name is historical." }
+  ]
+}
