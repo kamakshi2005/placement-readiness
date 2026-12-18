@@ -14,6 +14,7 @@ import { masteryDecision } from './decision.js';
 import { HINT, followUpAffectsMastery } from '../../config/followups.js';
 import AptitudeSession from '../../models/AptitudeSession.js';
 import { aptitudeSnapshots } from '../aptitude/mastery.js';
+import { hrSnapshots } from '../hr/mastery.js';
 import { PARAMS, CURVES, WEIGHTS, PRIORS, MASTERED_AT, NEAR_DUPLICATE_COSINE, RANGE, CONFIRM } from '../../config/mastery.js';
 
 /** Near-duplicate test over all question texts: same normalised text, or embedding cosine ≥ cut-off */
@@ -39,7 +40,7 @@ export async function duplicateChecker(texts) {
  * technical recompute can never delete aptitude snapshots and the other way round (tests in phase7.db.test.js).
  * An aptitude answer recomputes only aptitude (pure code, a few ms; no embeddings).
  */
-export async function recomputeMastery(userId, { domains = ['technical', 'aptitude'] } = {}) {
+export async function recomputeMastery(userId, { domains = ['technical', 'aptitude', 'hr'] } = {}) {
   const docs = [];
   if (domains.includes('technical')) docs.push(...(await technicalSnapshots(userId)));
   if (domains.includes('aptitude')) {
@@ -48,6 +49,7 @@ export async function recomputeMastery(userId, { domains = ['technical', 'aptitu
       .lean();
     docs.push(...aptitudeSnapshots(userId, aptSessions));
   }
+  if (domains.includes('hr')) docs.push(...(await hrSnapshotsFor(userId)));
 
   await storeSnapshots(userId, domains, docs);
   return docs;
@@ -72,12 +74,23 @@ export async function storeSnapshots(userId, domains, docs) {
   ]);
 }
 
+/** Phase 9: HR skills, from HR practice sessions only (D8) */
+async function hrSnapshotsFor(userId) {
+  const sessions = await InterviewSession.find({ user: userId, 'adaptive.domain': 'hr' }).select('createdAt questions.index questions.hrSkill questions.kind questions.text').lean();
+  if (!sessions.length) return [];
+  const [answers, cardViews] = await Promise.all([
+    Answer.find({ user: userId, session: { $in: sessions.map((s) => s._id) }, evaluation: { $exists: true } }).lean(),
+    LessonView.find({ user: userId, kind: 'hr_card', learn: true }).select('skill closedAt').lean(),
+  ]);
+  return hrSnapshots(userId, { sessions, answers, cardViews });
+}
+
 /** Technical skills (interview answers), Phases 2–7 */
 async function technicalSnapshots(userId) {
   const [sessions, answers, analyses] = await Promise.all([
     // ALL sessions, including the one in progress: adaptive sessions score each answer immediately.
     // (Fixed interviews in progress have no scored answers yet, and only scored answers count.)
-    InterviewSession.find({ user: userId }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text questions.difficulty questions.kind questions.followUp.purpose').lean(),
+    InterviewSession.find({ user: userId, 'adaptive.domain': { $ne: 'hr' } }).select('createdAt resultsViewedAt questions.index questions.category questions.skills questions.text questions.difficulty questions.kind questions.followUp.purpose').lean(),
     Answer.find({ user: userId, evaluation: { $exists: true } }).lean(),
     Analysis.find({ user: userId }).select('createdAt results.jdSkill results.canonical results.status').lean(),
   ]);

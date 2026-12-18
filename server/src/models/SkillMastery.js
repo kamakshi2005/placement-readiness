@@ -44,6 +44,9 @@ const skillMasterySchema = new mongoose.Schema(
         at: Date,
       },
     ],
+    // Phase 9 (HR): practice only (eval failed, D5) = P is not moved by answers; these numbers are shown instead
+    practiceOnly: Boolean,
+    practice: { answers: Number, mean: Number, last: Number, best: Number },
     params: mongoose.Schema.Types.Mixed, // the settings used (for reproducibility)
   },
   { timestamps: true }

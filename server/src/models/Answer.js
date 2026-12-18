@@ -7,7 +7,10 @@ const answerSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     session: { type: mongoose.Schema.Types.ObjectId, ref: 'InterviewSession', required: true },
-    analysis: { type: mongoose.Schema.Types.ObjectId, ref: 'Analysis', required: true },
+    // Phase 9: HR practice answers may have no analysis
+    analysis: { type: mongoose.Schema.Types.ObjectId, ref: 'Analysis', required: function () { return !this.hrSkill; } },
+    hrSkill: String, // Phase 9: HR practice answers (copied from the question)
+    hrQuestionId: String,
     questionIndex: { type: Number, required: true },
 
     category: { type: String, enum: ['technical', 'project', 'hr'], required: true },

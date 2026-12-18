@@ -71,7 +71,7 @@ test('recent wins: up ≥ 15 points or mastered within 14 days; older evidence i
 test('buildJourney: aptitude "coming soon" until Part D, readiness = Technical only, HR not yet', () => {
   const analysis = { _id: 'a1', matchScore: 66, results: [{ jdSkill: 'SQL', canonical: 'sql', importance: 'required', status: 'missing' }] };
   const j = buildJourney({ userId: 'u', analysis, aptitudeEnabled: false, snapshots: [{ skill: 'sql', name: 'SQL', domain: 'technical', prior: 0.15, p: 0.55, answers: 1, status: 'developing', evidence: [ev(85, new Date(), { pBefore: 0.15, pAfter: 0.55 })] }] });
-  assert.deepEqual(j.rounds.map((r) => [r.id, r.status]), [['resume', 'done'], ['aptitude', 'coming_soon'], ['technical', 'in_progress'], ['hr', 'not_yet']]);
+  assert.deepEqual(j.rounds.map((r) => [r.id, r.status]), [['resume', 'done'], ['aptitude', 'coming_soon'], ['technical', 'in_progress'], ['hr', 'coming_soon']]);
   assert.deepEqual(j.readiness.counted, ['technical']);
   assert.equal(j.readiness.notCounted, "HR isn't attempted yet, so it isn't counted. Aptitude opens in the next update.");
   assert.equal(j.readiness.caption, "Based on Aptitude and Technical; your resume sets Technical's starting point.");

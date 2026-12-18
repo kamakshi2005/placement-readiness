@@ -6,6 +6,12 @@ const questionSchema = new mongoose.Schema(
   {
     index: { type: Number, required: true },
     category: { type: String, enum: ['technical', 'project', 'hr'], required: true },
+    // Phase 9 (HR practice sessions): the HR skill id ('self-intro', …; canonical key hr:<id>), the question-set id
+    // or template id + what filled it. Fixed-interview HR questions have none and stay out of HR mastery (D8).
+    hrSkill: String,
+    hrQuestionId: String,
+    template: { type: { id: String, filledFrom: String, value: String }, default: undefined },
+    untimed: Boolean, // Phase 9: no visible clock (the server still has a 20-minute safety limit)
     skills: [String], // JD skill names this question tests (display form)
     canonicalSkills: [String], // normalized names, used to group scores per skill
     // why these skills were chosen: a gap (missing/partial), a resume claim (matched),
@@ -60,7 +66,8 @@ const questionSchema = new mongoose.Schema(
 const interviewSessionSchema = new mongoose.Schema(
   {
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
-    analysis: { type: mongoose.Schema.Types.ObjectId, ref: 'Analysis', required: true },
+    // Phase 9: HR practice works without an analysis (templates just aren't personalised then)
+    analysis: { type: mongoose.Schema.Types.ObjectId, ref: 'Analysis', required: function () { return this.adaptive?.domain !== 'hr'; } },
 
     // Study design: everyone does the same baseline (gap) and post-test; only practice differs.
     phase: { type: String, enum: ['baseline', 'practice', 'posttest'], required: true },
@@ -81,12 +88,17 @@ const interviewSessionSchema = new mongoose.Schema(
     adaptive: {
       type: {
         goal: { type: String, enum: ['practice', 'assess'] },
+        domain: { type: String, enum: ['technical', 'hr'], default: undefined }, // Phase 9: missing = technical
+        company: String, // Phase 9 (HR): optional company name typed at the start (this session only)
+        timed: Boolean, // Phase 9 (HR): 3-minute clock per answer (off by default)
+        hrForced: String, // Phase 9 (HR): the skill whose guide card was just shown: its question comes next
         maxQuestions: Number,
         targets: [{ _id: false, skill: String, name: String, importance: String, pStart: Number }],
         stopped: [{ _id: false, skill: String, name: String, reason: String }], // "study first" etc.
         endReason: String,
         // Phase 4 (practice): a hint + second attempt is on offer for the answer at parentIndex
-        pendingRetry: { type: { parentIndex: Number, keyPointId: String, hint: String, hintSource: String, offeredAt: Date, declinedAt: Date }, default: undefined },
+        // Phase 9 (HR): feedbackFirst = the feedback is already shown; the offer is "Try again using the feedback"
+        pendingRetry: { type: { parentIndex: Number, keyPointId: String, hint: String, hintSource: String, feedbackFirst: Boolean, offeredAt: Date, declinedAt: Date }, default: undefined },
         // Phase 6: the result of the last adaptive step (written by the adaptive_step job, read by /current):
         // { at, retryOffered, ended, masteryChange: [...], cards: [{ questionIndex }] }
         lastResult: { type: mongoose.Schema.Types.Mixed, default: undefined },
@@ -99,7 +111,8 @@ const interviewSessionSchema = new mongoose.Schema(
         teach: { type: [mongoose.Schema.Types.Mixed], default: undefined },
         pendingLesson: {
           // refresher: the student saw this lesson before -> offered, not forced; reason 'drop' = P fell below 40 % mid-session
-          type: { skill: String, name: String, kind: String, offerCheck: Boolean, refresher: Boolean, reason: String, lesson: mongoose.Schema.Types.ObjectId, offeredAt: Date },
+          // Phase 9 (HR): kind 'hr_card' + cardId (no Lesson document)
+          type: { skill: String, name: String, kind: String, offerCheck: Boolean, refresher: Boolean, reason: String, lesson: mongoose.Schema.Types.ObjectId, cardId: String, offeredAt: Date },
           default: undefined,
         },
       },

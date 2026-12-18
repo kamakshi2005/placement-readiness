@@ -10,7 +10,9 @@ const lessonViewSchema = new mongoose.Schema(
     skill: { type: String, required: true },
     lesson: { type: mongoose.Schema.Types.ObjectId, ref: 'Lesson' },
     lessonVersion: Number,
-    kind: { type: String, enum: ['lesson', 'simpler'], required: true },
+    kind: { type: String, enum: ['lesson', 'simpler', 'hr_card'], required: true },
+    cardId: String, // Phase 9: HR guide card id + the hash of the card text shown
+    cardHash: String,
     source: { type: String, enum: ['session', 'skill_row'], default: 'session' }, // opened mid-session or from the skills list
     shownAt: { type: Date, required: true },
     closedAt: Date,

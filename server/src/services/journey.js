@@ -14,7 +14,8 @@ import { canonicalSkill } from './skillNames.js';
 import { drawParamSets, traceWithDraw, percentile } from './mastery/bkt.js';
 import { PRIORS, RANGE, MASTERED_AT } from '../config/mastery.js';
 import { ADAPTIVE } from '../config/adaptive.js';
-import { APTITUDE_TOPICS, APTITUDE_ENABLED, aptitudeKey } from '../config/domains.js';
+import { APTITUDE_TOPICS, APTITUDE_ENABLED, aptitudeKey, HR_SKILLS, HR, hrKey } from '../config/domains.js';
+import { HR_PRACTICE_ONLY } from '../config/reliability.js';
 import { drawAptitudeParams, traceWithAptDraw } from './aptitude/mastery.js';
 
 export const WIN_DAYS = 14;
@@ -25,6 +26,8 @@ export const CAPTION = "Based on Aptitude and Technical; your resume sets Techni
 const MODELS = {
   technical: { draws: (seed) => drawParamSets(seed), trace: (prior, evidence, d) => traceWithDraw(prior, evidence, d) },
   aptitude: { draws: (seed) => drawAptitudeParams(seed), trace: (prior, evidence, d) => traceWithAptDraw(prior, evidence, d) },
+  // Phase 9: HR uses the technical curves (one level) with its own reliability + cap carried by each evidence step
+  hr: { draws: (seed) => drawParamSets(seed), trace: (prior, evidence, d) => traceWithDraw(prior, evidence, d) },
 };
 export function registerDomainModel(domain, model) {
   MODELS[domain] = model;
@@ -110,6 +113,33 @@ export function aptitudeSkills(snapshots, prior) {
   });
 }
 
+/** Phase 9: HR round skills: the 8 HR skills, practised (with practice numbers) or at the starting estimate */
+export function hrSkills(snapshots) {
+  const snap = new Map(snapshots.filter((s) => s.domain === 'hr').map((s) => [s.skill, s]));
+  return HR_SKILLS.map((h) => {
+    const s = snap.get(hrKey(h.id));
+    return s
+      ? { skill: s.skill, hrSkill: h.id, name: h.name, weight: 1, prior: s.prior, p: s.p, range: s.range, evidence: s.evidence, status: s.status, answers: s.answers, practice: s.practice }
+      : { skill: hrKey(h.id), hrSkill: h.id, name: h.name, weight: 1, prior: HR.prior, p: HR.prior, range: null, evidence: [], status: 'not_yet', answers: 0, practice: { answers: 0 } };
+  });
+}
+
+/** Phase 9: practice-only HR round (D5): practised skills and the mean of their average scores, no P */
+export function hrPracticeSummary(skills) {
+  const done = skills.filter((k) => k.practice?.answers > 0);
+  return {
+    practiceOnly: true,
+    practised: done.length,
+    total: skills.length,
+    answers: done.reduce((t, k) => t + k.practice.answers, 0),
+    meanScore: done.length ? Math.round(done.reduce((t, k) => t + k.practice.mean, 0) / done.length) : null,
+  };
+}
+
+/** The readiness caption; with HR counted (measured HR only) it names the equal weighting (D10) */
+export const CAPTION_WITH_HR = "Based on Aptitude, Technical and HR, weighted equally; your resume sets Technical's starting point.";
+export const captionFor = (counted) => (counted.includes('hr') ? CAPTION_WITH_HR : CAPTION);
+
 /** The 3 weakest skills not yet mastered; ties: required technical first, then the recommended order */
 export function practiseNext(skills, n = 3) {
   const rank = (k) => (k.domain === 'technical' && k.importance === 'required' ? 0 : 1);
@@ -137,12 +167,13 @@ export function recentWins(skills, now = new Date()) {
 const pc = (p) => `${Math.round(p * 100)}%`;
 
 /** One sentence: what to do next, built from the data */
-export function nextStep({ analysis, technical, aptitude, aptitudeEnabled = APTITUDE_ENABLED }) {
+export function nextStep({ analysis, technical, aptitude, aptitudeEnabled = APTITUDE_ENABLED, hr = [], hrEnabled = false }) {
   if (!analysis && !technical.length) return { text: 'Next up: analyse your resume against a job description to find your skill gaps.', round: 'resume' };
   const confirming = technical.find((k) => k.status === 'confirming');
   if (confirming) return { text: `Next up: one confirming question on ${confirming.name} in your next Technical practice.`, round: 'technical' };
   if (!technical.some((k) => k.answers > 0)) return { text: 'Next up: start Technical practice; your first answers replace the starting estimates.', round: 'technical' };
   if (aptitudeEnabled && !aptitude.some((k) => k.answers > 0)) return { text: 'Next up: try the Aptitude round; each topic starts with a short explanation.', round: 'aptitude' };
+  if (hrEnabled && !hr.some((k) => k.answers > 0)) return { text: 'Next up: try HR practice; each skill starts with a short guide.', round: 'hr' };
   const close = aptitudeEnabled ? aptitude.filter((k) => k.status !== 'mastered' && k.p >= 0.7) : [];
   if (close.length >= 2) return { text: `Next up: finish Aptitude: you're close on ${close.length} topics.`, round: 'aptitude' };
   const [weak] = practiseNext([...technical.map((k) => ({ ...k, domain: 'technical' })), ...(aptitudeEnabled ? aptitude.map((k) => ({ ...k, domain: 'aptitude' })) : [])], 1);
@@ -151,38 +182,55 @@ export function nextStep({ analysis, technical, aptitude, aptitudeEnabled = APTI
 }
 
 /** The whole Journey payload (pure). `snapshots` = this user's SkillMastery docs (with evidence). */
-export function buildJourney({ userId, analysis, analysesCount = analysis ? 1 : 0, snapshots, now = new Date(), aptitudeEnabled = APTITUDE_ENABLED, aptitudePrior = 0.2 }) {
+export function buildJourney({ userId, analysis, analysesCount = analysis ? 1 : 0, snapshots, now = new Date(), aptitudeEnabled = APTITUDE_ENABLED, aptitudePrior = 0.2, hrEnabled = false, hrPracticeOnly = HR_PRACTICE_ONLY }) {
   const technical = technicalSkills(analysis, snapshots);
   const aptitude = aptitudeSkills(snapshots, aptitudePrior);
   const techSummary = roundSummary(technical, { seed: `${userId}|round|technical`, domain: 'technical' });
   const aptSummary = aptitudeEnabled && MODELS.aptitude ? roundSummary(aptitude, { seed: `${userId}|round|aptitude`, domain: 'aptitude' }) : { ...roundSummary([], {}), total: aptitude.length };
+  // Phase 9: HR. Practice only (D5): shown with practice numbers, NOT counted in readiness. Measured: counted
+  // equally with the other rounds (D10, a design choice).
+  const hr = hrSkills(snapshots);
+  const hrMeasured = hrEnabled && !hrPracticeOnly;
+  const hrSummary = !hrEnabled ? { ...roundSummary([], {}), total: hr.length } : hrPracticeOnly ? hrPracticeSummary(hr) : roundSummary(hr, { seed: `${userId}|round|hr`, domain: 'hr' });
+  const hrStatus = !hrEnabled ? 'coming_soon' : !hrSummary.practised ? 'not_started' : hrPracticeOnly ? 'practice_only' : hrSummary.mastered === hrSummary.total ? 'mastered' : 'in_progress';
   const counts = analysis ? { skills: (analysis.results || []).length, gaps: (analysis.results || []).filter((r) => r.status !== 'matched').length } : null;
   const rounds = [
     { id: 'resume', name: 'Resume analysis', status: analysis ? 'done' : 'not_started', counts, analysisId: analysis?._id, analyses: analysesCount, matchScore: analysis?.matchScore },
     { id: 'aptitude', name: 'Aptitude', status: !aptitudeEnabled ? 'coming_soon' : aptSummary.practised ? (aptSummary.mastered === aptSummary.total ? 'mastered' : 'in_progress') : 'not_started', summary: aptSummary },
     { id: 'technical', name: 'Technical', status: techSummary.practised ? (techSummary.total && techSummary.mastered === techSummary.total ? 'mastered' : 'in_progress') : technical.length ? 'not_started' : 'locked', summary: techSummary },
-    { id: 'hr', name: 'HR', status: 'not_yet' },
+    { id: 'hr', name: 'HR', status: hrStatus, summary: hrSummary, ...(hrEnabled && hrPracticeOnly && { note: 'Practice only, not counted in readiness.' }) },
   ];
-  const scored = rounds.filter((r) => r.id === 'aptitude' || r.id === 'technical' || r.id === 'hr').map((r) => (r.id === 'hr' ? { ...r, summary: { practised: 0 } } : r));
+  // a practice-only HR round is never counted (it has no P); a closed one has no data, so it reads "not attempted"
+  const scored = rounds.filter((r) => r.id === 'aptitude' || r.id === 'technical' || (r.id === 'hr' && (hrMeasured || !hrEnabled)));
   const ready = readiness(scored);
   const names = { aptitude: 'Aptitude', technical: 'Technical', hr: 'HR' };
-  const all = [...technical.map((k) => ({ ...k, domain: 'technical' })), ...(aptitudeEnabled ? aptitude.map((k) => ({ ...k, domain: 'aptitude' })) : [])];
+  const all = [
+    ...technical.map((k) => ({ ...k, domain: 'technical' })),
+    ...(aptitudeEnabled ? aptitude.map((k) => ({ ...k, domain: 'aptitude' })) : []),
+    ...(hrMeasured ? hr.map((k) => ({ ...k, domain: 'hr' })) : []),
+  ];
   const strip = ({ evidence, perDraw, ...rest }) => rest; // the payload never needs the raw logs
   return {
-    nextStep: nextStep({ analysis, technical, aptitude, aptitudeEnabled }),
+    nextStep: nextStep({ analysis, technical, aptitude, aptitudeEnabled, hr, hrEnabled }),
     readiness: {
       value: ready.value,
       range: ready.range,
       counted: ready.counted,
-      caption: CAPTION,
+      caption: captionFor(ready.counted),
       // before Part D the aptitude round is not open yet: say so instead of "not attempted"
-      notCounted: [notCountedText(ready.notCounted.filter((id) => aptitudeEnabled || id !== 'aptitude'), names), aptitudeEnabled ? '' : 'Aptitude opens in the next update.']
+      notCounted: [
+        notCountedText(ready.notCounted.filter((id) => aptitudeEnabled || id !== 'aptitude'), names),
+        aptitudeEnabled ? '' : 'Aptitude opens in the next update.',
+        hrEnabled && hrPracticeOnly ? 'HR is practice only for now, so it is not counted.' : '',
+      ]
         .filter(Boolean)
         .join(' '),
     },
     rounds: rounds.map((r) => (r.summary ? { ...r, summary: strip(r.summary) } : r)),
     technical: technical.map(strip),
     aptitude: aptitude.map(strip),
+    hr: hr.map(strip),
+    hrRound: { open: hrEnabled, practiceOnly: hrPracticeOnly, sessionLengths: HR.sessionLengths },
     practiseNext: practiseNext(all).map(strip),
     recentWins: recentWins(all, now),
     masteredAt: MASTERED_AT,

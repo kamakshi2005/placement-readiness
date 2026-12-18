@@ -13,6 +13,7 @@ import { remainingToday, resetInWords } from '../aiQuota.js';
 import { llmMode } from '../llmRecorder.js';
 import { recomputeMastery } from '../mastery/masteryService.js';
 import { enqueue, QuotaWait } from '../jobs/queue.js';
+import { evaluateHrAnswer } from '../hr/session.js';
 
 // Expected AI requests per AI-scored answer: run A + run B always, run C for about half
 const THIRD_RUN_SHARE = 0.5;
@@ -40,6 +41,7 @@ const running = new Set(); // session ids being scored in this process
 
 /** Score ONE answer and save a new AnswerEvaluation version. */
 export async function evaluateAnswer(answerDoc, question) {
+  if (question.hrSkill) return evaluateHrAnswer(answerDoc, question); // Phase 9: HR practice (prompt hr1)
   const latest = await AnswerEvaluation.findOne({ answer: answerDoc._id }).sort({ version: -1 }).select('version').lean();
   const base = {
     answer: answerDoc._id,

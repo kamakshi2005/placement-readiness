@@ -25,6 +25,11 @@ const runSchema = new mongoose.Schema(
     depth: Number,
     clarity: Number,
     coverage: Number, // 0–1, computed from the labels
+    // Phase 9 (HR, prompt hr1): the four AI-rated HR dimensions, 0–4
+    specificity: Number,
+    relevance: Number,
+    structure: Number,
+    authenticity: Number,
     overall: Number, // 0–100
     quotes: { returned: Number, verified: Number, fuzzy: Number, dropped: Number },
     durationMs: Number,
@@ -77,7 +82,21 @@ const answerEvaluationSchema = new mongoose.Schema(
       correctness: { value: Number, min: Number, max: Number }, // 0–4 (median of runs)
       depth: { value: Number, min: Number, max: Number },
       clarity: { value: Number, min: Number, max: Number },
+      // Phase 9 (HR): specificity / relevance / structure / authenticity 0–4; length 0–1 from the word count (code)
+      specificity: { value: Number, min: Number, max: Number },
+      relevance: { value: Number, min: Number, max: Number },
+      structure: { value: Number, min: Number, max: Number },
+      authenticity: { value: Number, min: Number, max: Number },
+      length: { value: Number, min: Number, max: Number, words: Number, band: [Number] },
     },
+    // Phase 9 (HR): rubric version ('hr1'), generic phrasing and concerns quoted by a majority of runs, similarity
+    // to common memorised answers (a hint, not in the score)
+    rubric: String,
+    genericSpans: [{ _id: false, ...spanSchema.obj, explanation: String, votes: Number }],
+    concernSpans: [{ _id: false, ...spanSchema.obj, explanation: String, votes: Number }],
+    scriptSimilarity: Number,
+    scriptHint: Boolean,
+    nextStep: String, // Phase 9 (HR): one concrete next step, written as a prompt (never a story)
     score: Number, // 0–100, from the aggregated components
     scoreMin: Number, // range across runs
     scoreMax: Number,
@@ -105,7 +124,8 @@ const answerEvaluationSchema = new mongoose.Schema(
       embedModel: String,
       promptVersion: String,
       temperature: Number,
-      weights: { coverage: Number, correctness: Number, depth: Number, clarity: Number },
+      weights: mongoose.Schema.Types.Mixed, // technical: coverage/correctness/depth/clarity; HR: hr1 weights
+      scriptHintAt: Number,
       minRuns: Number,
       maxRuns: Number,
       thirdRunScoreGap: Number,

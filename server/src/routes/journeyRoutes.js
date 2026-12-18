@@ -6,6 +6,7 @@ import Analysis from '../models/Analysis.js';
 import SkillMastery from '../models/SkillMastery.js';
 import { recomputeMastery } from '../services/mastery/masteryService.js';
 import { buildJourney } from '../services/journey.js';
+import { hrOpen } from '../services/hr/session.js';
 
 // Mastery estimates became more careful on this date (Phase 7: odds cap for AI-scored answers). Students who
 // had technical mastery before it see a one-time note on the Journey page.
@@ -28,7 +29,7 @@ router.get(
       Analysis.countDocuments({ user: userId }),
       SkillMastery.find({ user: userId }).select('-params').lean(),
     ]);
-    const journey = buildJourney({ userId: String(userId), analysis, analysesCount, snapshots });
+    const journey = buildJourney({ userId: String(userId), analysis, analysesCount, snapshots, hrEnabled: hrOpen() });
     const hadTechnicalBefore = !req.user.isDemo && new Date(req.user.createdAt) < MASTERY_MODEL_CHANGED_AT && snapshots.some((s) => (s.domain || 'technical') === 'technical' && s.answers > 0);
     res.json({ ...journey, jdTitle: analysis?.jdTitle, carefulNote: hadTechnicalBefore });
   })

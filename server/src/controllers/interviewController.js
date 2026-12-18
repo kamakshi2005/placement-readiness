@@ -17,6 +17,9 @@ import Lesson, { USABLE_STATUSES } from '../models/Lesson.js';
 import { lessonView } from '../services/teach/lessonWriter.js';
 import { visibleLinks } from '../services/teach/links.js';
 import { closeLesson } from '../services/teach/sessionTeach.js';
+import { startHr, resolveHrRetry, closeHrCard, hrCardPending } from '../services/hr/session.js';
+import { redactPII } from '../services/redact.js';
+import { HR_PRACTICE_ONLY } from '../config/reliability.js';
 
 const httpError = (status, message, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
@@ -31,12 +34,20 @@ const liveQuestion = (q) => ({
   ...(q.kind === 'followup' && { quote: q.followUp?.quote?.text }), // "You wrote: …"
   ...(q.kind === 'retry' && { hint: q.hint?.text }),
   ...(q.purpose === 'quick_check' && { purpose: 'quick_check' }),
+  ...(q.untimed && { untimed: true }), // Phase 9 (HR): no visible clock
+  ...(q.hrSkill && { hrSkill: q.hrSkill }),
 });
 
 /** Numbering that ignores follow-ups/retries: "Question 3 of 8", "Follow-up to question 3" */
 function numbering(session, q) {
   // adaptive: follow-ups and retries count towards the 10-question limit, so they are numbered too
-  if (session.mode === 'adaptive') return { number: q.index + 1, mainTotal: session.adaptive?.maxQuestions };
+  // Phase 9 (HR): retries don't count towards the session length, so only main questions are numbered
+  if (session.mode === 'adaptive' && session.adaptive?.domain !== 'hr') return { number: q.index + 1, mainTotal: session.adaptive?.maxQuestions };
+  if (session.mode === 'adaptive') {
+    const mains = session.questions.filter((x) => (x.kind || 'main') === 'main');
+    const anchor = (q.kind || 'main') === 'main' ? q : session.questions[q.parentIndex];
+    return { number: mains.findIndex((m) => m.index === anchor.index) + 1, mainTotal: session.adaptive.maxQuestions };
+  }
   const mains = session.questions.filter((x) => (x.kind || 'main') === 'main');
   const mainIdx = (x) => mains.findIndex((m) => m.index === x.index);
   const anchor = (q.kind || 'main') === 'main' ? q : session.questions[q.parentIndex];
@@ -63,7 +74,8 @@ function evaluationView(e) {
     errors: (e.errorSpans || []).filter((x) => x.accepted), // only majority-confirmed errors are shown
     dimensions: e.dimensions,
     // rebuilt on every read, so evaluations stored before Phase 7 are consistent too (their lists were AI-only)
-    feedback: e.feedback && {
+    // Phase 9 (HR): the feedback was built in code from the checkpoints when scored (hr/feedback.js); kept as stored
+    feedback: e.rubric ? e.feedback && { strengths: e.feedback.strengths || [], improvements: e.feedback.improvements || [], jdGaps: [] } : e.feedback && {
       ...consistentFeedback({
         keyPoints: e.keyPoints || [],
         errors: (e.errorSpans || []).filter((x) => x.accepted),
@@ -73,6 +85,14 @@ function evaluationView(e) {
       jdGaps: e.feedback.jdGaps || [],
     },
     refSimilarity: e.refSimilarity,
+    // Phase 9 (HR): generic phrasing (amber), concerns, the one next step, the memorised-answer hint
+    ...(e.rubric && {
+      rubric: e.rubric,
+      genericSpans: e.genericSpans || [],
+      concernSpans: e.concernSpans || [],
+      nextStep: e.nextStep,
+      scriptHint: !!e.scriptHint,
+    }),
     runs: (e.runs || []).map((r) => ({ variant: r.variant, overall: r.overall })),
     version: e.version,
   };
@@ -82,11 +102,12 @@ function evaluationView(e) {
 async function adaptiveView(session) {
   if (session.mode !== 'adaptive' || !session.adaptive) return null;
   const docs = await SkillMastery.find({ user: session.user, skill: { $in: session.adaptive.targets.map((t) => t.skill) } })
-    .select('skill p range status')
+    .select('skill p range status practice')
     .lean();
   const now = new Map(docs.map((d) => [d.skill, d]));
   return {
     goal: session.adaptive.goal,
+    ...(session.adaptive.domain === 'hr' && { domain: 'hr', company: session.adaptive.company, practiceOnly: HR_PRACTICE_ONLY }),
     maxQuestions: session.adaptive.maxQuestions,
     endReason: session.adaptive.endReason,
     stopped: session.adaptive.stopped,
@@ -98,6 +119,7 @@ async function adaptiveView(session) {
       pNow: now.get(t.skill)?.p ?? t.pStart,
       range: now.get(t.skill)?.range,
       status: now.get(t.skill)?.status,
+      ...(now.get(t.skill)?.practice && { practice: now.get(t.skill).practice }),
     })),
   };
 }
@@ -145,6 +167,7 @@ async function saveAnswer(session, idx, { text, status, notLearned = false }) {
       timeTakenSec: q.shownAt && status !== 'not_reached' ? Math.round((now - q.shownAt) / 1000) : undefined,
       timeLimitSec: q.timeLimitSec,
       itemId: q.itemId,
+      ...(q.hrSkill && { hrSkill: q.hrSkill, hrQuestionId: q.hrQuestionId }),
       kind: q.kind || 'main',
       parentIndex: q.parentIndex,
       ...(q.kind === 'retry' && { hinted: true }),
@@ -215,7 +238,8 @@ async function currentPayload(session, { retry = false } = {}) {
   while (session.status === 'in_progress') {
     // Practice (Phase 8): a lesson (or simpler re-teach) is waiting to be read before the next question
     if (session.mode === 'adaptive' && session.adaptive?.pendingLesson && session.currentIndex >= session.questions.length) {
-      return { status: 'in_progress', total: session.questions.length, lesson: await pendingLessonView(session), ...(await adaptiveExtras(session)) };
+      const lesson = session.adaptive.pendingLesson.kind === 'hr_card' ? hrCardPending(session.adaptive.pendingLesson) : await pendingLessonView(session);
+      return { status: 'in_progress', total: session.questions.length, lesson, ...(await adaptiveExtras(session)) };
     }
     // Practice (Phase 4): a hint + second attempt is on offer -> wait for the student's choice
     if (session.mode === 'adaptive' && session.adaptive?.pendingRetry && session.currentIndex >= session.questions.length) {
@@ -364,6 +388,7 @@ async function retryOfferView(session) {
   const a = await Answer.findOne({ session: session._id, questionIndex: pr.parentIndex }).select('text score scoreMin scoreMax').lean();
   return {
     parentIndex: pr.parentIndex,
+    ...(pr.feedbackFirst && { feedbackFirst: true, hint: pr.hint }), // Phase 9 (HR): feedback is shown with the offer
     questionText: q.text,
     skill: q.skills?.[0],
     level: q.difficulty,
@@ -376,6 +401,25 @@ async function retryOfferView(session) {
 
 // POST /api/interviews  { analysisId, mode?, preset? }
 export async function startInterview(req, res) {
+  // ---- Phase 9: HR practice (no analysis needed; templates use the latest one if there is one) ----
+  if (req.body.mode === 'hr') {
+    const open = await InterviewSession.findOne({ user: req.user._id, status: 'in_progress' }).select('_id');
+    if (open) throw httpError(409, 'You already have an interview in progress. Finish or abandon it first.', { sessionId: open._id });
+    try {
+      const session = await startHr({
+        user: req.user,
+        length: req.body.length,
+        company: req.body.company,
+        timed: !!req.body.timed,
+        attemptNumber: (await InterviewSession.countDocuments({ user: req.user._id })) + 1,
+      });
+      await enqueue('adaptive_step', { sessionId: String(session._id) }, { key: `step:${session._id}`, user: req.user._id });
+      return res.status(201).json({ session: { _id: session._id, mode: 'adaptive', domain: 'hr', goal: 'practice', total: 0 } });
+    } catch (e) {
+      if (e.code === 11000) throw httpError(409, 'You already have an interview in progress.');
+      throw e;
+    }
+  }
   const { analysisId } = req.body;
   if (!mongoose.isValidObjectId(analysisId)) throw httpError(400, 'Choose an analysis to base the interview on');
   const analysis = await Analysis.findOne({ _id: analysisId, user: req.user._id });
@@ -468,7 +512,9 @@ export async function submitAnswer(req, res) {
     }
 
     const q = session.questions[idx];
-    const text = String(req.body.text ?? '');
+    let text = String(req.body.text ?? '');
+    // Phase 9: HR answers are redacted BEFORE they are stored or scored (e-mail, phone, URLs, the student's name)
+    if (q.hrSkill) text = redactPII(text, { name: req.user.name }).text;
     const elapsed = q.shownAt ? (Date.now() - q.shownAt) / 1000 : 0;
 
     let status;
@@ -501,7 +547,8 @@ export async function answerLesson(req, res) {
   const out = await withSessionLock(first._id, async () => {
     const session = await InterviewSession.findById(first._id);
     if (session.status !== 'in_progress' || !session.adaptive?.pendingLesson) return { stale: true, current: await currentPayload(session) };
-    await closeLesson(session, ['check_me', 'skip'].includes(req.body.action) ? req.body.action : 'continue');
+    if (session.adaptive.pendingLesson.kind === 'hr_card') await closeHrCard(session, req.body.action === 'skip' ? 'skip' : 'continue');
+    else await closeLesson(session, ['check_me', 'skip'].includes(req.body.action) ? req.body.action : 'continue');
     await InterviewSession.updateOne({ _id: session._id }, { $unset: { 'adaptive.lastResult': 1 } });
     return currentPayload(await InterviewSession.findById(session._id)); // queues the step that appends the next question
   });
@@ -537,7 +584,8 @@ export async function answerRetryOffer(req, res) {
   const out = await withSessionLock(first._id, async () => {
     const session = await InterviewSession.findById(first._id);
     if (session.status !== 'in_progress' || !session.adaptive?.pendingRetry) return { stale: true, current: await currentPayload(session) };
-    if (req.body.accept) await resolveRetry(session._id, true, await userAnalyses(session.user)); // quick: appends the retry
+    if (req.body.accept && session.adaptive.domain === 'hr') await resolveHrRetry(session._id, true);
+    else if (req.body.accept) await resolveRetry(session._id, true, await userAnalyses(session.user)); // quick: appends the retry
     else {
       // declining shows the first attempt's feedback and moves on: the adaptive_step job does that (may write items)
       await InterviewSession.updateOne({ _id: session._id, 'adaptive.pendingRetry': { $exists: true } }, { $set: { 'adaptive.pendingRetry.declinedAt': new Date() } });
@@ -566,6 +614,7 @@ export async function abandonInterview(req, res) {
           studyGroup: session.studyGroup, attemptNumber: session.attemptNumber, text: '',
           status: 'not_reached', shownAt: session.questions[i].shownAt, timeLimitSec: session.questions[i].timeLimitSec,
           kind: session.questions[i].kind || 'main', parentIndex: session.questions[i].parentIndex,
+          ...(session.questions[i].hrSkill && { hrSkill: session.questions[i].hrSkill, hrQuestionId: session.questions[i].hrQuestionId }),
         },
       },
       { upsert: true }
@@ -670,7 +719,7 @@ export async function showReference(req, res) {
 export async function listInterviews(req, res) {
   const sessions = await InterviewSession.find({ user: req.user._id })
     .sort({ createdAt: -1 })
-    .select('phase mode preset status attemptNumber currentIndex questions.index createdAt completedAt analysis adaptive.goal')
+    .select('phase mode preset status attemptNumber currentIndex questions.index questions.kind createdAt completedAt analysis adaptive.goal adaptive.domain')
     .populate('analysis', 'jdTitle')
     .lean();
   res.json({

@@ -25,6 +25,7 @@ async function writeFreshItem(pick) {
   if (written.length) await Item.insertMany(await checkItems(written));
 }
 import { ADAPTIVE, LEVELS, BANK } from '../../config/adaptive.js';
+import { advanceHr, resolveHrRetry } from '../hr/session.js';
 import { modelInfo } from '../llm.js';
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
@@ -263,24 +264,26 @@ export async function startAdaptive({ user, analysis, analyses, goal, attemptNum
  * the session (adaptive.lastResult) for the client's next /current poll.
  */
 export async function runAdaptiveStep(sessionId) {
-  const session = await InterviewSession.findById(sessionId).select('status mode user currentIndex adaptive.pendingRetry adaptive.pendingLesson questions.index').lean();
+  const session = await InterviewSession.findById(sessionId).select('status mode user currentIndex adaptive.domain adaptive.pendingRetry adaptive.pendingLesson questions.index').lean();
   if (!session || session.status !== 'in_progress' || session.mode !== 'adaptive') return { skipped: 'not in progress' };
   // only act when the session is waiting for a step (a late duplicate job must not append a 2nd question)
   if (session.currentIndex < session.questions.length) return { skipped: 'a question is already waiting' };
   if (session.adaptive?.pendingLesson) return { skipped: 'a lesson is waiting for the student' }; // Phase 8
   // the decision comes from the session itself, not the job payload: a declined retry offer -> feedback + next
   const decline = !!session.adaptive?.pendingRetry?.declinedAt;
+  const hr = session.adaptive?.domain === 'hr'; // Phase 9: HR practice (services/hr/session.js)
   const analyses = await Analysis.find({ user: session.user }).select('createdAt results.jdSkill results.canonical results.status').lean();
   let r;
-  if (decline) r = await resolveRetry(sessionId, false, analyses);
+  if (decline) r = hr ? await resolveHrRetry(sessionId, false) : await resolveRetry(sessionId, false, analyses);
   else {
     if (session.adaptive?.pendingRetry) return { skipped: 'retry offer pending' };
-    r = await advanceAdaptive(sessionId, analyses);
+    r = hr ? await advanceHrOnce(sessionId) : await advanceAdaptive(sessionId, analyses);
   }
   if (!r) return { skipped: 'nothing to do' };
   const lastResult = {
     at: new Date(),
     retryOffered: !!r.retryOffered,
+    ...(r.feedbackFirst && { feedbackFirst: true }), // Phase 9 (HR): feedback shown with "Try again using the feedback"
     ended: r.ended || null,
     masteryChange: r.masteryChange || [],
     cards: (r.cards || []).map((c) => ({ questionIndex: c.answer.questionIndex })),
@@ -295,6 +298,13 @@ export async function cardFor(sessionId, questionIndex) {
 }
 
 const advancing = new Map(); // sessionId -> promise (one advance at a time per session)
+
+/** Phase 9: HR step, one at a time per session; a session without an answer to score gets its first question */
+function advanceHrOnce(sessionId) {
+  const key = `hr:${sessionId}`;
+  if (!advancing.has(key)) advancing.set(key, advanceHr(sessionId).finally(() => advancing.delete(key)));
+  return advancing.get(key);
+}
 
 /**
  * After the current question was answered: score it NOW, update item stats + mastery, then append
