@@ -2,7 +2,7 @@
 // is tested by replay in hr.scoring.test.js), so no AI call is made.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startTestApp, stopTestApp, student, makeAnalysis } from './helpers/testApp.js';
+import { startTestApp, stopTestApp, student, admin, makeAnalysis } from './helpers/testApp.js';
 import { drain } from '../src/services/jobs/queue.js';
 import { setHrScorerForTests } from '../src/services/hr/session.js';
 import Answer from '../src/models/Answer.js';
@@ -210,4 +210,39 @@ test('delete my data removes HR sessions, answers and card views', async () => {
   assert.equal(r.status, 200, r.text);
   assert.equal(await InterviewSession.countDocuments({ user: user._id }), 0);
   assert.equal(await LessonView.countDocuments({ user: user._id }), 0);
+});
+
+test('/api/hr: status, a guide opened from History (a view without learning), admin counts without answer texts', async () => {
+  delete process.env.HR_ALLOW_DRAFT;
+  const { c, user } = await student(app);
+  let st = (await c.get('/api/hr/status')).body;
+  assert.equal(st.open, false);
+  assert.equal(st.practiceOnly, true);
+  assert.equal(st.skills.length, 8);
+  assert.equal((await c.get('/api/hr/cards/self-intro')).status, 403, 'closed round: no cards');
+
+  process.env.HR_ALLOW_DRAFT = '1';
+  st = (await c.get('/api/hr/status')).body;
+  assert.equal(st.open, true);
+  const card = await c.get('/api/hr/cards/self-intro');
+  assert.equal(card.status, 200, card.text);
+  assert.equal(card.body.draft, true);
+  assert.ok(card.body.name && card.body.card);
+  const v = await LessonView.findOne({ user: user._id, kind: 'hr_card' }).lean();
+  assert.equal(v.cardId, 'self-intro');
+  assert.equal(v.learn, false);
+  assert.equal((await c.get('/api/hr/cards/nope')).status, 404);
+
+  assert.equal((await c.get('/api/hr/admin')).status, 403, 'students cannot see admin counts');
+  const id = (await c.post('/api/interviews').send({ mode: 'hr' })).body.session._id;
+  await drain();
+  await post(c, `/api/interviews/${id}/lesson`, { action: 'continue' });
+  const q = (await current(c, id)).question;
+  await post(c, `/api/interviews/${id}/answer`, { index: q.index, text: 'A distinctive fictional answer text that must never appear on the admin page.' });
+  const { c: a } = await admin(app);
+  const r = await a.get('/api/hr/admin');
+  assert.equal(r.status, 200, r.text);
+  assert.ok(r.body.questions.some((x) => x.answers >= 1 && x.mean != null));
+  assert.doesNotMatch(r.text, /distinctive fictional answer/);
+  assert.match(r.body.eval.result, /FAIL/);
 });

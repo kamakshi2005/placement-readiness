@@ -5,6 +5,7 @@ import InterviewResults, { AnswerCard } from '../components/InterviewResults.jsx
 import { useBusyTimer } from '../components/ProgressPanel.jsx';
 import { plural, masteryText, changeMessage } from '../lib/format.js';
 import LessonCard from '../components/LessonCard.jsx';
+import HrCard from '../components/HrCard.jsx';
 
 const CATEGORY_LABEL = { technical: 'Technical', project: 'Project', hr: 'HR' };
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -13,6 +14,7 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 /** Adaptive sessions: live mastery of the target skills */
 function MasteryBars({ adaptive }) {
   if (!adaptive) return null;
+  if (adaptive.domain === 'hr' && adaptive.practiceOnly) return <HrPracticeBars adaptive={adaptive} />;
   const stopped = new Set((adaptive.stopped || []).map((s) => s.skill));
   return (
     <div className="rounded-card border border-line bg-card p-4">
@@ -32,6 +34,25 @@ function MasteryBars({ adaptive }) {
               {stopped.has(t.skill) && <span className="ml-1 text-warn">· study first</span>}
               {t.status === 'mastered' && <span className="ml-1 text-sage-ink">· done</span>}
               {t.status === 'confirming' && <span className="ml-1 text-masala" title="Above 95 %. One confirming question in your next practice session decides.">· likely mastered, not yet confirmed</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Phase 9: HR practice only (D5): what was practised and the average scores, no mastery bars */
+function HrPracticeBars({ adaptive }) {
+  return (
+    <div className="rounded-card border border-line bg-card p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-ash-page">HR skills · practice only, not counted in readiness</p>
+      <ul className="mt-2 grid gap-x-6 gap-y-1 text-xs sm:grid-cols-2">
+        {adaptive.targets.map((t) => (
+          <li key={t.skill} className="flex justify-between gap-2">
+            <span className="truncate text-ink" title={t.name}>{t.name}</span>
+            <span className="shrink-0 tabular-nums text-ash-page">
+              {t.practice?.answers ? `${plural(t.practice.answers, 'answer')} · average ${t.practice.mean}` : 'not practised yet'}
             </span>
           </li>
         ))}
@@ -108,6 +129,9 @@ function LiveQuestion({ id, payload, onUpdate }) {
   }
 
   const quickCheck = question.purpose === 'quick_check';
+  const hr = adaptive?.domain === 'hr'; // Phase 9: HR practice
+  // untimed HR questions: no clock, except in the last 2 minutes of the 20-minute safety limit
+  const showClock = !question.untimed || left <= 120;
   const low = left <= 30;
   const max = question.mainTotal;
   const heading =
@@ -115,7 +139,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
       ? `Follow-up to question ${question.number}`
       : kind === 'retry'
         ? `Second attempt · question ${question.number}`
-        : `${quickCheck ? 'Quick check · question' : 'Question'} ${question.number} of ${adaptive ? `up to ${max}` : max}`;
+        : `${quickCheck ? 'Quick check · question' : 'Question'} ${question.number} of ${adaptive && !hr ? `up to ${max}` : max}`;
   // what the wait after submitting is for (fixed interviews: a follow-up may be written, ≤ 15 s)
   const busyText = !adaptive ? 'The interviewer is thinking…' : 'Sending…';
   const done = Math.max(0, question.number - (kind === 'main' ? 1 : 0));
@@ -125,12 +149,14 @@ function LiveQuestion({ id, payload, onUpdate }) {
         <span className="text-ash-page">
           {heading} · <span className="font-medium text-ink">{adaptive ? question.skill : CATEGORY_LABEL[question.category]}</span>
         </span>
-        <span
-          className={`tabular-nums rounded px-2 py-0.5 font-medium ${low ? 'bg-card text-warn ring-1 ring-warn' : 'bg-flour text-ink'}`}
-          aria-live={low ? 'polite' : 'off'}
-        >
-          {mmss(left)}
-        </span>
+        {showClock && (
+          <span
+            className={`tabular-nums rounded px-2 py-0.5 font-medium ${low ? 'bg-card text-warn ring-1 ring-warn' : 'bg-flour text-ink'}`}
+            aria-live={low ? 'polite' : 'off'}
+          >
+            {mmss(left)}
+          </span>
+        )}
       </div>
       <div className="mt-2 h-1 overflow-hidden rounded bg-flour">
         <div className="h-full rounded bg-masala" style={{ width: `${(done / max) * 100}%` }} />
@@ -142,7 +168,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
       <p className={`${kind === 'followup' && question.quote ? 'mt-2' : 'mt-5'} whitespace-pre-line text-lg text-ink`}>{question.text}</p>
       {kind === 'retry' && question.hint && (
         <p className="mt-3 rounded-btn bg-mocha/40 px-3 py-2 text-sm text-masala">
-          <span className="font-medium">Hint:</span> {question.hint}
+          <span className="font-medium">{hr ? 'Next step from the feedback:' : 'Hint:'}</span> {question.hint}
         </p>
       )}
       {question.reason && (
@@ -157,6 +183,12 @@ function LiveQuestion({ id, payload, onUpdate }) {
         </div>
       )}
 
+      {hr && (
+        <p className="mt-3 text-xs text-ash-page">
+          Answer as you would speak, with your own real experience. Use general words for private matters (“a family reason”, “a health issue”); don’t include
+          phone numbers or addresses.
+        </p>
+      )}
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -198,7 +230,7 @@ function LiveQuestion({ id, payload, onUpdate }) {
             {busyText} {waited}s
           </span>
         ) : (
-          <span className="text-xs text-ash-page">When the timer ends, what you have typed is submitted automatically.</span>
+          !question.untimed && <span className="text-xs text-ash-page">When the timer ends, what you have typed is submitted automatically.</span>
         )}
       </div>
     </div>
@@ -239,6 +271,51 @@ function RetryOffer({ id, offer, onUpdate }) {
       setError(err.message);
     }
   }
+  // Phase 9 (HR): the feedback was already shown; offer a second attempt using its next step
+  if (offer.feedbackFirst) {
+    return (
+      <div className="rounded-card border border-line bg-card p-6">
+        <p className="text-xs font-medium uppercase tracking-wide text-ash-page">{offer.skill}</p>
+        <p className="mt-2 text-ink">{offer.questionText}</p>
+        <p className="mt-3 text-sm text-ink">
+          Score <b>{offer.score}</b>. Want to try again using the feedback?
+        </p>
+        {offer.hint && (
+          <p className="mt-2 rounded-btn bg-flour px-3 py-2 text-sm text-ink">
+            <span className="font-semibold text-masala">Next step:</span> {offer.hint}
+          </p>
+        )}
+        {error && <p className="mt-2 text-sm text-error">{error}</p>}
+        <HrRetryButtons busy={busy} choose={choose} />
+      </div>
+    );
+  }
+  return <TechRetryOffer offer={offer} busy={busy} error={error} choose={choose} />;
+}
+
+/** Phase 9 (HR): "Try again using the feedback" / "Next question" */
+function HrRetryButtons({ busy, choose }) {
+  return (
+    <>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button onClick={() => choose(true)} disabled={!!busy} className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50">
+          {busy === 'retry' ? 'Preparing…' : 'Try again using the feedback'}
+        </button>
+        <button
+          onClick={() => choose(false)}
+          disabled={!!busy}
+          className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
+        >
+          {busy === 'feedback' ? 'Loading…' : 'Next question'}
+        </button>
+      </div>
+      <p className="mt-3 text-xs text-ash-page">Rewriting an answer is good HR practice. A second attempt is not part of your averages.</p>
+    </>
+  );
+}
+
+/** Technical practice: hint + second attempt offer (score only, no feedback yet) */
+function TechRetryOffer({ offer, busy, error, choose }) {
   return (
     <div className="rounded-card border border-line bg-card p-6">
       <p className="text-xs font-medium uppercase tracking-wide text-ash-page">
@@ -296,6 +373,7 @@ function PendingLesson({ id, lesson, onUpdate }) {
       setError(err.message);
     }
   }
+  if (lesson.kind === 'hr_card') return <HrPending lesson={lesson} open={open} setOpen={setOpen} busy={busy} error={error} choose={choose} />;
   const simpler = lesson.kind === 'simpler';
   if (!open) {
     return (
@@ -362,15 +440,53 @@ function PendingLesson({ id, lesson, onUpdate }) {
   );
 }
 
+/** Phase 9: the HR guide card before a skill's first question (a refresher when seen before) */
+function HrPending({ lesson, open, setOpen, busy, error, choose }) {
+  if (!open) {
+    return (
+      <div className="rounded-card border border-line bg-card p-6">
+        <h2 className="font-display text-lg text-ink">Want a quick refresher on {lesson.name}?</h2>
+        <p className="mt-1 text-sm text-ash">You have seen this guide before. Read it again, or go straight to the question.</p>
+        {error && <p className="mt-2 text-sm text-error">{error}</p>}
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button onClick={() => setOpen(true)} disabled={!!busy} className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50">
+            Show the guide
+          </button>
+          <button
+            onClick={() => choose('skip')}
+            disabled={!!busy}
+            className="rounded-btn border-[1.5px] border-masala bg-card px-5 py-3 text-sm font-semibold text-masala hover:bg-flour disabled:opacity-50"
+          >
+            {busy === 'skip' ? 'Preparing…' : 'Go to the question'}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-ink">Next up: {lesson.name}. Here is a short guide first; your question comes right after it.</p>
+      <HrCard name={lesson.name} card={lesson.card} draft={lesson.draft} />
+      {error && <p className="text-sm text-error">{error}</p>}
+      <button onClick={() => choose('continue')} disabled={!!busy} className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner disabled:opacity-50">
+        {busy === 'continue' ? 'Preparing…' : 'I\'ve read it: go to the question'}
+      </button>
+    </div>
+  );
+}
+
 // ---------------- practice: feedback right after each answer (both attempts after a retry) ----------------
-function PracticeFeedback({ id, result, next, onNext }) {
+function PracticeFeedback({ id, result, next, onNext, onChoose }) {
+  const [busy, setBusy] = useState('');
+  const hrOffer = next.retryOffer?.feedbackFirst; // Phase 9 (HR): "Try again using the feedback" comes with the feedback
+  const practiceOnly = (result.masteryChange || []).some((m) => m.practiceOnly);
   const cards = (result.cards || []).map((c) => ({
     index: c.questionIndex,
     kind: c.kind,
-    category: 'technical',
+    category: c.evaluation?.rubric ? 'hr' : 'technical',
     text: c.questionText,
     skills: c.questionSkill ? [c.questionSkill] : [],
-    skillSource: 'adaptive',
+    skillSource: c.evaluation?.rubric ? 'hr' : 'adaptive',
     difficulty: c.questionLevel,
     selection: { reason: c.questionReason },
     hint: c.hint,
@@ -393,9 +509,9 @@ function PracticeFeedback({ id, result, next, onNext }) {
             {plural(gain, 'point')}
           </p>
           <p className="text-sm text-ash-page">
-            {first.evaluation.score} → {second.evaluation.score} with the hint.
+            {first.evaluation.score} → {second.evaluation.score} {practiceOnly ? 'using the feedback' : 'with the hint'}.
           </p>
-          {gain > 0 && masteryLow && (
+          {gain > 0 && masteryLow && !practiceOnly && (
             <p className="mt-1 text-sm text-ink">
               Mastery stays low because your first, unaided answer counts fully, while an answer given after a hint counts only half and is
               easier to get right without knowing the topic.
@@ -432,10 +548,24 @@ function PracticeFeedback({ id, result, next, onNext }) {
           ))}
         </div>
       )}
+      {practiceOnly && (
+        <p className="text-xs text-ash-page">HR is practice only for now: this answer gets feedback but does not change your readiness.</p>
+      )}
       {result.ended && <p className="text-sm text-ink">{result.ended}</p>}
+      {hrOffer ? (
+        <HrRetryButtons
+          busy={busy}
+          choose={async (accept) => {
+            setBusy(accept ? 'retry' : 'feedback');
+            await onChoose(accept);
+            setBusy('');
+          }}
+        />
+      ) : (
       <button onClick={onNext} autoFocus className="rounded-btn bg-masala px-5 py-3 text-sm font-semibold text-card hover:bg-masala-inner">
         {done ? 'See session results' : next.lesson ? 'Continue' : 'Next question'}
       </button>
+      )}
     </div>
   );
 }
@@ -563,6 +693,15 @@ export default function Interview() {
           onNext={() => {
             markSeen(feedback.result.id);
             proceed(feedback.next);
+          }}
+          onChoose={async (accept) => {
+            markSeen(feedback.result.id);
+            try {
+              handleUpdate(await api(`/interviews/${id}/retry`, { method: 'POST', body: { accept } }));
+            } catch (err) {
+              if (err.status === 409 && err.data?.current) return handleUpdate(err.data.current);
+              setError(err.message);
+            }
           }}
         />
         <MasteryBars adaptive={feedback.next.adaptive} />

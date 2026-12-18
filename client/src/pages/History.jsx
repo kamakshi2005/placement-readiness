@@ -3,10 +3,51 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { plural } from '../lib/format.js';
 import SkillMasteryPanel from '../components/SkillMasteryPanel.jsx';
+import HrCard from '../components/HrCard.jsx';
 import { Card, Notice, PageHeader, Pill } from '../components/ui/index.jsx';
 
 // Phase 7 (C5): everything you did, newest first, plus how each skill's estimate moved over time.
 const STATUS = { in_progress: ['continue', 'mocha'], completed: ['completed', 'sage'], abandoned: ['ended early', 'outline'] };
+
+/** Phase 9: the 8 HR guides, each can be opened here (counts as seen: the next session offers it as a refresher) */
+function HrGuides() {
+  const [status, setStatus] = useState(null);
+  const [open, setOpen] = useState(null); // { id, card, draft, name }
+  const [error, setError] = useState('');
+  useEffect(() => {
+    api('/hr/status').then(setStatus).catch(() => {});
+  }, []);
+  if (!status?.open) return null;
+  async function show(id) {
+    if (open?.id === id) return setOpen(null);
+    setError('');
+    try {
+      setOpen({ id, ...(await api(`/hr/cards/${id}`)) });
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+  return (
+    <Card className="mt-5">
+      <h2 className="text-xl">HR guides</h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {status.skills.map((s) => (
+          <li key={s.id}>
+            <button onClick={() => show(s.id)} className={`rounded-btn border px-3 py-1.5 text-sm ${open?.id === s.id ? 'border-masala bg-flour text-ink' : 'border-line text-masala hover:bg-flour'}`}>
+              {s.name}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {error && <p className="mt-2 text-sm text-error">{error}</p>}
+      {open && (
+        <div className="mt-4">
+          <HrCard name={open.name} card={open.card} draft={open.draft} />
+        </div>
+      )}
+    </Card>
+  );
+}
 
 export default function History() {
   const [analyses, setAnalyses] = useState(null);
@@ -44,11 +85,17 @@ export default function History() {
                   <Link to={`/interview/${iv._id}`} className="flex items-center justify-between gap-4 rounded-btn px-1 py-3 no-underline hover:bg-flour">
                     <div className="min-w-0">
                       <p className="truncate font-medium text-ink">
-                        {iv.mode === 'adaptive' ? (iv.adaptive?.goal === 'assess' ? 'Technical assessment' : 'Technical practice') : 'Mock interview'} ·{' '}
-                        {iv.jdTitle || 'Untitled job'}
+                        {iv.adaptive?.domain === 'hr' ? (
+                          'HR practice'
+                        ) : (
+                          <>
+                            {iv.mode === 'adaptive' ? (iv.adaptive?.goal === 'assess' ? 'Technical assessment' : 'Technical practice') : 'Mock interview'} ·{' '}
+                            {iv.jdTitle || 'Untitled job'}
+                          </>
+                        )}
                       </p>
                       <p className="text-xs text-ash">
-                        {new Date(iv.createdAt).toLocaleDateString()} · {plural(iv.total, 'question')}
+                        {new Date(iv.createdAt).toLocaleDateString()} · {plural(iv.total, iv.adaptive?.domain === 'hr' ? 'answer' : 'question')}
                         {iv.mode !== 'adaptive' && ` · ${iv.mode === 'gap' ? 'gap-focused' : iv.mode}`}
                       </p>
                     </div>
@@ -85,6 +132,7 @@ export default function History() {
       </Card>
 
       <SkillMasteryPanel chart />
+      <HrGuides />
 
       <Card>
         <h2 className="text-xl">Resume analyses</h2>

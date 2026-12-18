@@ -12,6 +12,7 @@ import masteryRoutes from './routes/masteryRoutes.js';
 import journeyRoutes from './routes/journeyRoutes.js';
 import aptitudeRoutes from './routes/aptitudeRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
+import hrRoutes from './routes/hrRoutes.js';
 import { rejectOperatorKeys, csrfGuard, apiLimiter } from './middleware/security.js';
 
 export function createApp() {
@@ -45,6 +46,7 @@ export function createApp() {
   app.use('/api/aptitude', aptitudeRoutes);
   app.use('/api/jobs', jobRoutes);
   app.use('/api/lessons', lessonRoutes);
+  app.use('/api/hr', hrRoutes); // Phase 9
 
   // 404 for unknown API routes
   app.use('/api', (req, res) => res.status(404).json({ message: 'Route not found' }));

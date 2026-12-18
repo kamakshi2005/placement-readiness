@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import AdminLessons from '../components/AdminLessons.jsx';
+import AdminHr from '../components/AdminHr.jsx';
 
 // Admin home: today's AI usage per model against the free-tier daily limits.
 // (The study-group page from the dropped classmate study, StudyGroupsAdmin.jsx, is intentionally
@@ -36,6 +37,7 @@ export default function AdminHome() {
       </div>
       {error && <p className="text-sm text-error">{error}</p>}
       <AdminLessons />
+      <AdminHr />
       {jobs && (
         <div className="rounded-card border border-line bg-card p-6">
           <h2 className="text-xl">Background jobs</h2>

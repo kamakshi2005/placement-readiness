@@ -310,7 +310,9 @@ async function stepWork(session, { retry = false } = {}) {
       ? `Something went wrong: ${job.lastError || 'unknown error'}`
       : job.status === 'waiting_quota'
         ? job.lastError || 'Waiting for the daily AI limit to reset.'
-        : first
+        : first && session.adaptive?.domain === 'hr'
+          ? 'Preparing your first question…'
+          : first
           ? 'Choosing your first question… (usually a few seconds; up to ~1 min if new questions must be written)'
           : session.adaptive?.goal === 'practice'
             ? 'Scoring your answer… usually 5–20 s.'

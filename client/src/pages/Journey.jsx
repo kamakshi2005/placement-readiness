@@ -48,6 +48,7 @@ function RoundCard({ round, index, upNext, j }) {
     locked: ['not_yet', 'After your resume'],
     coming_soon: ['not_yet', 'Coming soon'],
     not_yet: ['not_yet', 'Not yet'],
+    practice_only: ['in_progress', 'Practice only'], // Phase 9 (D5)
   }[round.status] || ['not_yet'];
   const primary = upNext;
   let body = null;
@@ -87,7 +88,28 @@ function RoundCard({ round, index, upNext, j }) {
       );
     action = s?.total > 0 ? { to: '/practice#technical', label: s.practised ? 'Continue technical' : 'Start technical' } : null;
   } else {
-    body = <p className="text-sm text-ash">Common questions, how to answer them, then practice. Coming in a later update.</p>;
+    // Phase 9: HR. Practice only (D5): practice numbers, no mastery bar, not counted in readiness
+    body =
+      round.status === 'coming_soon' ? (
+        <p className="text-sm text-ash">Common questions, a short guide for each, then practice with feedback. Opens after its guides are reviewed.</p>
+      ) : s?.practiceOnly ? (
+        <>
+          <p className="text-sm text-ash">
+            {s.practised > 0
+              ? `${s.practised} of ${plural(s.total, 'skill')} practised · average score ${s.meanScore}`
+              : 'Eight common questions, each with a short guide, then feedback and a second try.'}
+          </p>
+          <p className="text-xs text-ash">{round.note}</p>
+        </>
+      ) : s?.practised > 0 ? (
+        <>
+          <MasteryBar p={s.value} range={s.range} answers={s.practised} />
+          <p className="text-xs text-ash">{`${s.practised} of ${plural(s.total, 'skill')} practised${s.mastered ? ` · ${s.mastered} mastered` : ''}`}</p>
+        </>
+      ) : (
+        <p className="text-sm text-ash">Eight common questions, each with a short guide, then practice with feedback.</p>
+      );
+    action = round.status === 'coming_soon' ? null : { to: '/practice#hr', label: s?.practised ? 'Continue HR' : 'Start HR' };
   }
   return (
     <div className={`flex flex-col gap-2.5 rounded-card bg-card p-5 ${upNext ? 'border-2 border-masala' : 'border border-line'}`}>
@@ -195,6 +217,7 @@ export default function Journey() {
             <p className="text-sm text-ash">
               Every number is an estimate, and the range says how sure we are. Aptitude answers are checked exactly, so those ranges shrink fast.
               Technical answers are judged by AI, so we stay more careful there until you've answered more.
+              {j.hrRound?.open && j.hrRound.practiceOnly && ' HR answers get feedback but no estimate for now, so HR has no range and is not counted.'}
             </p>
           </Card>
           {j.jdTitle && (

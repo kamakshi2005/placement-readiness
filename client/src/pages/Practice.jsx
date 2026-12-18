@@ -4,16 +4,18 @@ import { api } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import StartInterview from '../components/StartInterview.jsx';
 import StartAptitude from '../components/StartAptitude.jsx';
+import StartHr from '../components/StartHr.jsx';
 import { Button, Card, Notice, PageHeader } from '../components/ui/index.jsx';
 
 // Phase 7 (C5/D3): one place to start practising: Aptitude (no AI, instant) and Technical (the start box that also
-// stays on the analysis page).
+// stays on the analysis page). Phase 9: HR (typed answers, guide cards, feedback + a second try).
 export default function Practice() {
   const { user } = useAuth();
   const [analyses, setAnalyses] = useState(null);
   const [current, setCurrent] = useState(null);
   const [chosen, setChosen] = useState('');
   const [error, setError] = useState('');
+  const [hr, setHr] = useState(null); // Phase 9: HR round status
 
   useEffect(() => {
     api('/analysis')
@@ -22,6 +24,7 @@ export default function Practice() {
         setChosen(d.analyses[0]?._id || '');
       })
       .catch((e) => setError(e.message));
+    api('/hr/status').then(setHr).catch(() => {});
     api('/interviews')
       .then((d) => setCurrent(d.interviews.find((iv) => iv.status === 'in_progress') || null))
       .catch(() => {});
@@ -34,7 +37,7 @@ export default function Practice() {
       {error && <Notice tone="error">{error}</Notice>}
       {current && (
         <Notice className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <span>You have an interview in progress: {current.jdTitle || 'Untitled job'}.</span>
+          <span>You have {current.adaptive?.domain === 'hr' ? 'an HR practice session' : `an interview (${current.jdTitle || 'Untitled job'})`} in progress.</span>
           <Button to={`/interview/${current._id}`} variant="outline" size="sm">
             Continue it
           </Button>
@@ -86,6 +89,18 @@ export default function Practice() {
             )}
           </Card>
           {analysis && <StartInterview key={analysis._id} analysisId={analysis._id} />}
+        </div>
+
+        <div id="hr" className="flex flex-col gap-3">
+          <Card className="flex flex-col gap-2">
+            <h2 className="text-2xl">HR</h2>
+            <p className="text-sm text-ash">
+              Eight common HR questions: introducing yourself, strengths and weaknesses, why this role, your project, teamwork, mistakes, goals
+              and practical questions, and salary. Each starts with a short guide; feedback shows what made your answer specific and what to
+              add. Questions use your latest analysis when there is one.
+            </p>
+          </Card>
+          <StartHr status={hr} />
         </div>
       </div>
     </div>

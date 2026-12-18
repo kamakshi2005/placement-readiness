@@ -156,6 +156,8 @@ export default function SkillMasteryPanel({ chart = false }) {
   useEffect(() => {
     api('/mastery?refresh=1')
       .then((d) => {
+        // Phase 9: practice-only HR skills have no estimate (P stays at the start); they are shown on the HR round instead
+        d = { ...d, skills: d.skills.filter((s) => !(s.domain === 'hr' && s.practiceOnly)) };
         setData(d);
         const tech = d.skills.filter((s) => (s.domain || 'technical') === 'technical').map((s) => s.skill);
         if (tech.length)

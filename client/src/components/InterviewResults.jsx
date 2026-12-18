@@ -34,8 +34,10 @@ function ScoreText({ e }) {
  * The answer with evidence highlighted: green = earned a key point, amber = partly earned it,
  * red = a statement the examiners agreed is wrong. Hover shows why.
  */
-function HighlightedAnswer({ text, keyPoints, errors }) {
+function HighlightedAnswer({ text, keyPoints, errors, generic = [] }) {
   const spans = [
+    // Phase 9 (HR): phrasing a majority of the examiners found generic / memorised-sounding
+    ...generic.map((g) => ({ start: g.start, end: g.end, kind: 'generic', note: 'Sounds memorised: say it with your own example' })),
     ...errors.map((e) => ({ start: e.start, end: e.end, kind: 'error', note: `Incorrect: ${e.explanation}` })),
     ...keyPoints.flatMap((k) =>
       k.evidence.map((s) => ({ start: s.start, end: s.end, kind: k.label, note: `Key point (${k.label}): ${k.text}` }))
@@ -45,7 +47,7 @@ function HighlightedAnswer({ text, keyPoints, errors }) {
 
   // Cut the text at every span boundary; each piece takes the most important span covering it
   // (error > covered > partial), and its tooltip lists all notes for that piece.
-  const priority = { error: 3, covered: 2, partial: 1 };
+  const priority = { error: 3, covered: 2, partial: 1, generic: 0.5 };
   const cuts = [...new Set([0, text.length, ...spans.flatMap((s) => [s.start, s.end])])].sort((a, b) => a - b);
   const pieces = [];
   for (let i = 0; i < cuts.length - 1; i++) {
@@ -58,6 +60,7 @@ function HighlightedAnswer({ text, keyPoints, errors }) {
     error: 'bg-card text-ink underline decoration-warn decoration-wavy decoration-2',
     covered: 'bg-sage-tint',
     partial: 'bg-mocha/40',
+    generic: 'bg-transparent underline decoration-masala decoration-dotted decoration-2 underline-offset-2',
   };
   return pieces.map((p, i) =>
     p.kind ? (
@@ -139,6 +142,9 @@ export const PURPOSE_TEXT = {
 
 /** Phase 4 note under a follow-up / retry: what it means for averages and mastery */
 function DependentNote({ it, followUpsAffectMastery }) {
+  if (it.kind === 'retry' && it.category === 'hr') {
+    return <p className="mt-1 text-xs text-ash-page">A second attempt using the feedback: not part of the averages.</p>;
+  }
   if (it.kind === 'retry') {
     return (
       <p className="mt-1 text-xs text-ash-page">
@@ -162,19 +168,51 @@ function DependentNote({ it, followUpsAffectMastery }) {
   return null;
 }
 
+/** Phase 9: HR practice only (D5): practice numbers per skill instead of mastery */
+export function HrPracticeSummary({ a }) {
+  const done = a.targets.filter((t) => t.practice?.answers > 0);
+  return (
+    <div className="mt-4 space-y-2">
+      {a.endReason && <p className="text-sm text-ink">{a.endReason}</p>}
+      <p className="text-xs text-ash-page">HR is practice only for now: your answers get feedback but are not counted in readiness.</p>
+      {done.length > 0 && (
+        <table className="text-sm">
+          <thead>
+            <tr className="text-left text-xs text-ash-page">
+              <th className="pr-6 font-medium">HR skill</th>
+              <th className="pr-6 font-medium">Answers</th>
+              <th className="font-medium">Average score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {done.map((t) => (
+              <tr key={t.skill}>
+                <td className="pr-6 text-ink">{t.name}</td>
+                <td className="pr-6 tabular-nums text-ash-page">{t.practice.answers}</td>
+                <td className="tabular-nums text-ink">{t.practice.mean}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
+
 // exported: practice mode shows the same card right after each answer
 export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = false }) {
   const e = it.evaluation;
   const kind = it.kind || 'main';
-  const title = kind === 'followup' ? 'Follow-up' : kind === 'retry' ? 'Second attempt, with a hint' : `Q${number ?? it.index + 1}`;
+  const hr = !!e?.rubric || (it.category === 'hr' && it.skillSource === 'hr'); // Phase 9: HR practice answer
+  const title = kind === 'followup' ? 'Follow-up' : kind === 'retry' ? (hr ? 'Second attempt, using the feedback' : 'Second attempt, with a hint') : `Q${number ?? it.index + 1}`;
   return (
     <div className={`rounded-card border bg-card p-5 ${kind === 'main' ? 'border-line' : 'ml-4 border-line border-l-4 border-l-mocha sm:ml-8'}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="font-medium text-ink">
           {title} · {CATEGORY_LABEL[it.category]}
         </span>
-        <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{it.difficulty}</span>
-        <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{SOURCE_LABEL[it.skillSource]}</span>
+        {!hr && <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{it.difficulty}</span>}
+        {!hr && <span className="rounded bg-flour px-2 py-0.5 text-ash-page">{SOURCE_LABEL[it.skillSource]}</span>}
         {it.skills.map((s) => (
           <span key={s} className="rounded bg-mocha/40 px-2 py-0.5 text-masala">{s}</span>
         ))}
@@ -190,7 +228,7 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
       )}
       {kind === 'retry' && it.hint && (
         <p className="mt-1 rounded-btn bg-mocha/40 px-3 py-1.5 text-xs text-masala">
-          <span className="font-medium">Hint shown:</span> {it.hint}
+          <span className="font-medium">{hr ? 'Next step shown:' : 'Hint shown:'}</span> {it.hint}
         </p>
       )}
       <DependentNote it={{ ...it, kind }} followUpsAffectMastery={followUpsAffectMastery} />
@@ -211,14 +249,14 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
 
       {it.answer?.text?.trim() && (
         <div className="mt-3 whitespace-pre-line rounded-btn bg-flour p-3 text-sm leading-relaxed text-ink">
-          {e?.method === 'llm' ? <HighlightedAnswer text={it.answer.text} keyPoints={e.keyPoints} errors={e.errors} /> : it.answer.text}
+          {e?.method === 'llm' ? <HighlightedAnswer text={it.answer.text} keyPoints={e.keyPoints} errors={e.errors} generic={e.genericSpans} /> : it.answer.text}
         </div>
       )}
 
       {e?.method === 'llm' && (
         <div className="mt-4 grid gap-5 md:grid-cols-2">
           <div>
-            <p className="text-xs font-medium uppercase tracking-wide text-ash-page">Key points</p>
+            <p className="text-xs font-medium uppercase tracking-wide text-ash-page">{hr ? 'What a good answer shows' : 'Key points'}</p>
             <ul className="mt-2 space-y-1 text-sm">
               {e.keyPoints.map((k) => (
                 <li key={k.id} className="flex gap-2">
@@ -245,10 +283,27 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
           </div>
           <div className="space-y-2">
             <p className="text-xs font-medium uppercase tracking-wide text-ash-page">Rubric</p>
-            <DimBar label="Coverage (40%)" d={e.dimensions.coverage} max={1} />
-            <DimBar label="Correctness (30%)" d={e.dimensions.correctness} max={4} />
-            <DimBar label="Depth (20%)" d={e.dimensions.depth} max={4} />
-            <DimBar label="Clarity (10%)" d={e.dimensions.clarity} max={4} />
+            {hr ? (
+              <>
+                <DimBar label="Specific (30%)" d={e.dimensions.specificity} max={4} />
+                <DimBar label="On the question (25%)" d={e.dimensions.relevance} max={4} />
+                <DimBar label="Structure (20%)" d={e.dimensions.structure} max={4} />
+                <DimBar label="Your own words (15%)" d={e.dimensions.authenticity} max={4} />
+                <DimBar label="Length (10%)" d={e.dimensions.length} max={1} />
+                {e.dimensions.length?.band && (
+                  <p className="text-xs text-ash-page">
+                    {e.dimensions.length.words} words; aim for about {e.dimensions.length.band[0]}–{e.dimensions.length.band[1]}.
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
+                <DimBar label="Coverage (40%)" d={e.dimensions.coverage} max={1} />
+                <DimBar label="Correctness (30%)" d={e.dimensions.correctness} max={4} />
+                <DimBar label="Depth (20%)" d={e.dimensions.depth} max={4} />
+                <DimBar label="Clarity (10%)" d={e.dimensions.clarity} max={4} />
+              </>
+            )}
             <p className="pt-1 text-xs text-ash-page">
               Scored {e.runs.length}× independently ({e.runs.map((r) => `${r.variant}: ${r.overall}`).join(', ')}).
               {e.refSimilarity != null && ` Similarity to model answer: ${e.refSimilarity.toFixed(2)} (not part of the score).`}
@@ -279,7 +334,17 @@ export function AnswerCard({ sessionId, it, number, followUpsAffectMastery = fal
         </div>
       )}
 
-      {e && kind !== 'retry' && <ModelAnswer sessionId={sessionId} index={it.index} alreadyShown={it.answer?.referenceShown} />}
+      {hr && e?.nextStep && (
+        <p className="mt-4 rounded-btn bg-flour px-3.5 py-2.5 text-sm text-ink">
+          <span className="font-semibold text-masala">Next step:</span> {e.nextStep}
+        </p>
+      )}
+      {hr && e?.scriptHint && (
+        <p className="mt-2 text-xs text-ash-page">
+          Parts of this answer are close to a common memorised answer. Interviewers hear those often; your own example stands out more. (Not part of the score.)
+        </p>
+      )}
+      {e && kind !== 'retry' && !hr && <ModelAnswer sessionId={sessionId} index={it.index} alreadyShown={it.answer?.referenceShown} />}
     </div>
   );
 }
@@ -288,6 +353,7 @@ const pctTxt = (x) => `${Math.round(x * 100)}%`;
 
 /** Adaptive sessions: mastery of each target skill at the start vs now, and "study first" notes */
 export function AdaptiveSummary({ a }) {
+  if (a.domain === 'hr' && a.practiceOnly) return <HrPracticeSummary a={a} />;
   return (
     <div className="mt-4 space-y-2">
       {a.endReason && <p className="text-sm text-ink">{a.endReason}</p>}
@@ -372,11 +438,13 @@ export default function InterviewResults({ interview }) {
     <div className="space-y-4">
       <div className="rounded-card border border-line bg-card p-6">
         <h1 className="text-3xl">
-          Interview {interview.status === 'abandoned' ? 'abandoned' : 'complete'}
+          {data.adaptive?.domain === 'hr'
+            ? `HR practice ${interview.status === 'abandoned' ? 'ended early' : 'complete'}`
+            : `Interview ${interview.status === 'abandoned' ? 'abandoned' : 'complete'}`}
         </h1>
         <p className="mt-1 text-sm text-ash-page">
-          Attempt {interview.attemptNumber} ·{' '}
-          {interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
+          {data.adaptive?.domain !== 'hr' && `Attempt ${interview.attemptNumber} · `}
+          {data.adaptive?.domain === 'hr' ? 'HR practice' : interview.mode === 'adaptive' ? `adaptive ${data.adaptive?.goal === 'assess' ? 'assessment' : 'practice'}` : interview.mode === 'gap' ? 'gap-focused' : interview.mode} ·{' '}
           {plural(data.items.filter((it) => (it.kind || 'main') === 'main').length, 'question')}
           {data.items.some((it) => it.kind === 'followup') && ` + ${data.items.filter((it) => it.kind === 'followup').length} follow-up(s)`}
           {data.items.some((it) => it.kind === 'retry') && ` + ${data.items.filter((it) => it.kind === 'retry').length} second attempt(s)`}
@@ -438,7 +506,13 @@ export default function InterviewResults({ interview }) {
             )}
           </div>
         )}
-        {!busy && data.overall != null && (
+        {!busy && data.overall != null && data.adaptive?.domain === 'hr' && (
+          <p className="mt-3 text-xs text-ash-page">
+            Highlights in your answers: <mark className="bg-sage-tint text-ink">green</mark> showed what a good answer needs, <mark className="bg-mocha/40 text-ink">rose</mark> partly,{' '}
+            <span className="underline decoration-masala decoration-dotted decoration-2 underline-offset-2">dotted underline</span> sounds memorised. Hover for details.
+          </p>
+        )}
+        {!busy && data.overall != null && data.adaptive?.domain !== 'hr' && (
           <p className="mt-3 text-xs text-ash-page">
             Highlights in your answers: <mark className="bg-sage-tint text-ink">green</mark> earned a key point,{' '}
             <mark className="bg-mocha/40 text-ink">rose</mark> partly, <mark className="bg-card text-ink underline decoration-warn decoration-wavy decoration-2">wavy underline</mark> was judged incorrect. Hover for details.

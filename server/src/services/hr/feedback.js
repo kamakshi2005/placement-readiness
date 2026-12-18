@@ -44,7 +44,7 @@ export function hrFeedback({ keyPoints = [], dimensions = {}, genericSpans = [],
   const missing = keyPoints.filter((k) => k.label === 'missing');
   const strengths = covered.map((k) => `You did this: ${lower(k.text)}.`);
   const improvements = [...missing.map((k) => `Not in your answer yet: ${lower(k.text)}.`), ...partial.map((k) => `Only partly there: ${lower(k.text)}.`)];
-  if (genericSpans.length) improvements.push(`Some phrases sound memorised (highlighted in amber): say the same thing with your own example.`);
+  if (genericSpans.length) improvements.push(`Some phrases sound memorised (dotted underline): say the same thing with your own example.`);
   const aiS = (ai.strengths || []).map(cleanAi).find(Boolean);
   const aiI = (ai.improvements || []).map(cleanAi).find(Boolean);
   if (aiS) strengths.push(aiS);
