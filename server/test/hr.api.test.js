@@ -246,3 +246,30 @@ test('/api/hr: status, a guide opened from History (a view without learning), ad
   assert.doesNotMatch(r.text, /distinctive fictional answer/);
   assert.match(r.body.eval.result, /FAIL/);
 });
+
+test('demo HR sample: one finished session with stored evaluations, practice-only summary, cards count as seen (no AI)', async () => {
+  process.env.HR_ALLOW_DRAFT = '1';
+  const { seedDemoHr } = await import('../src/services/hr/demoHr.js');
+  const { c, user } = await student(app);
+  const s = await seedDemoHr(user._id);
+  assert.ok(s, 'demo/hr.json exists');
+  const answers = await Answer.find({ session: s._id }).sort({ questionIndex: 1 }).lean();
+  assert.deepEqual(answers.map((a) => a.score), [100, 30]);
+  const res = await c.get(`/api/interviews/${s._id}/results`);
+  assert.equal(res.status, 200, res.text);
+  const it = res.body.items[1];
+  assert.ok(it.evaluation.nextStep);
+  assert.ok(it.evaluation.dimensions.specificity);
+  const hr = (await c.get('/api/journey')).body.rounds.find((r) => r.id === 'hr');
+  assert.equal(hr.status, 'practice_only');
+  assert.equal(hr.summary.practised, 2);
+  const snap = await SkillMastery.findOne({ user: user._id, skill: 'hr:self-intro' }).lean();
+  assert.equal(snap.practice.answers, 1);
+  // the next session moves on to a skill not yet practised: its card is new, not a refresher
+  const id = (await c.post('/api/interviews').send({ mode: 'hr' })).body.session._id;
+  await drain();
+  const cur = await current(c, id);
+  assert.equal(cur.lesson?.kind, 'hr_card');
+  assert.ok(!['self-intro', 'strengths-weaknesses'].includes(cur.lesson.cardId ?? cur.lesson.skill?.replace('hr:', '')));
+  assert.equal(cur.lesson.refresher, false);
+});

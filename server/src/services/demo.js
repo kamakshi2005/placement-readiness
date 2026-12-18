@@ -20,6 +20,7 @@ import AnswerEvaluation from '../models/AnswerEvaluation.js';
 import SkillMastery from '../models/SkillMastery.js';
 import DemoUsage from '../models/DemoUsage.js';
 import { seedDemoAptitude } from './aptitude/demoAptitude.js';
+import { seedDemoHr } from './hr/demoHr.js';
 import { deleteUserData } from './userData.js';
 import { dayKey } from './aiQuota.js';
 
@@ -81,6 +82,7 @@ export async function createDemoUser() {
   });
   await copySeedTo(user._id);
   await seedDemoAptitude(user._id); // Phase 7: sample aptitude progress (no AI)
+  await seedDemoHr(user._id); // Phase 9: sample HR practice (stored evaluations, no AI)
   return user;
 }
 

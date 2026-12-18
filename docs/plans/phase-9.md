@@ -1,6 +1,8 @@
 # Phase 9 plan: HR coach
 
-Status: **DRAFT, waiting for Kamakshi's approval.** Nothing is built yet.
+Status: **approved 2026-12-18 with decisions D1–D10** (see "Decisions for Kamakshi" and CLAUDE.md's decision
+log); **built** (parts A–E, see the build record at the end). The HR round opens on production only after Kamakshi
+approves all 8 cards and the question set.
 
 ## Goal
 The fourth round of the Journey. For each common HR question type the student first gets a **guide card**
@@ -421,3 +423,36 @@ readiness". A revised prompt needs a NEW pre-set rule and a NEW answer set.
   simulation was not run (reliability is 0 anyway). Before any future pass, the coverage condition needs a new
   definition (decision for Kamakshi), e.g. coverage of the TRUE state's frequency (calibration of P), or a range that
   also includes the reliability uncertainty.
+
+---
+
+## Build record (2026-12-18)
+
+Approved with: D1 the 8 skills (the missing-skill template question belongs to career-goals only); D2 Kamakshi
+approves each card herself, no advisory lite check; D3 templates only; D4 weights and pass rule as written; D5
+practice only if the eval fails; D6 second attempt for every answer; D7 no mock HR round; D8 fixed-interview HR
+answers stay out of HR mastery; D9 no salary figures; D10 readiness counts HR equally once practised. Addition: the
+career-goals card gives no legal advice on service agreements / bonds.
+
+| Part | Commit | What |
+|---|---|---|
+| A. Content | `fee5883` | HR skills config, 8 guide cards + question set + templates (all **needs review**), code checks, `docs/review/hr-cards.md` |
+| B. Rubric + eval | `2b86037` | prompt `hr1` (3 wordings), length, script hint, `eval:hr` → **FAIL** on criterion 8 → reliability 0 (D5) |
+| C. Engine | `61a4486` | HR sessions as adaptive practice sessions (`adaptive.domain: 'hr'`), selection, cards/refresher, feedback-first second attempt, redaction at save, practice-only snapshots, Journey round |
+| D. Client | `4c4d609` | start box, guide card, untimed questions, feedback + "Try again using the feedback", results, Journey, History (sessions + guides), admin counts |
+| E. Demo, docs | (this commit) | demo HR sample (`npm run demo:build-hr` → `server/demo/hr.json`, replayed eval scoring, no AI), README (equal weighting as a design choice), CLAUDE.md |
+
+**Choices made while building** (all in CLAUDE.md's decision log, "C"): HR sessions reuse adaptive sessions;
+practice-only selection spreads questions over skills (unpractised first, then the lowest recent mean); second
+attempts do not count towards the session length (hard cap = length × 2); HR shows the feedback FIRST and then
+offers the second attempt (unlike technical, where the hint comes first), because the feedback is the hint;
+answers are redacted when saved (only the redacted text is stored); `HR_ALLOW_DRAFT=1` opens the round for tests
+and local trials only; untimed questions have a 20-minute safety limit with the clock shown only in the last
+2 minutes; practice-only HR skills are hidden from "Your skills" (they have no estimate).
+
+**Checks:** 299 server tests + 7 client tests; local browser check with `HR_ALLOW_DRAFT=1` on a demo account (one
+live session: guide → personalised question → feedback 83 → second try 100 → next guide → results, History guides,
+Journey on a phone). The admin counts are covered by an API test (no login as the real admin).
+
+**Open for Kamakshi:** approve the cards and question set (`npm run content:approve -- hr <id> --note "…"`); a new
+§6 coverage definition before any measured mode; whether to try a revised HR prompt (new pre-set rule, new answer set).

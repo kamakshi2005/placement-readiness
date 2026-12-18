@@ -22,6 +22,13 @@ AI mock interviews and resume–JD matching already exist. This project is about
 | **Adaptive questions** | Assessment picks the most informative question; practice picks the weakest skill at a level you can just manage | Expected information gain × job importance; "Why this question?" shown for every pick |
 | **Confirmed mastery** | Above 95 % a skill is only "likely mastered" until one hard confirming question (next practice session) keeps it there | Added after the simulation showed lucky streaks locking in |
 | **Follow-ups and hints** | Probing follow-ups on what you actually wrote; in practice an optional hint + second attempt | Time-boxed (≤ 15 s), code-checked so a follow-up never gives the answer away |
+| **Placement Journey** | Four rounds: resume analysis, aptitude (8 topics, no AI at runtime), technical (lesson-first practice), HR (guide cards, typed answers, feedback and a second try) | Readiness = the **equal-weighted mean** of the rounds you have practised (see below) |
+
+**Readiness weighting (a design choice, not a measured fact).** Readiness is the plain mean of the practised rounds, so
+Aptitude, Technical and HR count equally once each has data. Real placement drives weigh rounds differently (and
+sometimes eliminate at each round), and no data here says what the right weights are; equal weights are simply the
+most transparent choice. HR currently counts for nothing: its AI scoring failed one of its pre-set checks (see the
+limitations), so HR is practice with feedback only until that is fixed.
 
 ## Does it work? A pre-registered simulation study
 The study used synthetic students with a known true skill, 5000 per world:
@@ -98,5 +105,9 @@ Security notes: [docs/security-review.md](docs/security-review.md).
 - Resume text, with contact details removed by regex, is sent to Google's Gemini free tier, which may use it.
   Users can delete their data at any time.
 - Years of experience and soft skills are not considered.
+- HR answers are scored by the same kind of lite models. Their check (pre-set pass rule, fictional answers) passed
+  7 of 8 criteria and failed one: the judge sometimes wrote its own comments where a quote from the answer belonged
+  (429 of 434 quotes verified, 100 % required). HR is therefore practice only, not counted in readiness. Strong
+  answers all scored exactly 100 (a ceiling), and no check can tell whether a story is true.
 
 The project log with every design decision is in [CLAUDE.md](CLAUDE.md).

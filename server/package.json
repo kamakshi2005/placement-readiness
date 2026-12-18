@@ -29,6 +29,7 @@
     "sim:decoupled": "node sim/runDecoupled.js",
     "sim:reliability": "node sim/runReliability.js",
     "sim:hr-reliability": "node sim/runHrReliability.js",
+    "demo:build-hr": "node scripts/buildDemoHr.js",
     "demo:build": "node scripts/buildDemoSeed.js",
     "seed:demo": "node scripts/seedDemo.js",
     "migrate:phase7": "node scripts/migratePhase7.js",
