@@ -1,0 +1,68 @@
+{
+  "checklist": [
+    "Honesty: nothing encourages inventing or exaggerating; the honesty rule is on the card",
+    "No salary figures (also checked in code)",
+    "Fresher level: examples use college projects, internships, clubs or similar",
+    "Indian campus placement context (placement cell, campus drives, college terms)",
+    "The structure is right for the question type and the good example follows it",
+    "The good and weak examples really differ in the features the reasons name",
+    "No advice that could be wrong or harmful in a campus drive; no legal advice",
+    "Personal circumstances (gaps, backlogs, family reasons) are treated as neutral"
+  ],
+  "checkedBy": "Claude, 2026-12-18 (self-check before Kamakshi's review; not a substitute for it)",
+  "cards": {
+    "self-intro": {
+      "ok": true,
+      "notes": [
+        "Item 7: the weak example treats leading with family details and marks as a mistake. Some campus interviewers do ask about family; the card does not say never mention it, only not to spend the introduction on it. Please check you agree with this framing."
+      ]
+    },
+    "strengths-weaknesses": {
+      "ok": true,
+      "notes": []
+    },
+    "motivation": {
+      "ok": true,
+      "notes": [
+        "The company in the good example is fictional and labelled as such."
+      ]
+    },
+    "project-story": {
+      "ok": true,
+      "notes": [
+        "Item 3: the technical detail (an index on category and date making search faster) is plausible for MongoDB at this size; the numbers are part of a fictional example."
+      ]
+    },
+    "teamwork-conflict": {
+      "ok": true,
+      "notes": []
+    },
+    "challenge-failure": {
+      "ok": true,
+      "notes": [
+        "Item 8: the good example is about a failed exam (backlog) on purpose, to show it can be talked about openly."
+      ]
+    },
+    "career-goals": {
+      "ok": true,
+      "notes": [
+        "Item 7: the service-agreement advice is limited to answering honestly and 'read the agreement carefully and ask your placement cell before signing' (your addition); no legal advice.",
+        "Item 1: the higher-studies advice is 'don't hide a real plan'. Some students are told to hide it to get the offer; the card takes the honest line. Please confirm."
+      ]
+    },
+    "salary": {
+      "ok": true,
+      "notes": [
+        "Item 2: no figures; research sources are named instead.",
+        "The weak example's reason says offers 'can be checked'. That is true in general (companies may ask for an offer letter), but not always done."
+      ]
+    }
+  },
+  "questions": {
+    "ok": true,
+    "notes": [
+      "39 standard questions (5 per skill, 4 for salary) and 7 templates; motivation-4 reworded during the self-check.",
+      "The missing-skill template is used for career-goals only (D1)."
+    ]
+  }
+}

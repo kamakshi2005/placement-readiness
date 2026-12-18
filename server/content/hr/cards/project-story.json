@@ -1,0 +1,59 @@
+{
+  "id": "project-story",
+  "title": "Talking about your project",
+  "checking": "In the HR round a project question is about you, not the technology: what was your part, what did you decide, what problem did you handle, and what came out of it? The technical round checks the technology itself.",
+  "structure": {
+    "name": "STAR",
+    "steps": [
+      {
+        "label": "Situation",
+        "text": "The project in one or two sentences: what it was and who it was for."
+      },
+      {
+        "label": "Task",
+        "text": "Your responsibility in it."
+      },
+      {
+        "label": "Action",
+        "text": "What YOU did: decisions, problems you solved, how. Say \"I\" for your part."
+      },
+      {
+        "label": "Result",
+        "text": "What happened: it worked, someone uses it, a number if you have one, and what you learned."
+      }
+    ],
+    "tip": "Spend most of the answer on Action."
+  },
+  "good": {
+    "student": "Karthik, a fictional B.Tech Computer Science final-year student",
+    "question": "Tell me about a project where you used MongoDB. What was your part in it?",
+    "answer": "In our third year, four of us built a lost-and-found website for our campus. I was responsible for the database and the search. I designed the MongoDB collections and wrote the search API in Node.js. After students had added about two thousand items, searches became slow, so I measured which queries were slow, added an index on the category and date fields, and tested it with sample data. Searches then took under half a second instead of a few seconds. The student council still shares the site every semester. I learned to measure first and optimise second.",
+    "why": [
+      "It is clear which part was his, and he says \"I\" for it.",
+      "It has a real problem, his decision and how he checked it.",
+      "It ends with a result and a lesson."
+    ]
+  },
+  "weak": {
+    "question": "Tell me about a project where you used MongoDB. What was your part in it?",
+    "answer": "We made an e-commerce website using React, Node and MongoDB. It has login, cart and payment features. It was a very good project and we got good marks.",
+    "why": [
+      "\"We\" only: the interviewer cannot tell what the student did.",
+      "A list of features and technologies, no decisions or problems.",
+      "\"Very good project\" is a claim without a result."
+    ]
+  },
+  "mistakes": [
+    "Saying \"we\" all the way through, so your own work disappears.",
+    "Listing technologies and features instead of what you decided and why.",
+    "Claiming parts of the project you didn't do: the technical round will ask about them."
+  ],
+  "simpler": {
+    "text": "Tell it like a short story: what the project was, what your job was, what you did when something went wrong, and how it ended.",
+    "example": "\"In our mini project I wrote the login. Passwords were stored as plain text at first, so I changed it to hashed passwords and tested it with my teammates' accounts.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

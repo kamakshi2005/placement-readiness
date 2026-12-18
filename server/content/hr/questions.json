@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "self-intro-1",
+      "skill": "self-intro",
+      "text": "Tell me about yourself.",
+      "checkpoints": [
+        "Says who they are now (course, year, main area of work)",
+        "Describes one or two specific things they have done and their own part in them",
+        "Explains why they are interested in this kind of role",
+        "Stays focused: no resume read-out or long family details"
+      ]
+    },
+    {
+      "id": "self-intro-2",
+      "skill": "self-intro",
+      "text": "Walk me through your resume.",
+      "checkpoints": [
+        "Picks out the most relevant items instead of listing everything",
+        "Says what they personally did in a project, internship or responsibility",
+        "Connects the items into a short story",
+        "Ends with what they want to do next"
+      ]
+    },
+    {
+      "id": "self-intro-3",
+      "skill": "self-intro",
+      "text": "Introduce yourself in a minute or two.",
+      "checkpoints": [
+        "Gives a clear present, past and future",
+        "Mentions at least one concrete experience with their own role",
+        "Links their experience to the job they are applying for"
+      ]
+    },
+    {
+      "id": "self-intro-4",
+      "skill": "self-intro",
+      "text": "How would your friends or teammates describe you?",
+      "checkpoints": [
+        "Names one or two qualities",
+        "Backs each quality with a real situation",
+        "Shows how the quality matters at work"
+      ]
+    },
+    {
+      "id": "self-intro-5",
+      "skill": "self-intro",
+      "text": "What should I know about you that is not on your resume?",
+      "checkpoints": [
+        "Shares something real and relevant (an activity, a responsibility, a way of working)",
+        "Gives a concrete example of it",
+        "Explains why it matters for the job"
+      ]
+    },
+    {
+      "id": "strengths-weaknesses-1",
+      "skill": "strengths-weaknesses",
+      "text": "What is your greatest strength?",
+      "checkpoints": [
+        "Names one clear strength",
+        "Proves it with a specific situation and their own actions",
+        "Explains how it helps in this job"
+      ]
+    },
+    {
+      "id": "strengths-weaknesses-2",
+      "skill": "strengths-weaknesses",
+      "text": "What is one of your weaknesses?",
+      "checkpoints": [
+        "Names a real weakness, not a disguised strength",
+        "Gives an example of when it caused a problem",
+        "Describes concrete steps they are taking to improve",
+        "Shows honest progress without claiming it is solved"
+      ]
+    },
+    {
+      "id": "strengths-weaknesses-3",
+      "skill": "strengths-weaknesses",
+      "text": "Why should we hire you?",
+      "checkpoints": [
+        "Names one or two specific things they bring",
+        "Backs them with concrete experience",
+        "Connects them to what the role needs",
+        "Stays honest about being a fresher"
+      ]
+    },
+    {
+      "id": "strengths-weaknesses-4",
+      "skill": "strengths-weaknesses",
+      "text": "What is something you have learned to do better in the last year?",
+      "checkpoints": [
+        "Names a specific skill or habit",
+        "Explains what made them work on it",
+        "Describes how they improved and the result"
+      ]
+    },
+    {
+      "id": "strengths-weaknesses-5",
+      "skill": "strengths-weaknesses",
+      "text": "What kind of feedback have you received, and what did you do with it?",
+      "checkpoints": [
+        "Describes real feedback from a teacher, guide, manager or teammate",
+        "Says what they changed because of it",
+        "Shows the result of the change"
+      ]
+    },
+    {
+      "id": "motivation-1",
+      "skill": "motivation",
+      "text": "Why do you want to join our company?",
+      "checkpoints": [
+        "Shows specific knowledge of what the company does or how freshers start",
+        "Links the company to their own experience or interest",
+        "Says what they want to learn or contribute",
+        "Goes beyond brand name, flattery or package"
+      ]
+    },
+    {
+      "id": "motivation-2",
+      "skill": "motivation",
+      "text": "Why do you want this role?",
+      "checkpoints": [
+        "Shows they understand what the role involves day to day",
+        "Links the role to work they have done",
+        "Explains what they hope to learn in it"
+      ]
+    },
+    {
+      "id": "motivation-3",
+      "skill": "motivation",
+      "text": "What do you know about us?",
+      "checkpoints": [
+        "Gives one or two accurate, specific facts (products, customers, kind of work)",
+        "Explains why those facts interest them",
+        "Avoids vague praise"
+      ]
+    },
+    {
+      "id": "motivation-4",
+      "skill": "motivation",
+      "text": "Would you prefer a service company, a product company or a startup for your first job, and why?",
+      "checkpoints": [
+        "Gives a clear preference (or explains honestly that they are open)",
+        "Gives reasons based on what that kind of company offers a fresher",
+        "Links the reasons to their own goals",
+        "Stays respectful about the other options"
+      ]
+    },
+    {
+      "id": "motivation-5",
+      "skill": "motivation",
+      "text": "What would make you happy in your first job?",
+      "checkpoints": [
+        "Names specific things (kind of work, learning, team)",
+        "Explains why with their own experience",
+        "Connects it to this role"
+      ]
+    },
+    {
+      "id": "project-story-1",
+      "skill": "project-story",
+      "text": "Tell me about your final-year project. What was your part in it?",
+      "checkpoints": [
+        "Explains briefly what the project was and who it was for",
+        "States clearly what they personally did",
+        "Describes a decision or problem they handled and how",
+        "Gives the result or what they learned"
+      ]
+    },
+    {
+      "id": "project-story-2",
+      "skill": "project-story",
+      "text": "Which project are you most proud of, and why?",
+      "checkpoints": [
+        "Names a specific project",
+        "Explains their own contribution",
+        "Says what made it worth being proud of (a result, a hard problem solved)"
+      ]
+    },
+    {
+      "id": "project-story-3",
+      "skill": "project-story",
+      "text": "What was the hardest problem you faced in a project, and how did you solve it?",
+      "checkpoints": [
+        "Describes a specific problem",
+        "Explains the steps they took to understand and fix it",
+        "Says what happened and what they learned"
+      ]
+    },
+    {
+      "id": "project-story-4",
+      "skill": "project-story",
+      "text": "If you could redo one of your projects, what would you change?",
+      "checkpoints": [
+        "Names a specific project and a specific change",
+        "Explains why the change would be better",
+        "Shows reflection on their own decisions"
+      ]
+    },
+    {
+      "id": "project-story-5",
+      "skill": "project-story",
+      "text": "Tell me about something you built or learned outside your coursework.",
+      "checkpoints": [
+        "Describes a specific self-driven project or skill",
+        "Explains why they started it",
+        "Says what they did and what came of it"
+      ]
+    },
+    {
+      "id": "teamwork-conflict-1",
+      "skill": "teamwork-conflict",
+      "text": "Tell me about a time you disagreed with a teammate.",
+      "checkpoints": [
+        "Describes a real disagreement and the other person's view fairly",
+        "Explains what they did to resolve it",
+        "Gives the outcome for the work and the relationship",
+        "Says what they learned"
+      ]
+    },
+    {
+      "id": "teamwork-conflict-2",
+      "skill": "teamwork-conflict",
+      "text": "Describe a time you worked in a team under pressure.",
+      "checkpoints": [
+        "Describes the situation and the pressure",
+        "Explains their own role and actions",
+        "Gives the result and a lesson"
+      ]
+    },
+    {
+      "id": "teamwork-conflict-3",
+      "skill": "teamwork-conflict",
+      "text": "Tell me about a time a teammate was not doing their share.",
+      "checkpoints": [
+        "Describes the situation without blaming harshly",
+        "Explains how they talked to the person or adjusted the work",
+        "Gives the outcome and what they learned"
+      ]
+    },
+    {
+      "id": "teamwork-conflict-4",
+      "skill": "teamwork-conflict",
+      "text": "Have you ever led a team or an activity? What did you do?",
+      "checkpoints": [
+        "Describes a specific responsibility (project, club, event)",
+        "Explains concrete things they did to organise or support people",
+        "Gives the result"
+      ]
+    },
+    {
+      "id": "teamwork-conflict-5",
+      "skill": "teamwork-conflict",
+      "text": "Tell me about a time you helped someone else succeed.",
+      "checkpoints": [
+        "Describes a specific situation",
+        "Explains what they did to help",
+        "Gives the result for the other person"
+      ]
+    },
+    {
+      "id": "challenge-failure-1",
+      "skill": "challenge-failure",
+      "text": "Tell me about a time you failed.",
+      "checkpoints": [
+        "Describes a real failure honestly, without excuses",
+        "Explains the steps they took afterwards",
+        "Shows what they do differently now"
+      ]
+    },
+    {
+      "id": "challenge-failure-2",
+      "skill": "challenge-failure",
+      "text": "Tell me about a difficult problem you solved.",
+      "checkpoints": [
+        "Describes a specific difficult problem",
+        "Explains their own steps to solve it",
+        "Gives the result"
+      ]
+    },
+    {
+      "id": "challenge-failure-3",
+      "skill": "challenge-failure",
+      "text": "Tell me about a time you missed a deadline or nearly missed one.",
+      "checkpoints": [
+        "Describes the situation honestly",
+        "Explains what they did (told someone, re-planned, worked on it)",
+        "Says what they changed afterwards"
+      ]
+    },
+    {
+      "id": "challenge-failure-4",
+      "skill": "challenge-failure",
+      "text": "Tell me about a mistake you made and how you handled it.",
+      "checkpoints": [
+        "Admits a specific mistake",
+        "Explains how they fixed or limited it",
+        "Says what they learned"
+      ]
+    },
+    {
+      "id": "challenge-failure-5",
+      "skill": "challenge-failure",
+      "text": "Tell me about a time you had to learn something new quickly.",
+      "checkpoints": [
+        "Describes what they had to learn and why",
+        "Explains how they learned it",
+        "Gives the result"
+      ]
+    },
+    {
+      "id": "career-goals-1",
+      "skill": "career-goals",
+      "text": "Where do you see yourself in five years?",
+      "checkpoints": [
+        "Describes realistic goals for the first years in this role",
+        "Gives a direction for later that fits this kind of work",
+        "Explains why this role is a step towards it"
+      ]
+    },
+    {
+      "id": "career-goals-2",
+      "skill": "career-goals",
+      "text": "Are you willing to relocate or work in shifts?",
+      "checkpoints": [
+        "Answers honestly and clearly",
+        "Mentions any real constraint calmly, without needing private details",
+        "Shows willingness to discuss options"
+      ]
+    },
+    {
+      "id": "career-goals-3",
+      "skill": "career-goals",
+      "text": "Do you plan to do higher studies?",
+      "checkpoints": [
+        "Answers honestly (yes, no or undecided)",
+        "Explains the reason",
+        "Explains how the job fits into the plan"
+      ]
+    },
+    {
+      "id": "career-goals-4",
+      "skill": "career-goals",
+      "text": "Are you comfortable with a service agreement (bond)?",
+      "checkpoints": [
+        "Answers honestly whether they are comfortable",
+        "Shows they would read and understand the agreement before agreeing",
+        "Stays calm and polite"
+      ]
+    },
+    {
+      "id": "career-goals-5",
+      "skill": "career-goals",
+      "text": "Do you have any questions for us?",
+      "checkpoints": [
+        "Asks one or two real questions",
+        "Questions are about the role, training or team",
+        "Questions show they have thought about the job"
+      ]
+    },
+    {
+      "id": "salary-1",
+      "skill": "salary",
+      "text": "What are your salary expectations?",
+      "checkpoints": [
+        "Gives a range or says they are comfortable with the advertised package, or politely asks to understand the role first",
+        "Says what the expectation is based on (posting, placement brief, placement cell)",
+        "Shows flexibility",
+        "Makes no false claims about current pay or other offers"
+      ]
+    },
+    {
+      "id": "salary-2",
+      "skill": "salary",
+      "text": "Are you comfortable with the package mentioned in the placement brief?",
+      "checkpoints": [
+        "Answers honestly and clearly",
+        "If they have a concern, raises it politely",
+        "Shows what else matters to them in the role"
+      ]
+    },
+    {
+      "id": "salary-3",
+      "skill": "salary",
+      "text": "Do you have any other offers?",
+      "checkpoints": [
+        "Answers honestly",
+        "Does not use offers to pressure the interviewer",
+        "Explains their interest in this role"
+      ]
+    },
+    {
+      "id": "salary-4",
+      "skill": "salary",
+      "text": "If we offered less than you expected, what would you do?",
+      "checkpoints": [
+        "Stays calm and polite",
+        "Says what they would weigh (learning, role, growth)",
+        "Shows openness to discuss, without false claims"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "project-skill",
+      "skill": "project-story",
+      "from": "matched_skill",
+      "text": "Tell me about a project where you used {skill}. What was your part in it?",
+      "checkpoints": [
+        "Names a specific project where they used {skill}",
+        "States clearly what they personally did with {skill}",
+        "Describes a decision or problem they handled and how",
+        "Gives the result or what they learned"
+      ]
+    },
+    {
+      "id": "project-skill-hard",
+      "skill": "project-story",
+      "from": "matched_skill",
+      "text": "What was the hardest problem you ran into while working with {skill}, and how did you deal with it?",
+      "checkpoints": [
+        "Describes a specific problem involving {skill}",
+        "Explains the steps they took to solve it",
+        "Gives the result and what they learned"
+      ]
+    },
+    {
+      "id": "team-skill",
+      "skill": "teamwork-conflict",
+      "from": "matched_skill",
+      "text": "Describe a time you worked with others on something that involved {skill}. How was the work split, and what did you do?",
+      "checkpoints": [
+        "Describes the team situation briefly",
+        "Explains their own part and how they worked with the others",
+        "Mentions a difficulty or decision in the team and how it was handled",
+        "Gives the outcome"
+      ]
+    },
+    {
+      "id": "intro-role",
+      "skill": "self-intro",
+      "from": "jd_title",
+      "text": "Tell me about yourself, with this {role} role in mind.",
+      "checkpoints": [
+        "Says who they are now (course, year, main area of work)",
+        "Picks experiences that matter for the {role} role and says what they did in them",
+        "Explains why they want the {role} role"
+      ]
+    },
+    {
+      "id": "why-role",
+      "skill": "motivation",
+      "from": "jd_title",
+      "text": "Why do you want to work in this {role} role?",
+      "checkpoints": [
+        "Shows they understand what the {role} role involves day to day",
+        "Links the role to work they have done",
+        "Explains what they hope to learn in it"
+      ]
+    },
+    {
+      "id": "why-company",
+      "skill": "motivation",
+      "from": "company",
+      "text": "Why do you want to join {company}?",
+      "checkpoints": [
+        "Shows specific knowledge of what {company} does or how freshers start there",
+        "Links {company} to their own experience or interest",
+        "Says what they want to learn or contribute",
+        "Goes beyond brand name, flattery or package"
+      ]
+    },
+    {
+      "id": "missing-skill",
+      "skill": "career-goals",
+      "from": "missing_skill",
+      "text": "This role needs {skill}, which isn't on your resume. How would you handle that in your first months?",
+      "checkpoints": [
+        "Acknowledges the gap honestly, without overclaiming",
+        "Gives a concrete plan to learn {skill}",
+        "Points to something similar they learned before, if they have it",
+        "Stays positive and realistic about the timeline"
+      ]
+    }
+  ],
+  "review": {
+    "status": "needs_review"
+  }
+}

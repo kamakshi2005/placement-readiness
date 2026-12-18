@@ -1,0 +1,59 @@
+{
+  "id": "teamwork-conflict",
+  "title": "Teamwork and conflict",
+  "checking": "The interviewer wants to see how you behave with other people when things are not smooth: do you listen, do you look for a fair way to decide, and do you stay respectful? A real, small situation told clearly is better than a dramatic one.",
+  "structure": {
+    "name": "STAR",
+    "steps": [
+      {
+        "label": "Situation",
+        "text": "The team and the disagreement or pressure, briefly."
+      },
+      {
+        "label": "Task",
+        "text": "What had to be decided or done."
+      },
+      {
+        "label": "Action",
+        "text": "What YOU did to work it out: listened, compared options, proposed a way to decide, took on work."
+      },
+      {
+        "label": "Result",
+        "text": "How it ended for the work and for the team, and what you learned."
+      }
+    ],
+    "tip": "Describe the other person fairly. The interviewer is listening for respect."
+  },
+  "good": {
+    "student": "Meera, a fictional B.Tech Computer Science third-year student",
+    "question": "Tell me about a time you disagreed with a teammate.",
+    "answer": "In our mini project, my teammate Rohan wanted to use Firebase and I wanted our own Node.js backend. We had a week to decide. I suggested we write down what the project needed, including our guide's rule that we must build our own API, and check both options against that list. The rule settled the main data question, and I agreed to use Firebase for login because Rohan knew it well and it saved time. He led the login part and we finished on time. I learned that comparing options against shared requirements works better than arguing about preferences.",
+    "why": [
+      "She describes the teammate's view fairly.",
+      "Her action is a concrete way to decide, not just \"we talked\".",
+      "The result includes the work and the relationship, plus a lesson."
+    ]
+  },
+  "weak": {
+    "question": "Tell me about a time you disagreed with a teammate.",
+    "answer": "One teammate never did his work, so I did everything myself and we still got good marks.",
+    "why": [
+      "It blames a teammate and shows no attempt to talk or solve it.",
+      "Doing everything alone is not teamwork.",
+      "There is no lesson."
+    ]
+  },
+  "mistakes": [
+    "Blaming others or making yourself the hero who did everything.",
+    "Saying you have never had a disagreement: it sounds untrue.",
+    "A story where you do nothing (\"it got sorted out\")."
+  ],
+  "simpler": {
+    "text": "Pick a small, real disagreement. Say what each side wanted, what you did to find a fair answer, and how it ended.",
+    "example": "\"Two of us wanted different topics for our seminar. I suggested we each list two reasons and ask our guide; we took my friend's topic and I prepared the demo.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

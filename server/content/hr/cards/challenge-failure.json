@@ -1,0 +1,59 @@
+{
+  "id": "challenge-failure",
+  "title": "Challenges and mistakes",
+  "checking": "The interviewer is checking ownership and learning: can you admit something went wrong, explain what you did about it, and show what you changed afterwards? A backlog, a missed deadline or a failed attempt is fine to talk about if you show what you learned.",
+  "structure": {
+    "name": "STAR + Learning",
+    "steps": [
+      {
+        "label": "Situation",
+        "text": "What went wrong, honestly and briefly."
+      },
+      {
+        "label": "Task",
+        "text": "What you needed to fix or achieve."
+      },
+      {
+        "label": "Action",
+        "text": "The steps YOU took."
+      },
+      {
+        "label": "Result",
+        "text": "The outcome, and what you do differently now."
+      }
+    ],
+    "tip": "Keep the problem part short and the action and learning part longer."
+  },
+  "good": {
+    "student": "Farhan, a fictional B.Tech Computer Science final-year student",
+    "question": "Tell me about a time you failed.",
+    "answer": "In my second year I failed Data Structures in the first attempt. I had to clear it in the supplementary exam while keeping up with the new semester. I realised I had only read notes and never practised problems, so I made a timetable of one hour of problems every day, joined a study group of three, and asked our professor to look at two of my solutions each week. I cleared it with a good grade, and the daily practice habit is why I could later solve most of the questions in coding rounds.",
+    "why": [
+      "He states the failure plainly, without excuses.",
+      "His actions are specific and his own.",
+      "The result shows a lasting change, not just a pass."
+    ]
+  },
+  "weak": {
+    "question": "Tell me about a time you failed.",
+    "answer": "I have never really failed at anything. Whenever I face challenges, I work hard and overcome them.",
+    "why": [
+      "Nobody has never failed, so it sounds untrue or unprepared.",
+      "It avoids the question.",
+      "There is no example and no learning."
+    ]
+  },
+  "mistakes": [
+    "Claiming you have never failed.",
+    "Blaming teachers, teammates or bad luck.",
+    "Telling the problem in detail but not what you did or learned."
+  ],
+  "simpler": {
+    "text": "Say what went wrong, what you did to fix it, and what you do differently now. The learning is the most important part.",
+    "example": "\"I submitted a lab report late because I started the night before. Since then I start assignments the day they are given and keep a small to-do list.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

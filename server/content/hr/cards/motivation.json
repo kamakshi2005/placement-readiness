@@ -1,0 +1,55 @@
+{
+  "id": "motivation",
+  "title": "Why this role and company",
+  "checking": "The interviewer wants to know whether you understand what the company and the role actually are, and whether your reasons go beyond \"it is a big brand\". A little research and one honest link to your own experience are enough.",
+  "structure": {
+    "name": "Know, Link, Contribute",
+    "steps": [
+      {
+        "label": "Know",
+        "text": "One or two specific facts about the company or the role (what they build, who uses it, how freshers start)."
+      },
+      {
+        "label": "Link",
+        "text": "Why that matters to you, using something you have done or learned."
+      },
+      {
+        "label": "Contribute",
+        "text": "What you hope to learn there and what you can bring."
+      }
+    ],
+    "tip": "Where to look: the company's website and careers page, the job description, the placement brief, and seniors from your college who work there."
+  },
+  "good": {
+    "student": "Sneha, a fictional B.Tech IT final-year student (the company in this example is also fictional)",
+    "question": "Why do you want to join our company?",
+    "answer": "From your website and the placement brief, I understand you build software for hospitals, and freshers spend the first months in a training programme before joining a product team. That matters to me because my final-year project was an appointment-booking app for a local clinic, and I saw how a small bug can confuse a patient. I'd like to work where software quality directly affects people, and the training would help me learn testing and backend work properly before I take on real features.",
+    "why": [
+      "It shows real research: what the company does and how freshers start.",
+      "It links the company to her own project.",
+      "It says what she wants to learn and why, not only what she will get."
+    ]
+  },
+  "weak": {
+    "question": "Why do you want to join our company?",
+    "answer": "Your company is one of the best companies in India. It has a good brand name and a good work culture. I want to grow with the company and it will be a great opportunity for me.",
+    "why": [
+      "It could be said about any company, so it shows no research.",
+      "\"Good work culture\" and \"grow with the company\" are phrases without facts.",
+      "It is only about what the student gets."
+    ]
+  },
+  "mistakes": [
+    "Flattery without facts (\"you are the best company\").",
+    "Talking only about brand name, location or the package.",
+    "Not knowing what the company does: check it before every interview."
+  ],
+  "simpler": {
+    "text": "Show that you know what they do, explain why that interests you using something you have done, and say what you want to learn there.",
+    "example": "\"You build payment apps used by small shops. I built a billing tool for my uncle's shop during the lockdown, so I'd like to work on software for small businesses.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

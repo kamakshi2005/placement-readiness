@@ -7,6 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { APTITUDE_TOPICS } from '../src/config/domains.js';
 import { readCard, isApproved } from '../src/services/aptitude/cards.js';
 
+// `npm run content:review-doc -- hr` writes the HR review file instead (Phase 9)
+if (process.argv.slice(2).includes('hr')) {
+  await import('./hrReviewDoc.js');
+  process.exit(0);
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const out = path.join(root, 'docs/review/aptitude-cards.md');
 

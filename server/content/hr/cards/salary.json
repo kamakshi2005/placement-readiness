@@ -1,0 +1,55 @@
+{
+  "id": "salary",
+  "title": "Salary expectations",
+  "checking": "The interviewer is checking whether you have prepared and whether you can discuss money calmly and honestly. In many campus drives the package is fixed and the question is simply whether you are comfortable with it. Off campus, they want to see a reasoned expectation and some flexibility.",
+  "structure": {
+    "name": "Range, Reason, Flexibility",
+    "steps": [
+      {
+        "label": "Range",
+        "text": "Give a range based on your research, or say you are comfortable with the advertised package. You may also ask to understand the role first."
+      },
+      {
+        "label": "Reason",
+        "text": "Say what it is based on: the job posting, the placement brief, your placement cell's information about similar roles."
+      },
+      {
+        "label": "Flexibility",
+        "text": "Show that the role and the learning matter too, and that you are open to discussion."
+      }
+    ],
+    "tip": "Research before the interview: the job posting, the company's placement brief, your placement cell, seniors in similar roles, and public listings for the same role and city."
+  },
+  "good": {
+    "student": "Nikhil, a fictional B.Tech Computer Science final-year student applying off campus",
+    "question": "What are your salary expectations?",
+    "answer": "I've looked at the range in your job posting and at what my college's placement cell shared about similar fresher roles, so I'd be comfortable within the range you've advertised. More than the exact number, I care about the learning in this role and the mentoring you described. I'm happy to discuss it once I understand the full role and responsibilities.",
+    "why": [
+      "It shows he did research and says where it comes from.",
+      "It gives an expectation without being rigid.",
+      "It is honest and polite, with no claims he cannot back up."
+    ]
+  },
+  "weak": {
+    "question": "What are your salary expectations?",
+    "answer": "I already have an offer from a bigger company that pays much more, so you should match it.",
+    "why": [
+      "If the offer does not exist, this is a lie, and offers can be checked; a lie can cost you the job.",
+      "Even with a real offer, putting pressure on the interviewer this way sounds aggressive.",
+      "It gives no reason based on research."
+    ]
+  },
+  "mistakes": [
+    "Inventing a current salary, another offer or a competing interview.",
+    "Giving a number with no research behind it.",
+    "Saying \"anything is fine\" with no thought: it suggests you haven't prepared. If the package is fixed and you are happy with it, simply say so."
+  ],
+  "simpler": {
+    "text": "Find out the usual range before the interview, answer with a range or say you're comfortable with the advertised package, say what it's based on, and show you are flexible. Never invent offers or pay.",
+    "example": "Campus drive with a fixed package: \"Yes, I'm comfortable with the package mentioned in the placement brief. I'm more focused on the training and the work.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

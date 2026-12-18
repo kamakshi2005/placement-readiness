@@ -1,0 +1,57 @@
+{
+  "id": "self-intro",
+  "title": "Introducing yourself",
+  "checking": "\"Tell me about yourself\" is usually the first question. The interviewer is checking whether you can give a short, clear picture of who you are and why you fit this role, and it gives them topics for the next questions. They have your resume already; they want the story behind it, not a reading of it.",
+  "structure": {
+    "name": "Present, Past, Future",
+    "steps": [
+      {
+        "label": "Present",
+        "text": "Who you are now: your course, year and what you mostly work on."
+      },
+      {
+        "label": "Past",
+        "text": "One or two things you have done that matter for this job: a project, an internship, a responsibility. Say what YOU did."
+      },
+      {
+        "label": "Future",
+        "text": "Why you are here: what you want to do next and how this role fits."
+      }
+    ],
+    "tip": "Aim for about one to two minutes when spoken (roughly 120 to 250 words written)."
+  },
+  "good": {
+    "student": "Priya, a fictional B.Tech Computer Science final-year student",
+    "question": "Tell me about yourself.",
+    "answer": "I'm Priya, a final-year B.Tech Computer Science student. Over the last two years I've mostly built web applications. My main project is a hostel complaint tracker built with React and Node.js; I wrote the backend and designed the database, and our hostel office now uses it to track repairs. Last summer I did a six-week internship at a small software company, where I fixed bugs in their billing dashboard and learned how code reviews work in a real team. Outside class I run the weekly practice sessions of our coding club. I'm applying for this backend developer role because designing APIs is the part of my work I enjoy most, and I'd like to build systems that many people rely on.",
+    "why": [
+      "It follows Present, Past, Future, so it is easy to follow.",
+      "It names a real project and says exactly what she did in it, and what happened as a result.",
+      "It ends by linking her experience to this role.",
+      "It is short enough to leave time for questions."
+    ]
+  },
+  "weak": {
+    "question": "Tell me about yourself.",
+    "answer": "My name is Rahul. I am from Nagpur. My father is a businessman and my mother is a homemaker, and I have one sister. I completed my 10th with 85% and 12th with 80%. My hobbies are listening to music and playing cricket. My strengths are hard work and dedication. I am a quick learner and a team player.",
+    "why": [
+      "Family details and marks are already on the form, so they use up the time without telling the interviewer anything new.",
+      "There is no project, internship or responsibility: nothing the interviewer can ask about.",
+      "\"Hard-working\" and \"quick learner\" are claims without proof; almost everyone says them.",
+      "It never says why he wants this job."
+    ]
+  },
+  "mistakes": [
+    "Reading out the resume line by line, or starting with family details and marks.",
+    "Talking for five minutes: the interviewer loses the thread. Keep it to the few points that matter for this job.",
+    "A memorised list of adjectives (\"hard-working, sincere, team player\") with nothing to back them up."
+  ],
+  "simpler": {
+    "text": "Think of it as a short trailer of you: who you are today, the one or two things you have done that matter for this job, and why you want it. Say what you did, not just what you are.",
+    "example": "\"I'm a final-year IT student. I built an attendance app for our department and did a summer internship testing a mobile app. I'd like to start my career in testing, which is why this QA role interests me.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

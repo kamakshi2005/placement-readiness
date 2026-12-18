@@ -1,0 +1,73 @@
+{
+  "id": "career-goals",
+  "title": "Goals and practical questions",
+  "checking": "Questions about the future check whether your plans are realistic and fit the job. Practical questions (relocation, shifts, service agreements, higher studies) check whether you can answer honestly and calmly. A clear honest answer is better than the answer you think they want.",
+  "structure": {
+    "name": "Near, Next, Fit",
+    "steps": [
+      {
+        "label": "Near",
+        "text": "The first one or two years: what you want to learn and do in this role."
+      },
+      {
+        "label": "Next",
+        "text": "A realistic direction after that, linked to this kind of work."
+      },
+      {
+        "label": "Fit",
+        "text": "Why this role is a good step towards it."
+      }
+    ],
+    "tip": "Specific skills and kinds of work sound more real than job titles."
+  },
+  "good": {
+    "student": "Divya, a fictional B.Tech IT final-year student",
+    "question": "Where do you see yourself in five years?",
+    "answer": "In the first one or two years I want to become a dependable backend developer: learn your codebase, write well-tested code and take ownership of small features. After that I'd like to design larger parts of a system and perhaps lead a small module. My project work has mostly been on APIs, so this backend role is a natural first step towards that.",
+    "why": [
+      "It is specific about what she wants to learn and do.",
+      "The longer-term goal is realistic and linked to the role.",
+      "It connects to her own experience."
+    ]
+  },
+  "weak": {
+    "question": "Where do you see yourself in five years?",
+    "answer": "In five years I see myself as a successful person in a top position in a reputed company.",
+    "why": [
+      "It is vague: \"successful\" and \"top position\" say nothing about what she wants to do.",
+      "It is not linked to this role.",
+      "It sounds memorised."
+    ]
+  },
+  "practical": [
+    {
+      "question": "Are you willing to relocate or work in shifts?",
+      "how": "Say honestly what you can and cannot do. If there is a real constraint, mention it calmly and briefly (\"for a family reason I'd prefer Pune for the first year\"); you don't have to share private details."
+    },
+    {
+      "question": "Are you comfortable with the service agreement (bond)?",
+      "how": "Answer honestly whether you are comfortable with it. Don't agree to something you haven't understood: read the agreement carefully and ask your placement cell before signing."
+    },
+    {
+      "question": "Do you plan to do higher studies?",
+      "how": "Don't hide a real plan, and don't invent one. If you are undecided, say so and explain what would help you decide, and how this job fits in either way."
+    },
+    {
+      "question": "Do you have any questions for us?",
+      "how": "Ask one or two real questions about the role, the training or the team (for example, what a fresher works on in the first months)."
+    }
+  ],
+  "mistakes": [
+    "Vague goals (\"a top position\", \"a successful person\").",
+    "Saying what you think they want to hear when it isn't true (for example hiding a firm plan for higher studies).",
+    "Agreeing to conditions such as a service agreement without reading and understanding them first."
+  ],
+  "simpler": {
+    "text": "Say what you want to learn and do first, where you'd like it to lead, and why this job helps. For practical questions, the honest answer said calmly is the right answer.",
+    "example": "\"First I want to get good at testing real products; later I'd like to move into test automation. This QA role starts me on exactly that.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

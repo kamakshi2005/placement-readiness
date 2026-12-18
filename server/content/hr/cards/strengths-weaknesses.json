@@ -1,0 +1,56 @@
+{
+  "id": "strengths-weaknesses",
+  "title": "Strengths and weaknesses",
+  "checking": "The interviewer is checking self-awareness: do you know what you are good at, can you prove it, and can you name a real weakness and say what you are doing about it? \"Why should we hire you?\" is the same question in another form.",
+  "structure": {
+    "name": "Claim, Proof, Link",
+    "steps": [
+      {
+        "label": "Claim",
+        "text": "Name one strength (or one real weakness). One is enough."
+      },
+      {
+        "label": "Proof",
+        "text": "A short real example that shows it. For a weakness: an example of it, then what you are doing to improve."
+      },
+      {
+        "label": "Link",
+        "text": "Why it matters for this job (strength), or how much progress you have made (weakness)."
+      }
+    ],
+    "tip": "Choose a weakness that is real but not the central skill of the job, and show the steps you are taking."
+  },
+  "good": {
+    "student": "Arjun, a fictional B.E. Electronics final-year student applying for a software role",
+    "question": "What is one of your weaknesses?",
+    "answer": "A weakness I'm working on is speaking up in meetings. In my internship I had an idea for testing a sign-up form, but I only mentioned it after the meeting, when the team had already decided. Since then I write down one point before every meeting and make sure I say it. This semester I've presented our project team's progress to our guide twice, which I would have avoided a year ago. It still takes effort, but it's getting easier.",
+    "why": [
+      "It is a real weakness, not a strength in disguise.",
+      "The example shows exactly when it caused a problem.",
+      "He describes concrete steps and the progress so far.",
+      "It does not claim the problem is fully solved, which sounds honest."
+    ]
+  },
+  "weak": {
+    "question": "What is one of your weaknesses?",
+    "answer": "My weakness is that I am a perfectionist. I work too hard and sometimes forget to take breaks because I want everything to be perfect.",
+    "why": [
+      "Interviewers hear this answer constantly and treat it as memorised.",
+      "It is a strength in disguise, so it avoids the question.",
+      "There is no example and no step taken to improve."
+    ]
+  },
+  "mistakes": [
+    "The disguised strength (\"I'm a perfectionist\", \"I work too hard\").",
+    "Listing many strengths with no proof for any of them.",
+    "Naming a weakness that is the core of the job (for example \"I don't like working with data\" for a data role) without saying how you are handling it."
+  ],
+  "simpler": {
+    "text": "For a strength: say it, then prove it with one thing you did. For a weakness: say a real one, show one moment it mattered, then say what you are doing about it now.",
+    "example": "Strength: \"I explain things clearly. In our study group I explained recursion with small examples, and two friends cleared the subject after failing it once.\""
+  },
+  "honesty": "Use only things that really happened. If you have no example, say so and explain what you would do and why: that is better than an invented story, and follow-up questions quickly expose invented ones.",
+  "review": {
+    "status": "needs_review"
+  }
+}

@@ -8,6 +8,46 @@ import { APTITUDE_TOPICS } from '../src/config/domains.js';
 import { CARD_DIR, readCard, cardHash, isApproved } from '../src/services/aptitude/cards.js';
 
 const args = process.argv.slice(2);
+
+// Phase 9: `npm run content:approve -- hr <card id | questions> [...] --note "Read by Kamakshi on <date>"` (note required)
+if (args[0] === 'hr') {
+  const hr = await import('../src/services/hr/content.js');
+  const { HR_SKILLS } = await import('../src/config/domains.js');
+  const rest = args.slice(1);
+  const noteAt = rest.indexOf('--note');
+  const note = noteAt >= 0 ? rest[noteAt + 1] : null;
+  const ids = rest.filter((_, i) => noteAt < 0 || (i !== noteAt && i !== noteAt + 1));
+  const valid = [...HR_SKILLS.map((s) => s.id), 'questions'];
+  if (!ids.length || rest.includes('--list')) {
+    const c = hr.loadHrContent();
+    for (const id of valid) {
+      const d = id === 'questions' ? c.questions : c.cards.get(id);
+      console.log(`${id.padEnd(22)} ${hr.isApproved(d) ? `approved ${d.review.approvedAt.slice(0, 10)}` : d.review?.status === 'approved' ? 'EDITED after approval' : 'needs review'}`);
+    }
+    process.exit(0);
+  }
+  if (!note) {
+    console.error('HR approvals need --note saying who read the card and when, e.g. --note "Read by Kamakshi on 19 Dec 2026"');
+    process.exit(1);
+  }
+  for (const id of ids) {
+    if (!valid.includes(id)) {
+      console.error(`Unknown HR content "${id}". Valid: ${valid.join(', ')}`);
+      process.exit(1);
+    }
+    const file = id === 'questions' ? hr.QUESTIONS_FILE : path.join(hr.CARD_DIR, `${id}.json`);
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const problems = id === 'questions' ? hr.questionProblems(doc) : hr.cardProblems(doc, HR_SKILLS.find((s) => s.id === id));
+    if (problems.length) {
+      console.error(`${id}: not approved, the code checks fail: ${problems.join('; ')}`);
+      process.exit(1);
+    }
+    doc.review = { status: 'approved', approvedAt: new Date().toISOString(), hash: hr.contentHash(doc), note };
+    fs.writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
+    console.log(`approved hr ${id}`);
+  }
+  process.exit(0);
+}
 if (!args.length || args.includes('--list')) {
   for (const t of APTITUDE_TOPICS) {
     const c = readCard(t.id);
