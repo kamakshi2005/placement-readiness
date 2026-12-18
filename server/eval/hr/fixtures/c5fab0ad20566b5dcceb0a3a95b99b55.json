@@ -1,0 +1,59 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "My weakness is that I am a perfectionist.",
+     "I am a quick learner and I always try to improve myself.",
+     "knowing your weaknesses is the first step to success."
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "But I am working on it every day"
+      ]
+     }
+    ],
+    "authenticity": 0,
+    "structure": 1,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Willingness to discuss areas for self-improvement"
+    ],
+    "improvements": [
+     "Avoid using 'perfectionism' as a weakness, as it is often perceived as a disguised strength.",
+     "Select a genuine, specific skill-based or behavioral weakness relevant to a professional environment.",
+     "Provide a concrete example of a situation where your weakness impacted a project or task and detail the specific actions you are taking to manage it."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:45.507Z"
+  }
+ ]
+}

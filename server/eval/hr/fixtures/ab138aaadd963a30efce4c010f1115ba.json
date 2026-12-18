@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "partial",
+      "evidence": [
+       "I failed once in a hackathon"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "learned a lot"
+      ]
+     }
+    ],
+    "genericPhrases": [
+     "learned a lot"
+    ],
+    "concerns": [],
+    "specificity": 1,
+    "relevance": 2,
+    "structure": 1,
+    "authenticity": 1,
+    "strengths": [
+     "Mentions a hackathon context",
+     "Admits a failure directly"
+    ],
+    "improvements": [
+     "say what the specific failure was and what went wrong",
+     "describe the exact actions you took to fix the situation or handle the aftermath",
+     "explain what you do differently now based on that experience"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:32.748Z"
+  }
+ ]
+}

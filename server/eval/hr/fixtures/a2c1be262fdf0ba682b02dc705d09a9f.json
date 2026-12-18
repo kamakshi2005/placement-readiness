@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum"
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that"
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Used objective data sources like job postings and placement cell reports to justify the range.",
+     "Clearly communicated flexibility and prioritized learning/training over the exact salary figure.",
+     "Maintained a professional tone while being transparent about personal circumstances."
+    ],
+    "improvements": [
+     "The mention of being the sole earner is personal and neutral, but ensure the focus remains on market value rather than personal financial pressure in future negotiations.",
+     "Could explicitly state openness to non-monetary benefits if the budget is fixed."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:09.747Z"
+  }
+ ]
+}

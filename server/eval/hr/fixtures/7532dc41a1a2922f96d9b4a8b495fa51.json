@@ -1,0 +1,61 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 8 and 10 lakh per annum"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru, and based on that I'd expect something between 8 and 10 lakh per annum."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Gives a well-researched and reasoned salary range based on market data",
+     "Demonstrates clear flexibility",
+     "Prioritizes learning and the training programme over the exact number"
+    ],
+    "improvements": [
+     "Keep this approach, as it is structured and professional"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:24.731Z"
+  }
+ ]
+}

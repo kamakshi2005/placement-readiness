@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Our demo had crashed in front of the judges in my third year.",
+       "It was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I wrote down what went wrong."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I use a checklist now: second machine, offline fallback, rehearsal on the venue network.",
+       "I used it for my project viva too."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Takes clear personal responsibility for the failure without shifting blame.",
+     "Provides a concrete, actionable solution (the checklist) that demonstrates growth.",
+     "Shows practical application of the lesson learned in a subsequent academic setting."
+    ],
+    "improvements": [
+     "Could elaborate slightly more on the immediate reaction or communication with the team during the moment of the crash.",
+     "Could provide more context on the nature of the project to help the interviewer understand the technical stakes."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:14.162Z"
+  }
+ ]
+}

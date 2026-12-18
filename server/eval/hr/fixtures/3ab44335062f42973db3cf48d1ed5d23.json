@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I am a hard-working, sincere and dedicated person.",
+     "I am a quick learner and a good team player",
+     "I want to join a reputed company where I can learn and grow"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I am a final-year engineering student."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "I am very passionate about technology"
+      ]
+     }
+    ],
+    "authenticity": 0,
+    "structure": 2,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Clear introduction of current academic status",
+     "Polite and professional delivery"
+    ],
+    "improvements": [
+     "Provide specific examples of projects, internships, or hackathons to demonstrate skills",
+     "Avoid using generic buzzwords like 'hard-working' or 'team player' without proof",
+     "Connect personal interests or academic focus specifically to the requirements of the target role"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:19.171Z"
+  }
+ ]
+}

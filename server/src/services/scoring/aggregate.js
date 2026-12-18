@@ -50,18 +50,10 @@ export function needThirdRun([r1, r2]) {
   return r1.keyPoints.some((k) => l2.get(k.id) !== k.label);
 }
 
-/**
- * @param runs  [{ keyPoints:[{id,label,evidence:[span]}], errors:[{...span, explanation}],
- *                correctness, depth, clarity, overall, strengths, improvements }]
- * @param keyPoints  [{id, text}] — the question's key points
- * @param answer     the student's answer text (for span texts)
- */
-export function aggregateRuns(runs, keyPoints, answer) {
-  const n = runs.length;
-  const majority = Math.floor(n / 2) + 1; // 2 of 2, 2 of 3
-
-  // ---- key points: median label (ordinal), "unresolved" if no label has a majority ----
-  const kps = keyPoints.map(({ id, text }) => {
+/** Key points (or HR checkpoints): median label across runs (ordinal), "unresolved" if no label has a majority */
+export function aggregateKeyPoints(runs, keyPoints, answer) {
+  const majority = Math.floor(runs.length / 2) + 1;
+  return keyPoints.map(({ id, text }) => {
     const perRun = runs.map((r) => r.keyPoints.find((k) => k.id === id) || { id, label: 'missing', evidence: [] });
     const votes = { covered: 0, partial: 0, missing: 0 };
     perRun.forEach((k) => votes[k.label]++);
@@ -73,6 +65,18 @@ export function aggregateRuns(runs, keyPoints, answer) {
     const evidence = label === 'missing' ? [] : mergeSpans(perRun.filter((k) => k.label === label).flatMap((k) => k.evidence), answer);
     return { id, text, label, votes, unresolved, evidence };
   });
+}
+
+/**
+ * @param runs  [{ keyPoints:[{id,label,evidence:[span]}], errors:[{...span, explanation}],
+ *                correctness, depth, clarity, overall, strengths, improvements }]
+ * @param keyPoints  [{id, text}] — the question's key points
+ * @param answer     the student's answer text (for span texts)
+ */
+export function aggregateRuns(runs, keyPoints, answer) {
+  const n = runs.length;
+  const majority = Math.floor(n / 2) + 1; // 2 of 2, 2 of 3
+  const kps = aggregateKeyPoints(runs, keyPoints, answer);
 
   // ---- errors: group overlapping quotes across runs; accepted if a majority of runs flagged them ----
   const clusters = [];

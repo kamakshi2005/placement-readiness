@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "we sorted it out"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 1,
+    "specificity": 0,
+    "strengths": [
+     "Acknowledges that disagreements occur in team settings"
+    ],
+    "improvements": [
+     "Use the STAR method (Situation, Task, Action, Result) to structure your answer",
+     "Describe the specific nature of the disagreement and the different viewpoints involved",
+     "Explain the concrete steps you took to resolve the conflict and what you learned from the experience"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:44.225Z"
+  }
+ ]
+}

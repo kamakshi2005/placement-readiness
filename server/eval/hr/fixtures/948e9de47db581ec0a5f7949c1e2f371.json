@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that"
+      ]
+     }
+    ],
+    "authenticity": 2,
+    "structure": 1,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear research methodology using placement data and job postings",
+     "Provides a specific, reasoned salary range",
+     "Expresses willingness to be flexible and prioritize learning"
+    ],
+    "improvements": [
+     "Avoid repetitive phrasing and looping content",
+     "Ensure the response is concise; repeating the same points multiple times detracts from the professional delivery"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:07.450Z"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I'm flexible."
+    ],
+    "checkpoints": [
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "That's from your job posting's range and my placement cell's data for similar fresher roles in Bengaluru."
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Between 4 and 5 lakh per annum."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "That's from your job posting's range and my placement cell's data for similar fresher roles in Bengaluru."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible.",
+       "I'm happy to discuss once I understand the role."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Provided a clear, reasoned range based on external data.",
+     "Demonstrated a professional focus on learning and growth over immediate compensation.",
+     "Expressed openness to negotiation and further discussion."
+    ],
+    "improvements": [
+     "The answer is already highly effective; maintain this balance of research and flexibility in future discussions."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:42.410Z"
+  }
+ ]
+}

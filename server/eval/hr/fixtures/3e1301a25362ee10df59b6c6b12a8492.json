@@ -1,0 +1,117 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "taking on too much myself instead of asking for help"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "In our mini project I spent two full evenings stuck on a database connection error because I didn't want to bother my teammates"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Since then I give myself a one-hour limit: if I'm still stuck after an hour, I write down what I've tried and ask someone."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I still have to remind myself, but I lose far less time now."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear, honest identification of a genuine professional weakness.",
+     "Excellent use of the STAR method to demonstrate the impact of the weakness.",
+     "Provides a concrete, actionable system for self-improvement."
+    ],
+    "improvements": [
+     "Consider discussing how you balance this new approach with the need to ensure you are not over-relying on teammates for trivial tasks.",
+     "Reflect on how this change in behavior has impacted your overall team dynamics beyond just personal productivity."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:29.306Z"
+  },
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "taking on too much myself instead of asking for help"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "In our mini project I spent two full evenings stuck on a database connection error because I didn't want to bother my teammates"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Since then I give myself a one-hour limit: if I'm still stuck after an hour, I write down what I've tried and ask someone."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I still have to remind myself, but I lose far less time now."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear, honest identification of a genuine professional weakness.",
+     "Provided a specific, relatable example of the negative impact of the weakness.",
+     "Demonstrated a practical, actionable system for self-improvement."
+    ],
+    "improvements": [
+     "Consider describing how you might apply this strategy to larger-scale team projects in the future.",
+     "Reflect on how you balance asking for help with maintaining self-reliance."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:13.826Z"
+  }
+ ]
+}

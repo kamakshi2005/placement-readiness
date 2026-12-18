@@ -141,8 +141,8 @@ export function scoringSchema(variant) {
   return {
     type: 'OBJECT',
     properties: Object.fromEntries(order.map((f) => [f, FIELDS[f]])),
-    propertyOrdering: order,
-    required: order,
+    propertyOrdering: [...order],
+    required: [...order],
   };
 }
 

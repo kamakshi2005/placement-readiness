@@ -1,0 +1,102 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "a frontend developer here builds the screens customers use to track their orders, works closely with designers, and owns accessibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "in my final-year project, a library seat-booking site, I rebuilt the booking page in React after watching three friends struggle to use it on their phones, and I fixed the colour contrast after a visually impaired classmate told me the buttons were hard to see."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I also want to learn how a professional team tests user interfaces, which I have only done in a basic way."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Demonstrates clear understanding of the daily responsibilities of the Frontend Developer role.",
+     "Provides a concrete personal project example illustrating user-centric problem solving.",
+     "Clearly states a specific professional learning goal related to UI testing."
+    ],
+    "improvements": [
+     "Mention the scale or specific technical challenges of the product you want to work on."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:06.514Z"
+  },
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "a frontend developer here builds the screens customers use to track their orders, works closely with designers, and owns accessibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "in my final-year project, a library seat-booking site, I rebuilt the booking page in React after watching three friends struggle to use it on their phones, and I fixed the colour contrast after a visually impaired classmate told me the buttons were hard to see."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I also want to learn how a professional team tests user interfaces, which I have only done in a basic way."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Demonstrates clear understanding of the daily responsibilities of the Frontend Developer role.",
+     "Connects the role directly to a specific past project and user-centric problem-solving actions.",
+     "Articulates a clear, targeted learning goal related to professional UI testing."
+    ],
+    "improvements": [
+     "Mention the scale or metrics of the library seat-booking site to add further impact.",
+     "Elaborate slightly on the collaboration experience with designers."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:31.711Z"
+  }
+ ]
+}

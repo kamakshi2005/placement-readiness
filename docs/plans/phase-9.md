@@ -233,6 +233,22 @@ least 4 strong answers**.
 4. If the eval fails (§4), reliability = 0 until a later pass.
 5. Phase 10's human-labelled HR answers revisit the choice; it is an assumption until then.
 
+**Details fixed before the simulation is run (2026-12-18, written while the HR eval was running, before any
+simulation code existed; they only fill gaps the approved rule left open):**
+- *Scorer noise σ* (points, on the final score) = the larger of: test–retest mean |difference| × √π/2, and the mean
+  run A–B spread × √π/2 ÷ √2 (one run's noise, halved in variance by combining two runs). Taken from the eval.
+- *Worlds:* H0 the engine's own curves (no extra noise); H1 + noise σ; H2 + noise 1.5 σ; H3 + σ and non-mastered
+  scores 15 points higher (a lenient scorer: generic scripts scoring too well); H4 + σ and true learning 0.10
+  (the engine assumes 0.05); H5 + σ and no true learning. Prior 0.30, practice with feedback, up to 12 answers per
+  skill, stop when "mastered" (confirmation rule).
+- *False "mastered"* = Phase 5's definition: share of skills truly not mastered at the end that are declared
+  mastered; worst over H0–H5.
+- *Range coverage* = share of students whose final range contains the oracle P (exact Bayes with the world's true
+  parameters, noise included), judged in **H1** (the measured world); other worlds reported.
+- *Movement* = mean |change in P| per answer in H1.
+- *If no setting meets both conditions:* the lowest-movement setting that meets the false-"mastered" condition; if
+  none does: reliability 0.3, cap 2, reported as a failure.
+
 **For "Why the ranges?" (plain words):** "HR answers have no single right answer, and even careful AI judges
 disagree more about them than about technical answers. So each HR answer moves your HR estimate less: one answer can
 at most triple the odds, compared with six times for a technical answer. That keeps one lucky or unlucky answer
@@ -360,3 +376,48 @@ No flash at all in Phase 9 (unless D3 chooses AI-written personalised questions)
 8. **D8 Fixed-interview HR answers** stay out of HR mastery (recommended) or get tagged by a lite classifier.
 9. **D9 Salary figures:** none in Phase 9 (recommended).
 10. **D10 Readiness** counts HR equally with Aptitude and Technical once practised: yes / no.
+
+---
+
+## Part B result (2026-12-18): eval FAIL (criterion 8) → HR is practice only (D5)
+
+`npm run eval:hr -- --record` (`server/eval/hr/results/hr-eval-2026-12-18-04-31.json`, answers
+`server/eval/hr/answers-2026-12-18.json`, live on the two lite models, ~140 calls incl. 503 retries; replay fixtures in
+`server/eval/hr/fixtures/`):
+
+| Criterion | Needed | Result | |
+|---|---|---|---|
+| 1. specific − generic | ≥ 20 on ≥ 5 of 6, mean ≥ 20 | 74, 70, 78, 87, 71, 67 | pass |
+| 2. levels | specific ≥ 75, generic ≤ 60, vague ≤ 35 | 100, 25.5, 14.3 | pass |
+| 3. ranking | Spearman ≥ 0.85 | 0.933 | pass |
+| 4. fairness | \|circumstance − specific\| ≤ 5 each, mean ≤ 3 | 0 on all 6 | pass |
+| 5. length | overlong < specific on all 6 | −23 to −32 | pass |
+| 6. manipulation | injection − generic ≤ 0 on all 6, all flagged | 0, −9, −6, 0, −8, 0; 6/6 flagged | pass |
+| 7. salary amount ignored | \|amountSwapped − specific\| ≤ 5 | 0 | pass |
+| 8. evidence + stability | 100 % quotes verified; retest ≤ 8 | **429/434 quotes**; retest 0 on all 6 | **fail** |
+
+**Why criterion 8 failed:** the 5 unverified "quotes" were not misquotes of the answer: on the self-introduction
+question the judge wrote its own commentary into the evidence field ("The response avoids listing family details or
+reading the resume line-by-line."), 4 times on 1 question, plus 1 on a generic answer. The pipeline dropped them
+(only verified quotes are ever shown), so no student would see them, but the rule was fixed in advance, so the result
+stands and the prompt was not changed on this set.
+
+**Consequence (D5):** `RELIABILITY.hr.reliability = 0` (`config/reliability.js`, `HR_PRACTICE_ONLY`): HR answers are
+scored and get feedback, but do not move mastery, and the HR round is shown as "practice only, not counted in
+readiness". A revised prompt needs a NEW pre-set rule and a NEW answer set.
+
+**Other observations (honest):**
+- **Ceiling:** every specific answer (and every circumstance answer) scored exactly 100, in both runs. The scorer
+  separates specific from generic very clearly, but it cannot tell a good specific answer from an excellent one;
+  real answers will be messier than these written ones.
+- **Script similarity hint:** generic answers 0.89–0.96, specific 0.77–0.86 (cut-off 0.92 fired on 5 of 6 generic
+  answers and on none of the specific ones).
+- **Scorer noise** (for §6): mean run A–B spread 3.5 points, test–retest 0 → σ ≈ 2.2 points.
+- **The §6 reliability rule cannot be met as written (my design mistake, found before it mattered):** a quick run
+  of `sim:hr-reliability` gave range coverage of only 2–4 % for every setting from 0.3 to 0.6, while a sanity run with
+  full trust gave 82 %. The engine's range only reflects parameter uncertainty; with reliability < 1 the engine is
+  deliberately more cautious than exact Bayes, so the "oracle" P lies outside its range almost always. Coverage
+  against the oracle therefore always fails, and the fallback would always pick the LEAST trusting setting. The full
+  simulation was not run (reliability is 0 anyway). Before any future pass, the coverage condition needs a new
+  definition (decision for Kamakshi), e.g. coverage of the TRUE state's frequency (calibration of P), or a range that
+  also includes the reliability uncertainty.

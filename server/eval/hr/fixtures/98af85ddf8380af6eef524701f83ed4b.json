@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "My weakness is taking on too much myself instead of asking for help."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Once in our mini project I was stuck two evenings on a database connection error and my friend found the wrong port number in five minutes."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Since then I keep a one-hour limit before asking."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I still have to remind myself, though."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Identified a genuine, non-disguised weakness.",
+     "Provided a concrete example of the impact of the weakness.",
+     "Demonstrated self-awareness and active steps toward improvement."
+    ],
+    "improvements": [
+     "You could briefly explain how this improvement has positively impacted your recent team collaborations.",
+     "Consider framing the 'one-hour limit' as a balance between persistence and efficiency to further highlight your professional growth."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:36.147Z"
+  }
+ ]
+}

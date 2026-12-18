@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Our demo had crashed in front of the judges in my third year.",
+       "It was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I wrote down what went wrong."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I use a checklist now: second machine, offline fallback, rehearsal on the venue network."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 2,
+    "authenticity": 4,
+    "strengths": [
+     "Takes full personal responsibility for the failure without making excuses.",
+     "Provides a concrete, specific example involving a hackathon demo crash.",
+     "Clearly demonstrates actionable lessons learned and applied in subsequent projects."
+    ],
+    "improvements": [
+     "Reorder the sentences so the narrative flows chronologically from the situation and failure to the actions taken and the results."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:22.037Z"
+  }
+ ]
+}

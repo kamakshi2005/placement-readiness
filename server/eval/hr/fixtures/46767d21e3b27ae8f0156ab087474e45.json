@@ -1,0 +1,61 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I am a final-year engineering student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "My name is Aditya. I am a final-year engineering student."
+      ]
+     }
+    ],
+    "genericPhrases": [
+     "I am a hard-working, sincere and dedicated person.",
+     "I am a quick learner and a good team player, and I can adapt to any environment.",
+     "I want to join a reputed company where I can learn and grow, utilise my skills and contribute to the growth of the organisation."
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 2,
+    "authenticity": 0,
+    "strengths": [
+     "Clearly states current student status and name."
+    ],
+    "improvements": [
+     "Say what specific projects or internships you have worked on instead of using general adjectives.",
+     "Mention your specific technical interests and why you want this particular role.",
+     "Remove stock phrases and generic personality claims."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:48.685Z"
+  }
+ ]
+}

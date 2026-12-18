@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "Whatever you think is right."
+    ],
+    "checkpoints": [
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": []
+     },
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 1,
+    "specificity": 0,
+    "strengths": [
+     "Avoids making unrealistic demands or false claims"
+    ],
+    "improvements": [
+     "Research the industry standard or company salary bands for this role",
+     "Prepare a reasoned salary range based on market data or placement cell guidelines",
+     "Express a willingness to discuss the package based on the full scope of responsibilities"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:55.062Z"
+  }
+ ]
+}

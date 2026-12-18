@@ -1,0 +1,64 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I'm Aditya, a final-year B.Tech Information Technology student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I built the Kotlin front end and the Firebase sync, and about four hundred students used it last semester",
+       "I fixed crashes in their delivery-tracking app and wrote my first automated UI tests."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I enjoy building apps that remove small daily hassles, and I want to learn how a larger team ships and maintains an app used by thousands of people."
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm Aditya, a final-year B.Tech Information Technology student."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 1,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Strong, quantifiable project experience",
+     "Clear articulation of technical contributions",
+     "Demonstrates genuine interest in the specific role"
+    ],
+    "improvements": [
+     "Eliminate the repetitive looping of the entire answer",
+     "Maintain a professional and concise delivery",
+     "Focus on flow and pacing to ensure the interviewer stays engaged"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:07.282Z"
+  }
+ ]
+}

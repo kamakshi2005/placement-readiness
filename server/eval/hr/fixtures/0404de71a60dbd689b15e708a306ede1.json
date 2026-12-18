@@ -1,0 +1,102 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "In my third year I failed the first round of a hackathon we had prepared for weeks. Our team's demo crashed in front of the judges because we had tested only on my laptop, and the venue Wi-Fi blocked our API.",
+       "I had volunteered to handle deployment, so it was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Takes clear personal responsibility for the failure without making excuses.",
+     "Provides a concrete and logical recovery step by creating a reusable checklist.",
+     "Shows long-term behavioral change applied to subsequent projects and vivas."
+    ],
+    "improvements": [
+     "Mention the name of the hackathon or the specific API used to add even more context."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:11.940Z"
+  },
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Our team's demo crashed in front of the judges because we had tested only on my laptop, and the venue Wi-Fi blocked our API. I had volunteered to handle deployment, so it was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Takes clear personal responsibility for the deployment failure.",
+     "Provides a concrete corrective action plan and checklist.",
+     "Demonstrates lasting behavioral change applied to subsequent projects."
+    ],
+    "improvements": [
+     "Keep up the great use of a specific situation, personal action, and clear outcome."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:03.698Z"
+  }
+ ]
+}

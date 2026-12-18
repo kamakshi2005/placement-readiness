@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "partial",
+      "evidence": [
+       "maybe I'm a bit shy."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 0,
+    "authenticity": 1,
+    "strengths": [
+     "Acknowledged a personal trait."
+    ],
+    "improvements": [
+     "Name a specific, genuine professional weakness instead of claiming you have none",
+     "Describe a real situation where this weakness caused an issue",
+     "Explain concrete steps you are taking to overcome it"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:49.492Z"
+  }
+ ]
+}

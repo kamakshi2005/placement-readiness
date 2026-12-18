@@ -1,0 +1,58 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Our team's demo crashed in front of the judges because we had tested only on my laptop, and the venue Wi-Fi blocked our API.",
+       "I had volunteered to handle deployment, so it was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "At the next hackathon two months later we followed the checklist, our demo ran without problems and we reached the final round.",
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "authenticity": 3,
+    "structure": 1,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear, honest admission of responsibility for a specific technical failure.",
+     "Provides a concrete, actionable solution (the checklist) that was successfully implemented.",
+     "Demonstrates long-term learning by applying the solution to subsequent projects."
+    ],
+    "improvements": [
+     "Avoid extreme repetition; the answer was repeated multiple times, which significantly disrupts the flow.",
+     "Focus on delivering the narrative once, clearly and concisely, rather than using filler phrases to restart the story.",
+     "Maintain a professional tone by trusting the initial explanation rather than restating it for emphasis."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:45.957Z"
+  }
+ ]
+}

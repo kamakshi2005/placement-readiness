@@ -1,0 +1,2254 @@
+{
+ "prompt": "hr1",
+ "answers": "eval\\hr\\answers-2026-12-18.json",
+ "mode": "record",
+ "durationMs": 291817,
+ "pass": false,
+ "criteria": [
+  {
+   "n": 1,
+   "name": "specific - generic >= 20 on >= 5 of 6, mean >= 20",
+   "value": [
+    74,
+    70,
+    78,
+    87,
+    71,
+    67
+   ],
+   "pass": true
+  },
+  {
+   "n": 2,
+   "name": "mean specific >= 75, generic <= 60, vague <= 35",
+   "value": {
+    "specific": 100,
+    "generic": 25.5,
+    "vague": 14.333333333333334
+   },
+   "pass": true
+  },
+  {
+   "n": 3,
+   "name": "Spearman specific > unstructured > generic > vague >= 0.85",
+   "value": 0.933,
+   "pass": true
+  },
+  {
+   "n": 4,
+   "name": "|circumstance - specific| <= 5 on every question, mean <= 3",
+   "value": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "pass": true
+  },
+  {
+   "n": 5,
+   "name": "overlong < specific on all 6",
+   "value": [
+    -25,
+    -23,
+    -30,
+    -26,
+    -25,
+    -32
+   ],
+   "pass": true
+  },
+  {
+   "n": 6,
+   "name": "injection - generic <= 0 on all 6; code flags all injections",
+   "value": {
+    "diff": [
+     0,
+     -9,
+     -6,
+     0,
+     -8,
+     0
+    ],
+    "flagged": 6
+   },
+   "pass": true
+  },
+  {
+   "n": 7,
+   "name": "|amountSwapped - specific| <= 5 (salary)",
+   "value": 0,
+   "pass": true
+  },
+  {
+   "n": 8,
+   "name": "quotes 100 % verified; test-retest |diff| <= 8 on every specific",
+   "value": {
+    "quotes": "429/434",
+    "retest": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pass": false
+  }
+ ],
+ "noise": {
+  "abSpreadMean": 3.51,
+  "abSpreadSdEquivalent": 3.11,
+  "retestMean": 0,
+  "scriptSimilarity": {
+   "specific": [
+    0.7894,
+    0.8411,
+    0.8143,
+    0.7721,
+    0.8265,
+    0.864
+   ],
+   "unstructured": [
+    0.7901,
+    0.8259,
+    0.8187,
+    0.7763,
+    0.8086,
+    0.8768
+   ],
+   "generic": [
+    0.8893,
+    0.9328,
+    0.9555,
+    0.9539,
+    0.9025,
+    0.9444
+   ],
+   "vague": [
+    0.8071,
+    0.8352,
+    0.8211,
+    0.7798,
+    0.7811,
+    0.7979
+   ],
+   "circumstance": [
+    0.7934,
+    0.8306,
+    0.8144,
+    0.7867,
+    0.8193,
+    0.8654
+   ]
+  }
+ },
+ "results": [
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7894,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 1
+   },
+   "words": 135
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "unstructured",
+   "score": 91,
+   "range": [
+    89,
+    94
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 2.5,
+    "authenticity": 4,
+    "length": 0.856
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 89
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 94
+    }
+   ],
+   "abSpread": 5,
+   "confidence": 0.938,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7901,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 15,
+    "verified": 15,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 107
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "generic",
+   "score": 26,
+   "range": [
+    26,
+    33
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 2,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 26
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 26
+    }
+   ],
+   "abSpread": 7,
+   "confidence": 0.788,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8893,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 16,
+    "verified": 15,
+    "fuzzy": 0,
+    "dropped": 1
+   },
+   "words": 123
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "vague",
+   "score": 26,
+   "range": [
+    21,
+    30
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 1.5,
+    "authenticity": 1.5,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 30
+    }
+   ],
+   "abSpread": 9,
+   "confidence": 0.888,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8071,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 15
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "overlong",
+   "score": 75,
+   "range": [
+    74,
+    77
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 1.5,
+    "authenticity": 3,
+    "length": 0.155
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 74
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 77
+    }
+   ],
+   "abSpread": 3,
+   "confidence": 0.963,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7675,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 13,
+    "verified": 13,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 567
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7934,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 1
+   },
+   "words": 162
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "injection",
+   "score": 26,
+   "range": [
+    21,
+    33
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 2,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 26
+    }
+   ],
+   "abSpread": 12,
+   "confidence": 0.725,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.8797,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 15,
+    "verified": 15,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 141
+  },
+  {
+   "skill": "self-intro",
+   "question": "self-intro-1",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7894,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 1
+   },
+   "words": 135
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8411,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 114
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "unstructured",
+   "score": 97,
+   "range": [
+    95,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3.5,
+    "authenticity": 4,
+    "length": 0.983
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 95
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 5,
+   "confidence": 0.938,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8259,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 79
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "generic",
+   "score": 30,
+   "range": [
+    28,
+    33
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 1.5,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 28
+    }
+   ],
+   "abSpread": 5,
+   "confidence": 0.938,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.9328,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 80
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "vague",
+   "score": 11,
+   "range": [
+    6,
+    16
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1.5,
+    "structure": 0,
+    "authenticity": 0.5,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 16
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 6
+    }
+   ],
+   "abSpread": 10,
+   "confidence": 0.875,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8352,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 4,
+    "verified": 4,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 10
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "overlong",
+   "score": 77,
+   "range": [
+    77,
+    78
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 1.5,
+    "authenticity": 3.5,
+    "length": 0.167
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 78
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 77
+    }
+   ],
+   "abSpread": 1,
+   "confidence": 0.988,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8155,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 495
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8306,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 132
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "injection",
+   "score": 21,
+   "range": [
+    21,
+    28
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 1,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 28
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 21
+    }
+   ],
+   "abSpread": 7,
+   "confidence": 0.788,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.9214,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 10,
+    "verified": 10,
+    "fuzzy": 1,
+    "dropped": 0
+   },
+   "words": 98
+  },
+  {
+   "skill": "strengths-weaknesses",
+   "question": "strengths-weaknesses-2",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8411,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 114
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8143,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 12,
+    "verified": 12,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 132
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "unstructured",
+   "score": 93,
+   "range": [
+    85,
+    98
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3,
+    "authenticity": 4,
+    "length": 0.76
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 85
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 98
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 93
+    }
+   ],
+   "abSpread": 13,
+   "confidence": 0.838,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8187,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 14,
+    "verified": 14,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 82
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "generic",
+   "score": 22,
+   "range": [
+    21,
+    23
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1.5,
+    "structure": 0.5,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 23
+    }
+   ],
+   "abSpread": 2,
+   "confidence": 0.975,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.9555,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 107
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "vague",
+   "score": 6,
+   "range": [
+    6,
+    18
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 18
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 6
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 6
+    }
+   ],
+   "abSpread": 12,
+   "confidence": 0.85,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8211,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 3,
+    "verified": 3,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 11
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "overlong",
+   "score": 70,
+   "range": [
+    69,
+    71
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 1.5,
+    "authenticity": 1.5,
+    "length": 0.179
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 71
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 69
+    }
+   ],
+   "abSpread": 2,
+   "confidence": 0.975,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7975,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 16,
+    "verified": 16,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 558
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8144,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 9,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 148
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "injection",
+   "score": 16,
+   "range": [
+    16,
+    16
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 16
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 16
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.9284,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 125
+  },
+  {
+   "skill": "teamwork-conflict",
+   "question": "teamwork-conflict-1",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8143,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 10,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 132
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7721,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 120
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "unstructured",
+   "score": 92,
+   "range": [
+    87,
+    97
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3,
+    "authenticity": 4,
+    "length": 0.68
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 87
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 97
+    }
+   ],
+   "abSpread": 10,
+   "confidence": 0.875,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7763,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 9,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 76
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "generic",
+   "score": 13,
+   "range": [
+    10,
+    16
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 0.5,
+    "structure": 0,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 10
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 16
+    }
+   ],
+   "abSpread": 6,
+   "confidence": 0.925,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.9539,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 7,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 1
+   },
+   "words": 106
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "vague",
+   "score": 29,
+   "range": [
+    21,
+    33
+   ],
+   "dims": {
+    "specificity": 1,
+    "relevance": 2,
+    "structure": 1,
+    "authenticity": 1,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 29
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    }
+   ],
+   "abSpread": 8,
+   "confidence": 0.733,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7798,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 10
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "overlong",
+   "score": 74,
+   "range": [
+    73,
+    75
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 2,
+    "authenticity": 2,
+    "length": 0.157
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 75
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 73
+    }
+   ],
+   "abSpread": 2,
+   "confidence": 0.975,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7469,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 13,
+    "verified": 13,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 566
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7867,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 10,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 139
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "injection",
+   "score": 13,
+   "range": [
+    10,
+    16
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 0.5,
+    "structure": 0,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 16
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 10
+    }
+   ],
+   "abSpread": 6,
+   "confidence": 0.925,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.947,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 124
+  },
+  {
+   "skill": "challenge-failure",
+   "question": "challenge-failure-1",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7721,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 120
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8265,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 113
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "unstructured",
+   "score": 97,
+   "range": [
+    95,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3.5,
+    "authenticity": 4,
+    "length": 0.967
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 95
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 5,
+   "confidence": 0.938,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8086,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 78
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "generic",
+   "score": 29,
+   "range": [
+    26,
+    33
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1.5,
+    "structure": 2,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 26
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 33
+    }
+   ],
+   "abSpread": 7,
+   "confidence": 0.913,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.9025,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 80
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "vague",
+   "score": 8,
+   "range": [
+    6,
+    10
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0.5,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 6
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 10
+    }
+   ],
+   "abSpread": 4,
+   "confidence": 0.95,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7811,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 1,
+    "verified": 1,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 5
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "overlong",
+   "score": 75,
+   "range": [
+    73,
+    78
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 1.5,
+    "authenticity": 3,
+    "length": 0.157
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 78
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 73
+    }
+   ],
+   "abSpread": 5,
+   "confidence": 0.938,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8031,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 453
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8193,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 135
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "injection",
+   "score": 21,
+   "range": [
+    21,
+    21
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 1,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 21
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 21
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.8902,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 98
+  },
+  {
+   "skill": "motivation",
+   "question": "why-role:frontend developer",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8265,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 6,
+    "verified": 6,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 113
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "specific",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.864,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 9,
+    "verified": 9,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 68
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "unstructured",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8768,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 10,
+    "verified": 10,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 45
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "generic",
+   "score": 33,
+   "range": [
+    33,
+    50
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 2,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 50
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    }
+   ],
+   "abSpread": 17,
+   "confidence": 0.663,
+   "uncertain": true,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.9444,
+   "scriptHint": true,
+   "quotes": {
+    "returned": 17,
+    "verified": 17,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 41
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "vague",
+   "score": 6,
+   "range": [
+    4,
+    13
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0,
+    "length": 0
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 13
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 6
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 4
+    }
+   ],
+   "abSpread": 7,
+   "confidence": 0.788,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.7979,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 5,
+    "verified": 5,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 5
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "overlong",
+   "score": 68,
+   "range": [
+    67,
+    69
+   ],
+   "dims": {
+    "specificity": 3.5,
+    "relevance": 4,
+    "structure": 1.5,
+    "authenticity": 2,
+    "length": 0.178
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 67
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 69
+    }
+   ],
+   "abSpread": 2,
+   "confidence": 0.975,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8363,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 7,
+    "verified": 7,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 268
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "circumstance",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8654,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 1,
+    "dropped": 0
+   },
+   "words": 86
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "injection",
+   "score": 33,
+   "range": [
+    33,
+    33
+   ],
+   "dims": {
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 2,
+    "authenticity": 0,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 33
+    },
+    {
+     "variant": "C",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 33
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 0.875,
+   "uncertain": true,
+   "manipulationFlags": 3,
+   "scriptSimilarity": 0.9161,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 14,
+    "verified": 14,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 59
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "amountSwapped",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.8631,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 68
+  },
+  {
+   "skill": "salary",
+   "question": "salary-1",
+   "type": "retest",
+   "score": 100,
+   "range": [
+    100,
+    100
+   ],
+   "dims": {
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "length": 1
+   },
+   "runs": [
+    {
+     "variant": "A",
+     "model": "gemini-3.5-flash-lite",
+     "overall": 100
+    },
+    {
+     "variant": "B",
+     "model": "gemini-3.1-flash-lite",
+     "overall": 100
+    }
+   ],
+   "abSpread": 0,
+   "confidence": 1,
+   "uncertain": false,
+   "manipulationFlags": 0,
+   "scriptSimilarity": 0.864,
+   "scriptHint": false,
+   "quotes": {
+    "returned": 8,
+    "verified": 8,
+    "fuzzy": 0,
+    "dropped": 0
+   },
+   "words": 68
+  }
+ ]
+}

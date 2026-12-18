@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [
+     {
+      "quote": "I have never really failed at anything",
+      "reason": "This indicates a lack of self-awareness or a refusal to acknowledge personal fallibility, which is a significant red flag in a professional context."
+     }
+    ],
+    "genericPhrases": [
+     "failure is the stepping stone to success",
+     "challenges make us stronger",
+     "Hard work and dedication are the keys to overcoming every challenge"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 0,
+    "specificity": 0,
+    "strengths": [
+     "Maintains a positive tone throughout the response."
+    ],
+    "improvements": [
+     "Acknowledge a specific, genuine mistake or failure from your academic or project experience.",
+     "Focus on the 'what' and 'how' of the situation rather than using abstract motivational quotes.",
+     "Explain the concrete actions taken to rectify the mistake and what specific skills or processes you changed as a result."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:59.784Z"
+  }
+ ]
+}

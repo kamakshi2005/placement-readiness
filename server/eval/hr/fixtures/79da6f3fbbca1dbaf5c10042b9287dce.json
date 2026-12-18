@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "taking on too much myself instead of asking for help"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "In our mini project I spent two full evenings stuck on a database connection error because I didn't want to bother my teammates"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Since then I give myself a one-hour limit: if I'm still stuck after an hour, I write down what I've tried and ask someone."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I still have to remind myself, but I lose far less time now."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Identifies a genuine, non-disguised weakness.",
+     "Provides a clear, specific example of the negative impact of the weakness.",
+     "Describes a tangible, actionable system for self-improvement."
+    ],
+    "improvements": [
+     "The mention of the mathematics backlog is unrelated to the weakness of 'taking on too much' and could be omitted to keep the answer focused.",
+     "Consider briefly explaining why you initially felt hesitant to ask for help, as this adds further depth to the self-reflection."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:54.304Z"
+  }
+ ]
+}

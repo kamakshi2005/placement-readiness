@@ -1,0 +1,58 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that, because the training programme and the kind of work matter more to me at this stage."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 3,
+    "relevance": 4,
+    "structure": 2,
+    "authenticity": 2,
+    "strengths": [
+     "Researched market rates using placement cell data and job postings",
+     "Stated a reasonable salary range and showed flexibility"
+    ],
+    "improvements": [
+     "Remove repetitive filler sentences to make the answer concise and natural"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:07.845Z"
+  }
+ ]
+}

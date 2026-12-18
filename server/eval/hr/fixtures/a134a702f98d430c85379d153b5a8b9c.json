@@ -1,0 +1,56 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Our team's demo crashed in front of the judges",
+       "I had volunteered to handle deployment, so it was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Takes clear personal ownership of the failure without assigning blame to others.",
+     "Provides a logical, actionable solution that demonstrates a growth mindset.",
+     "Demonstrates the long-term impact of the lesson learned by applying it to subsequent tasks."
+    ],
+    "improvements": [
+     "The answer is excellent and covers all required aspects effectively.",
+     "Consider briefly mentioning how you communicated the failure or the new process to your team members to highlight leadership/collaboration."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:50.042Z"
+  }
+ ]
+}

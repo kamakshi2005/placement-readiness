@@ -1,0 +1,116 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum.",
+       "I'm happy to discuss it once I understand the full role."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared"
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Used objective data sources like the job posting and placement cell reports",
+     "Provided a clear, reasonable range while maintaining flexibility",
+     "Demonstrated a professional focus on learning and role fit over salary"
+    ],
+    "improvements": [
+     "The answer is already highly effective; no specific improvements required"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:33.618Z"
+  },
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'd expect something between 4 and 5 lakh per annum."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared for similar fresher roles in Bengaluru"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible within that"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I looked at the range in your job posting and at the data my placement cell shared"
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Used objective data sources like the placement cell and job posting to ground the expectation.",
+     "Clearly expressed flexibility, showing a focus on professional growth over immediate compensation.",
+     "Maintained a professional and open tone by inviting further discussion about the role."
+    ],
+    "improvements": [
+     "None, this is an excellent and well-reasoned response for a fresher."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:26.421Z"
+  }
+ ]
+}

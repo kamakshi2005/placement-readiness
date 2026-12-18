@@ -1,0 +1,63 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm Aditya, a final-year B.Tech Information Technology student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I built the Kotlin front end and the Firebase sync",
+       "fixed crashes in their delivery-tracking app and wrote my first automated UI tests"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I enjoy building apps that remove small daily hassles, and I want to learn how a larger team ships and maintains an app"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "The response is concise and focuses on academic and technical experience without listing resume headers."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Excellent use of concrete metrics and specific technologies (Kotlin, Firebase, automated UI tests).",
+     "Clear articulation of personal contribution versus team or project scope.",
+     "Strong logical flow connecting past experience to future career motivations."
+    ],
+    "improvements": [
+     "Could elaborate slightly on the specific technical challenges faced during the internship.",
+     "Mentioning a specific tool or methodology used in the club mentorship could add further depth."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:13.981Z"
+  }
+ ]
+}

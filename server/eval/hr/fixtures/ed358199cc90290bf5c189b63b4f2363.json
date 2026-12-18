@@ -1,0 +1,52 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "I have never really failed at anything because I always work hard",
+     "failure is the stepping stone to success",
+     "I am a quick learner and a team player"
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 0,
+    "structure": 0,
+    "authenticity": 0,
+    "strengths": [
+     "Maintains an optimistic and confident tone"
+    ],
+    "improvements": [
+     "Say what specific challenge or setback you faced and what happened",
+     "Describe the actual steps you took to handle the situation",
+     "Explain what specific change you made in your approach moving forward"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:28.726Z"
+  }
+ ]
+}

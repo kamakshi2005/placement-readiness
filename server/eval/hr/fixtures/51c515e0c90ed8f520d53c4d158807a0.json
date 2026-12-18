@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Kavya wanted online payments. It was our college fest website and we were four people. We agreed on a QR code at the desk. I thought we didn't have time; we had ten days."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested listing what had to work on day one and estimating it, and payments were about five days, mostly testing."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Next year Kavya and I built the payment page together, I did the backend."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "Estimates work better than arguing opinions, I learned."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Used a clear, logical structure to explain the disagreement and resolution.",
+     "Provided a concrete, data-backed approach to conflict resolution (estimating time).",
+     "Demonstrated professional maturity by maintaining a good working relationship with the teammate."
+    ],
+    "improvements": [
+     "Briefly describe the specific technical challenge of the backend work done in the following year.",
+     "Elaborate on how you communicated the estimation plan to Kavya to ensure she felt heard."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:26.808Z"
+  }
+ ]
+}

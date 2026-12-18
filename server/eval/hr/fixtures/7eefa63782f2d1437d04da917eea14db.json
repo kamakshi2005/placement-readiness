@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "Teamwork makes the dream work",
+     "together everyone achieves more",
+     "I am a good team player"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Maintains a professional and positive tone throughout the response"
+    ],
+    "improvements": [
+     "Describe a specific, real-life instance of a disagreement you faced during a project or internship",
+     "Explain the specific steps you took to understand the other person's perspective",
+     "Reflect on what you personally learned from the experience to improve your future collaboration"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:42.812Z"
+  }
+ ]
+}

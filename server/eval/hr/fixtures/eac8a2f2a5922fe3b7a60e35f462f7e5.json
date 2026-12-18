@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "my teammate Kavya wanted to add online payments while I thought we didn't have time before the deadline"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested we list what absolutely had to work on day one and estimate each part honestly"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Registration opened on time and about six hundred students signed up. Kavya and I did build the payment page together the next year."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I learned that putting estimates on the table works better than arguing opinions."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear, logical progression from problem to resolution",
+     "Uses concrete metrics like project duration and registration numbers",
+     "Demonstrates professional maturity in conflict resolution"
+    ],
+    "improvements": [
+     "The mention of being the only woman on the team is irrelevant to the conflict resolution process",
+     "Expand slightly on the specific technical challenges of the backend work mentioned"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:55.476Z"
+  }
+ ]
+}

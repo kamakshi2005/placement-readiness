@@ -1,0 +1,121 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "my teammate Kavya wanted to add online payments while I thought we didn't have time before the deadline."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested we list what absolutely had to work on day one and estimate each part honestly.",
+       "we agreed to launch with registration plus a payment QR code at the desk"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Registration opened on time and about six hundred students signed up.",
+       "Kavya and I did build the payment page together the next year."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I learned that putting estimates on the table works better than arguing opinions."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Uses a clear, logical structure to explain the conflict and resolution.",
+     "Provides concrete, quantifiable details (ten days, five days, six hundred students).",
+     "Demonstrates a collaborative approach to conflict resolution rather than a confrontational one."
+    ],
+    "improvements": [
+     "Could elaborate slightly more on the specific challenges faced during the backend development phase of the payment page.",
+     "Could mention how the team dynamic evolved after the initial disagreement."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:18.865Z"
+  },
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "my teammate Kavya wanted to add online payments while I thought we didn't have time before the deadline."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested we list what absolutely had to work on day one and estimate each part honestly.",
+       "we agreed to launch with registration plus a payment QR code at the desk"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Registration opened on time and about six hundred students signed up.",
+       "Kavya and I did build the payment page together the next year."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I learned that putting estimates on the table works better than arguing opinions."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Used a concrete, relatable project example with specific constraints (ten days, four-person team).",
+     "Demonstrated a logical, data-driven approach to resolving conflict.",
+     "Clearly articulated the long-term positive outcome for both the project and the professional relationship."
+    ],
+    "improvements": [
+     "Could elaborate slightly more on the specific challenges encountered during the backend collaboration the following year.",
+     "Could describe the communication style used when presenting the estimate to the teammate."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:07.769Z"
+  }
+ ]
+}

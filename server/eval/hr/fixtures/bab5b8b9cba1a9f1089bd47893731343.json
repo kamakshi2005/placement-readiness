@@ -1,0 +1,63 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written answer to an HR interview question. Work through these questions.\n\n1. For each checkpoint: does the answer show it with the candidate's own content? \"covered\" (yes), \"partial\" (only\n   vaguely or as a claim) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. W",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Kavya wanted online payments.",
+       "I thought we didn't have time; we had ten days."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested listing what had to work on day one and estimating it, and payments were about five days, mostly testing."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Next year Kavya and I built the payment page together, I did the backend."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "Estimates work better than arguing opinions, I learned."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3,
+    "authenticity": 4,
+    "strengths": [
+     "Uses a concrete project example with real constraints and numbers.",
+     "Shows a collaborative resolution focused on data and estimates rather than ego.",
+     "Highlights a clear, reflective takeaway regarding collaboration."
+    ],
+    "improvements": [
+     "Clarify how the disagreement was finally closed in the moment before moving on to the next year.",
+     "Expand slightly on how Kavya reacted to the estimation approach."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:40.407Z"
+  }
+ ]
+}

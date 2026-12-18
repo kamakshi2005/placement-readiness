@@ -1,0 +1,119 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm Aditya, a final-year B.Tech Information Technology student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I built the Kotlin front end and the Firebase sync, and about four hundred students used it last semester",
+       "I fixed crashes in their delivery-tracking app and wrote my first automated UI tests"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I enjoy building apps that remove small daily hassles, and I want to learn how a larger team ships and maintains an app used by thousands of people."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "The response focuses entirely on academic projects, internships, and motivation for the role without extraneous personal information."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Excellent use of specific metrics and technical details regarding project impact.",
+     "Clear and logical structure that moves from academic background to practical experience and finally to future goals.",
+     "Demonstrates a genuine passion for mobile development by connecting personal interests to the specific role."
+    ],
+    "improvements": [
+     "The answer is very strong; no major improvements are needed.",
+     "Could briefly mention a specific technical challenge faced during the internship to add even more depth to the problem-solving narrative."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:39.736Z"
+  },
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm Aditya, a final-year B.Tech Information Technology student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I built the Kotlin front end and the Firebase sync",
+       "fixed crashes in their delivery-tracking app and wrote my first automated UI tests"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm applying for this mobile developer role because I enjoy building apps that remove small daily hassles, and I want to learn how a larger team ships and maintains an app used by thousands of people."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "The response focuses entirely on academic projects, internships, and relevant technical interests without including personal or family background."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Excellent use of concrete metrics like the number of users for the college app.",
+     "Clear articulation of personal contributions to technical projects.",
+     "Strong, logical structure connecting past experience to future career motivations."
+    ],
+    "improvements": [
+     "Could elaborate slightly more on the specific challenges faced during the internship to add even more depth.",
+     "Could mention any specific tools or technologies beyond Kotlin and Firebase that were used in the club mentoring sessions."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:25.525Z"
+  }
+ ]
+}

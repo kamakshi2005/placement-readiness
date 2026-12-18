@@ -1,0 +1,61 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Between 4 and 5 lakh per annum."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "That's from your job posting's range and my placement cell's data for similar fresher roles in Bengaluru."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm flexible."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "Between 4 and 5 lakh per annum. The training programme matters more to me at this stage."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Provides a clear and well-reasoned salary range",
+     "Shows flexibility and emphasizes learning over money",
+     "References concrete data sources like the job posting and placement cell"
+    ],
+    "improvements": [
+     "Keep up the concise and structured approach for future answers"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:47.820Z"
+  }
+ ]
+}

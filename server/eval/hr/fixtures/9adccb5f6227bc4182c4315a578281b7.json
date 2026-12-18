@@ -1,0 +1,69 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "To say it again in other words",
+     "As I mentioned",
+     "So, once more"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "my teammate Kavya wanted to add online payments while I thought we didn't have time before the deadline."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested we list what absolutely had to work on day one and estimate each part honestly.",
+       "we agreed to launch with registration plus a payment QR code at the desk"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Registration opened on time and about six hundred students signed up.",
+       "Kavya and I did build the payment page together the next year."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I learned that putting estimates on the table works better than arguing opinions."
+      ]
+     }
+    ],
+    "authenticity": 2,
+    "structure": 1,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Clear, data-driven approach to resolving a conflict",
+     "Demonstrates a collaborative mindset and long-term professional relationship building",
+     "Provides a concrete, measurable outcome"
+    ],
+    "improvements": [
+     "Eliminate the excessive repetition of the entire answer",
+     "Maintain a concise narrative flow without looping the same content",
+     "Focus on delivering the story once clearly rather than using filler phrases to restart"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:51.284Z"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Whatever the company decides will be fine for me."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I expect a salary as per the company norms and industry standards."
+      ]
+     }
+    ],
+    "genericPhrases": [
+     "I expect a salary as per the company norms and industry standards.",
+     "Salary is not a big concern for me because I am a fresher and learning is more important.",
+     "Whatever the company decides will be fine for me."
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 2,
+    "authenticity": 0,
+    "strengths": [
+     "Shows willingness to accept company norms.",
+     "Polite closing."
+    ],
+    "improvements": [
+     "State a realistic expected salary range based on market research.",
+     "Mention what factors or skills inform your salary expectations.",
+     "Express your flexibility while still showing you know your value."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:50.167Z"
+  }
+ ]
+}

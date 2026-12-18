@@ -1,0 +1,63 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "Kavya wanted online payments.",
+       "I thought we didn't have time; we had ten days."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested listing what had to work on day one and estimating it, and payments were about five days, mostly testing."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Next year Kavya and I built the payment page together, I did the backend."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "Estimates work better than arguing opinions, I learned."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 3,
+    "relevance": 4,
+    "structure": 3,
+    "authenticity": 4,
+    "strengths": [
+     "Mentions a specific disagreement and addresses the other person's view.",
+     "Shows a practical approach to resolving the conflict using estimates.",
+     "Shares a clear and relevant takeaway lesson."
+    ],
+    "improvements": [
+     "Include more detail about how the discussion with Kavya went during the resolution phase.",
+     "Elaborate slightly on the final outcome for the project work."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:27.849Z"
+  }
+ ]
+}

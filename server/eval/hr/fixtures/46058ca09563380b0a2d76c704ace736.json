@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "my teammate Kavya wanted to add online payments while I thought we didn't have time before the deadline."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "I suggested we list what absolutely had to work on day one and estimate each part honestly."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Registration opened on time and about six hundred students signed up.",
+       "Kavya and I did build the payment page together the next year."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I learned that putting estimates on the table works better than arguing opinions."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Provides a clear and specific college project situation with concrete details and numbers.",
+     "Describes a collaborative resolution that respected both team members' views.",
+     "Ends with a practical lesson learned about handling technical disagreements."
+    ],
+    "improvements": [
+     "Connect the lesson learned about estimation to how you plan to work in future software development teams."
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:55.795Z"
+  }
+ ]
+}

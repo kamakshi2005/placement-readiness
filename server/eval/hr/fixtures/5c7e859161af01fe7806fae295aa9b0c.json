@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [
+     {
+      "quote": "I have never really failed at anything",
+      "reason": "The candidate denies the possibility of failure, which suggests a lack of self-awareness or an inability to identify personal growth opportunities."
+     }
+    ],
+    "genericPhrases": [
+     "failure is the stepping stone to success",
+     "challenges make us stronger",
+     "I never give up"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 1,
+    "specificity": 0,
+    "strengths": [
+     "Maintains a positive tone"
+    ],
+    "improvements": [
+     "Identify a specific, real-world instance where a project or task did not go as planned.",
+     "Focus on the 'Action' taken to address the situation rather than abstract philosophies on success.",
+     "Reflect on what specific skills or habits have changed as a result of a past setback."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:23.830Z"
+  }
+ ]
+}

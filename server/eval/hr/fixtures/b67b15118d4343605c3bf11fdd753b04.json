@@ -1,0 +1,54 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "a frontend developer here builds the screens customers use to track their orders, works closely with designers, and owns accessibility"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "in my final-year project, a library seat-booking site, I rebuilt the booking page in React after watching three friends struggle to use it on their phones, and I fixed the colour contrast after a visually impaired classmate told me the buttons were hard to see"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I also want to learn how a professional team tests user interfaces, which I have only done in a basic way"
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 2,
+    "authenticity": 3,
+    "strengths": [
+     "Provides a concrete project example detailing mobile responsiveness and accessibility improvements",
+     "Demonstrates a clear understanding of the day-to-day responsibilities of the frontend role",
+     "Identifies a specific professional skill to learn"
+    ],
+    "improvements": [
+     "Remove repetitive filler text and loop phrases that unnecessarily lengthen the answer"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:21.174Z"
+  }
+ ]
+}

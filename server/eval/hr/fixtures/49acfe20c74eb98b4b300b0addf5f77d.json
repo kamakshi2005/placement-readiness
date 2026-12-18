@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "a frontend developer here builds the screens customers use to track their orders, works closely with designers, and owns accessibility"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "in my final-year project, a library seat-booking site, I rebuilt the booking page in React after watching three friends struggle to use it on their phones, and I fixed the colour contrast after a visually impaired classmate told me the buttons were hard to see"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I also want to learn how a professional team tests user interfaces, which I have only done in a basic way"
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Demonstrates a clear understanding of the specific responsibilities of the role mentioned in the job description.",
+     "Provides a concrete, personal example of problem-solving related to accessibility and mobile responsiveness.",
+     "Shows a genuine interest in professional growth by identifying a specific skill gap in testing."
+    ],
+    "improvements": [
+     "Could further elaborate on the specific tools or libraries used within the React ecosystem during the project.",
+     "Could mention any specific aspects of the company's product or mission that particularly resonate beyond the technical requirements."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:23.823Z"
+  }
+ ]
+}

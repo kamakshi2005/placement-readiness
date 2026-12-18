@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written answer to an HR interview question. Work through these questions.\n\n1. For each checkpoint: does the answer show it with the candidate's own content? \"covered\" (yes), \"partial\" (only\n   vaguely or as a claim) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. W",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "My weakness is that I am a perfectionist.",
+     "I am a quick learner",
+     "I believe that knowing your weaknesses is the first step to success."
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 1,
+    "authenticity": 0,
+    "strengths": [],
+    "improvements": [
+     "Choose a real professional or personal developmental area that is not a disguised strength.",
+     "Describe a specific instance where this trait created a challenge.",
+     "Explain concrete, ongoing steps you are taking to manage or improve this area."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:11.834Z"
+  }
+ ]
+}

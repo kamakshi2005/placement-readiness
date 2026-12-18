@@ -1,0 +1,52 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I failed once in a hackathon but learned a lot."
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "partial",
+      "evidence": [
+       "I failed once in a hackathon"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 1,
+    "structure": 1,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Willingness to acknowledge a failure"
+    ],
+    "improvements": [
+     "Describe the specific situation and the nature of the failure in detail",
+     "Explain the concrete steps taken to rectify the situation or address the shortcoming",
+     "Reflect on how this experience has changed your approach to similar tasks in the future"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:30.823Z"
+  }
+ ]
+}

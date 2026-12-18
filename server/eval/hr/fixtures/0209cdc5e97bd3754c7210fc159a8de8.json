@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I expect a salary as per the company norms and industry standards.",
+     "Salary is not a big concern for me because I am a fresher and learning is more important.",
+     "Whatever the company decides will be fine for me."
+    ],
+    "checkpoints": [
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I am a fresher"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Whatever the company decides will be fine for me."
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I expect a salary as per the company norms and industry standards."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 3,
+    "relevance": 4,
+    "specificity": 0,
+    "strengths": [
+     "Polite and professional tone",
+     "Expresses willingness to be flexible regarding compensation",
+     "Acknowledges status as a fresher"
+    ],
+    "improvements": [
+     "Avoid using generic stock phrases about learning being more important than salary",
+     "Research industry standards for the specific role to provide a more informed range",
+     "Explain the reasoning behind your expectations rather than relying on company norms"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:49.827Z"
+  }
+ ]
+}

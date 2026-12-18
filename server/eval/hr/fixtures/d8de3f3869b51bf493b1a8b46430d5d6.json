@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I want to grow with the company",
+     "contribute to its success with my skills and hard work"
+    ],
+    "checkpoints": [
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "it provides a good platform for freshers to learn and grow"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 1,
+    "relevance": 1,
+    "specificity": 0,
+    "strengths": [
+     "Expresses enthusiasm for the field of frontend development."
+    ],
+    "improvements": [
+     "Connect the role to specific projects or internships you have completed to demonstrate practical experience.",
+     "Research the company's specific frontend tech stack or products to show you understand what the day-to-day work entails.",
+     "Avoid generic corporate clichés and focus on your specific career goals and how they align with this particular company."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:26.325Z"
+  }
+ ]
+}

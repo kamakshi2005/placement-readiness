@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [
+     {
+      "quote": "I don't really have weaknesses",
+      "reason": "This shows a lack of self-awareness and is a common cliché that prevents meaningful professional growth."
+     }
+    ],
+    "genericPhrases": [
+     "I don't really have weaknesses"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "partial",
+      "evidence": [
+       "maybe I'm a bit shy"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "authenticity": 0,
+    "structure": 0,
+    "relevance": 1,
+    "specificity": 0,
+    "strengths": [
+     "Identified a specific trait (shyness) rather than a fake strength"
+    ],
+    "improvements": [
+     "Acknowledge that everyone has areas for improvement to demonstrate self-awareness",
+     "Describe a specific situation where your shyness impacted a task or project",
+     "Explain concrete steps you are taking to overcome this, such as participating in specific club activities or presentation practice"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:48.602Z"
+  }
+ ]
+}

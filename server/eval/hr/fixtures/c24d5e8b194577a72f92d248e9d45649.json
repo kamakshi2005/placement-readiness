@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm a final-year B.Tech IT student",
+       "Most of my work in two years has been Android apps."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Last summer I interned for eight weeks at a logistics company, fixing crashes in their delivery-tracking app and writing my first UI tests.",
+       "About four hundred students used our bus-pass renewal app last semester; I built the Kotlin front end and the Firebase sync for it, for our college transport office."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm applying for this mobile developer role because I like apps that remove daily hassles.",
+       "I want to learn how a larger team ships an app."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I mentor juniors in our app development club on Saturdays. I'm applying for this mobile developer role because I like apps that remove daily hassles. Last summer I interned for eight weeks at a logistics company, fixing crashes in their delivery-tracking app and writing my first UI tests. I'm Aditya. About four hundred students used our bus-pass renewal app last semester; I built the Kotlin front end and the Firebase sync for it, for our college transport office. I'm a final-year B.Tech IT student and I want to learn how a larger team ships an app. Most of my work in two years has been Android apps."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 2,
+    "authenticity": 4,
+    "strengths": [
+     "Provides specific metrics like user numbers and internship duration",
+     "Highlights concrete technical tasks performed",
+     "Clear motivation for applying to the role"
+    ],
+    "improvements": [
+     "Reorder the sentences to introduce yourself first before diving into details",
+     "Group your academic background and overall focus together"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:46.118Z"
+  }
+ ]
+}

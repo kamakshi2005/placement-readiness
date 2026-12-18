@@ -1,0 +1,61 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "taking on too much myself instead of asking for help."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "In our mini project I spent two full evenings stuck on a database connection error because I didn't want to bother my teammates"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "Since then I give myself a one-hour limit: if I'm still stuck after an hour, I write down what I've tried and ask someone."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I still have to remind myself, but I lose far less time now."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 4,
+    "authenticity": 4,
+    "strengths": [
+     "Identifies a genuine, relatable professional weakness instead of a disguised strength",
+     "Provides a specific project example demonstrating the negative impact of the weakness",
+     "Outlines concrete, actionable steps taken to overcome the issue"
+    ],
+    "improvements": [
+     "Continue to apply the one-hour rule in future projects and mention the outcomes"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:00.486Z"
+  }
+ ]
+}

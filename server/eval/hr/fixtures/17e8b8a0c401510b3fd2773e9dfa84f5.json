@@ -1,0 +1,53 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "provides a good platform for freshers to learn and grow"
+      ]
+     }
+    ],
+    "genericPhrases": [
+     "frontend development is a very good field with a lot of opportunities",
+     "Your company is one of the leading companies in the industry",
+     "I want to grow with the company and contribute to its success"
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 2,
+    "authenticity": 0,
+    "strengths": [
+     "Polite and professional closing"
+    ],
+    "improvements": [
+     "mention specific frontend tasks or projects you have worked on",
+     "explain what specific skills you want to develop in this role"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:12.899Z"
+  }
+ ]
+}

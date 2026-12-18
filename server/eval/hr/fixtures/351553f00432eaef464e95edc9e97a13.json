@@ -1,0 +1,56 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "My project was a library seat-booking site and I rebuilt the booking page in React after watching friends struggle on phones.",
+       "I fixed the colour contrast after a classmate with low vision said buttons were hard to see."
+      ]
+     },
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "The job description says frontend developers build the order-tracking screens with designers and own accessibility."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'd like to learn how professional teams test user interfaces."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Connects personal project experience directly to accessibility and design principles.",
+     "Demonstrates a clear understanding of the specific responsibilities mentioned in the job description.",
+     "Shows a genuine motivation for professional growth in UI testing."
+    ],
+    "improvements": [
+     "Could elaborate on the specific tools or libraries used during the React project to further demonstrate technical depth.",
+     "Could briefly mention why this specific company appeals to them beyond the general role description."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:08.299Z"
+  }
+ ]
+}

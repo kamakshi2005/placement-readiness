@@ -1,0 +1,60 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I am Aditya, a final-year student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "want to work in IT."
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I am Aditya, a final-year student. I like technology and want to work in IT."
+      ]
+     }
+    ],
+    "genericPhrases": [
+     "I like technology and want to work in IT"
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 1,
+    "authenticity": 1,
+    "strengths": [
+     "States name and current status clearly"
+    ],
+    "improvements": [
+     "say what specific projects or tech areas you have worked on",
+     "explain what you did in those projects and your role"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:04.868Z"
+  }
+ ]
+}

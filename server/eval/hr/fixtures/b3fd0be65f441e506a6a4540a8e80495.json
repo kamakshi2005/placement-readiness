@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "The job description says frontend developers build the order-tracking screens with designers and own accessibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "My project was a library seat-booking site and I rebuilt the booking page in React after watching friends struggle on phones.",
+       "I fixed the colour contrast after a classmate with low vision said buttons were hard to see."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'd like to learn how professional teams test user interfaces."
+      ]
+     }
+    ],
+    "genericPhrases": [],
+    "concerns": [],
+    "specificity": 4,
+    "relevance": 4,
+    "structure": 3,
+    "authenticity": 4,
+    "strengths": [
+     "Connects day-to-day responsibilities from the job description with personal project experience",
+     "Provides a concrete example of accessibility improvement based on user feedback",
+     "Clearly states a specific learning goal related to professional UI testing"
+    ],
+    "improvements": [
+     "Mention the final outcome or user feedback after rebuilding the booking page in React"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:09.124Z"
+  }
+ ]
+}

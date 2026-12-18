@@ -1,0 +1,57 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "I believe in teamwork.",
+     "I am a good team player and I always try to keep a positive environment in the team.",
+     "Teamwork makes the dream work, and together everyone achieves more."
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0,
+    "strengths": [
+     "Shows enthusiasm for working collaboratively with others."
+    ],
+    "improvements": [
+     "Describe a specific time you had a disagreement with a teammate and what the issue was",
+     "Explain the exact steps you took to resolve the disagreement",
+     "Share the final outcome and what you personally learned from the experience"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:04.972Z"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I'm a final-year B.Tech IT student"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I mentor juniors in our app development club",
+       "interned for eight weeks at a logistics company",
+       "built the Kotlin front end and the Firebase sync for it"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I'm applying for this mobile developer role because I like apps that remove daily hassles",
+       "I want to learn how a larger team ships an app"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "fixing crashes in their delivery-tracking app and writing my first UI tests",
+       "About four hundred students used our bus-pass renewal app last semester; I built the Kotlin front end and the Firebase sync for it"
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 3,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Excellent use of specific technical contributions (Kotlin, Firebase, UI tests).",
+     "Provides quantifiable impact, such as the number of users for the bus-pass app.",
+     "Clearly links personal interest in app development to the specific role."
+    ],
+    "improvements": [
+     "The information is slightly scattered; grouping academic background, internship experience, and personal projects would improve the flow.",
+     "Consider starting with the introduction of your name and current status to establish a stronger opening hook."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:45.414Z"
+  }
+ ]
+}

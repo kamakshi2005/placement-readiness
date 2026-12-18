@@ -1,0 +1,103 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "In my third year I failed the first round of a hackathon we had prepared for weeks. Our team's demo crashed in front of the judges because we had tested only on my laptop, and the venue Wi-Fi blocked our API. I had volunteered to handle deployment, so it was my responsibility."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Takes clear personal ownership of the failure rather than blaming the environment or team.",
+     "Provides a logical, structured account of the mistake and the subsequent recovery process.",
+     "Demonstrates a practical, repeatable solution (the checklist) that shows professional growth."
+    ],
+    "improvements": [
+     "Consider briefly mentioning how you communicated this failure to your team members to show leadership in accountability.",
+     "Could elaborate slightly on the nature of the 'offline fallback' to demonstrate technical depth."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:29:10.335Z"
+  },
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "In my third year I failed the first round of a hackathon we had prepared for weeks. Our team's demo crashed in front of the judges because we had tested only on my laptop, and the venue Wi-Fi blocked our API."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "Afterwards I wrote down what went wrong and set up a simple checklist: test on a second machine, have an offline fallback, and do a full rehearsal on the venue network an hour before."
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I still use that checklist for every demo, including my project viva."
+      ]
+     }
+    ],
+    "authenticity": 4,
+    "structure": 4,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Takes clear personal ownership of the mistake rather than blaming team members or external factors.",
+     "Provides a very logical and actionable solution (checklist) that directly addresses the root cause.",
+     "Demonstrates long-term learning by applying the improved process to subsequent tasks."
+    ],
+    "improvements": [
+     "Could briefly elaborate on the emotional or team-dynamic impact of the failure to add depth to the reflection.",
+     "Could discuss how the team reacted to the failure to show leadership or communication skills under pressure."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:02.742Z"
+  }
+ ]
+}

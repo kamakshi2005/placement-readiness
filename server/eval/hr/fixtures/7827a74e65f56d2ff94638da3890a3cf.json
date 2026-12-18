@@ -1,0 +1,65 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I am a hard-working, sincere and dedicated person.",
+     "I am a quick learner and a good team player",
+     "I want to join a reputed company where I can learn and grow"
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I am a final-year engineering student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "I am very passionate about technology"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "The response avoids listing family details or reading the resume line-by-line."
+      ]
+     }
+    ],
+    "authenticity": 0,
+    "structure": 2,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Clear introduction of current academic status",
+     "Polite and professional tone",
+     "Concise delivery"
+    ],
+    "improvements": [
+     "Replace generic adjectives like 'hard-working' and 'team player' with specific examples of college projects or internships.",
+     "Describe a specific technical interest or project you have worked on to demonstrate your passion for technology.",
+     "Explain why you are specifically interested in this role or industry rather than using broad phrases about company growth."
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:48.304Z"
+  }
+ ]
+}

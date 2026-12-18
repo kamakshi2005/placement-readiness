@@ -1,0 +1,56 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "a frontend developer here builds the screens customers use to track their orders, works closely with designers, and owns accessibility"
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "covered",
+      "evidence": [
+       "in my final-year project, a library seat-booking site, I rebuilt the booking page in React after watching three friends struggle to use it on their phones, and I fixed the colour contrast after a visually impaired classmate told me the buttons were hard to see"
+      ]
+     },
+     {
+      "id": "c3",
+      "label": "covered",
+      "evidence": [
+       "I also want to learn how a professional team tests user interfaces, which I have only done in a basic way"
+      ]
+     }
+    ],
+    "authenticity": 3,
+    "structure": 1,
+    "relevance": 4,
+    "specificity": 4,
+    "strengths": [
+     "Excellent demonstration of understanding the specific role requirements",
+     "Strong connection between personal project experience and professional responsibilities",
+     "Clear articulation of a specific area for professional growth"
+    ],
+    "improvements": [
+     "Avoid repetitive phrasing; the answer was repeated several times, which impacts readability",
+     "Focus on delivering the content once to maintain a professional tone",
+     "Ensure the response is concise and does not loop through the same information"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:30:19.874Z"
+  }
+ ]
+}

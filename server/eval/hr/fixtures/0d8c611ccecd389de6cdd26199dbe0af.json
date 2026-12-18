@@ -1,0 +1,58 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written answer to an HR interview question. Work through these questions.\n\n1. For each checkpoint: does the answer show it with the candidate's own content? \"covered\" (yes), \"partial\" (only\n   vaguely or as a claim) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. W",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "Whatever you think is right."
+    ],
+    "concerns": [
+     {
+      "quote": "Whatever you think is right.",
+      "reason": "This shows a lack of preparation or understanding of market value and puts the full burden of decision on the employer without demonstrating any negotiation stance or flexibility."
+     }
+    ],
+    "specificity": 0,
+    "relevance": 0,
+    "structure": 0,
+    "authenticity": 1,
+    "strengths": [],
+    "improvements": [
+     "Research standard fresher salaries for this role and propose a reasoned range.",
+     "State your comfort with the company's advertised package if applicable.",
+     "Express flexibility and willingness to discuss compensation based on the total scope of the role."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:31:05.228Z"
+  }
+ ]
+}

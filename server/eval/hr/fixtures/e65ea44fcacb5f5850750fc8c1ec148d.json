@@ -1,0 +1,62 @@
+{
+ "kind": "generate",
+ "task": "score_b",
+ "promptStart": "Act as an independent second HR interviewer. You have not seen any other interviewer's ratings.\nFirst look for anything in the answer that would genuinely worry an interviewer, then check the checkpoints, then\nrate it.\n\nconcerns: each worrying statement (rudeness, blaming, an admitted lie or a plan ",
+ "responses": [
+  {
+   "data": {
+    "concerns": [],
+    "genericPhrases": [
+     "I like technology and want to work in IT."
+    ],
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "covered",
+      "evidence": [
+       "I am Aditya, a final-year student."
+      ]
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "want to work in IT"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "covered",
+      "evidence": [
+       "I am Aditya, a final-year student. I like technology and want to work in IT."
+      ]
+     }
+    ],
+    "authenticity": 2,
+    "structure": 2,
+    "relevance": 2,
+    "specificity": 0,
+    "strengths": [
+     "Concise and stays on topic",
+     "Clear identification of current academic status"
+    ],
+    "improvements": [
+     "Provide specific examples of projects, internships, or technical skills to demonstrate your interest in IT",
+     "Elaborate on what specific areas of technology or IT roles you are targeting and why",
+     "Expand on your personal contributions during your academic career to show your value to a potential employer"
+    ]
+   },
+   "meta": {
+    "task": "score_b",
+    "model": "gemini-3.1-flash-lite",
+    "modelVersion": "gemini-3.1-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:26:52.820Z"
+  }
+ ]
+}

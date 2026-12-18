@@ -1,0 +1,59 @@
+{
+ "kind": "generate",
+ "task": "score_a",
+ "promptStart": "You are an experienced HR interviewer at a campus placement. Rate the candidate's written answer to an\nHR question.\n\nFor EACH checkpoint decide:\n- \"covered\": the answer clearly shows it, with the candidate's own content\n- \"partial\": it is touched on, but vaguely or only as a general claim\n- \"missing",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "partial",
+      "evidence": [
+       "But I am working on it every day and I am sure I will overcome it soon"
+      ]
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "My weakness is that I am a perfectionist",
+     "I am a quick learner",
+     "I believe that knowing your weaknesses is the first step to success"
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 2,
+    "structure": 2,
+    "authenticity": 0,
+    "strengths": [
+     "Attempts to address the question about weaknesses"
+    ],
+    "improvements": [
+     "avoid using the perfectionist trope and share a real, non-fatal professional weakness",
+     "give a specific example of when this weakness affected your work",
+     "describe concrete steps you are taking to improve rather than saying you will overcome it soon"
+    ]
+   },
+   "meta": {
+    "task": "score_a",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:27:46.526Z"
+  }
+ ]
+}

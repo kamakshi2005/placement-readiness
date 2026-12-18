@@ -1,0 +1,55 @@
+{
+ "kind": "generate",
+ "task": "score_c",
+ "promptStart": "You are reviewing a written answer to an HR interview question. Work through these questions.\n\n1. For each checkpoint: does the answer show it with the candidate's own content? \"covered\" (yes), \"partial\" (only\n   vaguely or as a claim) or \"missing\" (no). Back up \"covered\"/\"partial\" with quotes.\n2. W",
+ "responses": [
+  {
+   "data": {
+    "checkpoints": [
+     {
+      "id": "c1",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c2",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c3",
+      "label": "missing",
+      "evidence": []
+     },
+     {
+      "id": "c4",
+      "label": "missing",
+      "evidence": []
+     }
+    ],
+    "genericPhrases": [
+     "Once we disagreed in a project but we sorted it out."
+    ],
+    "concerns": [],
+    "specificity": 0,
+    "relevance": 1,
+    "structure": 0,
+    "authenticity": 0,
+    "strengths": [
+     "The answer is concise."
+    ],
+    "improvements": [
+     "Describe a specific project disagreement and what the other person's view was.",
+     "Explain the exact steps you took to resolve the disagreement.",
+     "Share the final outcome for the work and your relationship with the teammate, along with what you learned."
+    ]
+   },
+   "meta": {
+    "task": "score_c",
+    "model": "gemini-3.5-flash-lite",
+    "modelVersion": "gemini-3.5-flash-lite"
+   },
+   "recordedAt": "2026-12-18T04:28:49.245Z"
+  }
+ ]
+}
